@@ -480,7 +480,7 @@
       },
       "designed": [
         {
-          "photo": "l03-p",
+          "photo": "a09-p",
           "art": {
             "kind": "stack",
             "code": [
@@ -685,13 +685,14 @@
             ]
           },
           "title": "6.1.1",
-          "text": "Six support zones, then two shared comfort layers."
+          "text": "Six support zones, then two shared comfort layers.",
+          "focus": "50% 20%"
         },
         {
-          "photo": "k07b-p",
-          "title": "Butterfly coils.",
-          "text": "Six 8 inch coil cores with no stiff edge wire. When one of you moves, the other side stays still.",
-          "focus": "50% 15%"
+          "photo": "k11-p",
+          "title": "Packed by hand.",
+          "text": "Six butterfly coil cores and six comfort blocks, each wrapped and labelled for its zone and side.",
+          "focus": "60% 40%"
         },
         {
           "split": [
