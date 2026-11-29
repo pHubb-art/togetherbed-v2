@@ -117,7 +117,6 @@ writePage("inside/index.html", pageHtml({
   scripts: ["js/shared/clips.js", "js/inside/main.js"],
   schema: { "@context": "https://schema.org", "@type": "WebPage", name: text.title, description: text.description },
   main: `<main class="inside" id="main">
-    <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="${toRoot}">${escapeHtml(pages.bedPage.crumbs.home)}</a> / <span aria-current="page">${escapeHtml(text.crumb)}</span></nav>
     ${text.screens.map(screenHtml).join("\n    ")}
   </main>`
 }));
