@@ -33,6 +33,7 @@ export function setupGallery(gallery) {
 
   function mark(index = currentIndex()) {
     const total = slides().length;
+    for (const hidden of strip.querySelectorAll("li[hidden] [aria-current]")) hidden.removeAttribute("aria-current");
     thumbs().forEach((thumb, each) => {
       const button = thumb.firstElementChild;
       if (each !== index) { button.removeAttribute("aria-current"); return; }
