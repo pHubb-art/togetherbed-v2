@@ -266,7 +266,7 @@ export const bedCodeFor = (flow, bed) => encodeBed({ sides: flow.solo ? [bed.sid
 function personCard(copy, flow, side, index, code, fit) {
   const v2 = copy.fit.v2, text = copy.fit.config, profile = side.profile;
   const flag = sideFlag(side, fit, flow.manual ? 0 : side.alignmentRank);   // by hand there is no body to check against
-  const stack = [0, 1, 2].map(zone => `<span class="mini-zone"><i class="pane sq is-coil" style="--c:#E4C9D6;--a:${{ Medium: 0.42, Firm: 0.64, "Extra Firm": 0.82 }[side.support[zone]]}"></i><i class="pane sq" style="--c:${index ? "#EB86A6" : "#F6A47A"};--a:${{ Plush: 0.22, Medium: 0.42, Firm: 0.64 }[side.comfort[zone]]}"></i></span>`).join("");
+  const stack = [0, 1, 2].map(zone => `<span class="mini-zone"><i class="pane sq is-coil" style="--c:#E4C9D6;--a:${{ Medium: 0.38, Firm: 0.7, "Extra Firm": 0.94 }[side.support[zone]]}"></i><i class="pane sq" style="--c:${index ? "#EB86A6" : "#F6A47A"};--a:${{ Plush: 0.12, Medium: 0.38, Firm: 0.7 }[side.comfort[zone]]}"></i></span>`).join("");
   return `
       <button class="fit-person mold${(flow.focus ?? 0) === index ? " is-active" : ""}" type="button" data-action="focus" data-side="${index}" aria-pressed="${(flow.focus ?? 0) === index}">
         ${profile ? `<img src="../${escapeHtml(profile.character.img)}" alt="" width="80" height="160" loading="lazy">` : `<span class="fit-person-mark" aria-hidden="true"></span>`}

@@ -4,7 +4,7 @@
  * Firmer layers are fuller in color. Styles: css/components.css (.bed-art).
  * Used by Explore our presets (one side built, the partner's side empty) and Enter your code (both).
  */
-const FULLNESS = { Plush: 0.22, Medium: 0.42, Firm: 0.64, "Extra Firm": 0.82 };
+const FULLNESS = { Plush: 0.12, Medium: 0.38, Firm: 0.7, "Extra Firm": 0.94 };
 const COLORS = { support: "#E4C9D6", comfort: ["#F7A980", "#F09BB8"], cover: "#FFFFFF" };
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 

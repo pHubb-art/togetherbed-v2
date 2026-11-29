@@ -11,7 +11,8 @@
  * The address carries who you're looking at (?who=3w) and the tour (&view=build), so Back and a
  * shared link both work. Nothing is saved.
  */
-import { lineForSide } from "../fit/bed-lines.js";
+import { typicalLevel } from "../fit/bed-lines.js";
+import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { bedArtHtml } from "../shared/bed-art.js";
 import { encodeBed } from "../shared/bed-code.js";
 
@@ -37,12 +38,30 @@ const clip = (who, kind) => data.clips?.[who.id]?.[kind] || `${toRoot}img/charac
 
 /* ---------- One side of the bed, as levels ---------- */
 const sideFor = (body, pose) => ({ comfort: body.levels[pose].map(([top]) => top), support: body.levels[pose].map(([, support]) => support) });
-const lineOf = side => data.lines.find(line => line.id === lineForSide(side));
+/* The three models (Patrick 2026-11-29): Fit 1.6.1 = one support under the side, comfort by zone;
+   Tailored 6.1.1 = support by zone, one comfort layer; Bespoke 6.6.6 = every block by zone.
+   The best match is the simplest model that holds what this body needs. */
+const varies = levels => levels.some(level => level !== levels[0]);
+const bestLine = side => varies(side.support) ? (varies(side.comfort) ? 3 : 2) : 1;
+function shapeFor(side, lineId) {
+  if (lineId === 1) return { comfort: side.comfort, support: side.support.map(() => typicalLevel(side.support, SUPPORT_LEVELS)) };
+  if (lineId === 2) return { comfort: side.comfort.map(() => typicalLevel(side.comfort, COMFORT_LEVELS)), support: side.support };
+  return side;
+}
+const lineById = id => data.lines.find(line => line.id === id);
+/** The model being shown (the one picked, else the best match) and their side shaped for it */
+function onModel(body, pose, picked) {
+  const need = sideFor(body, pose), best = bestLine(need), line = lineById(picked || best);
+  return { need, best, line, side: shapeFor(need, line.id) };
+}
 const STEP = { Plush: 1, Medium: 2, Firm: 3, "Extra Firm": 4 };
 const average = levels => levels.reduce((sum, level) => sum + STEP[level], 0) / levels.length;
 
+/* ---------- The address: ?who=3w, &bed=2 when a model is picked, &view=build for the tour ---------- */
+const address = (id, view) => `?who=${id}${state.line ? `&bed=${state.line}` : ""}${view ? `&view=${view}` : ""}`;
+
 /* ---------- The select screen ---------- */
-const state = { who: null, pose: null, height: 0, weight: 0 };
+const state = { who: null, pose: null, height: 0, weight: 0, line: 0 };   // line 0 = best match
 
 /** The character stands in the lineup; the old one slides out the side we're moving away from. */
 function standUp(who, direction) {
@@ -82,13 +101,18 @@ function renderStats() {
 }
 
 function renderBuild({ fresh = true } = {}) {
-  const { who, pose } = state, body = bodyOf(who), side = sideFor(body, pose), line = lineOf(side);
+  const { who, pose } = state, body = bodyOf(who), { side, line, best } = onModel(body, pose, state.line);
   const code = encodeBed({ sides: [side, side] });
   build.innerHTML = `<div class="bed-art">${bedArtHtml({ sides: [side, null], layers: 3, fresh: fresh ? 0 : 3, baseNew: false,
       names: [who.name, { text: tourText.partner, muted: true }] })}</div>
+    <fieldset class="seg-group select-model">
+      <legend>${escape(text.bedLabel)}</legend>
+      <div class="seg-row well" style="--seg-count:3">${data.lines.map(each =>
+        `<label class="seg"><input type="radio" name="line" value="${each.id}"${each.id === line.id ? " checked" : ""}><span>${escape(each.name)}<small class="num">${escape(each.code)}</small>${each.id === best ? `<em class="seg-best">${escape(text.best)}</em>` : ""}</span></label>`).join("")}</div>
+    </fieldset>
     <div class="select-line">
-      <p class="select-line-label">${escape(text.lineLabel)}</p>
-      <p class="select-line-name"><a href="${toRoot}beds/${line.slug}/">${escape(line.name)}</a> <span class="num">${escape(fill(text.from, { price: money(line.fromPrice) }))}</span></p>
+      <p class="select-line-name"><a href="${toRoot}beds/${line.slug}/">${escape(line.name)} <span class="num is-code">${escape(line.code)}</span></a> <span class="num">${escape(fill(text.from, { price: money(line.fromPrice) }))}</span></p>
+      <p class="select-line-shape">${escape(fill(text.shape[line.id], { support: side.support[0].toLowerCase(), comfort: side.comfort[0].toLowerCase() }))}</p>
       <p class="select-line-code">${escape(text.codeLabel)} <a class="num" href="${toRoot}build/?code=${code}">${code}</a></p>
     </div>`;
 }
@@ -151,7 +175,7 @@ function choose(id, { direction = 0, fromSliders = false, push = false, replace 
   renderBuild({ fresh: changed });
   renderMatch(!fromSliders || (state.height === body.height && state.weight === body.weight));
   markRoster();
-  const url = `?who=${who.id}`;
+  const url = address(who.id);
   if (push && location.search !== url) history.pushState({ who: who.id }, "", url);
   else if (replace) history.replaceState({ who: who.id }, "", url);
 }
@@ -177,7 +201,7 @@ panel.addEventListener("input", event => {
     const who = closest();
     choose(who.id, { fromSliders: true });
     clearTimeout(replaceTimer);
-    replaceTimer = setTimeout(() => history.replaceState({ who: who.id }, "", `?who=${who.id}`), 300);
+    replaceTimer = setTimeout(() => history.replaceState({ who: who.id }, "", address(who.id)), 300);
   }
 });
 panel.addEventListener("change", event => {
@@ -189,6 +213,13 @@ panel.addEventListener("change", event => {
   }
 });
 panel.addEventListener("submit", event => event.preventDefault());
+build.addEventListener("change", event => {
+  if (event.target.name !== "line") return;
+  state.line = Number(event.target.value);
+  renderBuild({ fresh: false });
+  history.replaceState({ who: state.who.id }, "", address(state.who.id));
+  build.querySelector(`input[name="line"][value="${state.line}"]`).focus();
+});
 
 function move(by) {
   const list = data.people.filter(each => each.figure === state.who.figure);
@@ -220,14 +251,14 @@ function levelsInWords(levels) {
 /** Their side (left) and the empty side for their partner (right), three zones head to foot. */
 function bedHtml() {
   const { who, body, pose, step } = current, layers = Math.min(step, 3);
-  const html = bedArtHtml({ sides: [sideFor(body, pose), null], layers, fresh: current.shown, baseNew: step === 0,
+  const html = bedArtHtml({ sides: [onModel(body, pose, state.line).side, null], layers, fresh: current.shown, baseNew: step === 0,
     names: [who.name, { text: tourText.partner, muted: true }] });
   current.shown = layers;
   return html;
 }
 
 function stepWords() {
-  const { who, body, pose, step } = current, side = sideFor(body, pose), line = lineOf(side);
+  const { who, body, pose, step } = current, { side, line } = onModel(body, pose, state.line);
   const values = { name: who.name, line: line.name, list: step === 1 ? levelsInWords(side.support) : levelsInWords(side.comfort), why: tourText.why[line.id] };
   const words = tourText.steps[step];
   return { h: fill(words.h, values), p: fill(words.p, values), line, code: encodeBed({ sides: [side, side] }) };
@@ -277,7 +308,7 @@ function showTour(id, { push = false } = {}) {
   if (!who) return showSelect();
   const body = bodyOf(who);
   current = { who, body, pose: state.who?.id === id ? state.pose : body.usual, step: 0, shown: 0 };
-  if (push) history.pushState({ who: id, view: "build" }, "", `?who=${id}&view=build`);
+  if (push) history.pushState({ who: id, view: "build" }, "", address(id, "build"));
   select.hidden = true;
   tour.hidden = false;
   track.querySelectorAll("video").forEach(video => video.pause());
@@ -309,7 +340,7 @@ tour.addEventListener("click", event => {
   if (event.target.closest("[data-other]")) {
     const id = current.who.id;
     if (history.state?.view === "build") history.back();
-    else { history.pushState({ who: id }, "", `?who=${id}`); showSelect(); choose(id); }
+    else { history.pushState({ who: id }, "", address(id)); showSelect(); choose(id); }
   }
 });
 tour.addEventListener("change", event => {
@@ -331,9 +362,12 @@ document.addEventListener("keydown", event => {
 function fromAddress() {
   const params = new URLSearchParams(location.search);
   const id = person(params.get("who")) ? params.get("who") : "3w";
+  const bed = Number(params.get("bed"));
+  state.line = [1, 2, 3].includes(bed) ? bed : 0;
   if (params.get("view") === "build") return showTour(id);
   showSelect();
   if (state.who?.id !== id) choose(id);
+  else renderBuild({ fresh: false });
 }
 addEventListener("popstate", fromAddress);
 fromAddress();

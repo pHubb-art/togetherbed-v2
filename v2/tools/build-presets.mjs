@@ -37,7 +37,7 @@ const slider = (name, label, [min, max], step) => `<div class="select-slider">
 const data = {
   people: people.map(({ id, figure, name, img, body }) => ({ id, figure, name, img, body: body.id })),
   bodies: presets.bodies.map(({ id, type, height, weight, sits, usual, levels, pillow }) => ({ id, type, height, weight, sits, usual, levels, pillow })),
-  lines: beds.lines.map(({ id, name, fromPrice }) => ({ id, name, fromPrice, slug: pages.beds.find(bed => bed.line === id)?.slug })),
+  lines: beds.lines.map(({ id, name, fromPrice }) => ({ id, name, fromPrice, slug: pages.beds.find(bed => bed.line === id)?.slug, code: pages.beds.find(bed => bed.line === id)?.code })),
   range, text
 };
 

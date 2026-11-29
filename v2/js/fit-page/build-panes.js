@@ -67,7 +67,7 @@ export function pairsSoFar(flow, bed) {
  * @returns [{ left: [card], right: [card] }] head to foot, ready for zonePairsHtml
  */
 /** How full a glass panel's color is for each feel. Wider apart than the paint-chip opacities, so a firmer zone clearly reads deeper. */
-const PANEL_ALPHA = { plush: 0.18, medium: 0.4, firm: 0.64, xfirm: 0.82 };
+const PANEL_ALPHA = { plush: 0.12, medium: 0.38, firm: 0.7, xfirm: 0.94 };
 
 export function stacksSoFar(flow, bed) {
   const generic = sideIndex => [{ material: "coil", feel: "medium" }, { material: COMFORT_MATERIAL[sideIndex], feel: "medium" }];

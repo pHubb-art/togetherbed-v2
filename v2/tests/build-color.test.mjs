@@ -40,7 +40,7 @@ test("each answer colors that sleeper's shape in every zone, and the color chang
   flow = withAnswer(flow, "feel", "softer");
   stacksSoFar(flow, buildBed(flow, beds)).forEach(zone => {
     assert.equal(zone.left.length, 2); assert.equal(zone.left[0].color, MATERIALS.coil.color);
-    assert.deepEqual(zone.right.map(card => card.opacity), [0.4, 0.4], "the sleeper who has not answered keeps the generic bed");
+    assert.deepEqual(zone.right.map(card => card.opacity), [0.38, 0.38], "the sleeper who has not answered keeps the generic bed");
   });
   flow = withAnswer({ ...flow, sleeper: 1 }, "sits", "Even");
   pairs().forEach(pair => assert.match(pair.right, /^#[0-9A-F]{6}$/));

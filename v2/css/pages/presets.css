@@ -152,3 +152,18 @@
   .tour-bed .bed3d { width: min(17vw, 17rem); --lift: 30px; }
   .tour-bed { gap: var(--space-6); }
 }
+
+/* Model picker: Fit 1.6.1 / Tailored 6.1.1 / Bespoke 6.6.6, the best match tagged */
+.select-model .seg > span { flex-wrap: wrap; column-gap: 4px; row-gap: 0; padding-block: 6px; line-height: 1.2; }
+.select-model .seg small, .select-model .seg em { flex-basis: 100%; }
+.select-model .seg small { font-size: var(--step--2, 0.72rem); font-weight: 500; color: var(--text-muted); }
+.select-model .seg-best { font-style: normal; font-size: var(--step--2, 0.72rem); font-weight: var(--weight-bold); color: var(--color-mulberry, #8E2F5E); }
+.select-model { width: 100%; max-width: 420px; justify-self: center; border: 0; padding: 0; margin: 0; }
+.select-model legend { font-size: var(--step--1); color: var(--text-muted); text-align: center; width: 100%; margin-bottom: var(--space-2); }
+.select-line-name .is-code { display: inline; font-weight: 500; color: var(--text-muted); }
+.select-line-shape { font-size: var(--step--1); color: var(--text-muted); max-width: 30ch; }
+@media (max-width: 599px) {
+  .select-model .seg input:checked + span::before { display: none; }   /* the pressed mold shows the pick; the tick has no room */
+  .select-model .seg > span { padding-inline: 2px; font-size: 0.72rem; }
+  .select-model .seg small, .select-model .seg-best { font-size: 0.64rem; }
+}

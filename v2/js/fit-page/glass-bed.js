@@ -10,7 +10,7 @@ import { MATERIALS, FEEL_BY_NAME } from "../fit/build-color.js";
 
 const COMFORT_MATERIAL = ["memory", "hybrid"];                  // sleeper one apricot, sleeper two rose
 const COVER = { performance: "#B9A6DE", naturals: "#EBCB8B" };
-const FULLNESS = { plush: 0.22, medium: 0.42, firm: 0.64, xfirm: 0.82, cover: 0.06 };   // the cover is a thin clear sheet
+const FULLNESS = { plush: 0.12, medium: 0.38, firm: 0.7, xfirm: 0.94, cover: 0.06 };   // the cover is a thin clear sheet
 
 /** Which layers a sleeper has earned so far: 0 none, 1 support, 2 support and comfort, 3 with the cover. */
 export function layersEarned(flow, sideIndex) {

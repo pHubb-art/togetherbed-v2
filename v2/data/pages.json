@@ -1636,9 +1636,9 @@
       ],
       "same": "{level} all the way down",
       "why": {
-        "1": "One feel along the whole side, so this build is ready to order online.",
-        "2": "The comfort changes from zone to zone, so it's built with you in store.",
-        "3": "The support changes from zone to zone too, so every block is picked for this body in store."
+        "1": "The Fit sets one support under the whole side and tunes the comfort zone by zone. Ready to order online.",
+        "2": "The Tailored tunes the support zone by zone under one comfort layer. Built with you in store.",
+        "3": "The Bespoke tunes every comfort and support block, zone by zone. Built with you in store."
       },
       "from": "From {price}, queen",
       "back": "Back",
@@ -1672,7 +1672,14 @@
     },
     "lineLabel": "Their bed",
     "from": "From {price}, queen",
-    "codeLabel": "Their bed code"
+    "codeLabel": "Their bed code",
+    "bedLabel": "Their bed on each model",
+    "best": "Best match",
+    "shape": {
+      "1": "One support level, {support}, head to foot. Comfort by zone.",
+      "2": "Support by zone. One comfort level, {comfort}, head to foot.",
+      "3": "Every block by zone."
+    }
   },
   "lookupPage": {
     "title": "Enter your code: see your bed | together bed",
