@@ -557,22 +557,25 @@
     "stickyCta": "Build your bed",
     "inside": {
       "headline": "What is *inside.*",
-      "body": "Three layers. The numbers in the name say how many pieces each layer has, from the bottom up.",
+      "body": "Three layers, seen from the side. The numbers in the name count the pieces in each layer, from the bottom up.",
       "layers": [
         {
           "name": "Support",
-          "one": "One shared support core under both of you.",
-          "six": "Six support cores: shoulders, hips and legs on each side."
+          "made": "Pocket coils or a latex core",
+          "one": "One shared piece under both of you.",
+          "six": "Six pieces: shoulders, hips and legs, on each side."
         },
         {
-          "name": "Comfort",
-          "one": "One shared comfort layer.",
-          "six": "Six comfort blocks: shoulders, hips and legs on each side."
+          "name": "Comfort layer 1",
+          "made": "Latex, memory foam, hybrid or fiber",
+          "one": "One shared piece over the support.",
+          "six": "Six pieces, each one chosen for the person lying on it."
         },
         {
-          "name": "Top",
-          "one": "One comfort layer across the top.",
-          "six": "Six top pieces, three on each side."
+          "name": "Comfort layer 2",
+          "made": "Latex, memory foam, hybrid or fiber",
+          "one": "One shared piece across the top.",
+          "six": "Six pieces that finish the feel, zone by zone."
         }
       ],
       "sides": [
@@ -583,7 +586,8 @@
         "Shoulders",
         "Hips",
         "Legs"
-      ]
+      ],
+      "madeLabel": "Made of"
     },
     "specs": {
       "headline": "Specs and *dimensions.*",
@@ -604,11 +608,11 @@
           "8 in pocketed coil cores, medium, firm or extra firm"
         ],
         [
-          "Comfort layer",
+          "Comfort layer 1",
           "4 in blocks in latex, memory foam, hybrid foam or natural fiber"
         ],
         [
-          "Top",
+          "Comfort layer 2",
           "One zip-on comfort panel"
         ],
         [
@@ -654,8 +658,8 @@
       "headline": "Compare the *three beds.*",
       "rows": [
         "Support",
-        "Comfort",
-        "Top",
+        "Comfort layer 1",
+        "Comfort layer 2",
         "Where to buy",
         "Queen price"
       ],

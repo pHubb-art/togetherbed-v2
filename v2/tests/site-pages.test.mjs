@@ -38,8 +38,8 @@ test("each bed page has a buying box whose button opens Sleep Fit", () => {
   for (const bed of pages.beds) {
     const html = read(`beds/${bed.slug}/index.html`);
     assert.match(html, /<form[^>]+action="\.\.\/\.\.\/fit\/"/, `${bed.slug}: the form should open Sleep Fit`);
-    assert.match(html, /<button class="btn" type="submit">Build your bed<\/button>/);
-    assert.doesNotMatch(html.replace(/There is no Add to cart/g, ""), /add to cart/i, `${bed.slug}: no Add to cart button`);
+    assert.match(html, /<button class="btn"[^>]* type="submit"[^>]*>Build your bed<\/button>/);
+    assert.doesNotMatch(html, /<(button|a)[^>]*>\s*add to cart/i, `${bed.slug}: no Add to cart button`);
     assert.match(html, new RegExp(`name="bed" value="${bed.slug}"`));
   }
 });

@@ -25,16 +25,19 @@ const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => va
 const dimsText = id => fill(text.dimsLine, { w: text.dims[id][0], l: text.dims[id][1], h: text.height });
 
 /** The glass picture of a bed's three layers, bottom up: support, comfort, top. Each is one piece or six. */
+// One layer of the bed as a tilted plane of glass slabs: one shared slab, or two sides by three zones.
+// A slab is two faces, the lower one set back, so it reads as a thick piece seen from the side.
+const slab = (color, fullness) => `<span class="slab" style="--c:var(--color-${color});--a:${fullness}"><i class="sq"></i><i class="sq"></i></span>`;
 function insideHtml(bed) {
-  const inside = text.inside, colors = ["honey", "rose", "lilac"];
+  const inside = text.inside, shared = ["honey", "lilac", "lilac"];
   const sheets = bed.layers.map((count, index) => {
     const layer = inside.layers[index];
-    const panes = count === 1
-      ? `<i class="pane sq" style="--c:var(--color-${colors[index]})"></i>`
-      : [0, 1, 2].map(zone => `<i class="pane sq" style="--c:var(--color-rose)"></i><i class="pane sq" style="--c:var(--color-apricot)"></i>`).join("");
-    return `<li class="layer reveal" style="--order:${index}">
-          <div class="layer-art${count === 1 ? "" : " is-six"}" aria-hidden="true">${panes}</div>
-          <div class="layer-text"><p class="layer-count num">${count}</p><h3>${escapeHtml(layer.name)}</h3><p>${escapeHtml(count === 1 ? layer.one : layer.six)}</p></div>
+    const slabs = count === 1
+      ? slab(shared[index], 0.5)
+      : [0, 1, 2].map(zone => slab("rose", zone === 1 ? 0.7 : 0.4) + slab("apricot", zone === 1 ? 0.9 : 0.6)).join("");   // hips are firmer, so fuller
+    return `<li class="tier reveal" style="--order:${2 - index}">
+          <div class="tier-art" aria-hidden="true"><div class="plane${count === 1 ? " is-one" : ""}">${slabs}</div></div>
+          <div class="tier-text"><p class="tier-count num">${count}</p><h3>${escapeHtml(layer.name)}</h3><p>${escapeHtml(count === 1 ? layer.one : layer.six)}</p><p class="tier-made"><small>${escapeHtml(inside.madeLabel)}</small> ${escapeHtml(layer.made)}</p></div>
         </li>`;
   });
   return `<section class="inside wrap" id="inside">
@@ -43,7 +46,7 @@ function insideHtml(bed) {
         <p class="inside-code num" aria-label="${escapeHtml(bed.code)}">${bed.layers.map(count => `<b>${count}</b>`).join("<span>.</span>")}</p>
         <p class="lede">${escapeHtml(inside.body)}</p>
       </div>
-      <ol class="layers" reversed>
+      <ol class="tiers" reversed>
         ${sheets.reverse().join("\n        ")}
       </ol>
     </section>`;
