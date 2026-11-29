@@ -15,6 +15,7 @@ import { typicalLevel } from "../fit/bed-lines.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { bedArtHtml } from "../shared/bed-art.js";
 import { encodeBed } from "../shared/bed-code.js";
+import { drawCutout } from "../story/cutout.js";
 
 const data = JSON.parse(document.getElementById("presets-data").textContent);
 const { text } = data, tourText = text.tour, toRoot = "../";
@@ -63,16 +64,39 @@ const address = (id, view) => `?who=${id}${state.line ? `&bed=${state.line}` : "
 /* ---------- The select screen ---------- */
 const state = { who: null, pose: null, height: 0, weight: 0, line: 0 };   // line 0 = best match
 
+/* The cut-out clips on the stage, drawn every animation frame while they are on the page */
+const cutouts = new Set();
+let drawing = false;
+function drawLoop() {
+  if (drawing) return;
+  drawing = true;
+  const frame = () => {
+    for (const entry of cutouts) { if (entry.box.isConnected) drawCutout(entry); else cutouts.delete(entry); }
+    if (cutouts.size) requestAnimationFrame(frame); else drawing = false;
+  };
+  requestAnimationFrame(frame);
+}
+
 /** The character stands in the lineup; the old one slides out the side we're moving away from. */
 function standUp(who, direction) {
   const figure = document.createElement("figure");
   figure.className = "select-figure-clip";
-  figure.style.setProperty("--h", bodyOf(who).height);           // to scale: shorter sleepers stand shorter
-  figure.innerHTML = `<video muted loop playsinline autoplay preload="auto" poster="${clip(who, "webp")}" width="540" height="960">
+  // To scale: every clip frames its sleeper a little differently (who.clip: head top and feet, as shares of
+  // the frame), so the clip is sized for the figure itself: the tallest body stands 88% of the stage, the rest
+  // in proportion to their height, feet on the same floor line.
+  const { top = 0.1, foot = 0.92 } = who.clip || {};
+  figure.style.setProperty("--k", (0.88 * bodyOf(who).height / 75 / (foot - top)).toFixed(4));
+  figure.style.setProperty("--foot", `${(foot * 100).toFixed(2)}%`);
+  // A cut-out clip (AI matted, colors over mask, see story/cutout.js): drawn on the canvas with real
+  // transparency, so the sleeper stands on the stage itself. Until then the box shows the clip's first frame.
+  figure.style.backgroundImage = `url("${clip(who, "webp")}")`;
+  figure.innerHTML = `<canvas class="cutout" aria-hidden="true"></canvas><video muted loop playsinline autoplay preload="auto" width="540" height="1920">
       <source src="${clip(who, "mp4")}" type="video/mp4"></video>`;
   const old = [...track.children];
   track.append(figure);
   const video = figure.querySelector("video");
+  cutouts.add({ video, cutout: figure.querySelector("canvas"), box: figure });
+  drawLoop();
   video.play?.().catch(() => {});
   if (!direction || still.matches || !old.length) { old.forEach(each => each.remove()); return; }
   const ease = "cubic-bezier(.2,.8,.2,1)", time = 520;

@@ -12,12 +12,20 @@
     "w": {
      "name": "Mei",
      "img": "img/characters/01w.webp",
-     "shape": 0.331
+     "shape": 0.331,
+     "clip": {
+      "top": 0.099,
+      "foot": 0.9062
+     }
     },
     "m": {
      "name": "Paolo",
      "img": "img/characters/01m.webp",
-     "shape": 0.318
+     "shape": 0.318,
+     "clip": {
+      "top": 0.1281,
+      "foot": 0.874
+     }
     }
    },
    "levels": {
@@ -86,12 +94,20 @@
     "w": {
      "name": "Imani",
      "img": "img/characters/02w.webp",
-     "shape": 0.324
+     "shape": 0.324,
+     "clip": {
+      "top": 0.1031,
+      "foot": 0.8979
+     }
     },
     "m": {
      "name": "Theo",
      "img": "img/characters/02m.webp",
-     "shape": 0.29
+     "shape": 0.29,
+     "clip": {
+      "top": 0.1198,
+      "foot": 0.8875
+     }
     }
    },
    "levels": {
@@ -160,12 +176,20 @@
     "w": {
      "name": "Elena",
      "img": "img/characters/03w.webp",
-     "shape": 0.381
+     "shape": 0.381,
+     "clip": {
+      "top": 0.1729,
+      "foot": 0.9396
+     }
     },
     "m": {
      "name": "Marcus",
      "img": "img/characters/03m.webp",
-     "shape": 0.391
+     "shape": 0.391,
+     "clip": {
+      "top": 0.0979,
+      "foot": 0.9094
+     }
     }
    },
    "levels": {
@@ -234,12 +258,20 @@
     "w": {
      "name": "Dana",
      "img": "img/characters/04w.webp",
-     "shape": 0.423
+     "shape": 0.423,
+     "clip": {
+      "top": 0.1333,
+      "foot": 0.851
+     }
     },
     "m": {
      "name": "Luis",
      "img": "img/characters/04m.webp",
-     "shape": 0.468
+     "shape": 0.468,
+     "clip": {
+      "top": 0.1062,
+      "foot": 0.8938
+     }
     }
    },
    "levels": {
@@ -308,12 +340,20 @@
     "w": {
      "name": "Nia",
      "img": "img/characters/05w.webp",
-     "shape": 0.412
+     "shape": 0.412,
+     "clip": {
+      "top": 0.1146,
+      "foot": 0.975
+     }
     },
     "m": {
      "name": "Remy",
      "img": "img/characters/05m.webp",
-     "shape": 0.427
+     "shape": 0.427,
+     "clip": {
+      "top": 0.076,
+      "foot": 0.9594
+     }
     }
    },
    "levels": {
@@ -382,12 +422,20 @@
     "w": {
      "name": "Zuri",
      "img": "img/characters/06w.webp",
-     "shape": 0.288
+     "shape": 0.288,
+     "clip": {
+      "top": 0.0823,
+      "foot": 0.9583
+     }
     },
     "m": {
      "name": "Sam",
      "img": "img/characters/06m.webp",
-     "shape": 0.291
+     "shape": 0.291,
+     "clip": {
+      "top": 0.1281,
+      "foot": 0.9375
+     }
     }
    },
    "levels": {
@@ -456,12 +504,20 @@
     "w": {
      "name": "Maya",
      "img": "img/characters/07w.webp",
-     "shape": 0.36
+     "shape": 0.36,
+     "clip": {
+      "top": 0.1083,
+      "foot": 0.8969
+     }
     },
     "m": {
      "name": "Jun",
      "img": "img/characters/07m.webp",
-     "shape": 0.367
+     "shape": 0.367,
+     "clip": {
+      "top": 0.1083,
+      "foot": 0.9406
+     }
     }
    },
    "levels": {
@@ -530,12 +586,20 @@
     "w": {
      "name": "Sofia",
      "img": "img/characters/08w.webp",
-     "shape": 0.399
+     "shape": 0.399,
+     "clip": {
+      "top": 0.1031,
+      "foot": 0.9542
+     }
     },
     "m": {
      "name": "Nico",
      "img": "img/characters/08m.webp",
-     "shape": 0.385
+     "shape": 0.385,
+     "clip": {
+      "top": 0.0917,
+      "foot": 0.9135
+     }
     }
    },
    "levels": {
@@ -604,12 +668,20 @@
     "w": {
      "name": "Kate",
      "img": "img/characters/09w.webp",
-     "shape": 0.398
+     "shape": 0.398,
+     "clip": {
+      "top": 0.0917,
+      "foot": 0.9135
+     }
     },
     "m": {
      "name": "Mateo",
      "img": "img/characters/09m.webp",
-     "shape": 0.414
+     "shape": 0.414,
+     "clip": {
+      "top": 0.0938,
+      "foot": 0.9052
+     }
     }
    },
    "levels": {
@@ -678,12 +750,20 @@
     "w": {
      "name": "Simone",
      "img": "img/characters/10w.webp",
-     "shape": 0.46
+     "shape": 0.46,
+     "clip": {
+      "top": 0.1094,
+      "foot": 0.951
+     }
     },
     "m": {
      "name": "Andre",
      "img": "img/characters/10m.webp",
-     "shape": 0.475
+     "shape": 0.475,
+     "clip": {
+      "top": 0.0896,
+      "foot": 0.9281
+     }
     }
    },
    "levels": {
@@ -752,12 +832,20 @@
     "w": {
      "name": "Hana",
      "img": "img/characters/11w.webp",
-     "shape": 0.372
+     "shape": 0.372,
+     "clip": {
+      "top": 0.125,
+      "foot": 0.9354
+     }
     },
     "m": {
      "name": "Arjun",
      "img": "img/characters/11m.webp",
-     "shape": 0.362
+     "shape": 0.362,
+     "clip": {
+      "top": 0.1062,
+      "foot": 0.95
+     }
     }
    },
    "levels": {
@@ -826,12 +914,20 @@
     "w": {
      "name": "Priya",
      "img": "img/characters/12w.webp",
-     "shape": 0.449
+     "shape": 0.449,
+     "clip": {
+      "top": 0.0938,
+      "foot": 0.8771
+     }
     },
     "m": {
      "name": "Kai",
      "img": "img/characters/12m.webp",
-     "shape": 0.464
+     "shape": 0.464,
+     "clip": {
+      "top": 0.0865,
+      "foot": 0.9187
+     }
     }
    },
    "levels": {
