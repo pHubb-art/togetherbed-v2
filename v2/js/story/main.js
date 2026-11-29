@@ -135,7 +135,7 @@ function inLock() {
   const points = restingPoints();
   return scrollY >= story.offsetTop - innerHeight - 8 && scrollY < points[points.length - 1] - 8;
 }
-const leftAlone = target => target instanceof Element && Boolean(target.closest(".site-header, input, select, textarea, [contenteditable]"));
+const leftAlone = target => target instanceof Element && Boolean(target.closest(".mega, .site-search, .site-menu, input, select, textarea, [contenteditable]"));
 let lastStep = -1e4, lastWheel = -1e4;
 function stepDown() {
   lastStep = performance.now();
