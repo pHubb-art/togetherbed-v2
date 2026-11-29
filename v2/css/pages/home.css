@@ -266,12 +266,15 @@
   .clip-box { --h: calc(100svh - var(--header-h) - 28px); }
   .hero-photo { height: calc(100svh - var(--header-h)); object-position: 50% 30%; }
   /* The promise reaches in from the left edge of the screen, square on that side, round on the other */
-  .hero-text { position: absolute; left: 0; bottom: 4svh; width: min(40rem, 42vw); margin: 0; padding: var(--space-5) var(--space-6) var(--space-5) 0;
+  .hero-text { position: absolute; left: 0; bottom: 5svh; width: max-content; max-width: calc(100vw - 2 * var(--gutter)); margin: 0;
+    padding: var(--space-6) var(--space-7) var(--space-6) 0;
     border-radius: 0 48px 48px 0; corner-shape: squircle; animation: reach-in 0.9s var(--ease) both 0.2s; }
-  .hero-text .wrap { padding-left: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter))); max-width: none; margin: 0; }
-  .hero h1 { font-size: clamp(2.6rem, 3.6vw, 4rem); max-width: 13ch; }
+  /* The card hugs the left edge at every width: the words sit a gutter in, the card ends just past them */
+  .hero-text .wrap { width: 27rem; padding-left: clamp(var(--gutter), 4vw, 5rem); max-width: none; margin: 0; box-sizing: content-box; }
+  .hero h1 { font-size: clamp(2.6rem, 3.4vw, 3.75rem); max-width: 12ch; }
   .hero .lede { font-size: var(--step-0); max-width: 34ch; }
-  .hero-points { grid-auto-flow: column; justify-content: start; gap: var(--space-5); }
+  .hero-points { grid-auto-flow: row; gap: var(--space-2); }
+  .hero-points li { white-space: nowrap; }
   /* Nico's scenes: he stands on the right, the panes fill the open left. Elena's are mirrored. */
   .accent.a1 { width: 34vw; height: 34vw; top: -12svh; right: auto; left: -6vw; }
   .accent.a2 { width: 20vw; height: 20vw; top: 66svh; left: -5vw; translate: -110% 0; }
