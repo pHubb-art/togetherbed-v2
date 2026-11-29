@@ -68,6 +68,8 @@ const specsHtml = `<section class="specs wrap" id="specs">
       <p class="spec-note"><small>${escapeHtml(text.specs.note)}</small></p>
     </section>`;
 
+/* Bed page carousels hold six cards at most (Patrick: five or six, white see-through cards) */
+const six = carousel => ({ ...carousel, cards: carousel.cards.slice(0, 6) });
 const faqHtml = `<section class="faq wrap" id="questions">
       <h2>${headlineHtml(text.faq.headline)}</h2>
       <div class="faq-list">
@@ -168,14 +170,14 @@ for (const bed of pages.beds) {
       ${buyBox}
     </div>
     <section class="about wrap"><p class="lede">${escapeHtml(bed.blurb)}</p></section>
-    ${carouselHtml(bed.story, toRoot, { name: "story-carousel" })}
+    ${carouselHtml(six(bed.story), toRoot, { name: "story-carousel" })}
     ${choose}
     ${insideHtml(bed)}
     ${specsHtml}
-    ${carouselHtml(text.craft, toRoot)}
+    ${carouselHtml(six(text.craft), toRoot)}
     ${compareHtml(bed)}
     ${faqHtml}
-    ${carouselHtml(text.life, toRoot)}
+    ${carouselHtml(six(text.life), toRoot)}
     ${stickyBar}
   </main>`
   }));

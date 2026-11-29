@@ -542,7 +542,8 @@
       "presets": "Twenty-four sleepers and the beds we'd build them.",
       "lookup": "See any bed from its six-character code.",
       "manual": "Skip the questions and start from our standard bed.",
-      "account": "Your Sleep Fit and builds. Store staff sign in here too."
+      "account": "Your Sleep Fit and builds. Store staff sign in here too.",
+      "help": "Trial, warranty, delivery and how to build it"
     },
     "where": {
       "online": "Online",
@@ -572,7 +573,8 @@
     "mattresses": "Mattresses",
     "bedding": "Bedding",
     "allMattresses": "Shop all mattresses",
-    "shopBedding": "Shop bedding"
+    "shopBedding": "Shop bedding",
+    "help": "Help"
   },
   "_headlines": "In a headline, put *asterisks* around the key word or words. They are set heavy, the rest light, like the logo.",
   "footer": {

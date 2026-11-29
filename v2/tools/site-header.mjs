@@ -23,6 +23,7 @@ const EXPLORE = [
   { id: "sheets", path: "sheets/", icon: "sheets" },
   { id: "pillows", path: "pillows/", icon: "pillow" },
   { id: "protectors", path: "protectors/", icon: "cover" },
+  { id: "help", path: "help/", icon: "help" },
   { id: "home", path: "", icon: "play" },
   { id: "account", path: "account/", icon: "account" }
 ];
@@ -52,6 +53,14 @@ const searchIndex = [
   { t: "Pillows", d: "A pillow for each side.", k: "pillows purecare", u: "pillows/" },
   { t: "Mattress protectors", d: "A washable layer that keeps your bed fresh.", k: "mattress protector cover waterproof encasement purecare", u: "protectors/" },
   { t: "Cart", d: "What you've added this visit.", k: "cart bag checkout", u: "cart/" },
+  { t: "Help", d: "Trial, warranty, delivery and white glove, and answers to common questions.", k: "help support trial return warranty delivery shipping white glove faq questions", u: "help/" },
+  { t: "Your trial", d: "Sleep on it, then swap a zone if a side isn't right.", k: "trial return nights swap exchange", u: "help/trial/" },
+  { t: "Warranty", d: "What's covered, piece by piece.", k: "warranty guarantee claim broken sag", u: "help/warranty/" },
+  { t: "Delivery and white glove", d: "Three labelled boxes, or we build it for you.", k: "delivery shipping boxes white glove setup assembly", u: "help/delivery/" },
+  { t: "Questions", d: "Short answers to what people ask most.", k: "faq questions answers privacy", u: "help/faq/" },
+  { t: "How to build your bed", d: "About 20 minutes, no tools. The QR code on your box opens it.", k: "how to build assemble assembly setup instructions boxes qr label video", u: "how-to-build/" },
+  { t: "About together bed", d: "A bed built for both of you.", k: "about company story mission", u: "about/" },
+  { t: "Store associate mode", d: "For our stores: Sleep Fit full screen with your customers.", k: "associate staff store employee tablet demo full screen", u: "associate/" },
   { t: "Sign in", d: "Keep your Sleep Fit and builds. Store staff sign in here too.", k: "sign in log in login account profile staff associate", u: "account/" }
 ];
 fs.writeFileSync(new URL("js/shared/search-index.json", root), JSON.stringify(searchIndex));

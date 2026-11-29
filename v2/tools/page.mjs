@@ -134,7 +134,7 @@ function partnerHtml(toRoot) {
 }
 
 function footerHtml(copy, toRoot) {
-  const links = [["Shop all", "shop/"], ["Sleep Fit", "fit/"], ["Build it yourself", "configure/"], ["Explore our presets", "presets/"], ["Enter your code", "build/"], ["Compare the beds", "compare/"], ["Inside the bed", "inside/"], ["Stores", "stores/"], ["Sheets", "sheets/"], ["Pillows", "pillows/"], ["Mattress protectors", "protectors/"], ["Sign in", "account/"]]
+  const links = [["Shop all", "shop/"], ["Sleep Fit", "fit/"], ["Build it yourself", "configure/"], ["Explore our presets", "presets/"], ["Enter your code", "build/"], ["Compare the beds", "compare/"], ["Inside the bed", "inside/"], ["Stores", "stores/"], ["Sheets", "sheets/"], ["Pillows", "pillows/"], ["Mattress protectors", "protectors/"], ["How to build your bed", "how-to-build/"], ["Help", "help/"], ["Your trial", "help/trial/"], ["Warranty", "help/warranty/"], ["Delivery", "help/delivery/"], ["Questions", "help/faq/"], ["About", "about/"], ["Store associates", "associate/"], ["Sign in", "account/"]]
     .map(([label, path]) => `<li><a href="${toRoot}${path}">${label}</a></li>`).join("");
   return `<footer class="site-footer">
     <div class="wrap">

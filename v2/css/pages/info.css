@@ -1,0 +1,139 @@
+/* Help pages, About, How to build your bed and store associate mode (tools/build-support.mjs).
+   Molded cards on linen, glass panes as art, squircles only. Blocks rise in as they scroll in (.reveal). */
+.info-hero { display: grid; gap: var(--space-6); padding-block: var(--space-5) var(--space-6); align-items: center; }
+.info-hero .eyebrow { margin: 0 0 var(--space-3); font-size: var(--step--1); font-weight: var(--weight-bold); letter-spacing: 0.04em; text-transform: uppercase; }
+.info-hero h1 { font-size: clamp(2.5rem, 1.8rem + 3.4vw, 4.5rem); font-weight: var(--weight-light); line-height: 1; letter-spacing: -0.02em; max-width: 13ch; }
+.info-hero .lede { margin-top: var(--space-4); max-width: 44ch; font-size: var(--step-0); line-height: 1.5; }
+.info-hero-art { position: relative; width: min(62vw, 300px); aspect-ratio: 1; justify-self: center; }
+.info-hero-art .pane { inset: 6% 14% 22% 6%; --c: var(--color-apricot); --a: 0.35; --turn: -4deg; animation: info-float 7s var(--ease) infinite alternate; }
+.info-hero-art .pane + .pane { inset: 22% 6% 6% 22%; --c: var(--color-lilac); --a: 0.4; --turn: 5deg; animation-delay: -3s; }
+.info-hero-icon { --sq-r: 26px; position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 34%; aspect-ratio: 1; }
+.info-hero-icon .icon { width: 56%; height: 56%; }
+@keyframes info-float { to { translate: 3% -4%; rotate: calc(var(--turn) * -1); } }
+@media (prefers-reduced-motion: reduce) { .info-hero-art .pane { animation: none; } }
+
+.info-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: var(--space-3); margin: 0 auto var(--space-4); }
+.info-fact { --sq-r: 22px; padding: var(--space-4); transition-delay: calc(var(--i, 0) * 90ms); }
+.info-fact dt { font-size: var(--step--1); color: var(--text-muted); }
+.info-fact dd { margin: 4px 0 0; font-size: var(--step-1); font-weight: var(--weight-bold); }
+.ph-tag { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 2px 8px; border-radius: 999px; background: var(--color-honey); font-size: 0.7rem; font-weight: var(--weight-bold); letter-spacing: 0.02em; }
+
+.info-block { padding-block: var(--space-7) 0; }
+.info-block > h2, .howto-label h2, .info-cta h2 { font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.8rem); font-weight: var(--weight-light); line-height: 1.05; }
+.info-block > h2 { margin-bottom: var(--space-5); }
+.reveal[style*="--i"] { transition-delay: calc(var(--i) * 90ms); }
+
+.info-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.info-card { --sq-r: 24px; position: relative; display: grid; grid-template-columns: auto 1fr; column-gap: var(--space-3); row-gap: 2px; align-items: center; padding: var(--space-4) var(--space-6) var(--space-4) var(--space-5); text-decoration: none; color: inherit; height: 100%; }
+.info-card .icon { grid-row: span 2; width: 36px; height: 36px; }
+.info-card strong { font-size: var(--step-0); }
+.info-card span { font-size: var(--step--1); color: var(--text-muted); }
+.info-go { position: absolute; right: var(--space-4); top: 50%; translate: 0 -50%; font-style: normal; transition: translate 0.3s var(--ease); }
+a.info-card:hover .info-go { translate: 4px -50%; }
+
+.info-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.info-step { --sq-r: 24px; position: relative; display: grid; gap: var(--space-2); padding: var(--space-5); }
+.info-step .icon { width: 36px; height: 36px; }
+.info-step strong { font-size: var(--step-0); }
+.info-step > span:last-child { color: var(--text-muted); font-size: var(--step--1); line-height: 1.5; }
+.info-num { position: absolute; right: var(--space-4); top: var(--space-3); font-size: var(--step-2); font-weight: var(--weight-light); opacity: 0.35; }
+
+.faq-list { border-top: 1px solid var(--text); max-width: 52rem; }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 60px; font-weight: var(--weight-bold); cursor: pointer; list-style: none; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: "+"; font-size: var(--step-1); font-weight: var(--weight-light); }
+.faq-list details[open] summary::after { content: "\2212"; }
+.faq-list details p { margin: 0; padding-bottom: var(--space-4); max-width: 60ch; }
+
+.info-list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-3); max-width: 52ch; }
+
+.info-compare { display: grid; gap: var(--space-4); }
+.info-option { --sq-r: 26px; display: grid; gap: var(--space-2); align-content: start; padding: var(--space-5); }
+.info-option .icon { width: 40px; height: 40px; }
+.info-option h3 { font-size: var(--step-1); font-weight: var(--weight-bold); }
+.info-price { margin: 0; font-size: var(--step-2); font-weight: var(--weight-light); }
+.info-option ul { margin: var(--space-2) 0 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.info-option.is-featured h3::after { content: " ✓"; }
+
+.info-boxes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.info-box { display: grid; grid-template-columns: 88px 1fr; gap: var(--space-4); align-items: center; }
+.box-art { position: relative; width: 88px; aspect-ratio: 1; }
+.box-art .pane { --c: var(--color-honey); --a: 0.4; }
+.info-box:nth-child(1) .box-art .pane { --c: var(--color-lilac); }
+.info-box:nth-child(2) .box-art .pane { --c: var(--color-honey); }
+.info-box:nth-child(3) .box-art .pane { --c: var(--color-apricot); }
+.box-text { display: grid; gap: 2px; }
+.box-text b { font-size: var(--step--1); color: var(--text-muted); }
+.box-text strong { font-size: var(--step-1); }
+.box-text span { color: var(--text-muted); font-size: var(--step--1); }
+
+.info-cta { padding-block: var(--space-7) var(--space-8); }
+.info-cta-card { --sq-r: 30px; display: grid; gap: var(--space-3); justify-items: start; padding: var(--space-6) var(--space-5); }
+.info-cta-card p { margin: 0; max-width: 46ch; }
+.info-cta-card .partner-logo { height: 28px; width: auto; }
+.info-buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+
+/* How to build: the video slot, the steps with a growing glass stack, the label */
+.info-code-hint { margin-top: var(--space-4); font-size: var(--step--1); max-width: 44ch; }
+.info-code-hint a { font-weight: var(--weight-bold); }
+.video-slot { --sq-r: 30px; display: grid; place-content: center; justify-items: center; gap: var(--space-2); aspect-ratio: 16 / 9; padding: var(--space-5); text-align: center; }
+.video-play { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--text); color: var(--bg); }
+.video-play .icon { width: 30px; height: 30px; }
+.video-play .tb-glass { display: none; }
+.video-slot span:last-child { color: var(--text-muted); font-size: var(--step--1); }
+.howto-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); }
+.howto-step { display: grid; grid-template-columns: 96px 1fr; gap: var(--space-4); align-items: center; }
+.howto-art { position: relative; width: 96px; aspect-ratio: 1; }
+.howto-art .pane { inset: auto 0 0 0; height: 30%; --a: 0.4; }
+.howto-art .layer-0 { --c: var(--color-apricot); height: 18%; }
+.howto-art .layer-1 { --c: var(--color-honey); bottom: 18%; height: 32%; }
+.howto-art .layer-2 { --c: var(--color-rose); bottom: 50%; height: 14%; }
+.howto-art .layer-3 { --c: var(--color-lilac); bottom: 64%; height: 12%; }
+.howto-art .layer-4 { --c: var(--color-cream, #fff7f1); bottom: 76%; height: 12%; --a: 0.7; }
+.howto-text { display: grid; gap: 4px; }
+.howto-box { font-size: var(--step--1); font-weight: var(--weight-bold); color: var(--text-muted); }
+.howto-text strong { font-size: var(--step-1); }
+.howto-text > span:last-child { color: var(--text-muted); line-height: 1.5; }
+.howto-label { display: grid; gap: var(--space-5); align-items: center; }
+.howto-label p { max-width: 40ch; }
+.label-card { margin: 0; padding: var(--space-5); border-radius: 14px; background: #fff; color: #111; box-shadow: 0 14px 30px -18px rgb(60 30 30 / 0.4); max-width: 26rem; font-size: var(--step--1); }
+.label-card dl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin: 0 0 var(--space-4); }
+.label-card dt { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #666; }
+.label-card dd { margin: 2px 0 0; font-weight: var(--weight-bold); font-size: var(--step-0); }
+.label-langs { list-style: none; margin: 0 0 var(--space-4); padding: var(--space-3) 0 0; border-top: 1px dashed #bbb; display: grid; gap: 4px; }
+.label-card figcaption { display: flex; align-items: center; gap: var(--space-3); font-weight: var(--weight-bold); }
+.label-qr { width: 44px; height: 44px; background: conic-gradient(#111 25%, #fff 0 50%, #111 0 75%, #fff 0) 0 0 / 11px 11px; border: 4px solid #111; }
+
+/* Associate mode: the start buttons, what the store keeps, and the full-screen stage */
+.associate-start { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-5); }
+.associate-status { flex-basis: 100%; margin: 0; font-size: var(--step--1); }
+.privacy-sides { display: grid; gap: var(--space-4); }
+.privacy-side { --sq-r: 26px; padding: var(--space-5); }
+.privacy-side h3 { font-size: var(--step-1); font-weight: var(--weight-bold); margin-bottom: var(--space-3); }
+.privacy-side ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.privacy-side.is-never li::marker { content: "✕  "; }
+.privacy-side.is-keeps li::marker { content: "✓  "; }
+.associate-stage { position: fixed; inset: 0; z-index: 100; display: grid; grid-template-rows: 1fr auto; background: var(--bg); }
+.associate-stage[hidden] { display: none; }
+.associate-stage iframe { width: 100%; height: 100%; border: 0; }
+.associate-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); padding: var(--space-3); background: var(--bg); box-shadow: 0 -10px 20px -14px rgb(60 30 30 / 0.4); }
+.is-associate { overflow: hidden; }
+
+@media (min-width: 40rem) {
+  .info-cards, .info-compare, .privacy-sides { grid-template-columns: 1fr 1fr; }
+  .info-steps { grid-template-columns: 1fr 1fr; }
+  .howto-step { grid-template-columns: 140px 1fr; }
+  .howto-art { width: 140px; }
+}
+@media (min-width: 60rem) {
+  .info-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); column-gap: var(--space-8); padding-block: var(--space-7); }
+  .info-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .info-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .info-boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .info-compare { max-width: 52rem; }
+  .howto-steps { grid-template-columns: 1fr; max-width: 52rem; }
+  .howto-label { grid-template-columns: 1fr 1fr; }
+  .video-slot { max-width: 60rem; }
+  .info-cta-card { padding: var(--space-7); }
+}
