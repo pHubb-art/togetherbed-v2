@@ -76,7 +76,6 @@ const designed = bed => {
   if (!bed.designed || !existsSync(new URL(`../img/carousel/${bed.slug}-1-540.webp`, import.meta.url))) return six(bed.story);
   return { ...bed.story, cards: bed.designed.map((card, index) => ({ title: card.title, text: card.text, kind: "designed", image: `img/carousel/${bed.slug}-${index + 1}` })) };
 };
-};
 const faqHtml = `<section class="faq wrap" id="questions">
       <h2>${headlineHtml(text.faq.headline)}</h2>
       <div class="faq-list">
