@@ -57,6 +57,28 @@ function zonesHtml(who, color, { dealt = true, notes = null } = {}) {
   }).join("");
   return `<div class="zones zones-${who}${dealt ? " is-dealt" : ""}" aria-hidden="true">${zones}</div>`;
 }
+/**
+ * A bed lying on the floor in perspective: you stand at its foot, eye level, looking down along it.
+ * Each zone (30 by about 27) holds its three layers as loose glass cards stacked on top of each other,
+ * support at the bottom. "cols" is one side (1) or both sides (2). The cards drop in one by one (--n).
+ */
+function bedHtml(sides) {
+  const rows = [0, 1, 2].map(zone => sides.map(([who, color]) => {
+    const fullness = story.layers[who];
+    const panes = [0, 1, 2].map(layer => {
+      const [x, y, turn] = SCATTER[(zone * 3 + layer + (who === "him" ? 4 : 0)) % SCATTER.length];
+      const paneColor = LAYER_COLORS[layer] === "SLEEPER" ? color : LAYER_COLORS[layer];
+      return `<i class="pane sq" style="--c:var(--color-${paneColor});--a:${(0.42 + fullness[layer][zone] * 0.55).toFixed(2)};--x:${x / 2}%;--y:${y / 2}%;--turn:${turn / 2}deg;--z:${layer};--n:${layer * 3 + zone}"></i>`;
+    }).join("");
+    return `<span class="bed-cell">${panes}</span>`;
+  }).join("")).join("");
+  return `<div class="bed3d" style="--cols:${sides.length}" aria-hidden="true"><div class="bed-plane">${rows}</div></div>`;
+}
+/** Callouts: a colored dot for each layer (or side) and what it does. They drop in under the words. */
+const calloutsHtml = (items, colors) => `<ol class="callouts">${items.map(([name, text], index) =>
+  `<li style="--i:${index}"><i class="dot" style="--c:var(--color-${colors[index]})"></i><span><b>${escapeHtml(name)}</b> ${escapeHtml(text)}</span></li>`).join("")}</ol>`;
+const words2 = (block, callouts, options = {}) => words(block, options).replace(/\n        <\/div>$/, `\n          ${callouts}\n        </div>`);
+
 const accents = (first, second) => `<i class="pane sq accent a1" style="--c:var(--color-${first});--a:0.5" aria-hidden="true"></i><i class="pane sq accent a2" style="--c:var(--color-${second});--a:0.34" aria-hidden="true"></i>`;
 const glass = (name, color, alpha) => `<i class="glass sq ${name}" style="--c:var(--color-${color});--a:${alpha}"></i>`;
 
@@ -98,19 +120,19 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
       ${scene("her-close", "her", 1, story.herClose, `${clipHtml(story.herClose)}
         ${accents("rose", "lilac")}
         ${words(story.herClose)}`)}
-      ${scene("her-side", "her", 1, story.herSide, `${clipHtml(story.herSide, { inside: zonesHtml("her", "rose", { dealt: false }) })}
-        ${words(story.herSide)}`, " scene-side")}
+      ${scene("her-side", "her", 1, story.herSide, `${clipHtml(story.herSide, { inside: bedHtml([["her", "rose"]]) })}
+        ${words2(story.herSide, calloutsHtml(story.herSide.callouts, ["lilac", "rose", "honey"]))}`, " scene-side")}
       ${scene("him", "him", 1, story.him, `${clipHtml(story.him)}
         ${accents("apricot", "honey")}
         ${words(story.him)}`, "", "sheet")}
       ${scene("him-close", "him", 1, story.himClose, `${clipHtml(story.himClose)}
         ${accents("apricot", "lilac")}
         ${words(story.himClose)}`, " is-flipped")}
-      ${scene("his-side", "him", 1, story.hisSide, `${clipHtml(story.hisSide, { inside: zonesHtml("him", "apricot", { dealt: false }) })}
-        ${words(story.hisSide)}`, " scene-side is-flipped")}
-      ${scene("gap", "both", 2, story.gap, `${clipHtml(story.gap, { inside: `<div class="rig" aria-hidden="true">${zonesHtml("her", "rose", { notes: story.overlap.notes.her })}${zonesHtml("him", "apricot", { notes: story.overlap.notes.him })}</div>` })}
+      ${scene("his-side", "him", 1, story.hisSide, `${clipHtml(story.hisSide, { inside: bedHtml([["him", "apricot"]]) })}
+        ${words2(story.hisSide, calloutsHtml(story.hisSide.callouts, ["lilac", "apricot", "honey"]))}`, " scene-side is-flipped")}
+      ${scene("gap", "both", 2, story.gap, `${clipHtml(story.gap, { inside: `<div class="rig" aria-hidden="true"><div class="rig-side rig-her">${bedHtml([["her", "rose"]])}</div><div class="rig-side rig-him">${bedHtml([["him", "apricot"]])}</div></div>` })}
         ${words(story.gap, { to: 0.42 })}
-        ${words(story.overlap, { from: 0.56 })}`, "", "sheet")}
+        ${words2(story.overlap, calloutsHtml(story.overlap.callouts, ["rose", "apricot"]), { from: 0.56 })}`, "", "sheet")}
       ${scene("build", "bed", story.build.steps.length - 0.5, {}, `<div class="build-bed" id="bed-stage">
           <img src="${toRoot}img/bed-poster.webp" width="1200" height="900" alt="The together bed" loading="lazy" decoding="async">
           <canvas id="bed-canvas" aria-hidden="true"></canvas>
@@ -139,6 +161,11 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
           </div>
         </div>`)}
       <div class="story-progress" id="story-progress" aria-hidden="true"><span id="story-act"></span><ol></ol></div>
+      <div class="story-controls" role="group" aria-label="${escapeHtml(story.controls.label)}">
+        <button class="menu-button" type="button" data-story="back" aria-label="${escapeHtml(story.controls.back)}">&larr;</button>
+        <button class="menu-button story-play" type="button" data-story="play" aria-pressed="false" data-play="${escapeHtml(story.controls.play)}" data-pause="${escapeHtml(story.controls.pause)}">${escapeHtml(story.controls.play)}</button>
+        <button class="menu-button" type="button" data-story="next" aria-label="${escapeHtml(story.controls.next)}">&rarr;</button>
+      </div>
     </div>
   </div>`;
 

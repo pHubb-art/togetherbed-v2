@@ -50,7 +50,7 @@ const timeline = scenes.map((scene, index) => {
     box: scene.querySelector(".clip-box"),
     context: canvas ? canvas.getContext("2d") : null,
     poster: null, once: video ? "once" in video.dataset : false, live: false, liveSince: 0,
-    copies: [...scene.querySelectorAll(".scene-copy")].map(copy => ({ copy, from: Number(copy.dataset.from || 0), to: Number(copy.dataset.to || 1) })) };
+    copies: [...scene.querySelectorAll(".scene-copy")].map(copy => ({ copy, from: Number(copy.dataset.from || 0), to: Number(copy.dataset.to || 1), drifts: !copy.classList.contains("build-copy") })) };
   at += length;
   return entry;
 });
@@ -73,69 +73,64 @@ for (const { scene, start, length } of timeline) {
 }
 addSnapPoint(totalScreens);
 
-/* ---------- One swipe, one section ----------
-   The browser's own snapping lets a hard flick (or a trackpad's long glide) fly past several sections,
-   so inside the story the page moves itself: any wheel, swipe or key press goes to the next or the
-   previous resting point, and the rest of that gesture is ignored until it has landed.
-   Above the story the landing photo is a resting point too; below it, the page scrolls freely. */
+/* ---------- The player ----------
+   Scrolling is never taken over: the page scrolls as it always does (a trackpad's glide included),
+   the words travel with it, and each part's clip plays when its part reaches the screen.
+   For people who would rather watch, "Play the story" moves from part to part by itself: it waits for
+   the clip to finish plus a moment to read, then glides on. Any wheel, swipe or key press pauses it.
+   Back and next jump one part. The resting points are the ones laid out above. */
 function restingPoints() {
   const top = story.offsetTop;
-  const points = [0, ...[...story.querySelectorAll(".snap")].map(mark => top + mark.offsetTop)];
-  const after = story.nextElementSibling;
-  if (after) points.push(top + story.offsetHeight);
-  return [...new Set(points.map(Math.round))].sort((a, b) => a - b);
+  return [...new Set([...story.querySelectorAll(".snap")].map(mark => Math.round(top + mark.offsetTop)))].sort((a, b) => a - b);
 }
-let gliding = false, quietTimer = 0, landTimer = 0;
-const menuOpen = () => document.documentElement.classList.contains("menu-open");
-function stepper(direction) {
-  if (menuOpen()) return false;                                            // the open menu scrolls on its own
-  const points = restingPoints(), y = scrollY, last = points[points.length - 1];
-  if (direction > 0 && y >= last - 2) return false;                       // past the story: scroll as usual
-  if (direction < 0 && y > last + 2) return false;
-  if (!gliding) {
-    const target = direction > 0 ? points.find(point => point > y + 4) : [...points].reverse().find(point => point < y - 4);
-    if (target === undefined) return false;
-    gliding = true;
-    scrollTo({ top: target, behavior: calm ? "auto" : "smooth" });
-    clearTimeout(landTimer);
-    landTimer = setTimeout(() => { landTimer = 0; }, 650);                 // the shortest time between two steps
-  }
+const READ = 2600;                          // ms to read the words after a clip ends
+const HOLD = 4200;                          // ms on a part without a clip
+const playButton = stage.querySelector("[data-story='play']");
+let playing = false, playTimer = 0;
+function goTo(direction) {
+  const points = restingPoints(), y = scrollY;
+  const target = direction > 0 ? points.find(point => point > y + 8) : [...points].reverse().find(point => point < y - 8);
+  if (target === undefined) return false;
+  scrollTo({ top: target, behavior: calm ? "auto" : "smooth" });
   return true;
 }
-function settle() {                                                         // the gesture has stopped: the next one may move again
-  clearTimeout(quietTimer);
-  quietTimer = setTimeout(function wait() {
-    if (landTimer) { quietTimer = setTimeout(wait, 80); return; }
-    gliding = false;
-  }, 160);
+function setPlaying(on) {
+  playing = on;
+  clearTimeout(playTimer);
+  if (playButton) {
+    playButton.setAttribute("aria-pressed", String(on));
+    playButton.textContent = on ? playButton.dataset.pause : playButton.dataset.play;
+  }
+  if (on) {
+    const points = restingPoints();
+    if (scrollY < points[0] - 8 || scrollY > points[points.length - 1] - 8) scrollTo({ top: points[0], behavior: calm ? "auto" : "smooth" });
+    playTimer = setTimeout(advance, 900);
+  }
 }
-addEventListener("wheel", event => {
-  if (event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;   // pinch zoom and sideways swipes are left alone
-  if (Math.abs(event.deltaY) < 2 && !gliding) return;
-  if (stepper(Math.sign(event.deltaY))) { event.preventDefault(); settle(); }
-}, { passive: false });
-let touchY = null;
-addEventListener("touchstart", event => { touchY = event.touches[0].clientY; }, { passive: true });
-addEventListener("touchmove", event => {
-  if (touchY === null || menuOpen()) return;
-  const dy = touchY - event.touches[0].clientY;
-  if (Math.abs(dy) < 6) return;
-  const points = restingPoints(), last = points[points.length - 1];
-  if ((dy > 0 && scrollY < last - 2) || (dy < 0 && scrollY <= last + 2)) event.preventDefault();   // inside the story the finger does not drag the page
-}, { passive: false });
-addEventListener("touchend", event => {
-  if (touchY === null) return;
-  const dy = touchY - event.changedTouches[0].clientY;
-  touchY = null;
-  if (Math.abs(dy) > 30) { gliding = false; stepper(Math.sign(dy)); settle(); }
+function advance() {
+  if (!playing) return;
+  const entry = timeline.find(each => each.live);
+  const video = entry && entry.video;
+  const left = video && video.duration && !video.paused ? (video.duration - video.currentTime) * 1000 : 0;
+  const wait = video ? left + READ : HOLD;
+  playTimer = setTimeout(() => {
+    if (!playing) return;
+    if (!goTo(1)) { setPlaying(false); return; }
+    playTimer = setTimeout(advance, 1100);           // after the glide has landed
+  }, Math.max(wait, 1200));
+}
+stage.querySelector(".story-controls")?.addEventListener("click", event => {
+  const button = event.target.closest("[data-story]");
+  if (!button) return;
+  const action = button.dataset.story;
+  if (action === "play") { setPlaying(!playing); return; }
+  setPlaying(false);
+  goTo(action === "next" ? 1 : -1);
 });
-addEventListener("keydown", event => {
-  if (event.target.closest("input, textarea, select, [contenteditable]")) return;
-  const keys = { ArrowDown: 1, PageDown: 1, " ": event.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 };
-  if (!(event.key in keys)) return;
-  gliding = false;
-  if (stepper(keys[event.key])) { event.preventDefault(); settle(); }
-});
+const stopPlaying = () => { if (playing) setPlaying(false); };
+addEventListener("wheel", stopPlaying, { passive: true });
+addEventListener("touchstart", event => { if (!event.target.closest(".story-controls")) stopPlaying(); }, { passive: true });
+addEventListener("keydown", event => { if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].includes(event.key)) stopPlaying(); });
 
 /* ---------- The progress bar: one segment per scene ---------- */
 const segments = timeline.map(({ length }) => {
@@ -304,10 +299,12 @@ function update(time) {
     scene.style.setProperty("--p", p.toFixed(4));
     if (next) { loadPoster(next); if (p > 0.3) loadClip(next); }
 
-    for (const { copy, from, to } of entry.copies) {
+    for (const { copy, from, to, drifts } of entry.copies) {
       const fadeIn = from === 0 ? 1 : ramp(p, from, from + 0.08);   // words that open a scene come in by themselves (css: line by line)
       const fadeOut = to === 1 ? 1 : 1 - ramp(p, to - 0.08, to);
       copy.style.setProperty("--o", Math.min(fadeIn, fadeOut).toFixed(3));
+      // The words travel up with the scroll, a little slower than the page: centered when the part is at rest
+      if (drifts) copy.style.setProperty("--d", (0.1 - ramp(p, from, to) * 0.6 * (to - from)).toFixed(4));
     }
     if (scene.id === "scene-gap") {
       const m = ease(ramp(p, 0.4, 0.85));
