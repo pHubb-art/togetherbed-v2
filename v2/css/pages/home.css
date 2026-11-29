@@ -12,6 +12,18 @@
      --m    the two halves of the bed sliding over each other
    The bar at the top shows where you are. */
 
+/* ---------- The landing ----------
+   Phones: the photo, then the promise on a sheet that overlaps it. Wide screens: the photo fills
+   the screen and the promise sits on it, bottom left. */
+.hero { position: relative; background: var(--bg); }
+.hero-photo { display: block; width: 100%; height: 58svh; object-fit: cover; object-position: 50% 40%; }
+.hero-text { position: relative; margin-top: -40px; padding-block: var(--space-6) var(--space-7); }
+.hero-text .wrap { display: grid; gap: var(--space-4); }
+.hero h1 { font-size: clamp(2.6rem, 11vw, 6rem); line-height: 0.98; max-width: 11ch; }
+.hero .lede { max-width: 30ch; }
+.hero-points { display: grid; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; font-size: var(--step--1); font-weight: var(--weight-bold); }
+.hero-points li { display: flex; align-items: center; gap: var(--space-3); }
+
 .story { position: relative; height: calc(var(--screens, 18) * 100svh); }
 .story-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--bg); }
 .scene { --in: 0; --out: 0; --p: 0; isolation: isolate; position: absolute; inset: 0; overflow: hidden; background: var(--ground); visibility: hidden; }
@@ -55,7 +67,7 @@
   opacity: var(--o);
   translate: 0 calc((1 - var(--o)) * 16px);
 }
-.scene-copy h1, .scene-copy h2 { font-size: clamp(2.5rem, 10.5vw, 6.5rem); line-height: 0.98; max-width: 11ch; }
+.scene-copy h2 { font-size: clamp(2.5rem, 10.5vw, 6.5rem); line-height: 0.98; max-width: 11ch; }
 .scene-copy p { font-size: var(--step-1); font-weight: var(--weight-light); max-width: 24ch; }
 .scroll-hint { position: absolute; z-index: 6; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); text-align: center; font-size: var(--step--1); font-weight: var(--weight-bold); opacity: calc(1 - var(--p) * 5); }
 .scroll-hint::after { content: ""; display: block; width: 2px; height: 22px; margin: 6px auto 0; background: var(--text); animation: hint 1.6s var(--ease) infinite; transform-origin: top; }
@@ -76,15 +88,33 @@
 
 /* ---------- Zones: three piles of three panes ----------
    Phones: shoulders, hips and legs run top to bottom. Wide screens: left to right. */
-.zones { position: absolute; display: grid; gap: 12%; grid-template-rows: repeat(3, minmax(0, 1fr)); isolation: isolate; }
+.zones { position: absolute; display: grid; isolation: isolate; }
 .zone { position: relative; }
+/* A side that builds itself: the panes wait above, and when the scene is the one you are looking at
+   they drop in one after another (--n is each pane's turn). Leaving the scene resets them at once. */
 .zones:not(.is-dealt) .pane {
-  --k: 0;
-  opacity: min(1, var(--k) * 4);
-  translate: var(--x) calc(var(--y) - (1 - var(--k)) * 26svh);
-  rotate: calc(var(--turn) + (1 - var(--k)) * var(--turn) * 5);
-  scale: calc(var(--size, 1) * (1.12 - var(--k) * 0.12));
+  opacity: 0;
+  translate: var(--x) calc(var(--y) - 26svh);
+  rotate: calc(var(--turn) * 6);
+  scale: calc(var(--size, 1) * 1.12);
 }
+.scene.is-live .zones:not(.is-dealt) .pane {
+  opacity: 1;
+  translate: var(--x) var(--y);
+  rotate: var(--turn);
+  scale: var(--size, 1);
+  transition: opacity 0.35s linear, translate 0.8s var(--ease), rotate 0.8s var(--ease), scale 0.8s var(--ease);
+  transition-delay: calc(0.9s + var(--n) * 0.3s);
+}
+
+/* ---------- Glass accents behind the words ----------
+   Two loose panes roll in from the side when a scene arrives and roll back out when it leaves. */
+.accent { inset: auto; z-index: 5; --x: 0%; --y: 0%; opacity: 0; transition: translate 0.9s var(--ease), rotate 0.9s var(--ease), opacity 0.4s linear; }
+.accent.a1 { width: 38vw; height: 38vw; top: calc(var(--header-h) + 30px); left: 56vw; translate: 70vw 0; rotate: 200deg; }
+.accent.a2 { width: 22vw; height: 22vw; top: calc(var(--header-h) + 22px); left: 40vw; translate: -90vw 0; rotate: -200deg; }
+.scene.is-live .accent { opacity: 1; translate: 0 0; }
+.scene.is-live .accent.a1 { rotate: 8deg; transition-delay: 0.15s; }
+.scene.is-live .accent.a2 { rotate: -11deg; transition-delay: 0.35s; }
 
 /* ---------- 1. Her question, 4. Nico ---------- */
 #scene-question .clip-box { --h: 72svh; }
@@ -95,18 +125,21 @@
 #scene-him-close .clip-box { --h: 62svh; --focus: 0.5; }
 
 /* ---------- 3 and 6. One side of the bed is built beside its sleeper ---------- */
-.scene-side .clip-box { --h: 60svh; }
-#scene-her-side .clip-box { --at: -4vw; }
-#scene-her-side .zones { left: 31%; width: 19%; top: 6%; bottom: 8%; }
-#scene-his-side .clip-box { --at: calc(100vw - var(--w) * 0.93); }
-#scene-his-side .zones { left: 37.5%; width: 19%; top: 6%; bottom: 8%; }
+/* The three zones lie in a row at the height of the hand, shoulders to legs, like one side of a bed.
+   Phones: the sleeper stands at the edge of the screen so the row has room next to the hand. */
+.scene-side .clip-box { --h: 54svh; }
+.zones { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4%; aspect-ratio: 3.1 / 1; }
+#scene-her-side .clip-box { --at: calc(var(--w) * -0.075); }
+#scene-her-side .zones { left: 37.5%; width: 34%; top: 40%; }
+#scene-his-side .clip-box { --at: calc(100vw - var(--w) * 0.86); }
+#scene-his-side .zones { left: 23%; width: 30%; top: 49%; }
 
 /* ---------- 7. The gap, then the overlap ----------
    Phones: the camera travels from her, across the gap, to him, and comes back to rest on the gap
    (--pan is set by the script). Then the two halves slide in from each side and overlap. */
 #scene-gap .clip-box { --h: 58svh; --at: calc((100vw - var(--w)) * var(--pan, 0.5)); }
 .rig { position: absolute; left: calc(50% - 42vw); width: 84vw; top: -6%; bottom: 8%; isolation: isolate; }
-.rig .zones { top: 0; bottom: 0; width: 56%; opacity: min(1, var(--m) * 3); }
+.rig .zones { top: 0; bottom: 0; width: 56%; aspect-ratio: auto; grid-template-columns: none; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 12%; opacity: min(1, var(--m) * 3); }
 .rig .zones-her { left: 0; transform: translateX(calc((1 - var(--m)) * -70%)) rotate(calc((1 - var(--m)) * -6deg)); }
 .rig .zones-him { right: 0; transform: translateX(calc((1 - var(--m)) * 70%)) rotate(calc((1 - var(--m)) * 6deg)); }
 
@@ -164,8 +197,17 @@
 /* ---------- Wide screens: its own layout. The clip stands on one side at full height, words on the other ---------- */
 @media (min-width: 60rem) {
   .clip-box { --h: calc(100svh - var(--header-h) - 28px); }
+  .hero-photo { height: calc(100svh - var(--header-h)); object-position: 50% 30%; }
+  .hero-text { --tray-r: 48px; position: absolute; left: 4vw; bottom: 5svh; width: min(40rem, 46vw); margin: 0; padding: var(--space-6) 0; }
+  .hero h1 { font-size: clamp(3.5rem, 5vw, 5.5rem); }
+  .hero-points { grid-auto-flow: column; justify-content: start; gap: var(--space-5); }
+  .accent.a1 { width: 20vw; height: 20vw; top: 20svh; left: 30vw; }
+  .accent.a2 { width: 13vw; height: 13vw; top: 44svh; left: 22vw; }
+  #scene-question .accent.a1, #scene-her-close .accent.a1 { left: 70vw; }
+  #scene-question .accent.a2, #scene-her-close .accent.a2 { left: 62vw; }
+  #scene-together .accent.a1 { left: 26vw; }
   .scene-copy { top: 26svh; left: 7vw; right: auto; width: 38vw; gap: var(--space-4); }
-  .scene-copy h1, .scene-copy h2 { font-size: clamp(4rem, 6.2vw, 7rem); }
+  .scene-copy h2 { font-size: clamp(4rem, 6.2vw, 7rem); }
   .scene-copy p { font-size: var(--step-2); max-width: 20ch; }
   .story-progress { padding-block: 12px; }
   .scene .g1 { width: 30vw; height: 44svh; right: auto; left: 30vw; top: 16svh; }
@@ -183,12 +225,13 @@
   #scene-him-close .clip-box { --h: calc(100svh - var(--header-h) - 28px); --at: calc(100vw - var(--w) * 0.92); }
 
   .scene-side .clip-box { --h: calc(100svh - var(--header-h) - 28px); }
-  .zones { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10%; }
+  .zones { gap: 10%; aspect-ratio: 3.3 / 1; }
+  .rig .zones { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10%; }
   #scene-her-side .clip-box { --at: 2vw; }
-  #scene-her-side .zones { left: 40%; width: 56%; top: 46%; bottom: auto; aspect-ratio: 3.3 / 1; }
+  #scene-her-side .zones { left: 40%; width: 56%; top: 46%; }
   #scene-her-side .scene-copy { left: 46vw; top: 14svh; width: 46vw; }
   #scene-his-side .clip-box { --at: calc(98vw - var(--w)); }
-  #scene-his-side .zones { left: 0; width: 52%; top: 46%; bottom: auto; aspect-ratio: 3.3 / 1; }
+  #scene-his-side .zones { left: 0; width: 52%; top: 46%; }
   #scene-his-side .scene-copy { left: 7vw; top: 14svh; width: 46vw; }
   .scene-side .scene-copy h2 { max-width: none; }
   .scene-side .scene-copy p { max-width: 30ch; font-size: var(--step-1); }

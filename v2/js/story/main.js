@@ -1,25 +1,26 @@
 /**
- * The homepage scroll story: a film you move by scrolling.
+ * The homepage scroll story: a film in sections.
  *
  * One stage stays pinned to the screen. Every scene with a clip has a canvas, and this file
- * paints the clip's frames on it, edge to edge. Scrolling moves the film forward and back
- * (it sets the clip's time); when you stop scrolling, the clip simply plays on from there.
- * Scenes change by a straight cut, or the next one slides up over the last like a sheet.
+ * paints the clip's frames on it, edge to edge. A clip plays by itself when its scene arrives;
+ * scrolling does not move the clip, it moves you on to the next scene. Scenes change by a
+ * straight cut, or the next one slides up over the last like a sheet.
  *
  * The story is measured in "screens" of scrolling. Each scene holds for its own length
  * (data-len). A scene that arrives as a sheet (data-enter="sheet") takes SHEET screens to slide in.
- * Numbers this file sets for css/pages/home.css:
- *   --in   0 to 1 while a sheet slides in          --out  0 to 1 while the next sheet covers a scene
- *   --p    0 to 1 through a scene                   --k    each glass pane dropping in
- *   --m    the two halves of the bed overlapping    --o    how visible a block of words is
+ * What this file sets for css/pages/home.css:
+ *   .is-on    the scene is on screen             .is-live  it is the scene you are looking at
+ *   --in      0 to 1 while a sheet slides in      --out     0 to 1 while the next sheet covers a scene
+ *   --p       0 to 1 through a scene              --m       the two halves of the bed overlapping
+ *   --o       how visible a block of words is     --pan     phones: where the camera looks in the wide clip
+ * Glass that builds by itself (the panes dropping in, the accents rolling in) is plain CSS on .is-live.
  * It also fills the progress bar and builds the real 3D bed one layer per step.
  */
 import { BUILD_STEPS } from "../home/chapter-layout.js";
 
 const SHEET = 0.8;            // screens of scrolling for a sheet to slide all the way up
-const PANES = 9;              // three zones by three layers on one side
-const IDLE_MS = 140;          // this long without scrolling and the film plays on by itself
-const EDGE = 3;               // how far inside the clip (in clip pixels) its background is sampled
+const EDGE = 4;               // how far inside the clip (in clip pixels) its background is sampled
+const FEATHER = 10;           // steps in the soft edge where the clip melts into its backdrop
 
 const story = document.getElementById("story");
 const stage = story.querySelector(".story-stage");
@@ -44,10 +45,8 @@ const timeline = scenes.map((scene, index) => {
   const entry = { scene, start: at, length, sheet, on: null, video, canvas,
     box: scene.querySelector(".clip-box"),
     context: canvas ? canvas.getContext("2d", { alpha: false }) : null,
-    poster: null, once: video ? "once" in video.dataset : false, span: video ? Number(video.dataset.span) || 6 : 0,
-    drift: 0,             // seconds the film has moved on by itself while you were not scrolling
-    copies: [...scene.querySelectorAll(".scene-copy")].map(copy => ({ copy, from: Number(copy.dataset.from || 0), to: Number(copy.dataset.to || 1) })),
-    panes: [...scene.querySelectorAll(".zones:not(.is-dealt) .pane")] };
+    poster: null, once: video ? "once" in video.dataset : false, live: false, liveSince: 0,
+    copies: [...scene.querySelectorAll(".scene-copy")].map(copy => ({ copy, from: Number(copy.dataset.from || 0), to: Number(copy.dataset.to || 1) })) };
   at += length;
   return entry;
 });
@@ -75,7 +74,7 @@ function loadPoster(entry) {
  * that way moving through it is instant, and it does not depend on how the web host serves video
  * (Safari refuses video from a host that cannot send it in pieces). Safari on phones also decodes
  * nothing until a clip is told to play, so the clip is started (silently, it is muted) and marked
- * ready once frames are flowing. A clip that is not on screen yet is paused again on its first frame.
+ * ready once frames are flowing. A clip whose scene is not showing yet waits on its first frame.
  */
 function loadClip(entry) {
   if (!entry || !entry.video || entry.asked || calm) return;
@@ -84,7 +83,7 @@ function loadClip(entry) {
   const video = entry.video;
   const start = () => video.play().then(() => {
     entry.ready = true;
-    if (!entry.on) { video.pause(); video.currentTime = 0; }
+    if (!entry.live) { video.pause(); video.currentTime = 0; }       // not its turn yet: wait on the first frame
   });
   const loaded = entry.loaded || (entry.loaded = fetch(video.querySelector("source").src)
     .then(answer => (answer.ok ? answer.blob() : Promise.reject(new Error("clip not found"))))
@@ -101,48 +100,59 @@ function sizeCanvas(entry) {
   canvas.width = Math.round(stage.clientWidth * scale);
   canvas.height = Math.round(stage.clientHeight * scale);
 }
-/** Paint the clip's current frame where its clip-box sits, then carry its background out to every edge. */
+/**
+ * The backdrop: a soft copy of the clip's own background, big enough for the whole screen.
+ * It is made once from the left and right edges of the clip (a strip of each, averaged), so it
+ * has the same colors and the same light-to-dark fall as the clip but none of its detail.
+ * That keeps hair, shadows and film grain from being smeared into lines around the picture.
+ */
+function makeEdges(entry, frame, fw, fh) {
+  const edges = document.createElement("canvas");
+  edges.width = 2; edges.height = 24;
+  const context = edges.getContext("2d");
+  context.drawImage(frame, EDGE, 0, 8, fh, 0, 0, 1, 24);
+  context.drawImage(frame, fw - EDGE - 8, 0, 8, fh, 1, 0, 1, 24);
+  entry.edges = edges;
+  entry.backdrop = document.createElement("canvas");
+  entry.backdrop.width = entry.backdrop.height = 96;
+  entry.backdropFor = "";
+}
+function makeBackdrop(entry, x, y, w, h, W, H) {
+  const key = [x, y, w, h, W, H].join();
+  if (entry.backdropFor === key) return;
+  entry.backdropFor = key;
+  const context = entry.backdrop.getContext("2d"), sx = 96 / W, sy = 96 / H, edges = entry.edges;
+  const left = (x - w / 2) * sx, width = 2 * w * sx, top = y * sy, height = h * sy;
+  context.imageSmoothingEnabled = true;
+  context.drawImage(edges, 0, 0, 0.5, 24, 0, top, 96, height);                          // the left color, everywhere first
+  context.drawImage(edges, 1.5, 0, 0.5, 24, left + width * 0.75, top, 96, height);      // the right color, from the clip's right edge on
+  context.drawImage(edges, 0, 0, 2, 24, left, top, width, height);                      // and the blend from one to the other across the clip
+  if (top > 0) context.drawImage(entry.backdrop, 0, top, 96, 1, 0, 0, 96, top + 0.5);   // above the clip: its top row carried up
+}
+/** Paint the backdrop over the whole screen, the clip's current frame where its clip-box sits, and a soft edge between them. */
 function paint(entry) {
   const { canvas, context, video, box } = entry;
   if (!canvas || !canvas.width) return;
   const frame = video.readyState >= 2 ? video : entry.poster && entry.poster.complete && entry.poster.naturalWidth ? entry.poster : null;
   if (!frame) return;
   const fw = frame.videoWidth || frame.naturalWidth, fh = frame.videoHeight || frame.naturalHeight;
+  if (!entry.edges) makeEdges(entry, frame, fw, fh);
   const k = canvas.width / stage.clientWidth, W = canvas.width, H = canvas.height;
   const x = Math.round(box.offsetLeft * k), y = Math.round(box.offsetTop * k), w = Math.round(box.offsetWidth * k), h = H - y;
+  makeBackdrop(entry, x, y, w, h, W, H);
+  const backdrop = entry.backdrop, sx = 96 / W, sy = 96 / H;
+  context.globalAlpha = 1;
+  context.drawImage(backdrop, 0, 0, W, H);
   context.drawImage(frame, x, y, w, h);
-  if (x > 0) context.drawImage(frame, EDGE, 0, 2, fh, 0, y, x + 1, h);                              // left of the clip
-  if (x + w < W) context.drawImage(frame, fw - EDGE - 2, 0, 2, fh, x + w - 1, y, W - x - w + 1, h);  // right of it
-  if (y > 0) {                                                                                       // above it
-    context.drawImage(frame, 0, EDGE, fw, 2, x, 0, w, y + 1);
-    if (x > 0) context.drawImage(frame, EDGE, EDGE, 2, 2, 0, 0, x + 1, y + 1);
-    if (x + w < W) context.drawImage(frame, fw - EDGE - 2, EDGE, 2, 2, x + w - 1, 0, W - x - w + 1, y + 1);
+  // The soft edge: thin bands of backdrop over the clip's border, each a little fainter than the last
+  const side = Math.round(w * 0.07 / FEATHER), above = Math.round(h * 0.06 / FEATHER);
+  for (let step = 0; step < FEATHER; step++) {
+    context.globalAlpha = 1 - (step + 0.5) / FEATHER;
+    if (x > 0) { const at = x + step * side; context.drawImage(backdrop, at * sx, y * sy, side * sx, h * sy, at, y, side, h); }
+    if (x + w < W) { const at = x + w - (step + 1) * side; context.drawImage(backdrop, at * sx, y * sy, side * sx, h * sy, at, y, side, h); }
+    if (y > 0) { const at = y + step * above; context.drawImage(backdrop, 0, at * sy, 96, above * sy, 0, at, W, above); }
   }
-}
-/** Where the film should be for a place in the scene: scrolling plus whatever it played by itself. */
-function filmTime(entry, p) {
-  const length = entry.video.duration || 15;
-  const time = p * entry.span + entry.drift;
-  return entry.once ? clamp(time, 0, length - 0.05) : ((time % length) + length) % length;
-}
-function scrub(entry, p) {
-  const video = entry.video;
-  if (!video || calm || !entry.ready) return;             // not loaded yet: let it start by itself first
-  if (!video.paused) {                                     // it was playing by itself: remember how far it got, then take over
-    entry.drift = video.currentTime - p * entry.span;
-    if (entry.once) entry.drift = clamp(entry.drift, 0, 15);
-    video.pause();
-  }
-  if (entry.once) entry.drift *= 0.9;                       // a one-time clip falls back in step with the scroll
-  const time = filmTime(entry, p);
-  if (!video.seeking && Math.abs(video.currentTime - time) > 0.03) video.currentTime = time;
-}
-function playOn(entry) {
-  const video = entry.video;
-  if (!video || calm || !entry.on || !video.paused) return;
-  if (!entry.ready) { loadClip(entry); return; }
-  if (entry.once && video.currentTime >= (video.duration || 15) - 0.1) return;     // already at its last frame: hold it
-  video.play().catch(() => {});                                                     // a refused play just leaves the frame showing
+  context.globalAlpha = 1;
 }
 function setOn(entry, on) {
   if (entry.on === on) return;
@@ -151,6 +161,19 @@ function setOn(entry, on) {
   if (on) { loadPoster(entry); loadClip(entry); }
   else if (entry.video) entry.video.pause();
   sizeCanvas(entry);
+}
+/** A scene becomes "live" when it is the one you are looking at: its clip plays and its glass builds. */
+function setLive(entry, live, time) {
+  if (entry.live === live) return;
+  entry.live = live;
+  entry.liveSince = time;
+  entry.scene.classList.toggle("is-live", live);
+  const video = entry.video;
+  if (!video || calm) return;
+  if (!live) { video.pause(); return; }
+  if (!entry.ready) { loadClip(entry); return; }
+  if (entry.once) video.currentTime = 0;                 // a one-time clip starts over each time you arrive
+  video.play().catch(() => {});                          // a refused play just leaves the frame showing
 }
 
 /* ---------- The build scene: caption per step, and the 3D bed ---------- */
@@ -183,8 +206,7 @@ async function loadBed() {
 }
 
 /* ---------- Scroll position to scene numbers ---------- */
-let lastScroll = 0;
-function update(scrolled) {
+function update(time) {
   const now = clamp((scrollY - story.offsetTop) / innerHeight, 0, totalScreens);    // where we are, in screens
   let current = timeline[0];
   timeline.forEach((entry, index) => {
@@ -201,25 +223,14 @@ function update(scrolled) {
     scene.style.setProperty("--in", arriving.toFixed(4));
     scene.style.setProperty("--out", covered.toFixed(4));
     scene.style.setProperty("--p", p.toFixed(4));
-    if (p > 0.4) { loadClip(next); if (next) loadPoster(next); }
-    if (scrolled) scrub(entry, p);
+    if (next) { loadPoster(next); if (p > 0.3) loadClip(next); }
 
     for (const { copy, from, to } of entry.copies) {
       const fadeIn = from === 0 ? (index === 0 || entry.sheet ? 1 : ramp(p, 0, 0.05)) : ramp(p, from, from + 0.08);
       const fadeOut = to === 1 ? 1 : 1 - ramp(p, to - 0.08, to);
       copy.style.setProperty("--o", Math.min(fadeIn, fadeOut).toFixed(3));
     }
-    // A side being built: nine panes drop in one after another across the first 85% of the scene
-    entry.panes.forEach(pane => {
-      const order = Number(pane.style.getPropertyValue("--n"));
-      pane.style.setProperty("--k", ease(ramp(p, 0.06 + (order / PANES) * 0.72, 0.06 + (order / PANES) * 0.72 + 0.16)).toFixed(4));
-    });
-    if (scene.id === "scene-gap") {
-      // Phones: the camera goes from her, to him, and settles on the gap. Then the halves slide together.
-      const pan = p < 0.2 ? 0.04 + ease(ramp(p, 0.02, 0.2)) * 0.92 : 0.96 - ease(ramp(p, 0.26, 0.42)) * 0.46;
-      scene.style.setProperty("--pan", pan.toFixed(4));
-      scene.style.setProperty("--m", ease(ramp(p, 0.5, 0.92)).toFixed(4));
-    }
+    if (scene.id === "scene-gap") scene.style.setProperty("--m", ease(ramp(p, 0.5, 0.92)).toFixed(4));
     if (scene.id === "scene-real") {
       scene.style.setProperty("--a2", ramp(p, 0.34, 0.6).toFixed(4));
       scene.style.setProperty("--a3", ease(ramp(p, 0.72, 0.96)).toFixed(4));
@@ -227,27 +238,33 @@ function update(scrolled) {
     if (scene.id === "scene-build") { showBuildStep(p); loadBed(); }
     if (next && next.scene.id === "scene-build" && p > 0.3) loadBed();
   });
+  timeline.forEach(entry => setLive(entry, entry === current && inView, time));
   const label = actNames[current.scene.dataset.act] || "";
   if (actLabel.textContent !== label) actLabel.textContent = label;
 }
 
 /* ---------- One pass per frame: follow the scroll, keep the film painted ---------- */
-let scrollSeen = -1, inView = true;
+let scrollSeen = -1, inView = true, clock = 0;
 function frame(time) {
   requestAnimationFrame(frame);
+  clock = time;
   if (!inView) return;
-  const scrolled = scrollY !== scrollSeen;
-  if (scrolled) { scrollSeen = scrollY; lastScroll = time; update(true); }
+  if (scrollY !== scrollSeen) { scrollSeen = scrollY; update(time); }
   for (const entry of timeline) {
     if (!entry.on || !entry.video) continue;
-    if (!scrolled && time - lastScroll > IDLE_MS) playOn(entry);
+    if (entry.scene.id === "scene-gap") {
+      // Phones: the camera looks at her, travels across the gap to him, and comes back to rest on the gap
+      const seconds = entry.live ? (time - entry.liveSince) / 1000 : 0;
+      const pan = seconds < 3.2 ? 0.04 + ease(ramp(seconds, 0.9, 3.2)) * 0.92 : 0.96 - ease(ramp(seconds, 4.2, 6)) * 0.46;
+      entry.scene.style.setProperty("--pan", (calm ? 0.5 : pan).toFixed(4));
+    }
     paint(entry);
   }
 }
 new IntersectionObserver(([seen]) => {
   inView = seen.isIntersecting;
-  if (!inView) timeline.forEach(entry => entry.video && entry.video.pause());
+  update(clock);
 }).observe(story);
-addEventListener("resize", () => { timeline.forEach(sizeCanvas); update(false); });
-update(false);
+addEventListener("resize", () => { timeline.forEach(sizeCanvas); update(clock); });
+update(0);
 requestAnimationFrame(frame);

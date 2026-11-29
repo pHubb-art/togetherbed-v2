@@ -38,33 +38,53 @@
 }
 .menu-button[aria-expanded="true"] { --mold: var(--mold-pressed); }
 
-/* The menu fills the screen under the bar. Big plain links, one under the other. */
+/* The menu fills the screen under the bar. Phones: the three beds first, each a row with its
+   photo, then the way in to Sleep Fit, then the rest of the site. Wide screens: beds as three
+   cards on the left, Sleep Fit and the rest in a column on the right. */
 .site-menu {
   position: fixed;
   inset: 0;
   z-index: 1;
   overflow-y: auto;
-  padding: calc(var(--header-h) + env(safe-area-inset-top, 0px) + var(--space-5)) 0 var(--space-7);
+  overscroll-behavior: contain;
+  padding: calc(var(--header-h) + env(safe-area-inset-top, 0px) + var(--space-4)) 0 calc(env(safe-area-inset-bottom, 0px) + var(--space-7));
   background: var(--bg);
 }
-.site-menu ul { display: grid; gap: var(--space-1); margin: 0; list-style: none; }
-.site-menu a {
-  display: flex;
-  align-items: center;
-  min-height: 56px;
-  font-size: var(--step-2);
-  font-weight: var(--weight-light);
-  letter-spacing: -0.02em;
-  text-decoration: none;
-}
-.site-menu a[aria-current="page"] { font-weight: var(--weight-display); }
+.site-menu ul { display: grid; margin: 0; padding: 0; list-style: none; }
+.site-menu a { text-decoration: none; }
+.menu-grid, .menu-side { display: grid; gap: var(--space-6); }
+.menu-label { margin-bottom: var(--space-3); font-size: var(--step--1); font-weight: var(--weight-bold); }
+.menu-beds ul { gap: var(--space-2); }
+.menu-bed { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--space-4); align-items: center; padding: var(--space-2) 0; }
+.menu-bed img { --sq-r: 22px; width: 92px; height: 92px; object-fit: cover; }
+.menu-bed-text { display: grid; gap: 2px; font-size: var(--step--1); }
+.menu-bed-text strong { font-size: var(--step-2); font-weight: var(--weight-light); letter-spacing: -0.02em; line-height: 1.05; }
+.menu-bed-text strong .num { font-size: var(--step--1); font-weight: var(--weight-bold); letter-spacing: 0; margin-left: 0.3em; }
+.menu-bed[aria-current="page"] strong, .menu-link[aria-current="page"] strong { font-weight: var(--weight-display); }
+.menu-bed-meta { display: flex; align-items: center; gap: var(--space-3); margin-top: 4px; font-weight: var(--weight-bold); }
+.menu-bed-meta .pill { font-weight: var(--weight-regular); }
+.menu-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-2); font-size: var(--step--1); font-weight: var(--weight-bold); text-decoration: underline !important; text-underline-offset: 3px; }
+.menu-fit { --sq-r: 28px; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-3) var(--space-4); align-items: start; padding: var(--space-5); }
+.menu-fit .icon { width: 40px; height: 40px; }
+.menu-fit > span:not(.btn) { display: grid; gap: 4px; font-size: var(--step--1); }
+.menu-fit strong { font-size: var(--step-1); }
+.menu-fit .btn { grid-column: 1 / -1; }
+.menu-link { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--space-4); align-items: center; min-height: 60px; padding: var(--space-2) 0; }
+.menu-link .icon { width: 32px; height: 32px; }
+.menu-link > span { display: grid; font-size: var(--step--1); }
+.menu-link strong { font-size: var(--step-1); font-weight: var(--weight-regular); }
 .menu-open { overflow: hidden; }
 @media (min-width: 30rem) { .header-link { display: inline-flex; } }
 @media (min-width: 60rem) {
   :root { --header-h: 76px; }
   .logo svg { width: 160px; }
-  .site-menu ul { grid-template-columns: 1fr 1fr; column-gap: var(--space-8); }
-  .site-menu a { font-size: clamp(2.5rem, 4.4vw, 4.25rem); min-height: 1.35em; white-space: nowrap; }
+  .site-menu { padding-top: calc(var(--header-h) + var(--space-6)); }
+  .menu-grid { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+  .menu-beds ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .menu-bed { grid-template-columns: none; gap: var(--space-4); align-content: start; padding: 0; }
+  .menu-bed img { --sq-r: 36px; width: 100%; height: auto; aspect-ratio: 4 / 5; transition: scale 0.5s var(--ease); }
+  .menu-bed:hover img { scale: 1.02; }
+  .menu-more { margin-top: var(--space-5); }
 }
 
 /* ---------- Footer ---------- */
@@ -493,3 +513,6 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 .icon { display: inline-block; width: 24px; height: 24px; flex: none; }
 .icon-line { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: 0.4em; }
 .icon-line .tb-glass { display: none; }
+
+/* While the menu is open, the bar stays solid above it so the menu scrolls underneath */
+.menu-open .site-header > .wrap { position: relative; z-index: 2; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }

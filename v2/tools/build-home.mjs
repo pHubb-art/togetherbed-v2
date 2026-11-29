@@ -8,7 +8,7 @@
  * Movement lives in css/pages/home.css and js/story/main.js; the words in data/pages.json.
  *   npm run build
  */
-import { pageHtml, writePage, readData, photoHtml, carouselHtml, headlineHtml, escapeHtml, money } from "./page.mjs";
+import { pageHtml, writePage, readData, photoHtml, photoFile, carouselHtml, headlineHtml, escapeHtml, money, iconHtml } from "./page.mjs";
 
 const copy = readData("copy"), pages = readData("pages"), beds = readData("beds");
 const home = pages.home, toRoot = "./";
@@ -55,6 +55,8 @@ function zonesHtml(who, color, { dealt = true } = {}) {
   }).join("");
   return `<div class="zones zones-${who}${dealt ? " is-dealt" : ""}" aria-hidden="true">${zones}</div>`;
 }
+// Two loose panes of glass behind the words. They roll in when the scene arrives and roll out when it leaves.
+const accents = (first, second) => `<i class="pane sq accent a1" style="--c:var(--color-${first});--a:0.5" aria-hidden="true"></i><i class="pane sq accent a2" style="--c:var(--color-${second});--a:0.34" aria-hidden="true"></i>`;
 const glass = (name, color, alpha) => `<i class="glass sq ${name}" style="--c:var(--color-${color});--a:${alpha}"></i>`;
 
 // "enter" is how a scene arrives: "cut" like a film cut, or "sheet", sliding up over the scene before it
@@ -64,22 +66,48 @@ const scene = (id, act, length, block, inner, extra = "", enter = "cut") => `<se
 
 const buildSteps = story.build.steps.map((step, index) => `<li data-step="${index}"><h3>${headlineHtml(step.title)}</h3><p>${escapeHtml(step.body)}</p></li>`).join("\n            ");
 
+/* ---------- The landing: a photo, the promise and the way in, like any store. The story starts right under it. ---------- */
+const hero = home.hero;
+const heroHtml = `<section class="hero">
+    <picture>
+      <source media="(min-width: 60rem)" srcset="${photoFile(hero.photoWide, toRoot, "1600")}">
+      ${photoHtml(hero.photoPhone, toRoot, { sizes: "100vw", first: true, className: "hero-photo" })}
+    </picture>
+    <div class="hero-text tray">
+      <div class="wrap">
+        <h1>${headlineHtml(hero.headline)}</h1>
+        <p class="lede">${escapeHtml(hero.body)}</p>
+        <div class="btn-row">
+          <a class="btn" href="fit/">${escapeHtml(hero.cta)}</a>
+          <a class="btn btn-quiet" href="#beds">${escapeHtml(hero.second)}</a>
+        </div>
+        <ul class="hero-points">
+          ${hero.points.map(([icon, label]) => `<li>${iconHtml(icon)}<span>${escapeHtml(label)}</span></li>`).join("\n          ")}
+        </ul>
+      </div>
+    </div>
+  </section>`;
+
 const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.stringify(story.acts))}">
     <div class="story-stage">
-      ${scene("question", "her", 1.4, story.question, `${clipHtml(story.question, { first: true, span: 5 })}
-        ${words(story.question, { level: 1 })}
+      ${scene("question", "her", 1, story.question, `${clipHtml(story.question, { first: true })}
+        ${accents("rose", "honey")}
+        ${words(story.question)}
         <p class="scroll-hint" aria-hidden="true">${escapeHtml(story.question.hint)}</p>`)}
-      ${scene("her-close", "her", 1.6, story.herClose, `${clipHtml(story.herClose, { once: true })}
+      ${scene("her-close", "her", 1, story.herClose, `${clipHtml(story.herClose, { once: true })}
+        ${accents("rose", "lilac")}
         ${words(story.herClose)}`)}
-      ${scene("her-side", "her", 2.4, story.herSide, `${clipHtml(story.herSide, { inside: zonesHtml("her", "rose", { dealt: false }) })}
+      ${scene("her-side", "her", 1.2, story.herSide, `${clipHtml(story.herSide, { inside: zonesHtml("her", "rose", { dealt: false }) })}
         ${words(story.herSide)}`, " scene-side")}
-      ${scene("him", "him", 1.3, story.him, `${clipHtml(story.him, { span: 5 })}
+      ${scene("him", "him", 1, story.him, `${clipHtml(story.him)}
+        ${accents("apricot", "honey")}
         ${words(story.him)}`, "", "sheet")}
-      ${scene("him-close", "him", 1.6, story.himClose, `${clipHtml(story.himClose, { once: true })}
+      ${scene("him-close", "him", 1, story.himClose, `${clipHtml(story.himClose, { once: true })}
+        ${accents("apricot", "lilac")}
         ${words(story.himClose)}`, " is-flipped")}
-      ${scene("his-side", "him", 2.4, story.hisSide, `${clipHtml(story.hisSide, { inside: zonesHtml("him", "apricot", { dealt: false }) })}
+      ${scene("his-side", "him", 1.2, story.hisSide, `${clipHtml(story.hisSide, { inside: zonesHtml("him", "apricot", { dealt: false }) })}
         ${words(story.hisSide)}`, " scene-side is-flipped")}
-      ${scene("gap", "both", 3, story.gap, `${clipHtml(story.gap, { span: 10, inside: `<div class="rig" aria-hidden="true">${zonesHtml("her", "rose")}${zonesHtml("him", "apricot")}</div>` })}
+      ${scene("gap", "both", 2.4, story.gap, `${clipHtml(story.gap, { inside: `<div class="rig" aria-hidden="true">${zonesHtml("her", "rose")}${zonesHtml("him", "apricot")}</div>` })}
         ${words(story.gap, { to: 0.42 })}
         ${words(story.overlap, { from: 0.56 })}`, "", "sheet")}
       ${scene("build", "bed", story.build.steps.length - 0.5, {}, `<div class="build-bed" id="bed-stage">
@@ -92,7 +120,8 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
             ${buildSteps}
           </ol>
         </div>`, "", "sheet")}
-      ${scene("together", "both", 1.6, story.together, `${clipHtml(story.together, { once: true })}
+      ${scene("together", "both", 1, story.together, `${clipHtml(story.together, { once: true })}
+        ${accents("rose", "apricot")}
         ${words(story.together)}`, "", "sheet")}
       ${scene("real", "real", 2.6, story.real, `${clipHtml(story.real)}
         ${words(story.real, { to: 0.3 })}
@@ -145,10 +174,11 @@ const feature = (block, href, flip) => `<section class="feature wrap reveal${fli
 writePage("index.html", pageHtml({
   madeBy: "build-home.mjs", toRoot, current: "home", styles: ["home"], bodyClass: "story-page", threeD: true,
   title: copy.seo.home.title, description: copy.seo.home.description,
-  firstImage: `${media("elena-walking")}.webp`,
+  firstImage: photoFile(hero.photoPhone, toRoot, "800"),
   schema: { "@context": "https://schema.org", "@type": "Organization", name: "together bed", description: copy.seo.home.description },
   scripts: ["js/story/main.js", "js/shared/liquid.js", "js/shared/clips.js", "js/shared/carousel.js"],
   main: `<main id="main">
+    ${heroHtml}
     ${storyHtml}
     ${bedsSection}
     ${carouselHtml(home.life, toRoot)}

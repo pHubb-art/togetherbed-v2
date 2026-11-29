@@ -313,7 +313,23 @@
     "fit": "Sleep Fit",
     "inside": "Inside the bed",
     "stores": "Stores",
-    "shop": "Shop"
+    "shop": "Shop",
+    "bedsLabel": "The beds",
+    "exploreLabel": "Explore",
+    "compare": "Compare the three beds",
+    "from": "From",
+    "fitTitle": "Sleep Fit",
+    "fitBody": "Answer a few questions about each of you and watch your bed come together.",
+    "notes": {
+      "inside": "Every layer, piece by piece.",
+      "stores": "Lie on it before you decide.",
+      "shop": "Pillows and sheets for each side.",
+      "home": "The story of a bed built for two."
+    },
+    "where": {
+      "online": "Online",
+      "in store": "In store only"
+    }
   },
   "_headlines": "In a headline, put *asterisks* around the key word or words. They are set heavy, the rest light, like the logo.",
   "footer": {

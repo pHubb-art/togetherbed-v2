@@ -211,6 +211,29 @@
       "headline": "Try it *in a store.*",
       "body": "Bring your Sleep Fit result. The team builds your sides before you arrive, so you lie down on your own bed.",
       "cta": "Find a store"
+    },
+    "hero": {
+      "headline": "A bed built for *both of you.*",
+      "body": "Two sleepers, two feels, one bed. Each side is built for the person on it, zone by zone.",
+      "cta": "Build your bed",
+      "second": "See the three beds",
+      "photoPhone": "l07-p",
+      "photoWide": "a09-p",
+      "points": [
+        [
+          "online",
+          "Fit ships to your door"
+        ],
+        [
+          "in_store",
+          "Try any bed in a store"
+        ],
+        [
+          "swap",
+          "Swap any piece, any time"
+        ]
+      ],
+      "storyHint": "Scroll for the story"
     }
   },
   "beds": [
