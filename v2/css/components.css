@@ -646,8 +646,6 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
   .dept-caret:hover, .dept-caret:focus-visible { background: rgb(255 255 255 / 0.55); }
   .dept.is-open .dept-caret svg { rotate: 180deg; }
   .dept-build { display: flex; align-items: center; margin-left: var(--space-2); }
-  .mega-title { display: flex; align-items: center; gap: 10px; margin-bottom: var(--space-5); font-size: var(--step-1); font-weight: var(--weight-bold); }
-  .mega-title .icon { width: 30px; height: 30px; }
 }
 
 /* The mega menu: links on the left, photo cards with a see-through caption on the right.
@@ -668,24 +666,11 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
   .site-header.mega-open::after { content: ""; position: fixed; inset: var(--header-h) 0 0; z-index: 0; background: rgb(58 34 40 / 0.22); pointer-events: none; animation: dim-in 0.3s linear; }
   .mega > .wrap { opacity: 0; translate: 0 -8px; transition: opacity 0.25s linear, translate 0.4s var(--ease); }
   .dept.is-open > .mega > .wrap { opacity: 1; translate: 0 0; transition-delay: 0.08s; }
-  .mega-grid { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: var(--space-7); align-items: start; }
-  .mega-links ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
-  .mega-links a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--step-0); text-decoration: none; }
-  .mega-links a .icon { width: 26px; height: 26px; flex: none; }
-  .mega-links a:hover span { text-decoration: underline; text-underline-offset: 4px; }
-  .mega-links a.is-all { margin-top: var(--space-3); font-weight: var(--weight-bold); }
-  .mega-links a.is-all span { text-decoration: underline; text-underline-offset: 4px; }
-  .mega-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
-  .mega-cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @keyframes dim-in { from { opacity: 0; } }
 .mega-card { display: block; text-decoration: none; color: var(--text); }
 .mega-photo { --sq-r: 26px; --pad: 7px; position: relative; display: block; padding: var(--pad); transition: translate 0.4s var(--ease); }
 .mega-photo > img { --sq-r: calc(26px - 7px); display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #fff; }
-.mega-cards-3 .mega-photo > img { aspect-ratio: 5 / 4.4; }
-.mega-cards-4 .glass-caption > span:not(.glass-meta) { display: none; }
-.mega-cards-4 .glass-caption strong { font-size: var(--step--1); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.mega-cards-4 .glass-caption { padding: 0.55rem 0.75rem 0.6rem; }
 .mega-card:hover .mega-photo { translate: 0 -3px; }
 
 /* The see-through card: white glass laid across the foot of a photo, holding a name, a line, a price.
@@ -835,3 +820,58 @@ html.viewer-open { overflow: hidden; }
 .bed-art-names .is-partner { color: var(--text-muted); font-weight: 500; }
 .bed-art-names .is-partner::before { background: rgb(255 255 255 / 0.7); box-shadow: inset 0 0 0 1px rgb(60 30 40 / 0.2); }
 @media (prefers-reduced-motion: reduce) { .bed-art .pane.is-new, .bed-art .bed-plane.is-base-new::before { animation: none; } }
+
+/* ---------- Mega menus, round 2 (Patrick, 2026-11-29) ----------
+   Left: where to start. Right: the products with words under the photos (never over them), then a strip
+   of things to learn. Bedding photos sit on soft tiles so white product shots read. */
+@media (min-width: 60rem) {
+  .mega-inner { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: var(--space-7); align-items: start; padding-block: var(--space-2) var(--space-6); }
+  .mega .menu-label { margin: 0 0 var(--space-3); font-size: 0.72rem; font-weight: var(--weight-bold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+  .mega-start { display: grid; gap: var(--space-3); align-content: start; }
+  .mega-fit { --sq-r: 24px; position: relative; overflow: hidden; display: grid; gap: 6px; justify-items: start; padding: var(--space-5); border-radius: 24px; corner-shape: squircle; background: #fff; color: var(--text); text-decoration: none; box-shadow: 0 16px 30px -22px rgb(90 40 50 / 0.45); }
+  .mega-fit strong { position: relative; font-size: var(--step-1); }
+  .mega-fit > span:not(.mega-fit-art, .btn) { position: relative; font-size: var(--step--1); color: var(--text-muted); max-width: 22ch; }
+  .mega-fit .btn { margin-top: var(--space-2); }
+  .mega-fit > .btn { position: relative; }
+  .mega-fit-art { position: absolute; right: -22px; top: -22px; width: 84px; height: 84px; opacity: 0.85; }
+  .mega-fit-art .pane { inset: 0 30% 30% 0; --c: var(--color-apricot); --a: 0.3; --turn: -6deg; }
+  .mega-fit-art .pane:nth-child(2) { inset: 15% 15% 15% 15%; --c: var(--color-rose); --a: 0.3; --turn: 4deg; }
+  .mega-fit-art .pane:nth-child(3) { inset: 30% 0 0 30%; --c: var(--color-lilac); --a: 0.34; --turn: -2deg; }
+  .mega-fit:hover .btn { translate: 0 -1px; }
+  .mega-quick { list-style: none; margin: 0; padding: 0; display: grid; }
+  .mega-quick a { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; min-height: 52px; padding: 6px 8px; margin-inline: -8px; border-radius: 14px; corner-shape: squircle; color: var(--text); text-decoration: none; transition: background 0.2s; }
+  .mega-quick a:hover { background: rgb(255 255 255 / 0.6); }
+  .mega-quick .icon { width: 28px; height: 28px; }
+  .mega-quick strong { display: block; font-size: var(--step--1); font-weight: var(--weight-bold); }
+  .mega-quick span span { display: block; font-size: 0.8rem; color: var(--text-muted); }
+  .mega-all { font-size: var(--step--1); font-weight: var(--weight-bold); color: var(--text); white-space: nowrap; }
+  .mega-main { display: grid; gap: var(--space-4); min-width: 0; }
+  .mega-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+  .mega-head .menu-label { margin: 0; }
+  .mega-beds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .mega-bed { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: 22px; corner-shape: squircle; background: #fff; color: var(--text); text-decoration: none; box-shadow: 0 16px 30px -24px rgb(90 40 50 / 0.5); transition: translate 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+  .mega-bed:hover { translate: 0 -3px; box-shadow: 0 22px 36px -24px rgb(90 40 50 / 0.55); }
+  .mega-bed-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .mega-bed-text { display: grid; gap: 4px; align-content: start; padding: var(--space-3) var(--space-4) var(--space-4); }
+  .mega-bed-text strong { font-size: var(--step-0); }
+  .mega-bed-text strong .num { font-weight: var(--weight-regular); color: var(--text-muted); margin-left: 0.2em; }
+  .mega-bed-layers { font-size: 0.78rem; font-weight: var(--weight-bold); color: var(--color-mulberry, #8e2f5e); }
+  .mega-bed-tag { font-size: var(--step--1); color: var(--text-muted); line-height: 1.4; }
+  .mega-bed-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: 4px; font-size: var(--step--1); font-weight: var(--weight-bold); }
+  .mega-bed-meta .pill { padding: 2px 8px; border-radius: 999px; background: var(--bg); font-weight: var(--weight-regular); }
+  .mega-learn { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--line); }
+  .mega-learn .menu-label { margin: 0; }
+  .mega-learn ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+  .mega-learn a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 12px 4px 8px; border-radius: 999px; background: rgb(255 255 255 / 0.55); color: var(--text); font-size: var(--step--1); text-decoration: none; transition: background 0.2s; }
+  .mega-learn a:hover { background: #fff; }
+  .mega-learn .icon { width: 22px; height: 22px; }
+  .mega-products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+  .mega-product { display: grid; gap: 4px; align-content: start; color: var(--text); text-decoration: none; font-size: var(--step--1); }
+  .mega-product-photo { display: block; padding: 10px; border-radius: 20px; corner-shape: squircle; background: linear-gradient(160deg, #e9ddd3, #dccbbe); transition: translate 0.35s var(--ease); }
+  .mega-product-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; corner-shape: squircle; mix-blend-mode: multiply; }
+  .mega-product:hover .mega-product-photo { translate: 0 -3px; }
+  .mega-product strong { margin-top: 6px; line-height: 1.25; }
+  .mega-product .num { color: var(--text-muted); }
+  .mega-tip { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; padding: var(--space-3) var(--space-4); border-radius: 18px; corner-shape: squircle; background: rgb(255 255 255 / 0.55); color: var(--text); font-size: var(--step--1); text-decoration: none; }
+  .mega-tip .icon { width: 28px; height: 28px; }
+}

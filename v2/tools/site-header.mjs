@@ -80,42 +80,67 @@ export function siteHeaderHtml(nav, current, toRoot) {
   const here = id => (id === current ? ' aria-current="page"' : "");
   const inDept = ids => ids.some(id => id === current || current.startsWith(`${id}-`)) ? " is-here" : "";
 
+  /* ---------- Mega menus (Patrick, 2026-11-29: organize them, teach as well as drive clicks, photos must read) ----------
+     Mattresses: start with Sleep Fit (the one way in), then the three beds as cards that say what is inside
+     each (photo on top, words underneath, never over the photo), then a strip of things to learn.
+     Bedding: the three kinds with a line each, best sellers on soft tiles so white product shots stand out,
+     and a tip that ties bedding back to each side of the bed. */
+  const layersLine = code => code.split(".").map(Number).map((n, i) => {
+    const name = ["support", "comfort", "top"][i];
+    return n === 1 ? `1 shared ${name}` : `${n} ${name} zones`;
+  }).join(" · ");
   const bedCards = pages.beds.map(bed => {
     const line = lineOf(bed), photo = photos[bed.tile];
-    return photoCard({ href: `${toRoot}beds/${bed.slug}/`, img: `${toRoot}${photo.files["800"]}`, current: here(`bed-${bed.slug}`),
-      title: `${escapeHtml(line.name)} <span class="num">${escapeHtml(bed.code)}</span>`, line: bed.tagline,
-      meta: `<span class="glass-meta"><span class="num">${escapeHtml(nav.from)} ${money(line.fromPrice)}</span><span class="pill">${escapeHtml(nav.where[line.where])}</span></span>` });
-  });
-
-  const pureCards = kind => pure[kind].products.slice(0, 4).map(product => photoCard({
-    href: `${toRoot}${kind}/${product.h}/`, img: `${toRoot}${pureImg(product.img[0], 400)}`, title: escapeHtml(product.name), line: product.line.split(".")[0] + ".",
-    meta: `<span class="glass-meta"><span class="num">${escapeHtml(nav.from)} ${money(product.from)}</span></span>` }));
-
-  const side = (label, links) => `<div class="mega-links">
-            <p class="menu-label">${escapeHtml(label)}</p>
-            <ul>${links.map(([text, href, strong, iconName]) => `<li><a href="${href}"${strong ? ' class="is-all"' : ""}>${iconName ? icon(iconName) : ""}<span>${escapeHtml(text)}</span></a></li>`).join("")}</ul>
-          </div>`;
-
-  const panel = (id, sideHtml, cards, extra = "") => `<div class="mega" id="mega-${id}" data-mega>
-        <p class="wrap mega-title">${icon(DEPT_ICONS[id])}<span>${escapeHtml(nav[id])}</span></p>
-        <div class="wrap mega-grid">
-          ${sideHtml}
-          <div class="mega-cards mega-cards-${cards.length}">${cards.join("")}</div>
-          ${extra}
+    return `<a class="mega-bed" href="${toRoot}beds/${bed.slug}/"${here(`bed-${bed.slug}`)}>
+              <span class="mega-bed-photo"><img src="${toRoot}${photo.files["800"]}" alt="" loading="lazy" decoding="async" width="600" height="400"></span>
+              <span class="mega-bed-text">
+                <strong>${escapeHtml(line.name)} <span class="num">${escapeHtml(bed.code)}</span></strong>
+                <span class="mega-bed-layers">${escapeHtml(layersLine(bed.code))}</span>
+                <span class="mega-bed-tag">${escapeHtml(bed.tagline)}</span>
+                <span class="mega-bed-meta"><span class="num">${escapeHtml(nav.from)} ${money(line.fromPrice)}</span><span class="pill">${escapeHtml(nav.where[line.where])}</span></span>
+              </span>
+            </a>`;
+  }).join("");
+  const quickLinks = links => `<ul class="mega-quick">${links.map(([text, href, iconName, note]) => `<li><a href="${href}">${icon(iconName)}<span><strong>${escapeHtml(text)}</strong>${note ? `<span>${escapeHtml(note)}</span>` : ""}</span></a></li>`).join("")}</ul>`;
+  const learnStrip = links => `<div class="mega-learn"><p class="menu-label">Learn before you choose</p><ul>${links.map(([text, href, iconName]) => `<li><a href="${href}">${icon(iconName)}<span>${escapeHtml(text)}</span></a></li>`).join("")}</ul></div>`;
+  const panel = (id, inner) => `<div class="mega" id="mega-${id}" data-mega>
+        <div class="wrap mega-inner">
+          ${inner}
         </div>
       </div>`;
 
-  const mattressPanel = panel("mattresses", side(nav.learn, [
-    [nav.fitTitle, `${toRoot}fit/`, false, "tune"], [nav.manual, `${toRoot}configure/`, false, "setup"], [nav.presets, `${toRoot}presets/`, false, "body"],
-    [nav.lookup, `${toRoot}build/`, false, "code"], [nav.compare, `${toRoot}compare/`, false, "compare"], [nav.inside, `${toRoot}inside/`, false, "layers"],
-    [nav.stores, `${toRoot}stores/`, false, "store"], [nav.allMattresses, `${toRoot}shop/?dept=beds`, true, "kit"]
-  ]), bedCards);
-  /* Bedding: sheets, pillows and protectors in one menu, with one of each up front */
-  const firstOf = (kind, index = 0) => pureCards(kind)[index];
-  const beddingPanel = panel("bedding", side(nav.shopBedding, [
-    [nav.sheets, `${toRoot}sheets/`, false, "sheets"], [nav.pillows, `${toRoot}pillows/`, false, "pillow"], [nav.protectors, `${toRoot}protectors/`, false, "cover"],
-    [nav.shop, `${toRoot}shop/`, true, "kit"]
-  ]), [firstOf("sheets"), firstOf("pillows"), firstOf("protectors"), firstOf("sheets", 1)]);
+  const mattressPanel = panel("mattresses", `<div class="mega-start">
+            <p class="menu-label">Start here</p>
+            <a class="mega-fit" href="${toRoot}fit/">
+              <span class="mega-fit-art" aria-hidden="true"><i class="pane sq"></i><i class="pane sq"></i><i class="pane sq"></i></span>
+              <strong>${escapeHtml(nav.fitTitle)}</strong>
+              <span>${escapeHtml(nav.fitBody)}</span>
+              <span class="btn">Start Sleep Fit</span>
+            </a>
+            ${quickLinks([[nav.manual, `${toRoot}configure/`, "setup", "Start from our standard bed"], [nav.presets, `${toRoot}presets/`, "body", "24 sleepers and their beds"], [nav.lookup, `${toRoot}build/`, "code", "See any bed from its code"]])}
+          </div>
+          <div class="mega-main">
+            <div class="mega-head"><p class="menu-label">Three beds, one idea: each side is built for who sleeps there</p><a class="mega-all" href="${toRoot}shop/?dept=beds">${escapeHtml(nav.allMattresses)} →</a></div>
+            <div class="mega-beds">${bedCards}</div>
+            ${learnStrip([[nav.compare, `${toRoot}compare/`, "compare"], [nav.inside, `${toRoot}inside/`, "layers"], ["Your trial", `${toRoot}help/trial/`, "trial"], ["Delivery", `${toRoot}help/delivery/`, "truck"], [nav.stores, `${toRoot}stores/`, "store"]])}
+          </div>`);
+
+  const kinds = [["sheets", nav.sheets, "sheets", "Cool, soft or recovery fabrics"], ["pillows", nav.pillows, "pillow", "A loft and fill for each of you"], ["protectors", nav.protectors, "cover", "Keeps the cover clean and fresh"]];
+  const productTile = (kind, product) => `<a class="mega-product" href="${toRoot}${kind}/${product.h}/">
+              <span class="mega-product-photo"><img src="${toRoot}${pureImg(product.img[0], 400)}" alt="" loading="lazy" decoding="async" width="400" height="400"></span>
+              <strong>${escapeHtml(product.name)}</strong>
+              <span class="num">${escapeHtml(nav.from)} ${money(product.from)}</span>
+            </a>`;
+  const beddingPanel = panel("bedding", `<div class="mega-start">
+            <p class="menu-label">${escapeHtml(nav.shopBedding)}</p>
+            ${quickLinks(kinds.map(([kind, label, iconName, note]) => [label, `${toRoot}${kind}/`, iconName, note]))}
+            <a class="mega-all" href="${toRoot}shop/">${escapeHtml(nav.shop)} →</a>
+          </div>
+          <div class="mega-main">
+            <div class="mega-head"><p class="menu-label">Best sellers</p></div>
+            <div class="mega-products">${productTile("sheets", pure.sheets.products[0])}${productTile("pillows", pure.pillows.products[0])}${productTile("protectors", pure.protectors.products[0])}${productTile("sheets", pure.sheets.products[1])}</div>
+            <a class="mega-tip" href="${toRoot}pillows/">${icon("sides")}<span><strong>Tip: one pillow for each side.</strong> A side sleeper needs more loft than a back sleeper. Pick each pillow for the person, like the bed.</span></a>
+          </div>`);
 
   /* Each department is a word (a link to its page) with a caret that opens its mega menu right under
      the bar. Hover opens it too. */
