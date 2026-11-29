@@ -59,6 +59,35 @@ const totalScreens = at;
 story.style.setProperty("--screens", (totalScreens + 1).toFixed(3));
 document.documentElement.classList.add("film-on");
 
+/* ---------- The words: each one rises out of its own line, the key word gets a glass pane behind it ----------
+   Splits the headline and the line under it into words (--k is each word's turn; css does the motion). */
+const splitWords = (element, start) => {
+  let k = start;
+  const walk = node => {
+    for (const child of [...node.childNodes]) {
+      if (child.nodeType === 1) { walk(child); if (child.tagName === "STRONG") child.style.setProperty("--k", k - 1); continue; }
+      if (child.nodeType !== 3 || !child.textContent.trim()) continue;
+      const bits = child.textContent.split(/(\s+)/), frag = document.createDocumentFragment();
+      for (const bit of bits) {
+        if (!bit) continue;
+        if (/^\s+$/.test(bit)) { frag.append(" "); continue; }
+        const outer = document.createElement("span"), inner = document.createElement("span");
+        outer.className = "w"; outer.style.setProperty("--k", k++);
+        inner.textContent = bit; outer.append(inner); frag.append(outer);
+      }
+      child.replaceWith(frag);
+    }
+  };
+  walk(element);
+  return k;
+};
+for (const copy of story.querySelectorAll(".scene-copy:not(.build-copy)")) {
+  const heading = copy.querySelector("h2, h3"), line = copy.querySelector(":scope > p");
+  copy.classList.add("is-split");
+  const after = heading ? splitWords(heading, 0) : 0;
+  if (line) { line.style.setProperty("--after", after); splitWords(line, 0); }
+}
+
 /* ---------- Resting points: the page locks onto each section ----------
    One point per scene, just after it has fully arrived; more inside the scenes that have
    steps of their own (the gap, the build, the ending). */
