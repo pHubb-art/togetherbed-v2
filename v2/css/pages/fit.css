@@ -213,3 +213,9 @@
 .fit-weight-note { color: #9b2c3d; font-weight: var(--weight-bold); }
 .fit-elsewhere { margin: var(--space-4) 0 0; font-size: var(--step--1); color: var(--text-muted); }
 .fit-elsewhere a { color: var(--text); font-weight: var(--weight-bold); }
+
+/* Build it yourself (configure/): no questions, so no progress bar */
+[data-fit-mode="manual"] #fit-progress { display: none; }
+.fit-manual-link { margin: var(--space-4) 0 0; line-height: 1.45; }
+.fit-manual-link a { font-weight: var(--weight-bold); }
+.fit-paths .is-resume { box-shadow: 0 0 0 2px var(--text), 4px 4px 10px var(--soft-lo), -3px -3px 8px var(--soft-hi); }

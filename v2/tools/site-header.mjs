@@ -40,6 +40,7 @@ const searchIndex = [
   ...pages.beds.map(bed => { const line = lineOf(bed); return { t: `${line.name} ${bed.code}`, d: bed.tagline, k: `bed mattress ${line.where} ${money(line.fromPrice)}`, u: `beds/${bed.slug}/`, i: photos[bed.tile].files["800"] }; }),
   ...["sheets", "pillows", "protectors"].flatMap(kind => pure[kind].products.map(product => ({ t: product.name, d: product.line, k: `${kind} purecare ${product.group} ${(product.colors || []).map(([name]) => name).join(" ")} ${(product.fills || []).join(" ")}`, u: `${kind}/${product.h}/`, i: pureImg(product.img[0], 400) }))),
   { t: "Sleep Fit", d: "Answer a few questions about each of you and get your build code.", k: "fitting quiz build your bed customize code", u: "fit/" },
+  { t: "Build it yourself", d: "Skip the questions and change every layer of our standard bed.", k: "configurator manual custom standard layers zones", u: "configure/" },
   { t: "Shop all", d: "Beds, sheets, pillows and mattress protectors in one place.", k: "shop all everything products store buy catalog", u: "shop/" },
   { t: "Explore our presets", d: "Twenty-four sleepers and the beds we'd build them, layer by layer.", k: "presets characters body types people examples sleepers builds tour", u: "presets/" },
   { t: "Enter your code", d: "See any bed from its six-character code. No sign-in.", k: "code build code bed code lookup look up receipt order see my bed", u: "build/" },
@@ -95,7 +96,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
       </div>`;
 
   const bedsPanel = panel("beds", side(nav.learn, [
-    [nav.compare, `${toRoot}compare/`, false, "compare"], [nav.fitTitle, `${toRoot}fit/`, false, "tune"], [nav.presets, `${toRoot}presets/`, false, "body"],
+    [nav.compare, `${toRoot}compare/`, false, "compare"], [nav.fitTitle, `${toRoot}fit/`, false, "tune"], [nav.manual, `${toRoot}configure/`, false, "setup"], [nav.presets, `${toRoot}presets/`, false, "body"],
     [nav.lookup, `${toRoot}build/`, false, "code"], [nav.inside, `${toRoot}inside/`, false, "layers"], [nav.stores, `${toRoot}stores/`, false, "store"], [nav.shop, `${toRoot}shop/`, true, "kit"]
   ]), bedCards);
   const purePanel = kind => panel(kind, side(nav.shopBy, [
@@ -132,7 +133,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
       <nav class="depts" aria-label="${escapeHtml(nav.label)}">
         <ul>
         ${dept("shop", nav.shop, `${toRoot}shop/`)}
-        ${dept("beds", nav.beds, `${toRoot}compare/`, bedsPanel, ["beds", "bed", "compare", "presets", "lookup"])}
+        ${dept("beds", nav.beds, `${toRoot}compare/`, bedsPanel, ["beds", "bed", "compare", "presets", "lookup", "configure"])}
         ${dept("sheets", nav.sheets, `${toRoot}sheets/`, purePanel("sheets"))}
         ${dept("pillows", nav.pillows, `${toRoot}pillows/`, purePanel("pillows"))}
         ${dept("protectors", nav.protectors, `${toRoot}protectors/`, purePanel("protectors"))}
@@ -166,6 +167,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
           <ul>
           ${phoneBeds}
           </ul>
+          <a class="menu-more" href="${toRoot}configure/"${here("configure")}>${escapeHtml(nav.manual)}</a>
           <a class="menu-more" href="${toRoot}compare/">${escapeHtml(nav.compare)}</a>
           <a class="menu-more" href="${toRoot}shop/">${escapeHtml(nav.shop)}</a>
         </section>

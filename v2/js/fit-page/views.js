@@ -32,16 +32,18 @@ export function modelChip(copy, flow, bedData) {
 }
 
 export function introView(copy, flow, bedData) {
-  const { quick, engineer, skip } = copy.fit.paths;
+  const { quick, engineer, resume } = copy.fit.paths, manual = copy.fit.manual;
   return `
     ${modelChip(copy, flow, bedData)}
+    <p class="eyebrow fit-name">${escapeHtml(copy.fit.name)}</p>
     <h1 class="is-set-light" tabindex="-1">${headline(copy.fit.headline)}</h1>
     <p class="lede">${escapeHtml(copy.fit.intro)}</p>
     <div class="choices fit-paths">
-      <button class="choice sq" type="button" data-action="next"><strong>${escapeHtml(quick.label)}</strong><span>${escapeHtml(quick.blurb)}</span></button>
+      ${flow.resume ? `<button class="choice sq is-resume" type="button" data-action="resume"><strong>${escapeHtml(resume.label)}</strong><span>${escapeHtml(resume.blurb)}</span></button>` : ""}
+      <button class="choice sq" type="button" data-action="${flow.resume ? "fresh" : "next"}"><strong>${escapeHtml(flow.resume ? resume.again : quick.label)}</strong><span>${escapeHtml(quick.blurb)}</span></button>
       <button class="choice sq" type="button" data-action="engineer"><strong>${escapeHtml(engineer.label)}</strong><span>${escapeHtml(engineer.blurb)}</span></button>
-      <button class="choice sq" type="button" data-action="skip"><strong>${escapeHtml(skip.label)}</strong><span>${escapeHtml(skip.blurb)}</span></button>
     </div>
+    <p class="fit-manual-link">${escapeHtml(manual.introLine)} <a href="../configure/">${escapeHtml(manual.introLink)}</a></p>
     <p class="fit-elsewhere">${escapeHtml(copy.fit.elsewhere.presets)} <a href="../presets/">${escapeHtml(copy.fit.elsewhere.presetsLink)}</a> · ${escapeHtml(copy.fit.elsewhere.code)} <a href="../build/">${escapeHtml(copy.fit.elsewhere.codeLink)}</a></p>`;
 }
 
@@ -263,7 +265,7 @@ export const bedCodeFor = (flow, bed) => encodeBed({ sides: flow.solo ? [bed.sid
 /** A person's card: who they sleep like, their side's glass, and the side's code. */
 function personCard(copy, flow, side, index, code, fit) {
   const v2 = copy.fit.v2, text = copy.fit.config, profile = side.profile;
-  const flag = sideFlag(side, fit, side.alignmentRank);
+  const flag = sideFlag(side, fit, flow.manual ? 0 : side.alignmentRank);   // by hand there is no body to check against
   const stack = [0, 1, 2].map(zone => `<span class="mini-zone"><i class="pane sq is-coil" style="--c:#E4C9D6;--a:${{ Medium: 0.42, Firm: 0.64, "Extra Firm": 0.82 }[side.support[zone]]}"></i><i class="pane sq" style="--c:${index ? "#EB86A6" : "#F6A47A"};--a:${{ Plush: 0.22, Medium: 0.42, Firm: 0.64 }[side.comfort[zone]]}"></i></span>`).join("");
   return `
       <button class="fit-person mold${(flow.focus ?? 0) === index ? " is-active" : ""}" type="button" data-action="focus" data-side="${index}" aria-pressed="${(flow.focus ?? 0) === index}">
@@ -345,8 +347,10 @@ export function resultView(copy, flow, bed, bedData, color, fits) {
       ${buildChoices(copy, bed, sides, color)}
     </details>
     <div class="btn-row">
-      <button class="btn btn-quiet" type="button" data-action="back">${escapeHtml(copy.ui.back)}</button>
-      <button class="btn btn-quiet" type="button" data-action="restart">${escapeHtml(copy.ui.startOver)}</button>
+      ${flow.manual ? `<a class="btn" href="../fit/">${escapeHtml(copy.fit.manual.toFit)}</a>
+      <button class="btn btn-quiet" type="button" data-action="restart">${escapeHtml(copy.fit.manual.restart)}</button>`
+      : `<button class="btn btn-quiet" type="button" data-action="back">${escapeHtml(copy.ui.back)}</button>
+      <button class="btn btn-quiet" type="button" data-action="restart">${escapeHtml(copy.ui.startOver)}</button>`}
     </div>`;
 }
 

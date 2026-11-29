@@ -76,9 +76,10 @@
         "label": "Fine-tune it",
         "blurb": "Go deeper with your body details and adjust each zone yourself."
       },
-      "skip": {
-        "label": "Just browse",
-        "blurb": "Skip the questions and look through our pre-built beds."
+      "resume": {
+        "label": "Pick up where you left off",
+        "blurb": "Your answers are still here on this device, until you close the tab.",
+        "again": "Start the fitting again"
       }
     },
     "questions": {
@@ -370,6 +371,36 @@
       "presetsLink": "Explore our presets",
       "code": "Have a bed code?",
       "codeLink": "Enter it here"
+    },
+    "name": "Sleep Fit",
+    "manual": {
+      "introLine": "Know exactly what you want?",
+      "introLink": "Build it yourself, starting from our standard bed",
+      "toFit": "Take Sleep Fit instead",
+      "restart": "Back to the standard bed",
+      "config": {
+        "eyebrow": "Build it yourself",
+        "headline": "Our standard bed. *Change any layer.*",
+        "body": "Both sides start on our standard build: Medium on top and Firm support, head to foot. Change any block and watch the bed change. For a bed set to your body, take Sleep Fit.",
+        "fit": "Standard: {comfort} on {support}",
+        "reset": "Back to standard",
+        "flags": {
+          "fit": "Our standard build.",
+          "comfort-softer": "Softer on top than standard.",
+          "comfort-firmer": "Firmer on top than standard.",
+          "comfort-much-softer": "Two steps softer on top than standard. Sleep Fit can tell you if that suits your body.",
+          "comfort-much-firmer": "Two steps firmer on top than standard. Sleep Fit can tell you if that suits your body.",
+          "support-firmer": "Firmer support than standard.",
+          "support-much-firmer": "Much firmer support than standard. Sleep Fit can tell you if your body needs it.",
+          "support-softer": "Softer support than standard. Sleep Fit can tell you if your body can take it."
+        },
+        "status": {
+          "ok": "Standard.",
+          "taste": "Your call.",
+          "caution": "Further from standard.",
+          "danger": "Far from standard."
+        }
+      }
     }
   },
   "swap": {
@@ -509,7 +540,8 @@
       "pillows": "A pillow for each side.",
       "protectors": "A washable layer that keeps your bed fresh.",
       "presets": "Twenty-four sleepers and the beds we'd build them.",
-      "lookup": "See any bed from its six-character code."
+      "lookup": "See any bed from its six-character code.",
+      "manual": "Skip the questions and start from our standard bed."
     },
     "where": {
       "online": "Online",
@@ -534,7 +566,8 @@
     "allProtectors": "Shop all protectors",
     "account": "Sign in",
     "presets": "Explore our presets",
-    "lookup": "Enter your code"
+    "lookup": "Enter your code",
+    "manual": "Build it yourself"
   },
   "_headlines": "In a headline, put *asterisks* around the key word or words. They are set heavy, the rest light, like the logo.",
   "footer": {

@@ -1,5 +1,11 @@
 /**
  * Sleep Fit page: wires the flow, the engine and the screens together.
+ * Two ways in:
+ * - fit/ ("Build your bed"): the fitting. The questions set the configurator, the result screen.
+ *   Coming back mid-way opens on the first screen with "Pick up where you left off".
+ * - configure/ ("Build it yourself", body data-fit-mode="manual"): no questions. The configurator
+ *   opens on our standard build on both sides (Medium on top, Firm support, head to foot).
+ *   Its state is kept apart, so building by hand never wipes a fitting.
  */
 import { loadJson } from "../shared/load-json.js";
 import { saveState, readState, clearState } from "../shared/storage.js";
@@ -16,17 +22,26 @@ const app = document.getElementById("fit-app");
 const bar = document.getElementById("fit-progress");
 const art = document.getElementById("fit-art");
 let copy, bedData, flow;
+const MANUAL = document.body.dataset.fitMode === "manual";
+const STORE = MANUAL ? "fit-manual" : "fit-flow";
+const STANDARD = () => ({ comfort: ["Medium", "Medium", "Medium"], support: ["Firm", "Firm", "Firm"] });
+/** Building by hand: no answers, both sides on the standard build, straight to the configurator. */
+const manualFlow = model => ({ ...newFlow(), model, manual: true, skipped: true, screen: "result", tuned: [STANDARD(), STANDARD()] });
+/** The words for this page: building by hand swaps the configurator's "your fit" wording for "standard". */
+const words = () => MANUAL ? { ...copy, fit: { ...copy.fit, config: { ...copy.fit.config, ...copy.fit.manual.config, flags: { ...copy.fit.config.flags, ...copy.fit.manual.config.flags }, status: { ...copy.fit.config.status, ...copy.fit.manual.config.status } } } } : copy;
 
 function render({ moveFocus = true } = {}) {
   const bed = buildBed(flow, bedData);
   const color = buildColor(flow, bed);
   const finished = flow.screen === "result";
 
-  if (flow.screen === "intro") app.innerHTML = introView(copy, flow, bedData);
-  else if (flow.screen === "partner") app.innerHTML = partnerView(copy, bedData);
-  else if (flow.screen === "tune") app.innerHTML = tuneView(copy, flow, bed, bedData);
-  else if (finished) app.innerHTML = resultView(copy, flow, bed, bedData, color, fitsFor(flow));
-  else app.innerHTML = questionView(copy, flow, bedData, bed);
+  const text = words();
+
+  if (flow.screen === "intro") app.innerHTML = introView(text, flow, bedData);
+  else if (flow.screen === "partner") app.innerHTML = partnerView(text, bedData);
+  else if (flow.screen === "tune") app.innerHTML = tuneView(text, flow, bed, bedData);
+  else if (finished) app.innerHTML = resultView(text, flow, bed, bedData, color, fitsFor(flow));
+  else app.innerHTML = questionView(text, flow, bedData, bed);
 
   // Questions: the glass bed lays layers down with every answer. Result: the real bed, built from the answers.
   if (finished) showBuiltBed(bed);
@@ -35,13 +50,13 @@ function render({ moveFocus = true } = {}) {
   app.dataset.screen = flow.screen;
   document.body.dataset.fitScreen = flow.screen;
   bar.value = progress(flow);
-  saveState("fit-flow", flow);
+  saveState(STORE, flow);
   if (moveFocus) app.querySelector("h1")?.focus({ preventScroll: true });
 }
 
 /** Each side's fit before any hand changes, for the guardrails. */
 function fitsFor(current) {
-  return buildBed({ ...current, tuned: [null, null] }, bedData).sides;
+  return buildBed({ ...current, tuned: current.manual ? [STANDARD(), STANDARD()] : [null, null] }, bedData).sides;   // by hand, "the fit" is the standard build
 }
 
 /* The real bed's colors: each comfort block in its sleeper's color, deeper when firmer; each coil deeper when firmer. */
@@ -74,7 +89,7 @@ function go(nextFlow) {
   render();
   window.scrollTo({ top: 0 });
 }
-const MOVES = ["next", "back", "skip", "solo", "engineer"];
+const MOVES = ["next", "back", "skip", "solo", "engineer", "resume", "fresh"];
 
 const ACTIONS = {
   next: () => go(nextScreen(flow)),
@@ -87,8 +102,13 @@ const ACTIONS = {
   zone: button => { const zone = Number(button.dataset.zone); retune({ ...flow, zone: flow.zone === zone ? null : zone }); refocus(`[data-action="zone"][data-zone="${zone}"]`); },
   step: button => stepLevel(button),
   "add-bed": () => addBedToCart(),
-  reset: button => retune(resetTuning(flow, Number(button.dataset.side))),
-  restart: () => { clearState("fit-flow"); resetGlassBed(); go({ ...newFlow(), model: flow.model }); }
+  reset: button => {
+    const side = Number(button.dataset.side), reset = resetTuning(flow, side);
+    retune(MANUAL ? { ...reset, tuned: reset.tuned.map((each, index) => index === side ? STANDARD() : each) } : reset);
+  },
+  resume: () => go({ ...flow, screen: flow.resume || "intro", resume: null }),
+  fresh: () => { clearState(STORE); resetGlassBed(); go(nextScreen({ ...newFlow(), model: flow.model })); },
+  restart: () => { clearState(STORE); resetGlassBed(); go(MANUAL ? manualFlow(flow.model) : { ...newFlow(), model: flow.model }); }
 };
 
 /**
@@ -197,7 +217,7 @@ function onAnswer(event) {
     const answers = flow.answers[flow.sleeper];
     flow = withAnswer(flow, "also", (answers.also || []).filter(pose => pose !== answers.usual));
   }
-  saveState("fit-flow", flow);
+  saveState(STORE, flow);
   if (flow.screen === "sleep" && event.type === "change") redrawInPlace(event.target);   // the "also" row follows the usual position
   else art.innerHTML = glassBedHtml(flow, buildBed(flow, bedData), flow.model?.cover, copy.ui.sleepers);   // the glass bed follows every answer
   const next = app.querySelector("[data-action=next]");
@@ -242,9 +262,12 @@ async function start() {
     app.textContent = "Sleep Fit could not load. Please refresh the page.";
     return;
   }
-  flow = readState("fit-flow", null) || newFlow();
+  flow = readState(STORE, null) || (MANUAL ? manualFlow() : newFlow());
   if (!("sits" in (flow.answers?.[0] || {}))) flow = { ...newFlow(), model: flow.model };   // a flow saved from the first prototype's questions starts over
   if (!SCREENS.includes(flow.screen)) flow = { ...newFlow(), model: flow.model };            // a saved screen this page does not know starts over too
+  if (MANUAL && !flow.manual) flow = manualFlow(flow.model);
+  // The fitting always opens on its first screen; a visitor who was part way through can pick it up from there
+  if (!MANUAL && flow.screen !== "intro") flow = { ...flow, resume: flow.screen, screen: "intro" };
   // "Build your bed" on a bed page sends the bed, cover and size along, so the fitting starts from that bed
   const asked = new URLSearchParams(location.search);
   if (asked.get("bed")) {
