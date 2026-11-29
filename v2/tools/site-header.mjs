@@ -16,7 +16,6 @@ const read = name => JSON.parse(fs.readFileSync(new URL(`data/${name}.json`, roo
 const pages = read("pages"), beds = read("beds"), photos = read("photos"), pure = read("purecare");
 
 const EXPLORE = [
-  { id: "shop", path: "shop/", icon: "cart" },
   { id: "presets", path: "presets/", icon: "body" },
   { id: "lookup", path: "build/", icon: "code" },
   { id: "inside", path: "inside/", icon: "layers" },
@@ -27,7 +26,7 @@ const EXPLORE = [
   { id: "home", path: "", icon: "play" }
 ];
 
-const DEPT_ICONS = { beds: "sides", sheets: "sheets", pillows: "pillow", protectors: "cover", inside: "layers", stores: "store" };
+const DEPT_ICONS = { shop: "kit", beds: "sides", sheets: "sheets", pillows: "pillow", protectors: "cover", inside: "layers", stores: "store" };
 const FEEL_ICONS = { cool: "cover_performance", soft: "plush", classic: "medium", natural: "cover_naturals" };
 
 const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -96,7 +95,8 @@ export function siteHeaderHtml(nav, current, toRoot) {
       </div>`;
 
   const bedsPanel = panel("beds", side(nav.learn, [
-    [nav.compare, `${toRoot}compare/`, false, "compare"], [nav.fitTitle, `${toRoot}fit/`, false, "tune"], [nav.inside, `${toRoot}inside/`, false, "layers"], [nav.stores, `${toRoot}stores/`, false, "store"]
+    [nav.compare, `${toRoot}compare/`, false, "compare"], [nav.fitTitle, `${toRoot}fit/`, false, "tune"], [nav.presets, `${toRoot}presets/`, false, "body"],
+    [nav.lookup, `${toRoot}build/`, false, "code"], [nav.inside, `${toRoot}inside/`, false, "layers"], [nav.stores, `${toRoot}stores/`, false, "store"], [nav.shop, `${toRoot}shop/`, true, "kit"]
   ]), bedCards);
   const purePanel = kind => panel(kind, side(nav.shopBy, [
     ...pure[kind].groups.map(([id, label]) => [label, `${toRoot}${kind}/?feel=${id}`, false, FEEL_ICONS[id]]),
@@ -131,7 +131,8 @@ export function siteHeaderHtml(nav, current, toRoot) {
       </a>
       <nav class="depts" aria-label="${escapeHtml(nav.label)}">
         <ul>
-        ${dept("beds", nav.beds, `${toRoot}compare/`, bedsPanel, ["beds", "bed", "compare"])}
+        ${dept("shop", nav.shop, `${toRoot}shop/`)}
+        ${dept("beds", nav.beds, `${toRoot}compare/`, bedsPanel, ["beds", "bed", "compare", "presets", "lookup"])}
         ${dept("sheets", nav.sheets, `${toRoot}sheets/`, purePanel("sheets"))}
         ${dept("pillows", nav.pillows, `${toRoot}pillows/`, purePanel("pillows"))}
         ${dept("protectors", nav.protectors, `${toRoot}protectors/`, purePanel("protectors"))}
@@ -166,6 +167,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
           ${phoneBeds}
           </ul>
           <a class="menu-more" href="${toRoot}compare/">${escapeHtml(nav.compare)}</a>
+          <a class="menu-more" href="${toRoot}shop/">${escapeHtml(nav.shop)}</a>
         </section>
         <div class="menu-side">
           <a class="menu-fit well" href="${toRoot}fit/"${here("fit")}>

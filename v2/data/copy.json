@@ -364,6 +364,12 @@
       },
       "why": "Why each zone",
       "solo": "One side"
+    },
+    "elsewhere": {
+      "presets": "Rather look around first?",
+      "presetsLink": "Explore our presets",
+      "code": "Have a bed code?",
+      "codeLink": "Enter it here"
     }
   },
   "swap": {

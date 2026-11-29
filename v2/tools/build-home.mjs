@@ -189,6 +189,31 @@ const bedsSection = `<section class="beds-row wrap" id="beds">
       </ul>
     </section>`;
 
+/* Explore our presets and Enter your code: six of the twenty-four, then the code box */
+const presetPeople = readData("fit-presets").bodies.flatMap(body => ["w", "m"].map(figure => ({ id: `${body.id}${figure}`, body, ...body.people[figure] })));
+const presetsSection = (() => {
+  const block = home.presets;
+  const people = block.who.map(id => presetPeople.find(person => person.id === id));
+  return `<section class="home-presets wrap reveal" aria-labelledby="home-presets-h">
+      <div class="home-presets-head">
+        <h2 id="home-presets-h">${headlineHtml(block.headline)}</h2>
+        <p class="lede">${escapeHtml(block.body)}</p>
+        <a class="btn" href="${toRoot}presets/">${escapeHtml(block.cta)}</a>
+      </div>
+      <ul class="home-people">
+        ${people.map(person => `<li><a class="home-person mold" href="${toRoot}presets/?who=${person.id}">
+          <span class="home-person-figure well"><img src="${toRoot}${person.img}" alt="" width="344" height="900" loading="lazy" decoding="async"></span>
+          <strong>${escapeHtml(person.name)}</strong><span>${escapeHtml(person.body.type)}</span>
+        </a></li>`).join("\n        ")}
+      </ul>
+      <a class="home-code well" href="${toRoot}build/">
+        ${iconHtml("code")}
+        <span><strong>${headlineHtml(block.codeHeadline)}</strong><span>${escapeHtml(block.codeBody)}</span></span>
+        <span class="btn btn-small btn-quiet">${escapeHtml(block.codeCta)}</span>
+      </a>
+    </section>`;
+})();
+
 const feature = (block, href, flip) => `<section class="feature wrap reveal${flip ? " is-flipped" : ""}">
       ${photoHtml(block.photo, toRoot, { sizes: "(min-width: 60rem) 50vw, 100vw", className: "sq" })}
       <div class="feature-text">
@@ -208,6 +233,7 @@ writePage("index.html", pageHtml({
     ${heroHtml}
     ${storyHtml}
     ${bedsSection}
+    ${presetsSection}
     ${carouselHtml(home.life, toRoot)}
     ${feature(home.inside, "inside/", false)}
     ${feature(home.stores, "stores/", true)}

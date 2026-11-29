@@ -41,7 +41,8 @@ export function introView(copy, flow, bedData) {
       <button class="choice sq" type="button" data-action="next"><strong>${escapeHtml(quick.label)}</strong><span>${escapeHtml(quick.blurb)}</span></button>
       <button class="choice sq" type="button" data-action="engineer"><strong>${escapeHtml(engineer.label)}</strong><span>${escapeHtml(engineer.blurb)}</span></button>
       <button class="choice sq" type="button" data-action="skip"><strong>${escapeHtml(skip.label)}</strong><span>${escapeHtml(skip.blurb)}</span></button>
-    </div>`;
+    </div>
+    <p class="fit-elsewhere">${escapeHtml(copy.fit.elsewhere.presets)} <a href="../presets/">${escapeHtml(copy.fit.elsewhere.presetsLink)}</a> · ${escapeHtml(copy.fit.elsewhere.code)} <a href="../build/">${escapeHtml(copy.fit.elsewhere.codeLink)}</a></p>`;
 }
 
 const icon = name => `<img class="icon" src="../img/icons/icon_${name}.svg" alt="" width="28" height="28">`;

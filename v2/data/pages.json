@@ -331,6 +331,22 @@
         ]
       ],
       "storyHint": "Scroll for the story"
+    },
+    "presets": {
+      "headline": "Find someone *built like you*.",
+      "body": "Twenty-four sleepers, twelve body types. Pick the one closest to you and watch their bed go together, layer by layer.",
+      "cta": "Explore all 24",
+      "who": [
+        "3w",
+        "8m",
+        "1w",
+        "10m",
+        "5w",
+        "7m"
+      ],
+      "codeHeadline": "Already have a *bed code*?",
+      "codeBody": "Six characters from Sleep Fit, your email or a store. Type it in and see the bed again.",
+      "codeCta": "Enter your code"
     }
   },
   "beds": [
