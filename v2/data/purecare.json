@@ -4,7 +4,7 @@
   "store": "https://purecare.com/products/",
   "sheets": {
     "title": "Sheets by PureCare | together bed",
-    "description": "Sheets for the together bed from our partner PureCare: cooling TENCEL, bamboo, modal, Supima cotton and Dr. Weil percale, in Queen, King and Twin XL.",
+    "description": "Sheets for the together bed from our partner PureCare: cooling TENCEL Lyocell, Celliant Recovery, bamboo and TENCEL Modal, in Queen, King and Twin XL.",
     "eyebrow": "Sheets by PureCare",
     "headline": "Sheets that suit *both of you.*",
     "lede": "Our partner PureCare makes the sheets we put on every together bed. Run warm? Go cool. Like it cozy? Go soft. Each set is shown in the together bed sizes it comes in.",
@@ -16,10 +16,6 @@
       [
         "soft",
         "Soft"
-      ],
-      [
-        "natural",
-        "Natural"
       ]
     ],
     "products": [
@@ -48,9 +44,12 @@
           ]
         ],
         "img": [
-          "files/Img_WebCollection_RefreshingTENCEL_SheetSet_LightBlue_Purecare1.jpg",
-          "files/Img_WebCollection_RefreshingTENCEL_SheetSet_LightBlue_Purecare3.jpg",
-          "files/Img_WebCollection_RefreshingTENCEL_SheetSet_LightBlue_Purecare5.jpg"
+          "files/refreshing-tencel-lyocell-sheet-set-01.jpg",
+          "files/refreshing-tencel-lyocell-sheet-set-02.jpg",
+          "files/refreshing-tencel-lyocell-sheet-set-03.jpg",
+          "files/refreshing-tencel-lyocell-sheet-set-04.jpg",
+          "files/refreshing-tencel-lyocell-sheet-set-05.jpg",
+          "files/refreshing-tencel-lyocell-sheet-set-06.jpg"
         ],
         "sizes": [
           "Queen",
@@ -93,9 +92,11 @@
           ]
         ],
         "img": [
-          "files/Img_Sheets_Elements_Celliant_SheetSet_DoveGray_2_a8bcee1c-3866-4413-a286-d319845f1000.jpg",
-          "files/Img_Sheets_Elements_Celliant_SheetSet_DoveGray_1_5530cee7-b444-4ccc-8254-7ffa7177f898.jpg",
-          "files/Img_Sheets_Elements_Celliant_SheetSet_Sage_2_ee325564-427a-4083-ab5b-8b4f4bab8c91.jpg"
+          "files/recovery-sheet-set-01.jpg",
+          "files/recovery-sheet-set-02.jpg",
+          "files/recovery-sheet-set-03.jpg",
+          "files/recovery-sheet-set-04.jpg",
+          "files/recovery-sheet-set-05.jpg"
         ],
         "sizes": [
           "Queen",
@@ -144,9 +145,12 @@
           ]
         ],
         "img": [
-          "files/Img_WebCollection_Bamboo_SheetSet_DoveGray_Purecare1_3aeb0131-e5ef-4c8d-a7d4-5b4ed4465eb0.jpg",
-          "files/Img_WebCollection_Bamboo_SheetSet_DoveGray_Purecare3_5764b82d-43b0-4612-aad8-4b8de20942cb.jpg",
-          "files/Img_WebCollection_Bamboo_SheetSet_DoveGray_Purecare5_dc6ee77f-c233-4dbe-872e-d18ae028d64a.jpg"
+          "files/bamboo-rayon-sheet-set-01.jpg",
+          "files/bamboo-rayon-sheet-set-02.jpg",
+          "files/bamboo-rayon-sheet-set-03.jpg",
+          "files/bamboo-rayon-sheet-set-04.jpg",
+          "files/bamboo-rayon-sheet-set-05.jpg",
+          "files/bamboo-rayon-sheet-set-06.jpg"
         ],
         "sizes": [
           "Queen",
@@ -193,9 +197,12 @@
           ]
         ],
         "img": [
-          "files/Img_WebCollection_SoftTouchModal_SheetSet_Ivory_Purecare1_New_3f2ae015-2972-4542-8246-1093afcf434d.jpg",
-          "files/Img_WebCollection_SoftTouchModal_SheetSet_Ivory_Purecare5_741c9373-9bf4-4a37-b6dc-7b635cf77cc9.jpg",
-          "files/Img_WebCollection_SoftTouchModal_SheetSet_Ivory_Purecare3_New_16280949-08df-426b-a38b-9e1c81133cf3.jpg"
+          "files/soft-touch-tencel-modal-sheet-set-01.jpg",
+          "files/soft-touch-tencel-modal-sheet-set-02.jpg",
+          "files/soft-touch-tencel-modal-sheet-set-03.jpg",
+          "files/soft-touch-tencel-modal-sheet-set-04.jpg",
+          "files/soft-touch-tencel-modal-sheet-set-05.jpg",
+          "files/soft-touch-tencel-modal-sheet-set-06.jpg"
         ],
         "sizes": [
           "Queen",
@@ -212,102 +219,12 @@
           "Extra soft and cozy",
           "Seven colors"
         ]
-      },
-      {
-        "h": "supima-cotton-sheet-set",
-        "name": "Supima® Cotton Sheet Set",
-        "group": "natural",
-        "from": 99.99,
-        "line": "Long, fine American cotton. Crisp, classic and easy to care for.",
-        "colors": [
-          [
-            "White",
-            "#FBFAF8"
-          ],
-          [
-            "Ivory",
-            "#F3EBDC"
-          ],
-          [
-            "Light Blue",
-            "#C9D6E6"
-          ],
-          [
-            "Dove Gray",
-            "#BDBBBE"
-          ]
-        ],
-        "img": [
-          "products/supima-cotton-sheet-set-656684.jpg",
-          "products/supima-cotton-sheet-set-238898.jpg",
-          "products/supima-cotton-sheet-set-287868.jpg"
-        ],
-        "sizes": [
-          "Queen",
-          "King",
-          "Twin XL"
-        ],
-        "prices": {
-          "Queen": 149.0,
-          "King": 460.0,
-          "Twin XL": 99.99
-        },
-        "details": [
-          "Supima® long-staple American cotton",
-          "Crisp, breathable and easy care",
-          "Classic colors"
-        ]
-      },
-      {
-        "h": "dr-weil-garment-washed-percale-sheet-set",
-        "name": "Dr. Weil Garment Washed Percale Sheet Set",
-        "group": "natural",
-        "from": 279.99,
-        "line": "Washed percale in earth tones, from the Dr. Weil line. Pairs with the Naturals top.",
-        "colors": [
-          [
-            "Pink Sandstone",
-            "#D9A59A"
-          ],
-          [
-            "Desert Sand",
-            "#D4BC9C"
-          ],
-          [
-            "Ecru",
-            "#EEE4D2"
-          ],
-          [
-            "Ochre",
-            "#C9973F"
-          ]
-        ],
-        "img": [
-          "files/Img_Collection_Sheets_GarmentWashedPercale_DrWeil_Purecare3.jpg",
-          "files/Img_Collection_Sheets_GarmentWashedPercale_DrWeil_Purecare11.jpg",
-          "files/Img_Collection_Sheets_GarmentWashedPercale_DrWeil_Purecare13_d4eca6eb-ebf9-4506-b0da-2b20da422780.jpg"
-        ],
-        "sizes": [
-          "Queen",
-          "King",
-          "Twin XL"
-        ],
-        "prices": {
-          "Queen": 334.99,
-          "King": 374.99,
-          "Twin XL": 279.99
-        },
-        "details": [
-          "Garment-washed percale, soft and relaxed",
-          "Earth tones from the Dr. Weil line",
-          "Pairs with the together bed Naturals top"
-        ]
       }
     ]
   },
   "pillows": {
     "title": "Pillows by PureCare | together bed",
-    "description": "A pillow for each side of the together bed, from our partner PureCare: cooling, down, kapok and wool pillows in Queen and King.",
+    "description": "A pillow for each side of the together bed, from our partner PureCare: cooling, adjustable and natural kapok pillows in Queen and King.",
     "eyebrow": "Pillows by PureCare",
     "headline": "A pillow *for each side.*",
     "lede": "Two sides, two pillows. How you sleep decides the loft, so pick one for you and one for them. Sleep Fit suggests a starting point.",
@@ -315,10 +232,6 @@
       [
         "cool",
         "Cooling"
-      ],
-      [
-        "classic",
-        "Classic feel"
       ],
       [
         "natural",
@@ -331,7 +244,7 @@
         [
           "side",
           "On your side",
-          "A fuller, firmer pillow fills the gap to your shoulder.",
+          "A fuller pillow fills the gap to your shoulder. Build the loft up to match yours.",
           "cooling-snowflake-pillow"
         ],
         [
@@ -343,8 +256,8 @@
         [
           "stomach",
           "On your stomach",
-          "A soft, low pillow keeps your neck in line.",
-          "cooling-down-pillow"
+          "A softer, lower pillow keeps your neck in line.",
+          "dr-weil-perfect-kapok-pillow"
         ]
       ],
       "note": "A starting point only. Lie on them in a store, or let Sleep Fit choose for each side."
@@ -355,11 +268,13 @@
         "name": "Cooling Snowflake Pillow",
         "group": "cool",
         "from": 79.97,
-        "line": "Cool to the touch, with four fills to choose from, so each side can pick its own.",
+        "line": "Cool to the touch, with an adjustable loft and four fills, so each side can set its own.",
         "img": [
-          "files/Img_WebCollection_Snowflake_Fiber_Purecare1.jpg",
-          "files/Img_WebCollection_Snowflake_Fiber_Purecare3.jpg",
-          "files/Img_WebCollection_Snowflake_Fiber_Purecare4.jpg"
+          "files/cooling-snowflake-pillow-01.jpg",
+          "files/cooling-snowflake-pillow-02.jpg",
+          "files/cooling-snowflake-pillow-03.jpg",
+          "files/cooling-snowflake-pillow-04.jpg",
+          "files/cooling-snowflake-pillow-05.jpg"
         ],
         "prices": {
           "Queen|Fiber": 79.97,
@@ -383,6 +298,7 @@
         ],
         "details": [
           "Cool-to-the-touch cover",
+          "Adjustable loft: add or take out fill until it fits",
           "Four fills: Fiber, Foam & Fiber, Foam, Latex & Fiber",
           "Each side can pick its own fill"
         ]
@@ -394,9 +310,11 @@
         "from": 189.99,
         "line": "FRíO® chill fibers and a soft down alternative. PureCare's best-selling cool pillow.",
         "img": [
-          "files/Img_Pillows_Cooling_SCChill_Purecare.jpg",
-          "files/Img_Pillows_Cooling_SCChill_Purecare3.jpg",
-          "files/Img_Pillows_Cooling_SCChill_Purecare5.jpg"
+          "files/cooling-softcell-chill-pillow-01.jpg",
+          "files/cooling-softcell-chill-pillow-02.jpg",
+          "files/cooling-softcell-chill-pillow-03.jpg",
+          "files/cooling-softcell-chill-pillow-04.jpg",
+          "files/cooling-softcell-chill-pillow-05.jpg"
         ],
         "prices": {
           "Standard": 189.99,
@@ -421,9 +339,11 @@
         "from": 160.0,
         "line": "TENCEL™ and FRíO® fibers that cradle your head and neck and stay cool.",
         "img": [
-          "files/Img_Pillows_Cooling_Replenish_Purecare.jpg",
-          "files/Img_Pillows_Cooling_Replenish_Purecare3.jpg",
-          "files/Img_Pillows_Cooling_Replenish_Purecare4.jpg"
+          "files/cooling-replenish-pillow-01.jpg",
+          "files/cooling-replenish-pillow-02.jpg",
+          "files/cooling-replenish-pillow-03.jpg",
+          "files/cooling-replenish-pillow-04.jpg",
+          "files/cooling-replenish-pillow-05.jpg"
         ],
         "prices": {
           "Standard": 160.0,
@@ -442,40 +362,16 @@
         ]
       },
       {
-        "h": "cooling-down-pillow",
-        "name": "Cooling Down Pillow",
-        "group": "classic",
-        "from": 129.97,
-        "line": "Chambered white down and feathers. The soft, classic feel.",
-        "img": [
-          "files/Img_Pillows_Cooling_DownComplete_Purecare.jpg",
-          "files/Img_Pillows_Cooling_DownComplete_Purecare2.jpg",
-          "files/Img_Pillows_Cooling_DownComplete_Purecare3.jpg"
-        ],
-        "prices": {
-          "Queen": 129.97,
-          "King": 149.97
-        },
-        "sizes": [
-          "Queen",
-          "King"
-        ],
-        "details": [
-          "Chambered white down and feathers",
-          "The classic soft feel",
-          "Keeps the fill evenly spread"
-        ]
-      },
-      {
         "h": "dr-weil-perfect-kapok-pillow",
         "name": "Dr. Weil Perfect Kapok Pillow",
         "group": "natural",
         "from": 159.99,
         "line": "Kapok fiber from tree seed pods. Light, airy and plant-based.",
         "img": [
-          "files/Img_Collection_Pillow_PerfectKapok_DrWeil_Purecare.jpg",
-          "files/Img_Collection_Pillow_PerfectKapok_DrWeil_Purecare3.jpg",
-          "files/Img_Collection_Pillow_PerfectKapok_DrWeil_Purecare4.jpg"
+          "files/dr-weil-perfect-kapok-pillow-01.jpg",
+          "files/dr-weil-perfect-kapok-pillow-02.jpg",
+          "files/dr-weil-perfect-kapok-pillow-03.jpg",
+          "files/dr-weil-perfect-kapok-pillow-04.jpg"
         ],
         "prices": {
           "Queen": 159.99,
@@ -489,31 +385,6 @@
           "Natural kapok fiber from tree seed pods",
           "Light and airy",
           "Plant-based fill"
-        ]
-      },
-      {
-        "h": "dr-weil-all-seasons-wool-pillo",
-        "name": "Dr. Weil All Seasons Wool Pillow",
-        "group": "natural",
-        "from": 134.99,
-        "line": "Wool wrapped in cotton. Warm in winter, cool in summer.",
-        "img": [
-          "files/Img_Collection_Pillow_AllSeasonsWool_DrWeil_Purecare.jpg",
-          "files/Img_Collection_Pillow_AllSeasonsWool_DrWeil_Purecare2.jpg",
-          "files/Img_Collection_Pillow_AllSeasonsWool_DrWeil_Purecare3.jpg"
-        ],
-        "prices": {
-          "Queen": 134.99,
-          "King": 154.99
-        },
-        "sizes": [
-          "Queen",
-          "King"
-        ],
-        "details": [
-          "Natural wool wrapped in cotton",
-          "Warm in winter, cool in summer",
-          "A natural, hypoallergenic insulator"
         ]
       }
     ]
@@ -530,13 +401,17 @@
     "fitCta": "Build your bed",
     "priceNote": "Prices are PureCare's on purecare.com and may change.",
     "closeHeadline": "Feel them *before you choose.*",
-    "closeBody": "Every together bed store has PureCare sheets and pillows on the beds.",
+    "closeBody": "Every together bed store has PureCare sheets, pillows and protectors on the beds.",
     "other": {
       "sheets": [
         "Pillows",
         "A pillow for each side."
       ],
       "pillows": [
+        "Mattress protectors",
+        "Protect what you built."
+      ],
+      "protectors": [
         "Sheets",
         "Sheets that suit both of you."
       ]
@@ -564,7 +439,13 @@
     "cart": "Cart",
     "view": "See details",
     "with": "Sheets and pillows with",
-    "partnerLine": "Our sleep partner"
+    "partnerLine": "Our sleep partner",
+    "photosLabel": "Photos",
+    "photoOf": "Photo {n} of {total}",
+    "photoBack": "Previous photo",
+    "photoNext": "Next photo",
+    "expand": "See the photos full size",
+    "close": "Close photos"
   },
   "logo": {
     "src": "https://www.purecare.com/cdn/shop/files/Logo_Gray_Horizontal_Purecare-01_430x.png?v=1658427883",
@@ -573,5 +454,137 @@
     "w": 640,
     "h": 162
   },
-  "local": "img/purecare/"
+  "local": "img/purecare/",
+  "protectors": {
+    "title": "Mattress protectors by PureCare | together bed",
+    "description": "Mattress protectors for the together bed from our partner PureCare: cooling, reversible cooling or warming, TENCEL Lyocell and Dr. Weil cotton and wool, in Queen, King and Twin XL.",
+    "eyebrow": "Mattress protectors by PureCare",
+    "headline": "Protect what you *built together.*",
+    "lede": "A thin, washable layer between you and the bed you tuned for both of you. It keeps out spills, sweat, dust mites and allergens, and you will hardly know it is there.",
+    "groups": [
+      [
+        "cool",
+        "Cooling"
+      ],
+      [
+        "natural",
+        "Natural"
+      ]
+    ],
+    "products": [
+      {
+        "h": "cooling-mattress-protector",
+        "name": "Cooling Mattress Protector",
+        "group": "cool",
+        "from": 149.99,
+        "line": "Cooling fibers pull heat away all night, under a waterproof barrier you cannot hear.",
+        "img": [
+          "files/cooling-mattress-protector-01.jpg",
+          "files/cooling-mattress-protector-02.jpg",
+          "files/cooling-mattress-protector-03.jpg",
+          "files/cooling-mattress-protector-04.jpg"
+        ],
+        "sizes": [
+          "Queen",
+          "King",
+          "Twin XL"
+        ],
+        "prices": {
+          "Queen": 184.99,
+          "King": 199.99,
+          "Twin XL": 149.99
+        },
+        "details": [
+          "FRÍO® rapid chill cooling fibers",
+          "Waterproof, five-sided barrier: top and sides",
+          "Keeps out dust mites, allergens, mold and stains",
+          "Machine washable"
+        ]
+      },
+      {
+        "h": "cooling-warming-mattress-protector",
+        "name": "Cooling or Warming Mattress Protector",
+        "group": "cool",
+        "from": 169.99,
+        "line": "Cooling on one face, warming on the other. Flip it with the seasons.",
+        "img": [
+          "files/cooling-warming-mattress-protector-01.jpg",
+          "files/cooling-warming-mattress-protector-02.jpg",
+          "files/cooling-warming-mattress-protector-03.jpg"
+        ],
+        "sizes": [
+          "Queen",
+          "King",
+          "Twin XL"
+        ],
+        "prices": {
+          "Queen": 199.99,
+          "King": 329.99,
+          "Twin XL": 169.99
+        },
+        "details": [
+          "Reversible: FRÍO® cooling fibers on one side, Heatstar® warming fibers on the other",
+          "Waterproof, five-sided barrier",
+          "Keeps out dust mites, allergens, mold and stains",
+          "Machine washable"
+        ]
+      },
+      {
+        "h": "refreshing-tencel-lyocell-mattress-protector",
+        "name": "Refreshing TENCEL™ Lyocell Mattress Protector",
+        "group": "cool",
+        "from": 149.99,
+        "line": "Soft TENCEL Lyocell that stays cool to the touch, and quiet.",
+        "img": [
+          "files/refreshing-tencel-lyocell-mattress-protector-01.jpg",
+          "files/refreshing-tencel-lyocell-mattress-protector-02.jpg"
+        ],
+        "sizes": [
+          "Queen",
+          "King",
+          "Twin XL"
+        ],
+        "prices": {
+          "Queen": 184.99,
+          "King": 204.99,
+          "Twin XL": 149.99
+        },
+        "details": [
+          "TENCEL™ Lyocell over a breathable performance fabric",
+          "Cool to the touch and whisper quiet",
+          "Waterproof, five-sided barrier",
+          "Machine washable"
+        ]
+      },
+      {
+        "h": "dr-weil-signature-5-sided-mattress-protector",
+        "name": "Dr. Weil Signature 5-Sided Mattress Protector",
+        "group": "natural",
+        "from": 199.99,
+        "line": "Woven cotton and wool, so soft you forget it is there.",
+        "img": [
+          "files/dr-weil-signature-5-sided-mattress-protector-01.jpg",
+          "files/dr-weil-signature-5-sided-mattress-protector-02.jpg",
+          "files/dr-weil-signature-5-sided-mattress-protector-03.jpg",
+          "files/dr-weil-signature-5-sided-mattress-protector-04.jpg"
+        ],
+        "sizes": [
+          "Queen",
+          "King",
+          "Twin XL"
+        ],
+        "prices": {
+          "Queen": 229.99,
+          "King": 274.99,
+          "Twin XL": 199.99
+        },
+        "details": [
+          "Woven cotton and wool blend",
+          "Breathable barrier against moisture and common allergens",
+          "Precision-Fit® corners and a 1 inch elastic cuff",
+          "Machine washable"
+        ]
+      }
+    ]
+  }
 }

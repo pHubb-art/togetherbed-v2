@@ -497,7 +497,8 @@
       "shop": "Pillows and sheets for each side.",
       "home": "The story of a bed built for two.",
       "sheets": "PureCare sheets for both of you.",
-      "pillows": "A pillow for each side."
+      "pillows": "A pillow for each side.",
+      "protectors": "A washable layer that keeps your bed fresh."
     },
     "where": {
       "online": "Online",
@@ -517,7 +518,10 @@
     "featured": "Featured",
     "shopBy": "Shop by feel",
     "learn": "Get to know the bed",
-    "showMenu": "Show the {name} menu"
+    "showMenu": "Show the {name} menu",
+    "protectors": "Protectors",
+    "allProtectors": "Shop all protectors",
+    "account": "Sign in"
   },
   "_headlines": "In a headline, put *asterisks* around the key word or words. They are set heavy, the rest light, like the logo.",
   "footer": {

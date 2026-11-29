@@ -34,6 +34,33 @@ export function photoHtml(key, toRoot, { sizes = "100vw", first = false, classNa
 }
 export const photoFile = (key, toRoot, width = "1600") => toRoot + (photos[key].files[width] || photos[key].files["800"]);
 
+/**
+ * Product photos (js/shared/gallery.js runs them): a large photo you swipe, an expand button in its
+ * corner, and a strip of thumbnails with an arrow at each end.
+ * @param photos  [{ html: the large <img>, thumb: thumbnail url, alt, attrs: extra attributes for both <li> }]
+ * @param text    { label, photoOf ("Photo {n} of {total}"), back, next, expand, close }
+ */
+export function galleryHtml(photos, text, { id = "gallery", className = "" } = {}) {
+  const words = `data-label="${escapeHtml(text.label)}" data-photo-of="${escapeHtml(text.photoOf)}" data-back="${escapeHtml(text.back)}" data-next="${escapeHtml(text.next)}" data-close="${escapeHtml(text.close)}"`;
+  const firstShown = photos.findIndex(photo => !/\bhidden\b/.test(photo.attrs || ""));
+  return `<div class="gallery${className ? ` ${className}` : ""}" id="${id}" ${words}>
+        <div class="gallery-stage">
+          <ul class="gallery-track" tabindex="0" aria-label="${escapeHtml(text.label)}">
+            ${photos.map(photo => `<li${photo.attrs ? ` ${photo.attrs}` : ""}><span class="frame mold">${photo.html}</span></li>`).join("\n            ")}
+          </ul>
+          <button class="gallery-expand" type="button" data-gallery="expand" aria-label="${escapeHtml(text.expand)}">${iconHtml("full", { line: true })}</button>
+        </div>
+        <div class="gallery-strip">
+          <button class="gallery-arrow" type="button" data-gallery="back" aria-label="${escapeHtml(text.back)}">&larr;</button>
+          <ul class="gallery-thumbs" aria-label="${escapeHtml(text.label)}">
+            ${photos.map((photo, index) => `<li${photo.attrs ? ` ${photo.attrs}` : ""}><button type="button" class="sq" data-photo${index === firstShown ? ' aria-current="true"' : ""}><img src="${photo.thumb}" width="96" height="96" alt="${escapeHtml(photo.alt || "")}" loading="lazy" decoding="async"></button></li>`).join("\n            ")}
+          </ul>
+          <button class="gallery-arrow" type="button" data-gallery="next" aria-label="${escapeHtml(text.next)}">&rarr;</button>
+        </div>
+        <p class="gallery-count num" aria-live="polite"></p>
+      </div>`;
+}
+
 /** A short silent clip that plays while it is on screen (js/shared/clips.js starts and stops it). */
 export function clipHtml(clip, toRoot) {
   return `<video class="clip sq" muted loop playsinline preload="none" width="${clip.width}" height="${clip.height}" poster="${toRoot}media/${clip.file}.webp" aria-label="${escapeHtml(clip.alt)}"><source src="${toRoot}media/${clip.file}.mp4" type="video/mp4"></video>`;
@@ -107,7 +134,7 @@ function partnerHtml(toRoot) {
 }
 
 function footerHtml(copy, toRoot) {
-  const links = [["Sleep Fit", "fit/"], ["Inside the bed", "inside/"], ["Stores", "stores/"], ["Sheets", "sheets/"], ["Pillows", "pillows/"]]
+  const links = [["Sleep Fit", "fit/"], ["Inside the bed", "inside/"], ["Stores", "stores/"], ["Sheets", "sheets/"], ["Pillows", "pillows/"], ["Mattress protectors", "protectors/"]]
     .map(([label, path]) => `<li><a href="${toRoot}${path}">${label}</a></li>`).join("");
   return `<footer class="site-footer">
     <div class="wrap">

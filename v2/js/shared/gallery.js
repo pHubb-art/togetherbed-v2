@@ -1,0 +1,130 @@
+/**
+ * Product photos, the same on every product page (beds, sheets, pillows, protectors).
+ *   One large photo you swipe. Under it, a strip of thumbnails with an arrow at each end; its edges
+ *   fade out so it reads as a strip that goes on. Tapping a thumbnail or an arrow moves to that photo,
+ *   and the strip always marks the photo you are on.
+ *   The expand button (a corner of the photo, never over its middle) or a tap on the photo opens it
+ *   full screen: the whole photo, uncropped, with arrows, a count, swipe, the arrow keys and Escape.
+ * The markup comes from tools/page.mjs (galleryHtml). Photos can be hidden (a bed's other covers):
+ * hidden ones are skipped everywhere, and refresh() starts again from the first one shown.
+ */
+const shown = list => [...list].filter(item => !item.hidden);
+const biggest = img => {                 // the largest file in the photo's srcset, for full screen
+  const options = (img.getAttribute("srcset") || "").split(",").map(part => part.trim().split(/\s+/)).filter(([url]) => url);
+  options.sort((a, b) => parseFloat(b[1]) - parseFloat(a[1]));
+  return options.length ? options[0][0] : img.currentSrc || img.src;
+};
+
+export function setupGallery(gallery) {
+  const track = gallery.querySelector(".gallery-track");
+  const strip = gallery.querySelector(".gallery-thumbs");
+  const count = gallery.querySelector(".gallery-count");
+  const text = gallery.dataset;
+  const slides = () => shown(track.children);
+  const thumbs = () => shown(strip.children);
+
+  const currentIndex = () => {
+    const left = track.getBoundingClientRect().left;
+    let best = 0, distance = Infinity;
+    slides().forEach((slide, index) => { const gap = Math.abs(slide.getBoundingClientRect().left - left); if (gap < distance) { distance = gap; best = index; } });
+    return best;
+  };
+
+  function mark(index = currentIndex()) {
+    const total = slides().length;
+    thumbs().forEach((thumb, each) => {
+      const button = thumb.firstElementChild;
+      if (each !== index) { button.removeAttribute("aria-current"); return; }
+      button.setAttribute("aria-current", "true");
+      // Keep the marked thumbnail in the middle of the strip, without moving the page
+      strip.scrollTo({ left: thumb.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2, behavior: "smooth" });
+    });
+    if (count) count.textContent = text.photoOf.replace("{n}", index + 1).replace("{total}", total);
+    gallery.querySelector("[data-gallery='back']").disabled = index === 0;
+    gallery.querySelector("[data-gallery='next']").disabled = index >= total - 1;
+  }
+
+  function goTo(index, smooth = true) {
+    const list = slides(), slide = list[Math.max(0, Math.min(list.length - 1, index))];
+    if (!slide) return;
+    track.scrollTo({ left: track.scrollLeft + slide.getBoundingClientRect().left - track.getBoundingClientRect().left - parseFloat(getComputedStyle(track).scrollPaddingLeft || 0), behavior: smooth ? "smooth" : "instant" });
+  }
+
+  let waiting = false;
+  track.addEventListener("scroll", () => {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(() => { waiting = false; mark(); });
+  }, { passive: true });
+
+  gallery.addEventListener("click", event => {
+    const thumb = event.target.closest("[data-photo]"), control = event.target.closest("[data-gallery]");
+    if (thumb) goTo(thumbs().indexOf(thumb.parentElement));
+    else if (control?.dataset.gallery === "expand") openViewer(currentIndex());
+    else if (control) goTo(currentIndex() + (control.dataset.gallery === "next" ? 1 : -1));
+    else if (event.target.closest(".gallery-track img")) openViewer(currentIndex());
+  });
+  track.addEventListener("keydown", event => {
+    if (event.key === "Enter") openViewer(currentIndex());
+  });
+
+  /* ---------- Full screen ---------- */
+  let viewer = null;
+  function buildViewer() {
+    viewer = document.createElement("dialog");
+    viewer.className = "viewer";
+    viewer.setAttribute("aria-label", text.label || "");
+    viewer.innerHTML = `
+      <div class="viewer-bar"><p class="viewer-count num" aria-live="polite"></p>
+        <button class="viewer-button viewer-close" type="button" data-viewer="close" aria-label="${text.close}">&times;</button></div>
+      <ul class="viewer-track"></ul>
+      <button class="viewer-button viewer-arrow viewer-back" type="button" data-viewer="back" aria-label="${text.back}">&larr;</button>
+      <button class="viewer-button viewer-arrow viewer-next" type="button" data-viewer="next" aria-label="${text.next}">&rarr;</button>`;
+    document.body.append(viewer);
+    const vtrack = viewer.querySelector(".viewer-track");
+    let lastIndex = 0;                              // remembered, because a closed dialog has no width to measure
+    const vindex = () => (vtrack.clientWidth ? Math.round(vtrack.scrollLeft / vtrack.clientWidth) : lastIndex);
+    const vgo = index => vtrack.scrollTo({ left: Math.max(0, Math.min(vtrack.children.length - 1, index)) * vtrack.clientWidth, behavior: "smooth" });
+    const vmark = () => {
+      const index = lastIndex = vindex(), total = vtrack.children.length;
+      viewer.querySelector(".viewer-count").textContent = text.photoOf.replace("{n}", index + 1).replace("{total}", total);
+      viewer.querySelector("[data-viewer='back']").disabled = index === 0;
+      viewer.querySelector("[data-viewer='next']").disabled = index >= total - 1;
+    };
+    vtrack.addEventListener("scroll", () => requestAnimationFrame(vmark), { passive: true });
+    viewer.addEventListener("click", event => {
+      const control = event.target.closest("[data-viewer]");
+      if (control?.dataset.viewer === "close" || event.target === viewer) viewer.close();
+      else if (control) vgo(vindex() + (control.dataset.viewer === "next" ? 1 : -1));
+    });
+    viewer.addEventListener("keydown", event => {
+      if (event.key === "ArrowRight") { event.preventDefault(); vgo(vindex() + 1); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); vgo(vindex() - 1); }
+    });
+    viewer.addEventListener("close", () => {
+      document.documentElement.classList.remove("viewer-open");
+      goTo(vindex(), false);                       // the page's gallery lands on the photo you ended on
+      gallery.querySelector("[data-gallery='expand']")?.focus({ preventScroll: true });
+    });
+    viewer.show = (index) => {
+      vtrack.innerHTML = slides().map(slide => {
+        const img = slide.querySelector("img");
+        return `<li><img src="${biggest(img)}" alt="${img.alt.replace(/"/g, "&quot;")}" decoding="async"></li>`;
+      }).join("");
+      document.documentElement.classList.add("viewer-open");
+      viewer.showModal();
+      vtrack.scrollTo({ left: index * vtrack.clientWidth, behavior: "instant" });
+      vmark();
+    };
+  }
+  function openViewer(index) {
+    if (!viewer) buildViewer();
+    viewer.show(index);
+  }
+
+  mark(0);
+  return {
+    /** Start again from the first photo shown (after hiding or showing some). */
+    refresh() { track.scrollTo({ left: 0, behavior: "instant" }); mark(0); }
+  };
+}

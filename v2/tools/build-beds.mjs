@@ -8,7 +8,7 @@
  * On phones a small bar with the price and that button stays at the bottom once the main one scrolls away.
  *   npm run build
  */
-import { pageHtml, writePage, readData, photoHtml, photoFile, carouselHtml, headlineHtml, escapeHtml, money, iconHtml } from "./page.mjs";
+import { pageHtml, writePage, readData, photoHtml, photoFile, carouselHtml, headlineHtml, escapeHtml, money, iconHtml, galleryHtml } from "./page.mjs";
 
 const copy = readData("copy"), pages = readData("pages"), beds = readData("beds");
 const text = pages.bedPage, toRoot = "../../";
@@ -108,19 +108,12 @@ for (const bed of pages.beds) {
   const first = bed.gallery[cover0][0];
   const photos = covers.flatMap(cover => bed.gallery[cover].map((key, index) => ({ cover, key, index, shown: cover === cover0 })));
 
-  const gallery = `<div class="gallery" id="gallery">
-        <ul class="gallery-track" tabindex="0" aria-label="${escapeHtml(text.photosLabel)}">
-          ${photos.map(photo => `<li data-cover="${photo.cover}"${photo.shown ? "" : " hidden"}><span class="frame mold">${photoHtml(photo.key, toRoot, { sizes: "(min-width: 60rem) 52vw, 100vw", first: photo.shown && photo.index === 0, className: "sq" })}</span></li>`).join("\n          ")}
-        </ul>
-        <div class="gallery-bar">
-          <button class="menu-button" type="button" data-gallery="back" aria-label="${escapeHtml(text.back)}">&larr;</button>
-          <p class="gallery-count num" id="gallery-count" data-text="${escapeHtml(text.photoOf)}" aria-live="polite"></p>
-          <button class="menu-button" type="button" data-gallery="next" aria-label="${escapeHtml(text.next)}">&rarr;</button>
-        </div>
-        <ul class="gallery-thumbs" aria-label="${escapeHtml(text.photosLabel)}">
-          ${photos.map(photo => `<li data-cover="${photo.cover}"${photo.shown ? "" : " hidden"}><button type="button" class="sq" data-photo="${photo.index}"${photo.shown && photo.index === 0 ? ' aria-current="true"' : ""}><img src="${photoFile(photo.key, toRoot, "800")}" width="96" height="96" alt="${escapeHtml(fill(text.photoOf, { n: photo.index + 1, total: bed.gallery[photo.cover].length }))}" loading="lazy" decoding="async"></button></li>`).join("\n          ")}
-        </ul>
-      </div>`;
+  const gallery = galleryHtml(photos.map(photo => ({
+    html: photoHtml(photo.key, toRoot, { sizes: "(min-width: 60rem) 52vw, 100vw", first: photo.shown && photo.index === 0, className: "sq" }),
+    thumb: photoFile(photo.key, toRoot, "800"),
+    alt: fill(text.photoOf, { n: photo.index + 1, total: bed.gallery[photo.cover].length }),
+    attrs: `data-cover="${photo.cover}"${photo.shown ? "" : " hidden"}`
+  })), { label: text.photosLabel, photoOf: text.photoOf, back: text.back, next: text.next, expand: text.expand, close: text.close });
 
   const TRUST_ICONS = ["in_store", "swap", "layers"];
   const buyBox = `<section class="buy" aria-label="${escapeHtml(line.name)}">

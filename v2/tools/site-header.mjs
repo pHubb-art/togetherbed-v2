@@ -20,10 +20,11 @@ const EXPLORE = [
   { id: "stores", path: "stores/", icon: "pin" },
   { id: "sheets", path: "sheets/", icon: "sheets" },
   { id: "pillows", path: "pillows/", icon: "pillow" },
+  { id: "protectors", path: "protectors/", icon: "cover" },
   { id: "home", path: "", icon: "play" }
 ];
 
-const DEPT_ICONS = { beds: "sides", sheets: "sheets", pillows: "pillow", inside: "layers", stores: "store" };
+const DEPT_ICONS = { beds: "sides", sheets: "sheets", pillows: "pillow", protectors: "cover", inside: "layers", stores: "store" };
 const FEEL_ICONS = { cool: "cover_performance", soft: "plush", classic: "medium", natural: "cover_naturals" };
 
 const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -35,14 +36,16 @@ const lineOf = bed => beds.lines.find(each => each.id === bed.line);
 /* What search can find. Written once per build; the search panel fetches it the first time it opens. */
 const searchIndex = [
   ...pages.beds.map(bed => { const line = lineOf(bed); return { t: `${line.name} ${bed.code}`, d: bed.tagline, k: `bed mattress ${line.where} ${money(line.fromPrice)}`, u: `beds/${bed.slug}/`, i: photos[bed.tile].files["800"] }; }),
-  ...["sheets", "pillows"].flatMap(kind => pure[kind].products.map(product => ({ t: product.name, d: product.line, k: `${kind} purecare ${product.group} ${(product.colors || []).map(([name]) => name).join(" ")} ${(product.fills || []).join(" ")}`, u: `${kind}/${product.h}/`, i: pureImg(product.img[0], 400) }))),
+  ...["sheets", "pillows", "protectors"].flatMap(kind => pure[kind].products.map(product => ({ t: product.name, d: product.line, k: `${kind} purecare ${product.group} ${(product.colors || []).map(([name]) => name).join(" ")} ${(product.fills || []).join(" ")}`, u: `${kind}/${product.h}/`, i: pureImg(product.img[0], 400) }))),
   { t: "Sleep Fit", d: "Answer a few questions about each of you and get your build code.", k: "fitting quiz build your bed customize code", u: "fit/" },
   { t: "Compare the three beds", d: "Fit, Tailored and Bespoke side by side.", k: "compare models layers zones", u: "compare/" },
   { t: "Inside the bed", d: "Every layer, piece by piece: coils, comfort, zipper, swap.", k: "inside layers butterfly coil latex foam zipper swap no glue support comfort", u: "inside/" },
   { t: "Stores", d: "Lie on it before you decide.", k: "stores try in store near me showroom", u: "stores/" },
   { t: "Sheets", d: "PureCare sheets for both of you.", k: "sheets purecare bedding", u: "sheets/" },
   { t: "Pillows", d: "A pillow for each side.", k: "pillows purecare", u: "pillows/" },
-  { t: "Cart", d: "What you've added this visit.", k: "cart bag checkout", u: "cart/" }
+  { t: "Mattress protectors", d: "A washable layer that keeps your bed fresh.", k: "mattress protector cover waterproof encasement purecare", u: "protectors/" },
+  { t: "Cart", d: "What you've added this visit.", k: "cart bag checkout", u: "cart/" },
+  { t: "Sign in", d: "Keep your Sleep Fit and builds. Store staff sign in here too.", k: "sign in log in login account profile staff associate", u: "account/" }
 ];
 fs.writeFileSync(new URL("js/shared/search-index.json", root), JSON.stringify(searchIndex));
 
@@ -78,6 +81,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
           </div>`;
 
   const panel = (id, sideHtml, cards, extra = "") => `<div class="mega" id="mega-${id}" data-mega>
+        <p class="wrap mega-title">${icon(DEPT_ICONS[id])}<span>${escapeHtml(nav[id])}</span></p>
         <div class="wrap mega-grid">
           ${sideHtml}
           <div class="mega-cards mega-cards-${cards.length}">${cards.join("")}</div>
@@ -90,13 +94,13 @@ export function siteHeaderHtml(nav, current, toRoot) {
   ]), bedCards);
   const purePanel = kind => panel(kind, side(nav.shopBy, [
     ...pure[kind].groups.map(([id, label]) => [label, `${toRoot}${kind}/?feel=${id}`, false, FEEL_ICONS[id]]),
-    [kind === "sheets" ? nav.allSheets : nav.allPillows, `${toRoot}${kind}/`, true, kind === "sheets" ? "sheets" : "pillow"]
+    [{ sheets: nav.allSheets, pillows: nav.allPillows, protectors: nav.allProtectors }[kind], `${toRoot}${kind}/`, true, DEPT_ICONS[kind]]
   ]), pureCards(kind));
 
-  /* Each department: its icon and name (a link to its page), then, for the ones with a mega menu,
-     a caret that opens it, so it is plain there is more to see. Hover opens it too. */
+  /* Each department is an icon (a link to its page) whose name shows as a label on hover or focus.
+     The ones with a mega menu add a caret that opens it, titled, right under the bar. Hover opens it too. */
   const dept = (id, label, href, panelHtml = "", ids = [id]) => `<li class="dept${panelHtml ? " has-mega" : ""}${inDept(ids)}">
-          <a class="dept-link" href="${href}"${here(id)}>${icon(DEPT_ICONS[id])}<span>${escapeHtml(label)}</span></a>${panelHtml ? `<button class="dept-caret" type="button" aria-expanded="false" aria-controls="mega-${id}" aria-label="${escapeHtml(nav.showMenu.replace("{name}", label))}"><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true" focusable="false"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : ""}
+          <a class="dept-link" href="${href}"${here(id)} aria-label="${escapeHtml(label)}">${icon(DEPT_ICONS[id])}<span class="dept-name" aria-hidden="true">${escapeHtml(label)}</span></a>${panelHtml ? `<button class="dept-caret" type="button" aria-expanded="false" aria-controls="mega-${id}" aria-label="${escapeHtml(nav.showMenu.replace("{name}", label))}"><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true" focusable="false"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : ""}
           ${panelHtml}
         </li>`;
 
@@ -124,12 +128,14 @@ export function siteHeaderHtml(nav, current, toRoot) {
         ${dept("beds", nav.beds, `${toRoot}compare/`, bedsPanel, ["beds", "bed", "compare"])}
         ${dept("sheets", nav.sheets, `${toRoot}sheets/`, purePanel("sheets"))}
         ${dept("pillows", nav.pillows, `${toRoot}pillows/`, purePanel("pillows"))}
+        ${dept("protectors", nav.protectors, `${toRoot}protectors/`, purePanel("protectors"))}
         ${dept("inside", nav.inside, `${toRoot}inside/`)}
         ${dept("stores", nav.stores, `${toRoot}stores/`)}
         </ul>
       </nav>
       <div class="header-actions">
         <button class="header-icon search-button" type="button" aria-expanded="false" aria-controls="site-search" aria-label="${escapeHtml(nav.search)}">${icon("search")}</button>
+        <a class="header-icon header-account" href="${toRoot}account/"${here("account")} aria-label="${escapeHtml(nav.account)}">${icon("account")}</a>
         <a class="header-icon header-cart" href="${toRoot}cart/"${here("cart")} aria-label="${escapeHtml(nav.cart)}">${icon("cart")}<span class="cart-count" data-cart-count hidden>0</span></a>
         <a class="btn btn-small header-build" href="${toRoot}fit/"${here("fit")}>${escapeHtml(nav.build)}</a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" data-close="${escapeHtml(nav.close)}">${escapeHtml(nav.menu)}</button>

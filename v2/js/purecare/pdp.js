@@ -2,6 +2,7 @@
  * A PureCare product page: switch photos, keep the price in step with the size (and fill),
  * and put the chosen product in the cart.
  */
+import { setupGallery } from "../shared/gallery.js";
 import { addLine } from "../shared/cart-store.js";
 
 const form = document.querySelector(".pdp-buy");
@@ -32,10 +33,5 @@ form.addEventListener("submit", event => {
   toast.timer = setTimeout(() => { toast.hidden = true; }, 3600);
 });
 
-/* Photos: the thumbnails switch the big one */
-const photos = [...document.querySelectorAll(".pdp-photo")];
-document.querySelectorAll(".pdp-thumb").forEach(button => button.addEventListener("click", () => {
-  const index = Number(button.dataset.photo);
-  photos.forEach((photo, each) => photo.classList.toggle("is-shown", each === index));
-  document.querySelectorAll(".pdp-thumb").forEach(each => each.classList.toggle("is-pressed", each === button));
-}));
+/* Photos: js/shared/gallery.js (swipe, a thumbnail strip with arrows, full screen) */
+setupGallery(document.getElementById("gallery"));

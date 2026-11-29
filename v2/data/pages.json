@@ -961,7 +961,9 @@
       "six": "6 zones",
       "here": "This bed",
       "see": "See"
-    }
+    },
+    "expand": "See the photos full size",
+    "close": "Close photos"
   },
   "comparePage": {
     "title": "Compare the three beds | together bed",
@@ -1241,5 +1243,74 @@
       "edit": "Change the build",
       "noscript": "The cart needs JavaScript."
     }
+  },
+  "accountPage": {
+    "title": "Sign in | together bed",
+    "description": "Sign in to keep your Sleep Fit, your build codes and your cart. Store staff sign in to run a fitting with you.",
+    "crumb": "Sign in",
+    "headline": "Sign in. *No password.*",
+    "lede": "We email you a link that signs you in. You don't need an account to use Sleep Fit or to shop. Signing in only keeps your answers and your builds for next time.",
+    "whoLabel": "Who is signing in",
+    "who": [
+      [
+        "shopper",
+        "For you"
+      ],
+      [
+        "staff",
+        "Store staff"
+      ]
+    ],
+    "panels": {
+      "shopper": {
+        "lede": "Pick up where you left off, on any screen.",
+        "emailLabel": "Your email",
+        "emailHint": "We send one link. It works once, for 15 minutes.",
+        "button": "Email me a sign-in link",
+        "keeps": [
+          [
+            "tune",
+            "Your Sleep Fit answers, for each side"
+          ],
+          [
+            "code",
+            "Every build code you make"
+          ],
+          [
+            "cart",
+            "Your cart, on any device"
+          ]
+        ]
+      },
+      "staff": {
+        "lede": "Run a fitting with a customer on the store's screen. The screen clears between customers.",
+        "emailLabel": "Your work email",
+        "emailHint": "Use the email your store gave you.",
+        "button": "Email me a sign-in link",
+        "keeps": [
+          [
+            "full",
+            "Full-screen fitting for the person in front of you"
+          ],
+          [
+            "email",
+            "Results go to the customer by email, only if they say yes"
+          ],
+          [
+            "store",
+            "Your store's builds, ready to ring up"
+          ]
+        ]
+      }
+    },
+    "notYet": "Sign-in isn't switched on in this preview yet, so nothing was sent or saved.",
+    "badEmail": "That email doesn't look right. Check it and try again.",
+    "privacyHeadline": "What we keep, and for how long",
+    "privacy": [
+      "No photos, ever. A body scan stays on your device.",
+      "Nothing is saved unless you sign in.",
+      "An account you don't use for six months is deleted, with everything in it.",
+      "A store sees your name and email only if you say yes. Your phone number is a separate yes."
+    ]
   }
 }

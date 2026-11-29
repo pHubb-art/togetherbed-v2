@@ -1,17 +1,17 @@
 /**
- * Our partner PureCare's sheets and pillows, sold on our site like any shop:
- *   sheets/ and pillows/        shop pages: every product, with filters for feel and size and a sort
+ * Our partner PureCare's sheets, pillows and mattress protectors, sold on our site like any shop:
+ *   sheets/, pillows/ and protectors/   shop pages: every product, with filters for feel and size and a sort
  *   sheets/<handle>/ and so on  a product page each: photos, size, color or fill, price, add to cart
  * Everything comes from data/purecare.json (names, prices per size and fill, colors, photos, all read
  * from purecare.com on 2026-11-29; the short lines and details are our own words).
  * js/purecare/listing.js filters the shop pages; js/purecare/pdp.js picks options and adds to the cart.
  *   npm run build
  */
-import { pageHtml, writePage, readData, headlineHtml, escapeHtml, iconHtml, partnerLogo } from "./page.mjs";
+import { pageHtml, writePage, readData, headlineHtml, escapeHtml, iconHtml, partnerLogo, galleryHtml } from "./page.mjs";
 
 const data = readData("purecare");
 const ui = data.ui;
-const KINDS = ["sheets", "pillows"];
+const KINDS = ["sheets", "pillows", "protectors"];
 const price = dollars => "$" + Number(dollars).toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(dollars) ? 0 : 2, maximumFractionDigits: 2 });
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 
@@ -70,7 +70,7 @@ const crumbs = (toRoot, trail) => `<nav class="crumbs wrap" aria-label="Breadcru
 function shopPage(kind) {
   const page = data[kind], toRoot = "../";
   currentRoot = toRoot;
-  const other = kind === "sheets" ? "pillows" : "sheets";
+  const other = { sheets: "pillows", pillows: "protectors", protectors: "sheets" }[kind];
   const allSizes = [...new Set(page.products.flatMap(product => product.sizes))];
   const filters = `<form class="pc-filters wrap" aria-label="${escapeHtml(ui.filterFeel)}" data-filters>
       <fieldset class="pc-chips">
@@ -155,10 +155,11 @@ function productPage(kind, product) {
     main: `<main id="main">
     ${crumbs(toRoot, [[page.eyebrow, `${toRoot}${kind}/`], [product.name]])}
     <section class="pdp wrap">
-      <div class="pdp-gallery">
-        <div class="pdp-main frame mold">${product.img.map((path, index) => pureImg(path, index === 0 ? product.name : "", { sizes: "(min-width: 60rem) 50vw, 100vw", eager: index === 0, className: `pdp-photo${index === 0 ? " is-shown" : ""}` })).join("")}</div>
-        <div class="pdp-thumbs" role="group" aria-label="Photos">${product.img.map((path, index) => `<button class="pdp-thumb mold${index === 0 ? " is-pressed" : ""}" type="button" data-photo="${index}" aria-label="Photo ${index + 1}">${pureImg(path, "", { sizes: "88px" })}</button>`).join("")}</div>
-      </div>
+      ${galleryHtml(product.img.map((path, index) => ({
+        html: pureImg(path, index === 0 ? product.name : `${product.name}, ${fill(ui.photoOf, { n: index + 1, total: product.img.length })}`, { sizes: "(min-width: 60rem) 50vw, 100vw", eager: index === 0, className: "sq" }),
+        thumb: `${toRoot}${localImg(path, 400)}`,
+        alt: fill(ui.photoOf, { n: index + 1, total: product.img.length })
+      })), { label: ui.photosLabel, photoOf: ui.photoOf, back: ui.photoBack, next: ui.photoNext, expand: ui.expand, close: ui.close }, { className: "pdp-gallery" })}
       <form class="pdp-buy" data-product='${escapeHtml(JSON.stringify(options))}'>
         <p class="pc-brand">PureCare</p>
         <h1>${escapeHtml(product.name)}</h1>
