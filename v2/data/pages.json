@@ -1,48 +1,85 @@
 {
  "_note": "Text and photo picks for the homepage and the three bed pages. DRAFT: bed names, prices, sizes and all copy here are placeholders until the team signs off. Photos are keys from data/photos.json. Run npm run build after a change.",
  "home": {
-  "hero": {
-   "photoPhone": "l03-p",
-   "photoWide": "l02-p",
-   "headline": "*Two* people. *One* bed.",
-   "body": "Each side is built for the person sleeping on it, zone by zone. Shoulders, hips and legs, yours and theirs.",
-   "cta": "Build your bed",
-   "second": "See the three beds"
-  },
   "story": {
-   "headline": "It started with *one question.*",
-   "beats": [
-    {
-     "clip": {
-      "file": "together_bed_story-her-question",
-      "width": 540,
-      "height": 960,
-      "alt": "Elena walking and wondering"
+   "_note": "The homepage scroll story. One entry per scene, in order. Mark the heavy word of a headline *like this*.",
+   "acts": {
+    "her": "Elena",
+    "him": "Nico",
+    "both": "Together",
+    "bed": "The bed",
+    "real": "Yours"
+   },
+   "question": {
+    "headline": "How do I get a bed for *both* of us?",
+    "hint": "Scroll"
+   },
+   "herClose": {
+    "headline": "Elena sleeps on her *side.*",
+    "body": "Her shoulder and hip feel it by morning."
+   },
+   "herSide": {
+    "headline": "*Her* side.",
+    "body": "Soft where she sinks in, steady where she needs it.",
+    "zones": [
+     "Shoulders",
+     "Hips",
+     "Legs"
+    ]
+   },
+   "him": {
+    "headline": "Then there is *Nico.*"
+   },
+   "himClose": {
+    "headline": "He sleeps on his *back.*",
+    "body": "He runs warm and likes it firm."
+   },
+   "hisSide": {
+    "headline": "*His* side.",
+    "body": "Firm under the hips, a little give at the shoulders."
+   },
+   "gap": {
+    "headline": "Two people. *Two* kinds of comfort.",
+    "body": "Usually, someone settles."
+   },
+   "overlap": {
+    "headline": "One bed, built for *both.*",
+    "body": "Each side is fitted to its sleeper, zone by zone. Where they meet, they work together."
+   },
+   "build": {
+    "headline": "So we built it *in pieces.*",
+    "steps": [
+     {
+      "title": "A base.",
+      "body": "One frame that holds everything in place."
      },
-     "headline": "How do we get *one* bed for *both* of us?",
-     "body": "Elena sleeps on her side and wants her shoulders to sink in. Every bed she tries asks her to pick one feel for two people."
-    },
-    {
-     "clip": {
-      "file": "together_bed_story-his-doubt",
-      "width": 832,
-      "height": 624,
-      "alt": "Nico going from doubt to a grin"
+     {
+      "title": "Support, *in zones.*",
+      "body": "Six cores. Shoulders, hips and legs, on each side."
      },
-     "headline": "Nico was *not* convinced.",
-     "body": "He sleeps on his back and likes it firm. Then he heard his side could be built for him, and hers for her."
-    },
-    {
-     "clip": {
-      "file": "together_bed_story-together",
-      "width": 624,
-      "height": 832,
-      "alt": "Elena and Nico together"
+     {
+      "title": "Comfort, *yours and theirs.*",
+      "body": "Six blocks on top of the cores, each one chosen for the person lying on it."
      },
-     "headline": "Now nobody *meets in the middle.*",
-     "body": "Two sides, three zones each, in one bed. If either of you changes, a block swaps out. The bed stays."
-    }
-   ]
+     {
+      "title": "One layer *over both.*",
+      "body": "A comfort layer across the top smooths every seam."
+     },
+     {
+      "title": "Zipped *closed.*",
+      "body": "It looks like one bed. It sleeps like two. And any piece can be changed later."
+     }
+    ]
+   },
+   "real": {
+    "headline": "Nobody *settles.*",
+    "body": "Her side stays soft. His stays firm. Both sleep through.",
+    "photo": "l03-p",
+    "endHeadline": "A bed built for *both of you.*",
+    "endBody": "Answer a few questions about each of you and watch your bed come together.",
+    "cta": "Build your bed",
+    "second": "See the three beds"
+   }
   },
   "beds": {
    "headline": "Three ways to *build yours.*",

@@ -27,9 +27,10 @@ function readCssColor(name) {
 
 /**
  * @param canvas the <canvas> to draw into
+ * @param steps  optional: the sequence of poses to follow (see chapter-layout.js). Default: the Inside the bed chapters.
  * @returns { setProgress(progress), resize(), ready } where ready resolves once the bed is on screen
  */
-export function createBedScene(canvas) {
+export function createBedScene(canvas, steps) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -60,7 +61,7 @@ export function createBedScene(canvas) {
   }
 
   function applyPose() {
-    const pose = poseAt(progress);
+    const pose = poseAt(progress, steps);
     for (const [name, part] of Object.entries(parts)) {
       const [x, y, z] = pose.offsets[name] || [0, 0, 0];
       part.object.position.set(part.rest.x + x, part.rest.y + y, part.rest.z + z);

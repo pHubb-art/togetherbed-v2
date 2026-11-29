@@ -42,19 +42,34 @@ export const CHAPTERS = [
   { id: "fit",     offsets: closed,       yaw: -0.5,  sideTint: 0 }
 ];
 
+/**
+ * The homepage story builds the bed from the ground up, one layer per step:
+ * the base, the support cores, the comfort blocks (each side in its sleeper's color),
+ * the comfort layer on top, and the cover zipped closed.
+ */
+const above = parts => [parts, OUT_OF_VIEW];
+export const BUILD_STEPS = [
+  { id: "base",    offsets: layout([above([...COILS, ...CUBES, "mid", "relief", "cover"])]), yaw: -0.55, sideTint: 0 },
+  { id: "support", offsets: layout([above([...CUBES, "mid", "relief", "cover"])]),           yaw: -0.3,  sideTint: 0 },
+  { id: "comfort", offsets: layout([above(["relief", "cover"])]),                           yaw: 0.25,  sideTint: 1 },
+  { id: "top",     offsets: layout([above(["cover"])]),                                     yaw: 0.45,  sideTint: 0.4 },
+  { id: "cover",   offsets: closed,                                                         yaw: -0.4,  sideTint: 0 }
+];
+
 const smooth = t => t * t * (3 - 2 * t);
 const mix = (a, b, t) => a + (b - a) * t;
 const ZERO = [0, 0, 0];
 
 /**
  * The bed's pose for a scroll position.
- * @param progress 0 at the first chapter, CHAPTERS.length - 1 at the last. Fractions blend two chapters.
+ * @param progress 0 at the first step, steps.length - 1 at the last. Fractions blend two steps.
+ * @param steps    which sequence to follow: CHAPTERS (Inside the bed) or BUILD_STEPS (homepage story)
  * @returns { offsets: { part: [x, y, z] }, yaw, sideTint }
  */
-export function poseAt(progress) {
-  const clamped = Math.max(0, Math.min(CHAPTERS.length - 1, progress));
-  const index = Math.min(CHAPTERS.length - 2, Math.floor(clamped));
-  const from = CHAPTERS[index], to = CHAPTERS[index + 1];
+export function poseAt(progress, steps = CHAPTERS) {
+  const clamped = Math.max(0, Math.min(steps.length - 1, progress));
+  const index = Math.min(steps.length - 2, Math.floor(clamped));
+  const from = steps[index], to = steps[index + 1];
   const t = smooth(clamped - index);
   const offsets = {};
   for (const part of PARTS) {
