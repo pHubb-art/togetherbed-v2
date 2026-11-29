@@ -71,11 +71,9 @@ const specsHtml = `<section class="specs wrap" id="specs">
 
 /* Bed page carousels hold six cards at most (Patrick: five or six, white see-through cards) */
 const six = carousel => ({ ...carousel, cards: carousel.cards.slice(0, 6) });
-/* The story carousel: the six designed cards from tools/make-carousel.mjs (data/pages.json beds[].designed), once rendered */
-const designed = bed => {
-  if (!bed.designed || !existsSync(new URL(`../img/carousel/${bed.slug}-1-540.webp`, import.meta.url))) return six(bed.story);
-  return { ...bed.story, cards: bed.designed.map((card, index) => ({ title: card.title, text: card.text, kind: "designed", image: `img/carousel/${bed.slug}-${index + 1}` })) };
-};
+/* The designed cards from tools/make-carousel.mjs (data/pages.json beds[].designed), once rendered */
+const designedCards = bed => !bed.designed || !existsSync(new URL(`../img/carousel/${bed.slug}-1-540.webp`, import.meta.url)) ? []
+  : bed.designed.map((card, index) => ({ title: card.title, text: card.text, image: `img/carousel/${bed.slug}-${index + 1}` }));
 const faqHtml = `<section class="faq wrap" id="questions">
       <h2>${headlineHtml(text.faq.headline)}</h2>
       <div class="faq-list">
@@ -116,12 +114,19 @@ for (const bed of pages.beds) {
   const first = bed.gallery[cover0][0];
   const photos = covers.flatMap(cover => bed.gallery[cover].map((key, index) => ({ cover, key, index, shown: cover === cover0 })));
 
-  const gallery = galleryHtml(photos.map(photo => ({
+  const photoItem = photo => ({
     html: photoHtml(photo.key, toRoot, { sizes: "(min-width: 60rem) 52vw, 100vw", first: photo.shown && photo.index === 0, className: "sq" }),
     thumb: photoFile(photo.key, toRoot, "800"),
     alt: fill(text.photoOf, { n: photo.index + 1, total: bed.gallery[photo.cover].length }),
     attrs: `data-cover="${photo.cover}"${photo.shown ? "" : " hidden"}`
-  })), { label: text.photosLabel, photoOf: text.photoOf, back: text.back, next: text.next, expand: text.expand, close: text.close });
+  });
+  /* The designed cards (tools/make-carousel.mjs) sit in the sticky gallery right next to the bed (Patrick 2026-11-29 10:28 PM):
+     the bed's first photo, then the cards, then the rest of its photos. Cards show on every cover; each sits whole on a mat. */
+  const cardItems = designedCards(bed).map(card => ({
+    html: `<span class="card-mat"><img class="sq" src="${toRoot}${card.image}-540.webp" srcset="${toRoot}${card.image}-540.webp 540w, ${toRoot}${card.image}-1080.webp 1080w" sizes="(min-width: 60rem) 40vw, 80vw" width="1080" height="1350" alt="${escapeHtml(`${card.title || ""} ${card.text || ""}`.trim())}" loading="lazy" decoding="async"></span>`,
+    thumb: `${toRoot}${card.image}-540.webp`, alt: card.title || "", attrs: 'class="is-card"'
+  }));
+  const gallery = galleryHtml([...photos.filter(photo => photo.index === 0).map(photoItem), ...cardItems, ...photos.filter(photo => photo.index > 0).map(photoItem)], { label: text.photosLabel, photoOf: text.photoOf, back: text.back, next: text.next, expand: text.expand, close: text.close });
 
   const TRUST_ICONS = ["in_store", "swap", "layers"];
   const buyBox = `<section class="buy" aria-label="${escapeHtml(line.name)}">
@@ -176,7 +181,7 @@ for (const bed of pages.beds) {
       ${buyBox}
     </div>
     <section class="about wrap"><p class="lede">${escapeHtml(bed.blurb)}</p></section>
-    ${carouselHtml(designed(bed), toRoot, { name: "story-carousel" })}
+    ${carouselHtml(six(bed.story), toRoot, { name: "story-carousel" })}
     ${choose}
     ${insideHtml(bed)}
     ${specsHtml}
