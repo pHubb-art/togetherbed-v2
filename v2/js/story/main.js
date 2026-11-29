@@ -70,11 +70,28 @@ function loadPoster(entry) {
   entry.poster.decoding = "async";
   entry.poster.src = entry.video.dataset.poster;
 }
+/**
+ * Get a clip ready before it is needed. The whole clip is downloaded first and played from memory:
+ * that way moving through it is instant, and it does not depend on how the web host serves video
+ * (Safari refuses video from a host that cannot send it in pieces). Safari on phones also decodes
+ * nothing until a clip is told to play, so the clip is started (silently, it is muted) and marked
+ * ready once frames are flowing. A clip that is not on screen yet is paused again on its first frame.
+ */
 function loadClip(entry) {
   if (!entry || !entry.video || entry.asked || calm) return;
   entry.asked = true;
-  entry.video.preload = "auto";
-  entry.video.load();
+  entry.tries = (entry.tries || 0) + 1;
+  const video = entry.video;
+  const start = () => video.play().then(() => {
+    entry.ready = true;
+    if (!entry.on) { video.pause(); video.currentTime = 0; }
+  });
+  const loaded = entry.loaded || (entry.loaded = fetch(video.querySelector("source").src)
+    .then(answer => (answer.ok ? answer.blob() : Promise.reject(new Error("clip not found"))))
+    .then(blob => { video.src = URL.createObjectURL(blob); }));
+  loaded.then(start).catch(() => {                 // refused (for example in low power mode): the first frame stays
+    if (entry.tries < 4) entry.asked = false;      // try again the next time the film wants to play
+  });
 }
 function sizeCanvas(entry) {
   const { canvas } = entry;
@@ -110,7 +127,7 @@ function filmTime(entry, p) {
 }
 function scrub(entry, p) {
   const video = entry.video;
-  if (!video || calm) return;
+  if (!video || calm || !entry.ready) return;             // not loaded yet: let it start by itself first
   if (!video.paused) {                                     // it was playing by itself: remember how far it got, then take over
     entry.drift = video.currentTime - p * entry.span;
     if (entry.once) entry.drift = clamp(entry.drift, 0, 15);
@@ -123,6 +140,7 @@ function scrub(entry, p) {
 function playOn(entry) {
   const video = entry.video;
   if (!video || calm || !entry.on || !video.paused) return;
+  if (!entry.ready) { loadClip(entry); return; }
   if (entry.once && video.currentTime >= (video.duration || 15) - 0.1) return;     // already at its last frame: hold it
   video.play().catch(() => {});                                                     // a refused play just leaves the frame showing
 }

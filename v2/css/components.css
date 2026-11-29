@@ -480,10 +480,10 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
     0 16px 22px -12px rgb(90 40 50 / 0.34),
     0 3px 5px -2px rgb(90 40 50 / 0.16);
 }
-/* Wide screens have the power to bend what is behind the glass. Chromium bends it for real
-   (the #liquid filter that js/shared/liquid.js adds); other browsers frost it lightly. */
+/* Chromium on wide screens bends what is behind the glass for real (the #liquid filter that
+   js/shared/liquid.js adds). Safari and Firefox cannot do that yet, so they get clear tinted glass,
+   which also keeps the film underneath smooth. */
 @media (min-width: 900px) and (hover: hover) {
-  .pane { -webkit-backdrop-filter: blur(1.5px) saturate(1.5); backdrop-filter: blur(1.5px) saturate(1.5); }
   .can-refract .pane { backdrop-filter: url(#liquid) saturate(1.5); }
 }
 

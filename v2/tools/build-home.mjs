@@ -28,7 +28,7 @@ function clipHtml(block, { once = false, first = false, inside = "", span = 6 } 
   const [width, height] = CLIP_SIZES[block.clip] || [1120, 840];
   return `<canvas class="film" aria-hidden="true"></canvas>
         <div class="clip-box" style="--ar:${(width / height).toFixed(4)};--poster:url('${media(block.clip)}.webp')" role="img" aria-label="${escapeHtml(block.alt)}">
-          <video muted playsinline preload="${first ? "auto" : "none"}" ${once ? "data-once" : "loop"} data-span="${once ? 15 : span}" data-poster="${media(block.clip)}.webp" aria-hidden="true" tabindex="-1"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
+          <video muted playsinline preload="none" ${once ? "data-once" : "loop"} data-span="${once ? 15 : span}" data-poster="${media(block.clip)}.webp" aria-hidden="true" tabindex="-1"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
         </div>`;
 }
 

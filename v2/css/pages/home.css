@@ -40,7 +40,7 @@
   background: var(--poster) center / cover no-repeat;
 }
 .film-on .clip-box { background: none; }
-.clip-box video { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+.clip-box video { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: 0.01; pointer-events: none; }   /* kept in the page, almost invisible: Safari stops decoding a hidden video */
 
 /* ---------- Words ---------- */
 .scene-copy {
