@@ -75,18 +75,19 @@ function bedHtml(sides) {
   return `<div class="bed3d" style="--cols:${sides.length}" aria-hidden="true"><div class="bed-plane">${rows}</div></div>`;
 }
 /**
- * One zone of a side as a solid glass block, seen from the front at about hip height, a little from above
- * (Patrick, 2026-11-29: the green block in the her-side clip is the size and orientation of the glass).
- * Bottom up: a tall support slab etched with coils, then two thin comfort slabs. Each slab is a front face
- * and a top face; the top faces go back as deep as the zone (30 by about 27). They drop in one by one (--z).
+ * One zone of a side as a solid glass block (Patrick, 2026-11-29): the size of the green block in the
+ * her-side clip, turned three-quarter, a little from above, her palm on its top. Each layer is a clear
+ * glass box with all six faces, so you see through it to its back edges and the layers under it.
+ * Bottom up: a tall support layer etched with coils, then the two thin comfort layers.
+ * data-press says when her hand presses down in the clip (seconds:how far, 0 to 1); js/story/main.js
+ * reads the clip's time and the comfort layers squash under her palm and spring back.
  */
-function blockHtml(who, colors) {
+function blockHtml(who, colors, press) {
   const fullness = story.layers[who];
-  const slabs = [["support", 0.64, 0], ["comfort-one", 0.165, 0.655], ["comfort-two", 0.165, 0.835]];
-  return `<div class="block3d" aria-hidden="true"><div class="block-stack">${slabs.map(([name, height, bottom], layer) =>
-    `<div class="slab slab-${name}" style="--c:var(--color-${colors[layer]});--a:${(0.42 + fullness[layer][1] * 0.55).toFixed(2)};--h:${height};--b:${bottom};--z:${layer};--x:${[0, 1.2, -0.8][layer]}%">
-            <i class="slab-top"></i><i class="pane sq slab-front${layer === 0 ? " is-coil" : ""}"></i>
-          </div>`).join("")}</div></div>`;
+  const faces = coil => ["front", "back", "left", "right", "top", "bottom"].map(face =>
+    `<i class="face face-${face}${coil && (face === "front" || face === "right") ? " is-coil" : ""}"></i>`).join("");
+  return `<div class="block3d" aria-hidden="true" data-press="${press}"><div class="block-rig">${["support", "comfort-one", "comfort-two"].map((name, layer) =>
+    `<div class="slab slab-${name}" style="--c:var(--color-${colors[layer]});--a:${(0.42 + fullness[layer][1] * 0.55).toFixed(2)};--z:${layer}">${faces(layer === 0)}</div>`).join("")}</div></div>`;
 }
 /** Callouts: a colored dot for each layer (or side) and what it does. They drop in under the words. */
 const calloutsHtml = (items, colors) => `<ol class="callouts">${items.map(([name, text], index) =>
@@ -133,7 +134,7 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
       ${scene("her-close", "her", 1, story.herClose, `${clipHtml(story.herClose)}
         ${accents("rose", "lilac")}
         ${words(story.herClose)}`)}
-      ${scene("her-side", "her", 1, story.herSide, `${clipHtml(story.herSide, { inside: blockHtml("her", ["honey", "rose", "lilac"]) })}
+      ${scene("her-side", "her", 1, story.herSide, `${clipHtml(story.herSide, { inside: blockHtml("her", ["honey", "rose", "lilac"], "0.6:0,2.0:1,3.05:1,4.0:0") })}
         ${words2(story.herSide, calloutsHtml(story.herSide.callouts, ["lilac", "rose", "honey"]))}`, " scene-side")}
       ${scene("him", "him", 1, story.him, `${clipHtml(story.him)}
         ${accents("apricot", "honey")}

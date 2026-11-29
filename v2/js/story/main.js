@@ -49,6 +49,7 @@ const timeline = scenes.map((scene, index) => {
   const entry = { scene, start: at, length, sheet, on: null, video, canvas,
     box: scene.querySelector(".clip-box"),
     context: canvas ? canvas.getContext("2d") : null,
+    press: scene.querySelector("[data-press]")?.dataset.press.split(",").map(point => point.split(":").map(Number)) || null,
     poster: null, once: video ? "once" in video.dataset : false, live: false, liveSince: 0,
     copies: [...scene.querySelectorAll(".scene-copy")].map(copy => ({ copy, from: Number(copy.dataset.from || 0), to: Number(copy.dataset.to || 1), drifts: !copy.classList.contains("build-copy") })) };
   at += length;
@@ -410,8 +411,22 @@ function frame(time) {
       const pan = seconds < 3.2 ? 0.04 + ease(ramp(seconds, 0.9, 3.2)) * 0.92 : 0.96 - ease(ramp(seconds, 4.2, 6)) * 0.46;
       entry.scene.style.setProperty("--pan", (calm ? 0.5 : pan).toFixed(4));
     }
+    if (entry.press) pressFrom(entry);
     paint(entry);
   }
+}
+/* A hand pressing glass: the her-side block's data-press is a list of "seconds:how far" points.
+   The comfort layers follow the clip's own time, so they squash exactly while her palm pushes down. */
+function pressFrom(entry) {
+  const t = entry.video.currentTime, points = entry.press;
+  let value = calm ? 0 : points[points.length - 1][1];
+  if (t <= points[0][0]) value = points[0][1];
+  for (let i = 1; i < points.length; i++) {
+    const [t0, v0] = points[i - 1], [t1, v1] = points[i];
+    if (t >= t0 && t <= t1) { const s = (t - t0) / (t1 - t0); value = v0 + (v1 - v0) * s * s * (3 - 2 * s); break; }
+  }
+  if (calm) value = 0;
+  if (entry.pressed !== value) { entry.pressed = value; entry.scene.style.setProperty("--press", value.toFixed(3)); }
 }
 new IntersectionObserver(([seen]) => {
   inView = seen.isIntersecting;

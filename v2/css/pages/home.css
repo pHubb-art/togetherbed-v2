@@ -145,7 +145,6 @@
    80 long, as three zones of about 30 by 27, shoulders at the top. The zones nearly touch. */
 .zones { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 1.5%; aspect-ratio: 30 / 80; }
 .scene-side .clip-box { --h: 56svh; }
-#scene-her-side .clip-box { --at: calc(var(--w) * -0.17); }
 #scene-her-side .bed3d { --turn3: 44deg; --lift: 32px; left: 37%; bottom: 9%; width: 14%; }
 #scene-his-side .clip-box { --at: calc(100vw - var(--w) * 0.84); }
 #scene-his-side .bed3d { --turn3: -44deg; --lift: 32px; left: 47%; bottom: 9%; width: 14%; }
@@ -294,7 +293,6 @@
   #scene-him-close .clip-box { --h: calc(100svh - var(--header-h) - 28px); --at: calc(100vw - var(--w) * 0.92); }
 
   .scene-side .clip-box { --h: calc(100svh - var(--header-h) - 28px); }
-  #scene-her-side .clip-box { --at: 2vw; }
   /* Wide screens: the side stands on the floor beside its sleeper, as tall as the person (80 inches, about head height) */
   #scene-her-side .bed3d { --turn3: 44deg; --lift: 50px; left: 47%; bottom: 5%; width: 21%; }
   #scene-her-side .scene-copy { left: 62vw; top: 22svh; width: 32vw; }
@@ -371,22 +369,39 @@
 }
 
 /* ---------- Her side as one glass block (Patrick, 2026-11-29) ----------
-   The size and orientation of the green block in the clip: as wide as her shoulders, as tall as her hip,
-   seen from the front, a little from above, her palm resting on its top. Support at the bottom with its
-   coils, then the two comfort layers. --h and --b are each slab's height and bottom, as parts of the front. */
-.block3d { position: absolute; z-index: 2; container-type: inline-size; perspective: 1100px; perspective-origin: 50% -70%; }
-.block-stack { position: relative; aspect-ratio: 1 / 0.84; transform-style: preserve-3d; }
-.slab { position: absolute; left: 0; right: 0; bottom: calc(var(--b) * 100%); height: calc(var(--h) * 100%); translate: var(--x) 0; transform-style: preserve-3d; }
-.slab .slab-front { --sq-r: 9cqi; translate: none; rotate: none; scale: none; }
-.slab .slab-top {
-  position: absolute; left: 0; right: 0; top: 0; height: 90cqi; border-radius: 9cqi; transform-origin: 50% 0; transform: rotateX(-90deg);
-  background:
-    radial-gradient(90% 120% at 30% 100%, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 70%),
-    color-mix(in srgb, var(--c) calc((0.12 + var(--a, 0.5) * 0.55) * 100%), transparent);
-  box-shadow: inset 0 -2px 2px rgb(255 255 255 / 0.8);
+   The size of the green block in the clip: as wide as her shoulders, as tall as her hip. Turned
+   three-quarter and seen a little from above, her palm on its top. Every layer is a see-through glass box
+   (six faces), so the back edges and the layers below show through. The block is measured in cqi:
+   100cqi is the block's box width. --press (0 to 1, from the clip's time) squashes the comfort layers. */
+.block3d { position: absolute; z-index: 2; container-type: inline-size; aspect-ratio: 1 / 0.95; perspective: 1400px; }
+.block3d::before { content: ""; position: absolute; left: 4%; right: 4%; bottom: 2%; height: 16%; border-radius: 50%; background: radial-gradient(closest-side, rgb(110 60 50 / 0.28), rgb(110 60 50 / 0)); }
+.block-rig {
+  --p: var(--press, 0); --w: 63cqi; --d: 56cqi; --gap: 1cqi;
+  --h0: calc(var(--support-h, 57cqi) * (1 - var(--p) * 0.06)); --h1: calc(8cqi * (1 - var(--p) * 0.45)); --h2: calc(8cqi * (1 - var(--p) * 0.6));
+  position: absolute; left: 50%; bottom: 21cqi; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-17deg) rotateY(-33deg);
 }
-.slab-support .slab-front.is-coil { background-size: 34cqi auto, 100% 100%, 100% 100%, auto; background-repeat: repeat, no-repeat, no-repeat, no-repeat; background-position: center; }
-.film-on .scene:not(.is-live) .block3d .slab { opacity: 0; transform: translateY(-60cqi); }
-.film-on .scene.is-live .block3d .slab { transition: opacity 0.4s linear, transform 0.9s var(--ease); transition-delay: calc(0.6s + var(--z) * 0.5s); }
-#scene-her-side .block3d { left: 44%; bottom: 3%; width: 31%; }
-@media (prefers-reduced-motion: reduce) { .film-on .scene .block3d .slab { transition: none; transform: none; opacity: 1; } }
+.slab { position: absolute; left: 0; width: 0; bottom: var(--y); height: var(--sh); transform-style: preserve-3d; }
+.slab-support { --y: 0px; --sh: var(--h0); }
+.slab-comfort-one { --y: calc(var(--h0) + var(--gap)); --sh: var(--h1); }
+.slab-comfort-two { --y: calc(var(--h0) + var(--h1) + var(--gap) * 2); --sh: var(--h2); }
+.slab .face {
+  position: absolute; top: 0; left: calc(var(--w) / -2); width: var(--w); height: 100%; border-radius: 2.4cqi; backface-visibility: visible;
+  background: color-mix(in srgb, var(--c) calc((0.1 + var(--a, 0.5) * 0.32) * 100%), transparent);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6), inset 0 0 3cqi rgb(255 255 255 / 0.16);
+}
+.slab .face-front { transform: translateZ(calc(var(--d) / 2)); background-image: linear-gradient(160deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0) 45%); }
+.slab .face-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.slab .face-left, .slab .face-right { left: calc(var(--d) / -2); width: var(--d); }
+.slab .face-left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.slab .face-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); background-image: linear-gradient(200deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 50%); }
+.slab .face-top, .slab .face-bottom { height: var(--d); }
+.slab .face-top { top: calc(var(--d) / -2); transform: rotateX(90deg); background-image: radial-gradient(80% 90% at 35% 40%, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0) 70%); }
+.slab .face-bottom { top: calc(100% - var(--d) / 2); transform: rotateX(-90deg); }
+.slab .face.is-coil { background-image: var(--etch-coil), linear-gradient(160deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 45%); background-size: 17cqi auto, 100% 100%; background-position: center; }
+.film-on .scene:not(.is-live) .block3d .slab { opacity: 0; translate: 0 -40cqi; }
+.film-on .scene.is-live .block3d .slab { transition: opacity 0.35s linear, translate 0.8s var(--ease); transition-delay: calc(0.15s + var(--z) * 0.22s); }
+#scene-her-side .clip-box { --at: calc(var(--w) * -0.17); }
+#scene-her-side .block3d { left: 41%; bottom: 2%; width: 33%; }
+@media (prefers-reduced-motion: reduce) { .film-on .scene .block3d .slab { transition: none; translate: none; opacity: 1; } }
+/* Wide screens: Elena stands in the left third of the screen */
+@media (min-width: 60rem) { #scene-her-side .clip-box { --at: calc(16.7vw - var(--w) * 0.33); } }
