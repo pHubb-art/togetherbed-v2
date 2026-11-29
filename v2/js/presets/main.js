@@ -31,7 +31,9 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;
 const headline = value => escape(value).replace(/\*(.+?)\*/g, "<strong>$1</strong>");
 const feet = inches => `${Math.floor(inches / 12)}′${inches % 12}″`;
 const money = dollars => "$" + Number(dollars).toLocaleString("en-US");
-const clip = who => `${toRoot}img/characters/idle/${who.id.padStart(3, "0")}`;      // 8m -> 08m
+/* The idle loop and its first frame: img/characters/idle/08m.mp4 (+ .webp). A host that serves the
+   clips from elsewhere puts their addresses in data.clips ({ "8m": { mp4, webp } }). */
+const clip = (who, kind) => data.clips?.[who.id]?.[kind] || `${toRoot}img/characters/idle/${who.id.padStart(3, "0")}.${kind}`;
 
 /* ---------- One side of the bed, as levels ---------- */
 const sideFor = (body, pose) => ({ comfort: body.levels[pose].map(([top]) => top), support: body.levels[pose].map(([, support]) => support) });
@@ -46,8 +48,8 @@ const state = { who: null, pose: null, height: 0, weight: 0 };
 function standUp(who, direction) {
   const figure = document.createElement("figure");
   figure.className = "select-figure-clip";
-  figure.innerHTML = `<video muted loop playsinline autoplay preload="auto" poster="${clip(who)}.webp" width="540" height="960">
-      <source src="${clip(who)}.mp4" type="video/mp4"></video>`;
+  figure.innerHTML = `<video muted loop playsinline autoplay preload="auto" poster="${clip(who, "webp")}" width="540" height="960">
+      <source src="${clip(who, "mp4")}" type="video/mp4"></video>`;
   const old = [...track.children];
   track.append(figure);
   const video = figure.querySelector("video");
