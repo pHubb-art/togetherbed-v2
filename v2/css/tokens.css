@@ -80,29 +80,7 @@
 }
 @media (min-width: 48rem) { :root { --gutter: 48px; } }
 
-/* Dark theme: only when a page asks for it with data-theme="dark". The color glass is designed
-   on white, so the site does not switch on its own until a dark version of the glass is designed. */
-:root[data-theme="dark"] {
-  --bg: #120e0d;
-  --surface: #1c1716;
-  --surface-sunk: #241d1b;
-  --text: #fff7f1;
-  --text-muted: #c2b0a8;
-  --line: #3a2f2b;
-  --accent: #e07aa6;
-  --on-accent: #16110f;
-  --focus: #f4c866;
-  --layer-blend: screen;
-  --glass-tint: rgb(28 23 22 / 0.5);
-  --glass-edge: rgb(255 255 255 / 0.14);
-  /* Soft UI ("Foam", locked by Patrick 2026-11-28): every control is molded out of a linen ground.
-     Raised = sits proud of the surface, pressed = pushed into it. Never on white, glass or photos. */
-  --linen: #f3e8df;
-  --soft-hi: rgb(255 255 255 / 0.95);
-  --soft-lo: rgb(160 120 98 / 0.42);
-  --raised: -7px -7px 16px var(--soft-hi), 7px 7px 18px var(--soft-lo);
-  --raised-small: -3px -3px 8px var(--soft-hi), 3px 3px 9px var(--soft-lo);
-  --pressed: inset 5px 5px 11px var(--soft-lo), inset -5px -5px 11px var(--soft-hi);
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.6);
-  color-scheme: dark;
-}
+/* Light only (Patrick, 2026-11-29): the site has no dark mode. A device or a host page set to dark
+   must not change it, so nothing here reacts to data-theme or prefers-color-scheme, and the
+   browser is told this page is light only. */
+:root, :root[data-theme] { color-scheme: light only; }
