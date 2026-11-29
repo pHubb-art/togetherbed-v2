@@ -39,7 +39,7 @@ export function glassBedHtml(flow, bed, cover = "performance", names = []) {
     ];
     const panes = layers.slice(0, earned[sideIndex]).map((layer, z) => {
       const isNew = z >= shown[sideIndex];
-      return `<i class="pane sq${isNew ? " is-new" : ""}${layer.feel === "cover" ? " is-cover" : ""}" style="--c:${layer.color};--a:${FULLNESS[layer.feel] ?? 0.42};--z:${z};--n:${zone}"></i>`;
+      return `<i class="pane sq${z === 0 ? " is-coil" : ""}${isNew ? " is-new" : ""}${layer.feel === "cover" ? " is-cover" : ""}" style="--c:${layer.color};--a:${FULLNESS[layer.feel] ?? 0.42};--z:${z};--n:${zone}"></i>`;
     }).join("");
     return `<span class="bed-cell${earned[sideIndex] ? "" : " is-empty"}">${panes}</span>`;
   }).join("")).join("");

@@ -54,6 +54,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
       </a>
       <div class="header-actions">
         <a class="header-link" href="${toRoot}fit/">${escapeHtml(nav.build)}</a>
+        <a class="header-cart" href="${toRoot}cart/"${here("cart")} aria-label="${escapeHtml(nav.cart)}">${icon("cart")}<span class="cart-count" data-cart-count hidden>0</span></a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" data-close="${escapeHtml(nav.close)}">${escapeHtml(nav.menu)}</button>
       </div>
     </div>

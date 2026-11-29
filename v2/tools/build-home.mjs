@@ -50,7 +50,7 @@ function zonesHtml(who, color, { dealt = true, notes = null } = {}) {
     const panes = [0, 1, 2].map(layer => {
       const [x, y, turn] = SCATTER[(zone * 3 + layer + (who === "him" ? 4 : 0)) % SCATTER.length];
       const paneColor = story.layers.materials?.[who]?.[layer]?.[zone] || (LAYER_COLORS[layer] === "SLEEPER" ? color : LAYER_COLORS[layer]);
-      return `<i class="pane sq" style="--c:var(--color-${paneColor});--a:${(0.42 + fullness[layer][zone] * 0.55).toFixed(2)};--x:${x}%;--y:${y}%;--turn:${turn}deg;--n:${layer * 3 + zone}"></i>`;
+      return `<i class="pane sq${layer === 0 ? " is-coil" : ""}" style="--c:var(--color-${paneColor});--a:${(0.42 + fullness[layer][zone] * 0.55).toFixed(2)};--x:${x}%;--y:${y}%;--turn:${turn}deg;--n:${layer * 3 + zone}"></i>`;
     }).join("");
     const note = notes ? `<span class="zone-note" style="--i:${zone}">${escapeHtml(notes[zone])}</span>` : "";
     return `<div class="zone">${panes}${note}</div>`;
@@ -68,7 +68,7 @@ function bedHtml(sides) {
     const panes = [0, 1, 2].map(layer => {
       const [x, y, turn] = SCATTER[(zone * 3 + layer + (who === "him" ? 4 : 0)) % SCATTER.length];
       const paneColor = story.layers.materials?.[who]?.[layer]?.[zone] || (LAYER_COLORS[layer] === "SLEEPER" ? color : LAYER_COLORS[layer]);
-      return `<i class="pane sq" style="--c:var(--color-${paneColor});--a:${(0.42 + fullness[layer][zone] * 0.55).toFixed(2)};--x:${x / 2}%;--y:${y / 2}%;--turn:${turn / 2}deg;--z:${layer};--n:${layer * 3 + zone}"></i>`;
+      return `<i class="pane sq${layer === 0 ? " is-coil" : ""}" style="--c:var(--color-${paneColor});--a:${(0.42 + fullness[layer][zone] * 0.55).toFixed(2)};--x:${x / 2}%;--y:${y / 2}%;--turn:${turn / 2}deg;--z:${layer};--n:${layer * 3 + zone}"></i>`;
     }).join("");
     return `<span class="bed-cell side-${who}">${panes}</span>`;
   }).join("")).join("");

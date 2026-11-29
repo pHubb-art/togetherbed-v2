@@ -160,8 +160,13 @@ function modelCard(copy, flow, bed, bedData, color) {
       <p class="eyebrow">${escapeHtml(text.eyebrow)}</p>
       <h2><strong>${escapeHtml(line.name)}</strong> <span class="num">${escapeHtml(code)}</span> <span class="pill">${escapeHtml(copy.fit.color.label)} ${escapeHtml(copy.fit.color.number.replace("{number}", color.number))}</span></h2>
       <p>${escapeHtml(fill(verdict, { name: line.name, code, chosen: chosen ? `${chosen.name} ${text.codes[chosen.id]}` : "" }))}</p>
+      <p class="fit-code"><span>${escapeHtml(text.codeLabel)}</span> <strong class="num">${escapeHtml(color.number)}</strong></p>
       <div class="btn-row">
-        <a class="btn sq" href="../beds/${slugFor(line)}/index.html">${escapeHtml(fill(text.see, { name: line.name }))}</a>
+        <button class="btn" type="button" data-action="add-bed">${escapeHtml(text.add)}</button>
+        <button class="btn btn-quiet" type="button" data-action="tune">${escapeHtml(text.customize)}</button>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-quiet" href="../beds/${slugFor(line)}/index.html">${escapeHtml(fill(text.see, { name: line.name }))}</a>
         <a class="btn btn-quiet" href="${mail}">${escapeHtml(text.email)}</a>
         <a class="btn btn-quiet" href="../stores/index.html">${escapeHtml(copy.ui.sendToStore)}</a>
       </div>

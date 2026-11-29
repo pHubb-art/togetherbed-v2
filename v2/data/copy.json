@@ -212,6 +212,18 @@
       "covers": {
         "performance": "Performance",
         "naturals": "Naturals"
+      },
+      "add": "Add this bed to cart",
+      "customize": "Customize",
+      "added": "Your bed is in the cart with its build code.",
+      "seeCart": "See cart",
+      "codeLabel": "Your build code",
+      "cartName": "together bed {name} {code}",
+      "cartOption": "{size}, {cover} top",
+      "sizes": {
+        "Q": "Queen",
+        "K": "King",
+        "X": "Twin XL"
       }
     }
   },
@@ -356,7 +368,8 @@
       "in store": "In store only"
     },
     "sheets": "Sheets",
-    "pillows": "Pillows"
+    "pillows": "Pillows",
+    "cart": "Cart"
   },
   "_headlines": "In a headline, put *asterisks* around the key word or words. They are set heavy, the rest light, like the logo.",
   "footer": {

@@ -1,46 +1,51 @@
 /**
- * Writes sheets/index.html and pillows/index.html: our partner PureCare's real products,
- * from data/purecare.json (names, "from" prices, options and photos read from purecare.com).
- * Photos load from PureCare's own image CDN at the width the screen needs.
- * Each product links to its page on purecare.com; nothing is sold or stored here.
+ * Our partner PureCare's sheets and pillows, sold on our site like any shop:
+ *   sheets/ and pillows/        shop pages: every product, with filters for feel and size and a sort
+ *   sheets/<handle>/ and so on  a product page each: photos, size, color or fill, price, add to cart
+ * Everything comes from data/purecare.json (names, prices per size and fill, colors, photos, all read
+ * from purecare.com on 2026-11-29; the short lines and details are our own words).
+ * js/purecare/listing.js filters the shop pages; js/purecare/pdp.js picks options and adds to the cart.
  *   npm run build
  */
 import { pageHtml, writePage, readData, headlineHtml, escapeHtml, iconHtml } from "./page.mjs";
 
 const data = readData("purecare");
-const ui = data.ui, toRoot = "../";
-const price = dollars => "$" + Number(dollars).toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(dollars) ? 0 : 2 });
+const ui = data.ui;
+const KINDS = ["sheets", "pillows"];
+const price = dollars => "$" + Number(dollars).toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(dollars) ? 0 : 2, maximumFractionDigits: 2 });
+const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 
-/** A PureCare photo at a few widths; their CDN resizes on request. All of them are square. */
+/** A PureCare photo at a few widths (their image CDN resizes on request). All of them are square. */
 function pureImg(path, alt, { sizes, eager = false, className = "" }) {
   const url = width => `${data.cdn}${path}?width=${width}`;
-  return `<img${className ? ` class="${className}"` : ""} src="${url(600)}" srcset="${[400, 600, 900, 1200].map(width => `${url(width)} ${width}w`).join(", ")}" sizes="${sizes}" width="1000" height="1000" alt="${escapeHtml(alt)}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+  return `<img${className ? ` class="${className}"` : ""} src="${url(600)}" srcset="${[300, 600, 900, 1200].map(width => `${url(width)} ${width}w`).join(", ")}" sizes="${sizes}" width="1000" height="1000" alt="${escapeHtml(alt)}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 }
 
-function productCard(product, index, kind, first) {
-  const details = kind === "sheets"
-    ? `<div class="pc-meta">
-            <p class="pc-dots" aria-label="${escapeHtml(ui.colors)}: ${escapeHtml(product.colors.map(([name]) => name).join(", "))}">${product.colors.map(([name, hex]) => `<i class="sq" style="--dot:${hex}" title="${escapeHtml(name)}"></i>`).join("")}</p>
-            <p class="pc-sizes">${escapeHtml(product.sizes.join(", "))}</p>
-          </div>`
-    : `<div class="pc-meta"><p class="pc-sizes"><span>${escapeHtml(ui.fills)}</span> ${escapeHtml(product.options.join(", "))}</p></div>`;
-  return `<li class="pc-card mold reveal" id="${escapeHtml(product.h)}" style="--i:${index % 3}">
-          <a class="pc-photos frame" href="${data.store}${product.h}" rel="noopener" target="_blank">
-            ${pureImg(product.img[0], product.name, { sizes: "(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw", eager: first, className: "sq pc-main" })}
-            ${pureImg(product.img[1], "", { sizes: "(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw", className: "sq pc-alt" })}
+const colorDots = product => product.colors
+  ? `<span class="pc-dots" aria-label="${escapeHtml(ui.colors)}: ${escapeHtml(product.colors.map(([name]) => name).join(", "))}">${product.colors.map(([name, hex]) => `<i style="--dot:${hex}" title="${escapeHtml(name)}"></i>`).join("")}</span>` : "";
+
+/** A product on a shop page: the whole card opens its product page. */
+function tile(product, kind, toRoot, index) {
+  return `<li class="pc-card mold" data-group="${product.group}" data-sizes="${escapeHtml(product.sizes.join("|"))}" data-price="${product.from}" data-order="${index}">
+          <a class="pc-tile" href="${toRoot}${kind}/${product.h}/">
+            <span class="pc-photos">
+              ${pureImg(product.img[0], product.name, { sizes: "(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw", eager: index === 0, className: "pc-main" })}
+              ${pureImg(product.img[1], "", { sizes: "(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw", className: "pc-alt" })}
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">${escapeHtml(product.name)}</strong>
+              <span class="pc-price"><span>${escapeHtml(ui.from)}</span> <b class="num">${price(product.from)}</b></span>
+              <span class="pc-line">${escapeHtml(product.line)}</span>
+              ${colorDots(product)}
+              <span class="pc-sizes">${escapeHtml((product.fills || product.sizes).join(", "))}</span>
+            </span>
           </a>
-          <div class="pc-text">
-            <h3>${escapeHtml(product.name)}</h3>
-            <p class="pc-price"><span>${escapeHtml(ui.from)}</span> <strong class="num">${price(product.from)}</strong></p>
-            <p class="pc-line">${escapeHtml(product.line)}</p>
-            ${details}
-            <a class="btn btn-quiet pc-link" href="${data.store}${product.h}" rel="noopener" target="_blank">${escapeHtml(ui.at)} ${iconHtml("arrow_right", { line: true })}</a>
-          </div>
         </li>`;
 }
 
 /** Pillows only: which pillow to start from for each way of sleeping. */
-function bySleepHtml(page) {
+function bySleepHtml(page, toRoot) {
   const block = page.bySleep;
   if (!block) return "";
   const nameOf = handle => page.products.find(product => product.h === handle).name;
@@ -48,48 +53,60 @@ function bySleepHtml(page) {
       <div class="well">
         <h2 id="bysleep-heading">${escapeHtml(block.headline)}</h2>
         <ol>${block.rows.map(([icon, label, body, handle]) => `
-          <li>${iconHtml(icon)}<span><strong>${escapeHtml(label)}</strong> ${escapeHtml(body)} <a href="#${handle}">${escapeHtml(nameOf(handle))}</a></span></li>`).join("")}
+          <li>${iconHtml(icon)}<span><strong>${escapeHtml(label)}</strong> ${escapeHtml(body)} <a href="${toRoot}pillows/${handle}/">${escapeHtml(nameOf(handle))}</a></span></li>`).join("")}
         </ol>
         <p class="pc-note">${escapeHtml(block.note)}</p>
       </div>
     </section>`;
 }
 
-function buildPage(kind) {
-  const page = data[kind];
+const crumbs = (toRoot, trail) => `<nav class="crumbs wrap" aria-label="Breadcrumb"><a href="${toRoot}">${escapeHtml(ui.crumbHome)}</a>${trail.map(([label, href]) =>
+  href ? ` / <a href="${href}">${escapeHtml(label)}</a>` : ` / <span aria-current="page">${escapeHtml(label)}</span>`).join("")}</nav>`;
+
+function shopPage(kind) {
+  const page = data[kind], toRoot = "../";
   const other = kind === "sheets" ? "pillows" : "sheets";
-  const groups = page.groups.map(([id, label]) => {
-    const items = page.products.filter(product => product.group === id);
-    return `<section class="pc-group wrap" aria-labelledby="group-${id}">
-      <h2 id="group-${id}">${escapeHtml(label)}</h2>
-      <ol class="pc-grid">
-        ${items.map((product, index) => productCard(product, index, kind, product === page.products[0])).join("\n        ")}
-      </ol>
-    </section>`;
-  }).join("\n    ");
+  const allSizes = [...new Set(page.products.flatMap(product => product.sizes))];
+  const filters = `<form class="pc-filters wrap" aria-label="${escapeHtml(ui.filterFeel)}" data-filters>
+      <fieldset class="pc-chips">
+        <legend class="visually-hidden">${escapeHtml(ui.filterFeel)}</legend>
+        <label class="pill"><input type="radio" name="group" value="" checked> ${escapeHtml(ui.filterAll)}</label>
+        ${page.groups.map(([id, label]) => `<label class="pill"><input type="radio" name="group" value="${id}"> ${escapeHtml(label)}</label>`).join("\n        ")}
+      </fieldset>
+      <div class="pc-selects">
+        <label class="field"><span>${escapeHtml(ui.filterSize)}</span>
+          <select name="size"><option value="">${escapeHtml(ui.anySize)}</option>${allSizes.map(size => `<option>${escapeHtml(size)}</option>`).join("")}</select></label>
+        <label class="field"><span>${escapeHtml(ui.sort)}</span>
+          <select name="sort"><option value="featured">${escapeHtml(ui.sortFeatured)}</option><option value="low">${escapeHtml(ui.sortLow)}</option><option value="high">${escapeHtml(ui.sortHigh)}</option></select></label>
+      </div>
+      <p class="pc-count" role="status" data-count-template="${escapeHtml(ui.count)}" data-total="${page.products.length}">${escapeHtml(fill(ui.count, { n: page.products.length, total: page.products.length }))}</p>
+    </form>`;
 
   writePage(`${kind}/index.html`, pageHtml({
     madeBy: "build-purecare.mjs", toRoot, current: kind, styles: ["purecare"], bodyClass: "purecare-page",
     title: page.title, description: page.description,
     firstImage: `${data.cdn}${page.products[0].img[0]}?width=600`,
-    scripts: ["js/shared/clips.js"],
+    scripts: ["js/purecare/listing.js"],
     schema: { "@context": "https://schema.org", "@type": "ItemList", name: page.eyebrow,
-      itemListElement: page.products.map((product, index) => ({ "@type": "ListItem", position: index + 1, name: product.name, url: data.store + product.h })) },
+      itemListElement: page.products.map((product, index) => ({ "@type": "ListItem", position: index + 1, name: product.name, url: `${kind}/${product.h}/` })) },
     main: `<main id="main">
-    <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="${toRoot}">${escapeHtml(ui.crumbHome)}</a> / <span aria-current="page">${escapeHtml(page.eyebrow)}</span></nav>
+    ${crumbs(toRoot, [[page.eyebrow]])}
     <header class="pc-intro wrap">
       <div>
         <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>
         <h1>${headlineHtml(page.headline)}</h1>
         <p class="lede">${escapeHtml(page.lede)}</p>
-        <p class="pc-jump">${page.groups.map(([id, label]) => `<a class="pill" href="#group-${id}">${escapeHtml(label)}</a>`).join("")}</p>
       </div>
       <div class="pc-hero" aria-hidden="true">
-        ${page.products.slice(0, 3).map((product, index) => `<span class="pc-hero-card mold" style="--k:${index}">${pureImg(product.img[index === 0 ? 2 : 0], "", { sizes: "(min-width: 60rem) 22vw, 45vw", eager: index === 0, className: "sq" })}</span>`).join("")}
+        ${page.products.slice(0, 3).map((product, index) => `<span class="pc-hero-card mold">${pureImg(product.img[index === 0 ? 2 : 0], "", { sizes: "(min-width: 60rem) 22vw, 45vw", eager: index === 0 })}</span>`).join("")}
       </div>
     </header>
-    ${bySleepHtml(page)}
-    ${groups}
+    ${bySleepHtml(page, toRoot)}
+    ${filters}
+    <ol class="pc-grid wrap" data-grid>
+        ${page.products.map((product, index) => tile(product, kind, toRoot, index)).join("\n        ")}
+    </ol>
+    <p class="pc-none wrap" data-none hidden>${escapeHtml(ui.none)}</p>
     <section class="pc-close wrap">
       <div class="well">
         <h2>${headlineHtml(ui.closeHeadline)}</h2>
@@ -105,5 +122,69 @@ function buildPage(kind) {
   }));
 }
 
-buildPage("sheets");
-buildPage("pillows");
+function productPage(kind, product) {
+  const page = data[kind], toRoot = "../../";
+  const options = { h: product.h, name: product.name, kind, prices: product.prices, image: `${data.cdn}${product.img[0]}?width=300`, url: `${kind}/${product.h}/` };
+  const firstSize = product.sizes.includes("Queen") ? "Queen" : product.sizes[0];
+  const firstFill = product.fills ? product.fills[0] : "";
+  const startPrice = product.prices[firstFill ? `${firstSize}|${firstFill}` : firstSize];
+  const choice = (name, label, values, checked, swatches) => `<fieldset class="pdp-choice">
+          <legend>${escapeHtml(label)}: <span data-picked="${name}">${escapeHtml(checked)}</span></legend>
+          <div class="pdp-options${swatches ? " is-swatches" : ""}">${values.map(value => {
+            const [text, hex] = Array.isArray(value) ? value : [value];
+            return `<label class="${swatches ? "pdp-swatch" : "choice"}"${hex ? ` style="--dot:${hex}" title="${escapeHtml(text)}"` : ""}><input type="radio" name="${name}" value="${escapeHtml(text)}"${text === checked ? " checked" : ""}>${swatches ? `<span class="visually-hidden">${escapeHtml(text)}</span>` : escapeHtml(text)}</label>`;
+          }).join("")}</div>
+        </fieldset>`;
+  const related = page.products.filter(each => each !== product).slice(0, 3);
+
+  writePage(`${kind}/${product.h}/index.html`, pageHtml({
+    madeBy: "build-purecare.mjs", toRoot, current: kind, styles: ["purecare"], bodyClass: "purecare-page pdp-page",
+    title: `${product.name} | together bed`, description: `${product.line} From ${price(product.from)}, by our partner PureCare.`,
+    firstImage: `${data.cdn}${product.img[0]}?width=900`,
+    scripts: ["js/purecare/pdp.js"],
+    schema: { "@context": "https://schema.org", "@type": "Product", name: product.name, brand: { "@type": "Brand", name: "PureCare" },
+      image: product.img.map(path => `${data.cdn}${path}`), description: product.line,
+      offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...Object.values(product.prices)), highPrice: Math.max(...Object.values(product.prices)), offerCount: Object.keys(product.prices).length } },
+    main: `<main id="main">
+    ${crumbs(toRoot, [[page.eyebrow, `${toRoot}${kind}/`], [product.name]])}
+    <section class="pdp wrap">
+      <div class="pdp-gallery">
+        <div class="pdp-main frame mold">${product.img.map((path, index) => pureImg(path, index === 0 ? product.name : "", { sizes: "(min-width: 60rem) 50vw, 100vw", eager: index === 0, className: `pdp-photo${index === 0 ? " is-shown" : ""}` })).join("")}</div>
+        <div class="pdp-thumbs" role="group" aria-label="Photos">${product.img.map((path, index) => `<button class="pdp-thumb mold${index === 0 ? " is-pressed" : ""}" type="button" data-photo="${index}" aria-label="Photo ${index + 1}">${pureImg(path, "", { sizes: "88px" })}</button>`).join("")}</div>
+      </div>
+      <form class="pdp-buy" data-product='${escapeHtml(JSON.stringify(options))}'>
+        <p class="pc-brand">PureCare</p>
+        <h1>${escapeHtml(product.name)}</h1>
+        <p class="pdp-price num" data-price>${price(startPrice)}</p>
+        <p class="pdp-line">${escapeHtml(product.line)}</p>
+        ${product.colors ? choice("color", ui.color, product.colors, product.colors[0][0], true) : ""}
+        ${product.fills ? choice("fill", ui.fill, product.fills, firstFill) : ""}
+        ${choice("size", ui.size, product.sizes, firstSize)}
+        <div class="pdp-add">
+          <label class="field pdp-qty"><span class="visually-hidden">${escapeHtml(ui.qty)}</span>
+            <select name="quantity">${[1, 2, 3, 4].map(n => `<option>${n}</option>`).join("")}</select></label>
+          <button class="btn" type="submit">${escapeHtml(ui.add)}</button>
+        </div>
+        <p class="pc-note">${escapeHtml(ui.pairNote)}</p>
+        <div class="pdp-details">
+          <h2>${escapeHtml(ui.details)}</h2>
+          <ul>${product.details.map(line => `<li>${iconHtml("check", { line: true })}${escapeHtml(line)}</li>`).join("")}</ul>
+          <p class="pc-note">${escapeHtml(ui.partner)}. ${escapeHtml(ui.priceNote)}</p>
+        </div>
+      </form>
+    </section>
+    <section class="pc-more wrap" aria-labelledby="more-heading">
+      <h2 id="more-heading">${escapeHtml(ui.more)}</h2>
+      <ol class="pc-grid">
+        ${related.map((each, index) => tile(each, kind, toRoot, index + 1)).join("\n        ")}
+      </ol>
+    </section>
+    <div class="toast" role="status" hidden></div>
+  </main>`
+  }));
+}
+
+for (const kind of KINDS) {
+  shopPage(kind);
+  for (const product of data[kind].products) productPage(kind, product);
+}

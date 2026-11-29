@@ -8,6 +8,7 @@ import { buildBed } from "./build-bed.js";
 import { buildColor, zoneColors } from "./build-panes.js";
 import { glassBedHtml, resetGlassBed } from "./glass-bed.js";
 import { showRealBed, realBedIsOpen } from "./real-bed.js";
+import { addLine } from "../shared/cart-store.js";
 import { introView, questionView, partnerView, resultView, tuneView } from "./views.js";
 
 const app = document.getElementById("fit-app");
@@ -65,9 +66,34 @@ const ACTIONS = {
   engineer: () => go(startEngineer(flow)),
   "real-bed": () => openRealBed(),
   tune: () => go(openTuning(flow)),
+  "add-bed": () => addBedToCart(),
   reset: button => retune(resetTuning(flow, Number(button.dataset.side))),
   restart: () => { clearState("fit-flow"); resetGlassBed(); go({ ...newFlow(), model: flow.model }); }
 };
+
+/**
+ * The bed goes in the cart only from here, after the fitting: the line the answers point to,
+ * in the size and top the visitor started from, with its build code. One bed per code.
+ */
+function addBedToCart() {
+  const text = copy.fit.model, bed = buildBed(flow, bedData), line = bed.line;
+  const code = buildColor(flow, bed).number;
+  const sizeId = flow.model?.size || "Q", cover = flow.model?.cover || "performance";
+  const size = bedData.sizes.find(each => each.id === sizeId) || bedData.sizes[0];
+  const slug = line.name.toLowerCase();
+  addLine({
+    key: `bed|${code}|${size.id}|${cover}`, kind: "bed", code, where: line.where,
+    name: text.cartName.replace("{name}", line.name).replace("{code}", text.codes[line.id]),
+    option: text.cartOption.replace("{size}", size.label).replace("{cover}", text.covers[cover] || cover),
+    price: line.fromPrice + (size.priceAdd || 0), url: `beds/${slug}/`
+  });
+  let toast = document.querySelector(".toast");
+  if (!toast) { toast = document.createElement("div"); toast.className = "toast"; toast.setAttribute("role", "status"); document.body.append(toast); }
+  toast.innerHTML = `${text.added} <a href="../cart/index.html">${text.seeCart}</a>`;
+  toast.hidden = false;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => { toast.hidden = true; }, 4200);
+}
 
 app.addEventListener("click", event => {
   const button = event.target.closest("[data-action]");

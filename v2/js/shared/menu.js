@@ -34,3 +34,13 @@ if (button && menu) {
   });
   menu.addEventListener("click", event => { if (event.target.closest("a")) setOpen(false); });
 }
+
+/* The cart count in the header: how many things are in the cart this visit. */
+import("./cart-store.js").then(({ readCart, cartCount }) => {
+  const badge = document.querySelector("[data-cart-count]");
+  if (!badge) return;
+  const show = () => { const count = cartCount(readCart()); badge.textContent = count; badge.hidden = count === 0; };
+  document.addEventListener("cart:change", show);
+  addEventListener("pageshow", show);
+  show();
+}).catch(() => {});

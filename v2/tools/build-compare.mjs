@@ -15,7 +15,7 @@ const lineOf = bed => beds.lines.find(line => String(line.id) === String(bed.lin
 /** The bed's three layers as glass, seen from the side, bottom up: a shared layer is one wide piece,
  *  a zoned layer shows its three zones (shoulders, hips, legs), and the same three repeat on the other side. */
 const layersArt = bed => `<figure class="cmp-layers" aria-label="${escapeHtml(text.layersLabel)}: ${bed.code}">
-          ${[...bed.layers].map((count, index) => `<div class="cmp-layer${count === 1 ? " is-one" : ""}" style="--c:var(--color-${["honey", "apricot", "lilac"][index]})">${
+          ${[...bed.layers].map((count, index) => `<div class="cmp-layer${count === 1 ? " is-one" : ""}${index === 0 ? " is-support" : ""}" style="--c:var(--color-${["honey", "apricot", "lilac"][index]})">${
             count === 1 ? `<i class="sq"></i>` : `<i class="sq"></i><i class="sq"></i><i class="sq"></i>`}<small>${escapeHtml(count === 1 ? text.layerShared : text.layerZoned)}</small></div>`).reverse().join("\n          ")}
           <figcaption>${escapeHtml(text.layersCaption)}</figcaption>
         </figure>`;

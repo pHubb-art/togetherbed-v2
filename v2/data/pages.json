@@ -1215,5 +1215,30 @@
       }
     ],
     "finderHeadline": "Find a store near you"
+  },
+  "cartPage": {
+    "_cms": "Cart page (tools/build-cart.mjs, js/cart/main.js).",
+    "title": "Your cart | together bed",
+    "description": "Your together bed cart: your bed with its build code, and PureCare sheets and pillows.",
+    "headline": "Your cart",
+    "ui": {
+      "empty": "Your cart is empty.",
+      "emptyBody": "Build your bed first. Once Sleep Fit gives you a build code, you can add the bed here. Sheets and pillows can go in any time.",
+      "build": "Build your bed",
+      "sheets": "Shop sheets",
+      "pillows": "Shop pillows",
+      "code": "Build code",
+      "remove": "Remove",
+      "qty": "Quantity",
+      "subtotal": "Subtotal",
+      "shipping": "Delivery and tax are worked out at checkout.",
+      "checkout": "Check out",
+      "checkoutNote": "This is a concept site, so checkout is not open yet. Nothing has been charged or saved.",
+      "inStore": "In store only: we send your build code to the store you choose, and you finish your order there.",
+      "pickStore": "Choose a store",
+      "bedNote": "Your bed is made to your build code.",
+      "edit": "Change the build",
+      "noscript": "The cart needs JavaScript."
+    }
   }
 }

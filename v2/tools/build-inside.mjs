@@ -14,7 +14,7 @@ const text = pages.insidePage, toRoot = "../";
 /* Glass colors, bottom up: base, coil cores, comfort (one color per side), the top */
 const BASE = "#D8CFCB", COIL = "#E4C9D6", TOP = "var(--color-lilac)";   // coil: Pearl, a shade deeper so it reads on linen
 const COMFORT = ["var(--color-apricot)", "var(--color-rose)"];
-const pane = (color, alpha, z, extra = "") => `<i class="pane sq" style="--c:${color};--a:${alpha};--z:${z}${extra}"></i>`;
+const pane = (color, alpha, z, extra = "") => `<i class="pane sq${color === COIL ? " is-coil" : ""}" style="--c:${color};--a:${alpha};--z:${z}${extra}"></i>`;
 
 /** The bed in perspective: two sides by three zones, each zone a stack of glass layers. */
 function bedArt(layers, label, className = "") {

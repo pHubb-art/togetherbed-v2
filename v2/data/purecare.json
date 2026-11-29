@@ -1,5 +1,5 @@
 {
- "_cms": "PureCare sheets and pillows (tools/build-purecare.mjs). Names, prices, options and photos read from purecare.com/products.json on 2026-11-29 (prices are PureCare's 'from' prices that day). Photos load from PureCare's Shopify CDN at the width asked for. 'lines' are our own short words, not PureCare's.",
+ "_cms": "PureCare sheets and pillows (tools/build-purecare.mjs). Names, prices, options and photos read from purecare.com/products.json on 2026-11-29 (prices are PureCare's 'from' prices that day). Photos load from PureCare's Shopify CDN at the width asked for. 'lines' are our own short words, not PureCare's. 'prices' are PureCare's lowest price per size (and fill) that day, keyed 'Size' or 'Size|Fill'.",
  "cdn": "https://cdn.shopify.com/s/files/1/0452/6109/5080/",
  "store": "https://purecare.com/products/",
  "sheets": {
@@ -27,7 +27,7 @@
     "h": "refreshing-tencel-lyocell-sheet-set",
     "name": "Refreshing TENCEL™ Lyocell Sheet Set",
     "group": "cool",
-    "from": 219,
+    "from": 219.0,
     "line": "Silky sateen that stays cool and dry. Made for the one who runs warm.",
     "colors": [
      [
@@ -56,6 +56,16 @@
      "Queen",
      "King",
      "Twin XL"
+    ],
+    "prices": {
+     "Queen": 274.99,
+     "King": 329.99,
+     "Twin XL": 219.0
+    },
+    "details": [
+     "TENCEL™ Lyocell in a sateen weave",
+     "Cool and dry to the touch, made for warm sleepers",
+     "Fibers from sustainably harvested trees"
     ]
    },
    {
@@ -90,13 +100,22 @@
     "sizes": [
      "Queen",
      "King"
+    ],
+    "prices": {
+     "Queen": 149.97,
+     "King": 174.97
+    },
+    "details": [
+     "Celliant fibers woven in",
+     "A smooth, cool hand",
+     "Made to help your body recover overnight"
     ]
    },
    {
     "h": "bamboo-rayon-sheet-set",
     "name": "Bamboo Rayon Sheet Set",
     "group": "soft",
-    "from": 184.99,
+    "from": 199.99,
     "line": "Rayon from bamboo woven with long-staple cotton. Soft from the first night.",
     "colors": [
      [
@@ -133,13 +152,23 @@
      "Queen",
      "King",
      "Twin XL"
+    ],
+    "prices": {
+     "Queen": 249.99,
+     "King": 304.99,
+     "Twin XL": 199.99
+    },
+    "details": [
+     "Rayon from bamboo with long-staple cotton",
+     "Sateen weave, strong and very soft",
+     "Eight colors"
     ]
    },
    {
     "h": "soft-touch-tencel-modal-sheet-set",
     "name": "Soft Touch TENCEL™ Modal Sheet Set",
     "group": "soft",
-    "from": 154.99,
+    "from": 164.99,
     "line": "Modal and long-staple cotton. The cozy one.",
     "colors": [
      [
@@ -172,6 +201,16 @@
      "Queen",
      "King",
      "Twin XL"
+    ],
+    "prices": {
+     "Queen": 199.99,
+     "King": 259.99,
+     "Twin XL": 164.99
+    },
+    "details": [
+     "TENCEL™ Modal with long-staple cotton",
+     "Extra soft and cozy",
+     "Seven colors"
     ]
    },
    {
@@ -207,6 +246,16 @@
      "Queen",
      "King",
      "Twin XL"
+    ],
+    "prices": {
+     "Queen": 149.0,
+     "King": 460.0,
+     "Twin XL": 99.99
+    },
+    "details": [
+     "Supima® long-staple American cotton",
+     "Crisp, breathable and easy care",
+     "Classic colors"
     ]
    },
    {
@@ -242,6 +291,16 @@
      "Queen",
      "King",
      "Twin XL"
+    ],
+    "prices": {
+     "Queen": 334.99,
+     "King": 374.99,
+     "Twin XL": 279.99
+    },
+    "details": [
+     "Garment-washed percale, soft and relaxed",
+     "Earth tones from the Dr. Weil line",
+     "Pairs with the together bed Naturals top"
     ]
    }
   ]
@@ -297,16 +356,35 @@
     "group": "cool",
     "from": 79.97,
     "line": "Cool to the touch, with four fills to choose from, so each side can pick its own.",
-    "options": [
+    "img": [
+     "files/Img_WebCollection_Snowflake_Fiber_Purecare1.jpg",
+     "files/Img_WebCollection_Snowflake_Fiber_Purecare3.jpg",
+     "files/Img_WebCollection_Snowflake_Fiber_Purecare4.jpg"
+    ],
+    "prices": {
+     "Queen|Fiber": 79.97,
+     "Queen|Foam & Fiber": 89.97,
+     "Queen|Foam": 99.97,
+     "Queen|Latex & Fiber": 129.97,
+     "King|Fiber": 99.97,
+     "King|Foam & Fiber": 109.97,
+     "King|Foam": 119.97,
+     "King|Latex & Fiber": 149.97
+    },
+    "sizes": [
+     "Queen",
+     "King"
+    ],
+    "fills": [
      "Fiber",
      "Foam & Fiber",
      "Foam",
      "Latex & Fiber"
     ],
-    "img": [
-     "files/Img_WebCollection_Snowflake_Fiber_Purecare1.jpg",
-     "files/Img_WebCollection_Snowflake_Fiber_Purecare3.jpg",
-     "files/Img_WebCollection_Snowflake_Fiber_Purecare4.jpg"
+    "details": [
+     "Cool-to-the-touch cover",
+     "Four fills: Fiber, Foam & Fiber, Foam, Latex & Fiber",
+     "Each side can pick its own fill"
     ]
    },
    {
@@ -315,32 +393,52 @@
     "group": "cool",
     "from": 189.99,
     "line": "FRíO® chill fibers and a soft down alternative. PureCare's best-selling cool pillow.",
-    "options": [
-     "Standard",
-     "Queen",
-     "King"
-    ],
     "img": [
      "files/Img_Pillows_Cooling_SCChill_Purecare.jpg",
      "files/Img_Pillows_Cooling_SCChill_Purecare3.jpg",
      "files/Img_Pillows_Cooling_SCChill_Purecare5.jpg"
+    ],
+    "prices": {
+     "Standard": 189.99,
+     "Queen": 219.99,
+     "King": 239.99
+    },
+    "sizes": [
+     "Standard",
+     "Queen",
+     "King"
+    ],
+    "details": [
+     "FRíO® rapid chill cooling fibers",
+     "Soft down-alternative fill",
+     "PureCare's best-selling cooling pillow"
     ]
    },
    {
     "h": "cooling-replenish-pillow",
     "name": "Cooling Replenish Pillow",
     "group": "cool",
-    "from": 160,
+    "from": 160.0,
     "line": "TENCEL™ and FRíO® fibers that cradle your head and neck and stay cool.",
-    "options": [
-     "Standard",
-     "Queen",
-     "King"
-    ],
     "img": [
      "files/Img_Pillows_Cooling_Replenish_Purecare.jpg",
      "files/Img_Pillows_Cooling_Replenish_Purecare3.jpg",
      "files/Img_Pillows_Cooling_Replenish_Purecare4.jpg"
+    ],
+    "prices": {
+     "Standard": 160.0,
+     "Queen": 174.99,
+     "King": 204.99
+    },
+    "sizes": [
+     "Standard",
+     "Queen",
+     "King"
+    ],
+    "details": [
+     "A blend of TENCEL™ Lyocell and FRíO® fibers",
+     "Cradles the head and neck",
+     "Stays cool through the night"
     ]
    },
    {
@@ -349,14 +447,23 @@
     "group": "classic",
     "from": 129.97,
     "line": "Chambered white down and feathers. The soft, classic feel.",
-    "options": [
-     "Queen",
-     "King"
-    ],
     "img": [
      "files/Img_Pillows_Cooling_DownComplete_Purecare.jpg",
      "files/Img_Pillows_Cooling_DownComplete_Purecare2.jpg",
      "files/Img_Pillows_Cooling_DownComplete_Purecare3.jpg"
+    ],
+    "prices": {
+     "Queen": 129.97,
+     "King": 149.97
+    },
+    "sizes": [
+     "Queen",
+     "King"
+    ],
+    "details": [
+     "Chambered white down and feathers",
+     "The classic soft feel",
+     "Keeps the fill evenly spread"
     ]
    },
    {
@@ -365,14 +472,23 @@
     "group": "natural",
     "from": 159.99,
     "line": "Kapok fiber from tree seed pods. Light, airy and plant-based.",
-    "options": [
-     "Queen",
-     "King"
-    ],
     "img": [
      "files/Img_Collection_Pillow_PerfectKapok_DrWeil_Purecare.jpg",
      "files/Img_Collection_Pillow_PerfectKapok_DrWeil_Purecare3.jpg",
      "files/Img_Collection_Pillow_PerfectKapok_DrWeil_Purecare4.jpg"
+    ],
+    "prices": {
+     "Queen": 159.99,
+     "King": 179.99
+    },
+    "sizes": [
+     "Queen",
+     "King"
+    ],
+    "details": [
+     "Natural kapok fiber from tree seed pods",
+     "Light and airy",
+     "Plant-based fill"
     ]
    },
    {
@@ -381,14 +497,23 @@
     "group": "natural",
     "from": 134.99,
     "line": "Wool wrapped in cotton. Warm in winter, cool in summer.",
-    "options": [
-     "Queen",
-     "King"
-    ],
     "img": [
      "files/Img_Collection_Pillow_AllSeasonsWool_DrWeil_Purecare.jpg",
      "files/Img_Collection_Pillow_AllSeasonsWool_DrWeil_Purecare2.jpg",
      "files/Img_Collection_Pillow_AllSeasonsWool_DrWeil_Purecare3.jpg"
+    ],
+    "prices": {
+     "Queen": 134.99,
+     "King": 154.99
+    },
+    "sizes": [
+     "Queen",
+     "King"
+    ],
+    "details": [
+     "Natural wool wrapped in cotton",
+     "Warm in winter, cool in summer",
+     "A natural, hypoallergenic insulator"
     ]
    }
   ]
@@ -415,6 +540,28 @@
     "Sheets",
     "Sheets that suit both of you."
    ]
-  }
+  },
+  "add": "Add to cart",
+  "added": "Added to your cart.",
+  "size": "Size",
+  "color": "Color",
+  "fill": "Fill",
+  "filterFeel": "Feel",
+  "filterAll": "All",
+  "filterSize": "Size",
+  "anySize": "Any size",
+  "sort": "Sort",
+  "sortFeatured": "Featured",
+  "sortLow": "Price, low to high",
+  "sortHigh": "Price, high to low",
+  "count": "Showing {n} of {total}",
+  "none": "Nothing matches. Try another size or feel.",
+  "details": "What it is",
+  "qty": "Quantity",
+  "more": "You may also like",
+  "fitsTogether": "Sized for the together bed",
+  "pairNote": "One bed, two sides: add one for each side if you like different ones.",
+  "cart": "Cart",
+  "view": "See details"
  }
 }
