@@ -29,7 +29,9 @@ const lineupCard = (person, mix) => `<a class="roster-card is-${person.figure}" 
               <img src="${toRoot}${person.img}" alt="" width="344" height="900" loading="lazy" decoding="async">
               <span class="roster-name">${escapeHtml(person.name)}</span>
             </a>`;
-const lineupSlot = (body, index) => `<li style="--h:${body.height}">
+/* --s: how wide the figure stands (its width over its height, at its real height), so every figure overlaps
+   its neighbours by the same share and the spacing reads even. */
+const lineupSlot = (body, index) => `<li style="--h:${body.height};--s:${(Math.max(body.people.w.shape, body.people.m.shape) * body.height / 75).toFixed(3)}">
             ${["w", "m"].map(figure => lineupCard(people.find(each => each.id === `${body.id}${figure}`), (index % 2 === 0) === (figure === "w"))).join("\n            ")}
           </li>`;
 
