@@ -12,14 +12,16 @@
       },
       "question": {
         "headline": "How do I get a bed for *both* of us?",
-        "clip": "elena-walking", "cutout": true,
+        "clip": "elena-walking",
+        "cutout": true,
         "ground": "#f0dacd",
         "alt": "Elena walking, wondering"
       },
       "herClose": {
         "headline": "Elena sleeps on her *side.*",
         "body": "Her shoulder and hip feel it by morning.",
-        "clip": "elena-worry-to-relief", "cutout": true,
+        "clip": "elena-worry-to-relief",
+        "cutout": true,
         "ground": "#fdf2eb",
         "alt": "Elena rubbing her shoulder, then relaxing"
       },
@@ -31,7 +33,8 @@
           "Hips",
           "Legs"
         ],
-        "clip": "elena-beside-her-side", "cutout": true,
+        "clip": "elena-beside-her-side",
+        "cutout": true,
         "ground": "#ebd4c0",
         "alt": "Elena showing her side of the bed",
         "callouts": [
@@ -51,21 +54,24 @@
       },
       "him": {
         "headline": "Then there is *Nico.*",
-        "clip": "nico-noticing", "cutout": true,
+        "clip": "nico-noticing",
+        "cutout": true,
         "ground": "#ead5c1",
         "alt": "Nico, hands in his pockets, noticing"
       },
       "himClose": {
         "headline": "He sleeps on his *back.*",
         "body": "He runs warm and likes it firm.",
-        "clip": "nico-doubt-to-grin", "cutout": true,
+        "clip": "nico-doubt-to-grin",
+        "cutout": true,
         "ground": "#f9e9da",
         "alt": "Nico going from doubt to a grin"
       },
       "hisSide": {
         "headline": "*His* side.",
         "body": "The same three zones, built firmer.",
-        "clip": "nico-beside-his-side", "cutout": true,
+        "clip": "nico-beside-his-side",
+        "cutout": true,
         "ground": "#ecd0b8",
         "alt": "Nico showing his side of the bed",
         "callouts": [
@@ -86,7 +92,8 @@
       "gap": {
         "headline": "Two people. *Two* kinds of comfort.",
         "body": "Usually, someone settles.",
-        "clip": "elena-and-nico-across-the-gap", "cutout": true,
+        "clip": "elena-and-nico-across-the-gap",
+        "cutout": true,
         "ground": "#eed7c1",
         "alt": "Elena and Nico facing each other across a gap"
       },
@@ -470,7 +477,50 @@
             "text": "Flat-packed blocks that fit through any door."
           }
         ]
-      }
+      },
+      "designed": [
+        {
+          "photo": "l03-p",
+          "art": {
+            "kind": "stack",
+            "code": [
+              1,
+              6,
+              1
+            ]
+          },
+          "title": "1.6.1",
+          "text": "One support layer, six comfort zones, one comfort layer on top."
+        },
+        {
+          "photo": "k03-p",
+          "title": "Nothing glued.",
+          "text": "Every block lifts out, turns over and can be replaced on its own."
+        },
+        {
+          "who": "05w",
+          "title": "Her side, softer.",
+          "text": "Nia sleeps on her side, so her shoulder zone has more give."
+        },
+        {
+          "photo": "l10n-n",
+          "title": "100 nights at home.",
+          "text": "Sleep on it for 100 nights. Your first swap is free."
+        },
+        {
+          "photo": "a15-p",
+          "title": "Free delivery.",
+          "text": "Flat in three boxes, at your door in 5 to 8 days. White glove set-up is $199."
+        },
+        {
+          "badge": {
+            "value": "10",
+            "unit": "years"
+          },
+          "title": "10-year warranty.",
+          "text": "Every piece is covered. If one block fails, we replace that block, not the bed."
+        }
+      ]
     },
     {
       "slug": "tailored",
@@ -585,7 +635,55 @@
             "text": "A side sleeper with broad shoulders, lined up straight."
           }
         ]
-      }
+      },
+      "designed": [
+        {
+          "photo": "l07-p",
+          "art": {
+            "kind": "stack",
+            "code": [
+              6,
+              1,
+              1
+            ]
+          },
+          "title": "6.1.1",
+          "text": "Six support zones, then two shared comfort layers."
+        },
+        {
+          "photo": "k07b-p",
+          "art": {
+            "kind": "six",
+            "color": "honey",
+            "second": "honey"
+          },
+          "title": "Butterfly coils.",
+          "text": "Six 8 inch coil cores with no stiff edge wire. When one of you moves, the other side stays still."
+        },
+        {
+          "who": "07m",
+          "title": "Firmer where he needs it.",
+          "text": "Jun sleeps on his back. His middle zone holds his hips level."
+        },
+        {
+          "photo": "k09-p",
+          "title": "Pressed and measured.",
+          "text": "Each latex block is pressed and measured before it leaves the workshop."
+        },
+        {
+          "photo": "l25-n",
+          "title": "Fitted in store.",
+          "text": "A short fitting with our team sets every zone."
+        },
+        {
+          "badge": {
+            "value": "10",
+            "unit": "years"
+          },
+          "title": "10-year warranty.",
+          "text": "Every piece is covered. If one block fails, we replace that block, not the bed."
+        }
+      ]
     },
     {
       "slug": "bespoke",
@@ -715,7 +813,55 @@
             "second": "apricot"
           }
         ]
-      }
+      },
+      "designed": [
+        {
+          "photo": "l08nb-n",
+          "art": {
+            "kind": "stack",
+            "code": [
+              6,
+              6,
+              6
+            ]
+          },
+          "title": "6.6.6",
+          "text": "Every layer zoned on both sides. Eighteen pieces, each picked for one of you."
+        },
+        {
+          "photo": "k10-p",
+          "title": "Boucle, piped in charcoal.",
+          "text": "A soft light grey shell holds every block in place, so nothing needs glue."
+        },
+        {
+          "who": "02w",
+          "title": "3.3.3 for her.",
+          "text": "Imani gets softer shoulders and a little give at the hip."
+        },
+        {
+          "photo": "daxc-p",
+          "title": "Quilted on top.",
+          "text": "One top panel over both sides: cotton and Tencel in Naturals, cool-running in Performance."
+        },
+        {
+          "photo": "k05b-p",
+          "art": {
+            "kind": "swap",
+            "color": "rose",
+            "second": "apricot"
+          },
+          "title": "Swap one zone.",
+          "text": "Change the hips without touching the rest."
+        },
+        {
+          "badge": {
+            "value": "10",
+            "unit": "years"
+          },
+          "title": "10-year warranty.",
+          "text": "Every piece is covered. If one block fails, we replace that block, not the bed."
+        }
+      ]
     }
   ],
   "bedPage": {
@@ -1594,5 +1740,6 @@
     "place": "Place order",
     "missing": "Please fill in: {fields}.",
     "notYet": "Checkout isn't switched on in this preview, so nothing was charged, sent or saved."
-  }
+  },
+  "_designedNote": "beds[].designed: the six designed carousel cards per bed (tools/make-carousel.mjs renders them, build-beds.mjs shows them). A card has a photo (full bleed, words on frosted glass, 'art' as a small glass tile), or 'who' (a character), or 'badge' (a big glass number). Trial, delivery and warranty numbers come from data/support.json and are placeholders until confirmed."
 }

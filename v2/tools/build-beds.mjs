@@ -71,12 +71,11 @@ const specsHtml = `<section class="specs wrap" id="specs">
 
 /* Bed page carousels hold six cards at most (Patrick: five or six, white see-through cards) */
 const six = carousel => ({ ...carousel, cards: carousel.cards.slice(0, 6) });
-/* The story carousel: the six designed cards from tools/make-carousel.mjs (same picks), when they have been made */
-const DESIGNED = { fit: [0, 1, 2, 3, 4, 5], tailored: [0, 1, 2, 3, 4, 5], bespoke: [0, 1, 2, 4, 5, 6] };
+/* The story carousel: the six designed cards from tools/make-carousel.mjs (data/pages.json beds[].designed), once rendered */
 const designed = bed => {
-  const picks = DESIGNED[bed.slug];
-  if (!picks || !existsSync(new URL(`../img/carousel/${bed.slug}-1-540.webp`, import.meta.url))) return six(bed.story);
-  return { ...bed.story, cards: picks.map((pick, index) => ({ ...bed.story.cards[pick], kind: "designed", image: `img/carousel/${bed.slug}-${index + 1}` })) };
+  if (!bed.designed || !existsSync(new URL(`../img/carousel/${bed.slug}-1-540.webp`, import.meta.url))) return six(bed.story);
+  return { ...bed.story, cards: bed.designed.map((card, index) => ({ title: card.title, text: card.text, kind: "designed", image: `img/carousel/${bed.slug}-${index + 1}` })) };
+};
 };
 const faqHtml = `<section class="faq wrap" id="questions">
       <h2>${headlineHtml(text.faq.headline)}</h2>

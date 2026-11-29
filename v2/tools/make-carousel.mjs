@@ -1,7 +1,7 @@
 /**
  * Renders the designed carousel images for the bed pages: six 4:5 cards per bed (1080 x 1350), each a
  * finished graphic with the bed's name, a headline, a line of copy and its art (glass layers, a
- * character, or a photo), on a soft gradient in the brand colors. Written to img/carousel/<slug>-<n>.webp
+ * character, or a photo), on a soft gradient in the brand colors ; or a full-bleed photo with the words on frosted glass. Written to img/carousel/<slug>-<n>.webp
  * (1080 and 540 wide). build-beds.mjs shows them when they exist.
  * Needs the local preview server (serve.cjs on :8766 serving the repo) and Playwright. Run by hand:
  *   node tools/make-carousel.mjs
@@ -17,24 +17,65 @@ const root = new URL("../", import.meta.url);
 const pages = readData("pages"), beds = readData("beds"), photos = readData("photos");
 const BASE = process.env.PREVIEW || "http://localhost:8766/v2/";
 
-/* Which six story cards each bed shows, in order */
-const PICKS = { fit: [0, 1, 2, 3, 4, 5], tailored: [0, 1, 2, 3, 4, 5], bespoke: [0, 1, 2, 4, 5, 6] };
 /* Each card's ground: a soft gradient from the page color into one brand color */
 const GROUNDS = ["#f9d9c6", "#f8e3b0", "#f6cfdc", "#e4dbf1", "#f9d9c6", "#f6cfdc"];
 const PEOPLE = { elena: "03w", nico: "08m" };
+/* Each bed's six cards are data/pages.json beds[].designed: a photo card (full-bleed photo, words on frosted glass,
+   its glass drawing as a small tile), a character card ("who") or a warranty badge ("badge"). Photography mixed in
+   (Patrick 2026-11-29), and materials, guarantees and warranty as well as customization. */
 const TINT = { elena: ["rose", "apricot", "lilac"], nico: ["apricot", "honey", "lilac"] };
 
 const art = (card, slug) => {
+  if (card.badge) return `<div class="c-badge"><i class="pane sq" style="--c:var(--color-honey);--a:.6"></i><i class="pane sq" style="--c:var(--color-rose);--a:.5"></i><b>${escapeHtml(card.badge.value)}</b><span>${escapeHtml(card.badge.unit)}</span></div>`;
+  if (card.art) return `<div class="c-art c-${card.art.kind}">${artHtml(card.art)}</div>`;
   if (card.kind === "photo") {
     const photo = photos[card.photo];
     return `<div class="c-photo"><i class="pane sq c-behind" style="--c:var(--color-lilac);--a:.4"></i><img src="${photo.files["1600"] || photo.files["800"]}" alt=""></div>`;
   }
-  if (card.kind === "person") {
-    const tint = TINT[card.who];
-    return `<div class="c-person">${tint.map((color, i) => `<i class="pane sq" style="--c:var(--color-${color});--a:.45;--i:${i}"></i>`).join("")}<img src="img/characters/${PEOPLE[card.who]}.webp" alt=""></div>`;
+  if (card.kind === "person" || card.who) {
+    const tint = TINT[card.who] || (card.who.endsWith("w") ? TINT.elena : TINT.nico);
+    return `<div class="c-person">${tint.map((color, i) => `<i class="pane sq" style="--c:var(--color-${color});--a:.45;--i:${i}"></i>`).join("")}<img src="img/characters/${PEOPLE[card.who] || card.who}.webp" alt=""></div>`;
   }
   return `<div class="c-art c-${card.kind}">${artHtml(card)}</div>`;
 };
+
+const photoSrc = id => { const photo = photos[id]; return photo.files["1600"] || photo.files["800"]; };
+const fullPage = (bed, line, card, index, total, photoId) => `<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/mold.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; background: #000; }
+  .c { position: relative; width: 1080px; height: 1350px; overflow: hidden; color: var(--text); font-family: var(--font-sans); }
+  .c > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .c::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(0 0 0 / .18), transparent 22%, transparent 55%, rgb(40 20 25 / .25)); pointer-events: none; }
+  .frost { background: linear-gradient(150deg, rgb(255 255 255 / .86), rgb(255 247 241 / .72)); backdrop-filter: blur(22px) saturate(1.2); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .7), 0 30px 60px -30px rgb(40 20 25 / .5); }
+  .c-top { position: absolute; z-index: 2; left: 48px; right: 48px; top: 48px; display: flex; justify-content: space-between; align-items: center; font-size: 26px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+  .c-top > span { padding: 16px 26px; border-radius: 26px; }
+  .c-top .num { letter-spacing: 0; font-weight: 400; color: rgb(35 31 32 / .65); }
+  .c-panel { position: absolute; z-index: 2; left: 48px; right: 48px; bottom: 48px; padding: 52px 56px 44px; border-radius: 56px; }
+  .c-panel h2 { margin: 0; font-size: 88px; line-height: .98; font-weight: 300; letter-spacing: -.02em; }
+  .c-panel h2 strong { font-weight: 700; }
+  .c-panel p { margin: 22px 0 0; font-size: 34px; line-height: 1.3; max-width: 26ch; color: rgb(35 31 32 / .8); }
+  .c-foot { margin-top: 40px; display: flex; justify-content: space-between; align-items: center; font-size: 24px; }
+  .c-foot svg { width: 200px; height: auto; }
+  .c-panel .pane { position: absolute; left: auto; bottom: auto; width: 150px; height: 134px; top: -70px; right: 70px; rotate: 6deg; z-index: -1; }
+  .c-panel .pane + .pane { right: 170px; top: -46px; rotate: -5deg; }
+  .c-tile { position: absolute; z-index: 2; right: 48px; top: 140px; width: 300px; height: 300px; border-radius: 48px; display: grid; place-items: center; }
+  .c-tile .art { width: 100%; height: 100%; border-image: none; padding: 12%; }
+  .c-tile .art-tier { grid-template-columns: minmax(0, 1fr) 1.6em; }
+  .c-tile .art-row { height: 50px; gap: 4px; }
+  .c-tile .art-tier b { font-size: 40px; }
+  .c-tile .art-bed { gap: 5px; }
+</style></head><body>
+<div class="c">
+  <img src="${photoSrc(photoId)}" alt="">
+  <div class="c-top"><span class="frost">The ${escapeHtml(line.name)} <span class="num">${escapeHtml(bed.code)}</span></span><span class="frost num">${index + 1} / ${total}</span></div>
+  ${card.art ? `<div class="c-tile frost">${artHtml(card.art)}</div>` : ""}
+  <div class="c-panel frost">
+    <i class="pane sq" style="--c:var(--color-${["rose", "honey", "lilac"][index % 3]});--a:.55"></i><i class="pane sq" style="--c:var(--color-${["apricot", "rose", "honey"][index % 3]});--a:.45"></i>
+    <h2>${headlineHtml(card.title.replace(/^(\S+)/, "*$1*"))}</h2><p>${escapeHtml(card.text)}</p>
+    <div class="c-foot"><svg viewBox="0 0 492.3 120.56" role="img" aria-label="together bed"><use href="img/logo.svg#wordmark"></use></svg><span>Build yours at togetherbed.com</span></div>
+  </div>
+</div></body></html>`;
 
 const cardPage = (bed, line, card, index, total) => `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/mold.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css">
@@ -60,6 +101,11 @@ const cardPage = (bed, line, card, index, total) => `<!doctype html><html><head>
   .c-photo { position: relative; width: 820px; height: 640px; }
   .c-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 48px; corner-shape: squircle; rotate: -2deg; box-shadow: 0 40px 70px -40px rgb(90 40 50 / .55); }
   .c-behind { inset: 40px -30px -30px 40px !important; rotate: 4deg; }
+  .c-badge { position: relative; width: 640px; height: 640px; display: grid; place-content: center; text-align: center; }
+  .c-badge .pane { inset: auto; width: 440px; height: 400px; left: 60px; top: 70px; rotate: -6deg; }
+  .c-badge .pane + .pane { left: 150px; top: 150px; rotate: 5deg; }
+  .c-badge b { position: relative; font-size: 330px; line-height: .8; font-weight: 700; letter-spacing: -.05em; }
+  .c-badge span { position: relative; font-size: 54px; font-weight: 300; margin-top: 18px; }
   .c-person { position: relative; width: 640px; height: 720px; }
   .c-person .pane { inset: auto; width: 300px; height: 270px; right: calc(var(--i) * 30px); bottom: calc(40px + var(--i) * 210px); left: auto; rotate: calc(var(--i) * 3deg - 3deg); }
   .c-person img { position: absolute; left: 40px; bottom: 0; height: 720px; width: auto; }
@@ -78,9 +124,9 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
 for (const bed of pages.beds) {
   const line = beds.lines.find(each => each.id === bed.line);
-  const cards = PICKS[bed.slug].map(i => bed.story.cards[i]);
+  const cards = bed.designed;
   for (const [index, card] of cards.entries()) {
-    fs.writeFileSync(new URL(tmpName, root), cardPage(bed, line, card, index, cards.length));
+    fs.writeFileSync(new URL(tmpName, root), card.photo ? fullPage(bed, line, card, index, cards.length, card.photo) : cardPage(bed, line, card, index, cards.length));
     await page.goto(BASE + tmpName, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     const png = new URL(`${bed.slug}-${index + 1}.png`, out).pathname;
