@@ -279,6 +279,10 @@
     "shop": {
       "title": "PureCare sheets and pillows | TogetherBed",
       "description": "Shop PureCare sheets and pillows chosen to go with your TogetherBed, delivered to your door."
+    },
+    "inside": {
+      "title": "Inside the bed | together bed",
+      "description": "A modular mattress for two. Each side has three zones with swappable comfort and support blocks, so each of you sleeps on a bed built for you."
     }
   },
   "ui": {
@@ -298,11 +302,21 @@
   },
   "nav": {
     "label": "Main",
-    "home": "Story",
+    "menu": "Menu",
+    "close": "Close",
+    "build": "Build your bed",
+    "logoLabel": "together bed home",
+    "home": "Home",
+    "bed-fit": "Fit",
+    "bed-tailored": "Tailored",
+    "bed-bespoke": "Bespoke",
     "fit": "Sleep Fit",
+    "inside": "Inside the bed",
     "stores": "Stores",
-    "shop": "Shop",
-    "logoLabel": "together bed home"
+    "shop": "Shop"
   },
-  "_headlines": "In a headline, put *asterisks* around the key word or words. They are set heavy, the rest light, like the logo."
+  "_headlines": "In a headline, put *asterisks* around the key word or words. They are set heavy, the rest light, like the logo.",
+  "footer": {
+    "note": "Concept site. Names, prices and copy marked as placeholders are not final."
+  }
 }

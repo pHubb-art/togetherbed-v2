@@ -1,0 +1,480 @@
+{
+ "_note": "Written by tools/make-photos.py. Pages pick a photo by its key. To swap a photo, change the key a page uses, or rerun the tool with new files.",
+ "l03-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_overhead_couple_holding_hands_own_sides_l03-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_overhead_couple_holding_hands_own_sides_l03-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Overhead couple holding hands own sides, together bed with the Performance cover"
+ },
+ "l02-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_sunday_morning_coffee_brownstone_l02-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_sunday_morning_coffee_brownstone_l02-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Couple sunday morning coffee brownstone, together bed with the Performance cover"
+ },
+ "daw-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_depth_range_wide_performance_daw-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_depth_range_wide_performance_daw-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Wide performance, together bed with the Performance cover"
+ },
+ "dam-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_depth_range_medium_foot_corner_performance_dam-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_depth_range_medium_foot_corner_performance_dam-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Medium foot corner performance, together bed with the Performance cover"
+ },
+ "dac-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_depth_range_close_up_corner_performance_dac-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_depth_range_close_up_corner_performance_dac-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Close up corner performance, together bed with the Performance cover"
+ },
+ "daxc-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_depth_range_macro_top_and_piping_performance_daxc-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_depth_range_macro_top_and_piping_performance_daxc-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Macro top and piping performance, together bed with the Performance cover"
+ },
+ "daxw-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_depth_range_extreme_wide_room_performance_daxw-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_depth_range_extreme_wide_room_performance_daxw-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Extreme wide room performance, together bed with the Performance cover"
+ },
+ "b01-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_studio_product_photo_three_quarter_view_4k_seedream_test_b01-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_studio_product_photo_three_quarter_view_4k_seedream_test_b01-1600.webp"
+  },
+  "width": 4608,
+  "height": 3456,
+  "alt": "Three quarter view 4k seedream test, together bed with the Performance cover"
+ },
+ "a08-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_overhead_view_oak_platform_bed_throw_pillows_a08-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_overhead_view_oak_platform_bed_throw_pillows_a08-1600.webp"
+  },
+  "width": 2336,
+  "height": 1744,
+  "alt": "Overhead view oak platform bed throw pillows, together bed with the Performance cover"
+ },
+ "a13-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_top_panel_unzipped_comfort_inserts_visible_a13-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_top_panel_unzipped_comfort_inserts_visible_a13-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Top panel unzipped comfort inserts visible, together bed with the Performance cover"
+ },
+ "a12-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_top_panel_detail_raking_sunlight_loft_bedroom_a12-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_top_panel_detail_raking_sunlight_loft_bedroom_a12-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Top panel detail raking sunlight loft bedroom, together bed with the Performance cover"
+ },
+ "l07-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_pillow_talk_face_to_face_attic_l07-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_pillow_talk_face_to_face_attic_l07-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Couple pillow talk face to face attic, together bed with the Performance cover"
+ },
+ "a09-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_lying_on_own_sides_city_apartment_bedroom_a09-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_lying_on_own_sides_city_apartment_bedroom_a09-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Couple lying on own sides city apartment bedroom, together bed with the Performance cover"
+ },
+ "l16-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_kids_jumping_on_bed_weekend_morning_l16-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_kids_jumping_on_bed_weekend_morning_l16-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Kids jumping on bed weekend morning, together bed with the Performance cover"
+ },
+ "a06-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_making_the_bed_cabin_bedroom_a06-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_making_the_bed_cabin_bedroom_a06-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Couple making the bed cabin bedroom, together bed with the Performance cover"
+ },
+ "l11-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_breakfast_tray_on_bed_morning_l11-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_breakfast_tray_on_bed_morning_l11-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Breakfast tray on bed morning, together bed with the Performance cover"
+ },
+ "a03-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_coastal_bedroom_rattan_bed_frame_throw_blanket_a03-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_coastal_bedroom_rattan_bed_frame_throw_blanket_a03-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Coastal bedroom rattan bed frame throw blanket, together bed with the Performance cover"
+ },
+ "l26-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_store_staff_showing_sleep_profile_tablet_l26-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_store_staff_showing_sleep_profile_tablet_l26-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Store staff showing sleep profile tablet, together bed with the Performance cover"
+ },
+ "a18-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_store_showroom_corner_pillow_shelves_sample_block_a18-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_store_showroom_corner_pillow_shelves_sample_block_a18-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Store showroom corner pillow shelves sample block, together bed with the Performance cover"
+ },
+ "k02b-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_couple_choosing_different_blocks_each_side_k02b-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_couple_choosing_different_blocks_each_side_k02b-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Couple choosing different blocks each side, together bed with the Performance cover"
+ },
+ "k07b-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_layers_side_view_block_set_down_k07b-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_layers_side_view_block_set_down_k07b-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Layers side view block set down, together bed with the Performance cover"
+ },
+ "k01-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_man_placing_coil_core_into_base_k01-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_man_placing_coil_core_into_base_k01-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Man placing coil core into base, together bed with the Performance cover"
+ },
+ "k05b-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_man_swapping_hip_zone_block_k05b-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_man_swapping_hip_zone_block_k05b-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Man swapping hip zone block, together bed with the Performance cover"
+ },
+ "k04-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_woman_folding_back_top_panel_reveal_blocks_k04-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_woman_folding_back_top_panel_reveal_blocks_k04-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Woman folding back top panel reveal blocks, together bed with the Performance cover"
+ },
+ "k12b-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_hand_sliding_coil_core_out_no_glue_k12b-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_hand_sliding_coil_core_out_no_glue_k12b-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Hand sliding coil core out no glue, together bed with the Performance cover"
+ },
+ "k06-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_woman_flipping_comfort_block_k06-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_woman_flipping_comfort_block_k06-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Woman flipping comfort block, together bed with the Performance cover"
+ },
+ "k09-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_workshop_checking_latex_block_firmness_k09-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_workshop_checking_latex_block_firmness_k09-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Workshop checking latex block firmness, together bed with the Performance cover"
+ },
+ "k10-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_workshop_sewing_piping_on_top_panel_k10-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_workshop_sewing_piping_on_top_panel_k10-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Workshop sewing piping on top panel, together bed with the Performance cover"
+ },
+ "k08-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_workshop_stitching_boucle_channels_k08-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_workshop_stitching_boucle_channels_k08-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Workshop stitching boucle channels, together bed with the Performance cover"
+ },
+ "k11-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_packing_blocks_into_flat_pack_boxes_k11-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_packing_blocks_into_flat_pack_boxes_k11-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Packing blocks into flat pack boxes, together bed with the Performance cover"
+ },
+ "k03-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_hands_unzipping_under_piping_close_up_k03-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_hands_unzipping_under_piping_close_up_k03-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Hands unzipping under piping close up, together bed with the Performance cover"
+ },
+ "a22-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_woman_side_sleeping_back_view_spine_alignment_a22-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_woman_side_sleeping_back_view_spine_alignment_a22-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Woman side sleeping back view spine alignment, together bed with the Performance cover"
+ },
+ "l22-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_pregnant_woman_side_sleeping_pillow_between_knees_l22-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_pregnant_woman_side_sleeping_pillow_between_knees_l22-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Pregnant woman side sleeping pillow between knees, together bed with the Performance cover"
+ },
+ "l20-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_stomach_sleeper_woman_hips_level_side_view_l20-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_stomach_sleeper_woman_hips_level_side_view_l20-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Stomach sleeper woman hips level side view, together bed with the Performance cover"
+ },
+ "a15-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_delivery_day_boxes_in_hallway_bed_set_up_a15-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_delivery_day_boxes_in_hallway_bed_set_up_a15-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Delivery day boxes in hallway bed set up, together bed with the Performance cover"
+ },
+ "l30b-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_building_bed_six_blocks_l30b-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_building_bed_six_blocks_l30b-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Couple building bed six blocks, together bed with the Performance cover"
+ },
+ "dbw-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_depth_range_wide_naturals_dbw-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_depth_range_wide_naturals_dbw-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Wide naturals, together bed with the Naturals cover"
+ },
+ "dbm-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_depth_range_medium_foot_corner_naturals_dbm-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_depth_range_medium_foot_corner_naturals_dbm-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Medium foot corner naturals, together bed with the Naturals cover"
+ },
+ "dbc-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_depth_range_close_up_corner_naturals_dbc-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_depth_range_close_up_corner_naturals_dbc-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Close up corner naturals, together bed with the Naturals cover"
+ },
+ "dbxc-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_depth_range_macro_top_and_piping_naturals_dbxc-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_depth_range_macro_top_and_piping_naturals_dbxc-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Macro top and piping naturals, together bed with the Naturals cover"
+ },
+ "dbxw-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_depth_range_extreme_wide_room_naturals_dbxw-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_depth_range_extreme_wide_room_naturals_dbxw-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Extreme wide room naturals, together bed with the Naturals cover"
+ },
+ "l29-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_woman_swapping_one_comfort_block_at_home_l29-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_woman_swapping_one_comfort_block_at_home_l29-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Woman swapping one comfort block at home, together bed with the Naturals cover"
+ },
+ "l27-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_customer_looking_inside_bed_in_store_l27-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_customer_looking_inside_bed_in_store_l27-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Customer looking inside bed in store, together bed with the Naturals cover"
+ },
+ "l10n-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_woman_lazy_morning_diagonal_across_bed_l10n-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_woman_lazy_morning_diagonal_across_bed_l10n-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Woman lazy morning diagonal across bed, together bed with the Naturals cover"
+ },
+ "l08nb-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_older_couple_getting_into_bed_farmhouse_l08nb-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_older_couple_getting_into_bed_farmhouse_l08nb-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Older couple getting into bed farmhouse, together bed with the Naturals cover"
+ },
+ "l02n-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_couple_sunday_morning_coffee_brownstone_l02n-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_couple_sunday_morning_coffee_brownstone_l02n-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Couple sunday morning coffee brownstone, together bed with the Naturals cover"
+ },
+ "l31b-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_hands_unzipping_top_from_head_end_l31b-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_hands_unzipping_top_from_head_end_l31b-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Hands unzipping top from head end, together bed with the Naturals cover"
+ },
+ "l39-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_two_different_pillows_one_per_side_l39-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_two_different_pillows_one_per_side_l39-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Two different pillows one per side, together bed with the Naturals cover"
+ },
+ "l25-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_couple_trying_bed_in_store_staff_with_tablet_l25-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_couple_trying_bed_in_store_staff_with_tablet_l25-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Couple trying bed in store staff with tablet, together bed with the Naturals cover"
+ },
+ "perf-exploded": {
+  "files": {
+   "800": "img/photos/together_bed_render_perf_exploded-800.webp",
+   "1600": "img/photos/together_bed_render_perf_exploded-1600.webp"
+  },
+  "width": 1600,
+  "height": 1200,
+  "alt": "The bed opened up: cover, comfort blocks, coil cores and base"
+ },
+ "nat-exploded": {
+  "files": {
+   "800": "img/photos/together_bed_render_nat_exploded-800.webp",
+   "1600": "img/photos/together_bed_render_nat_exploded-1600.webp"
+  },
+  "width": 1600,
+  "height": 1200,
+  "alt": "The Naturals bed opened up, layer by layer"
+ },
+ "inside": {
+  "files": {
+   "800": "img/photos/together_bed_render_inside-800.webp",
+   "1600": "img/photos/together_bed_render_inside-1600.webp"
+  },
+  "width": 1600,
+  "height": 1200,
+  "alt": "Inside the bed: six comfort blocks over six coil cores"
+ },
+ "perf-top": {
+  "files": {
+   "800": "img/photos/together_bed_render_perf_top-800.webp",
+   "1600": "img/photos/together_bed_render_perf_top-1600.webp"
+  },
+  "width": 1600,
+  "height": 1200,
+  "alt": "The Performance top panel from above"
+ }
+}

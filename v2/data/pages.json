@@ -1,0 +1,350 @@
+{
+ "_note": "Text and photo picks for the homepage and the three bed pages. DRAFT: bed names, prices, sizes and all copy here are placeholders until the team signs off. Photos are keys from data/photos.json. Run npm run build after a change.",
+ "home": {
+  "hero": {
+   "photoPhone": "l03-p",
+   "photoWide": "l02-p",
+   "headline": "*Two* people. *One* bed.",
+   "body": "Each side is built for the person sleeping on it, zone by zone. Shoulders, hips and legs, yours and theirs.",
+   "cta": "Build your bed",
+   "second": "See the three beds"
+  },
+  "story": {
+   "headline": "It started with *one question.*",
+   "beats": [
+    {
+     "clip": {
+      "file": "together_bed_story-her-question",
+      "width": 540,
+      "height": 960,
+      "alt": "Elena walking and wondering"
+     },
+     "headline": "How do we get *one* bed for *both* of us?",
+     "body": "Elena sleeps on her side and wants her shoulders to sink in. Every bed she tries asks her to pick one feel for two people."
+    },
+    {
+     "clip": {
+      "file": "together_bed_story-his-doubt",
+      "width": 832,
+      "height": 624,
+      "alt": "Nico going from doubt to a grin"
+     },
+     "headline": "Nico was *not* convinced.",
+     "body": "He sleeps on his back and likes it firm. Then he heard his side could be built for him, and hers for her."
+    },
+    {
+     "clip": {
+      "file": "together_bed_story-together",
+      "width": 624,
+      "height": 832,
+      "alt": "Elena and Nico together"
+     },
+     "headline": "Now nobody *meets in the middle.*",
+     "body": "Two sides, three zones each, in one bed. If either of you changes, a block swaps out. The bed stays."
+    }
+   ]
+  },
+  "beds": {
+   "headline": "Three ways to *build yours.*",
+   "body": "It is one bed. What changes is how closely it is fitted to you.",
+   "link": "See the bed"
+  },
+  "life": {
+   "label": "Life on a together bed",
+   "headline": "Made for *real mornings.*",
+   "cards": [
+    {
+     "photo": "l07-p",
+     "title": "Pillow talk."
+    },
+    {
+     "photo": "a09-p",
+     "title": "Each on your own side."
+    },
+    {
+     "photo": "l16-p",
+     "title": "Saturday, 7 AM."
+    },
+    {
+     "photo": "l10n-n",
+     "title": "A slow morning."
+    },
+    {
+     "photo": "l08nb-n",
+     "title": "Forty years in."
+    },
+    {
+     "photo": "a06-p",
+     "title": "Making the bed."
+    },
+    {
+     "photo": "l11-p",
+     "title": "Breakfast in bed."
+    },
+    {
+     "photo": "a03-p",
+     "title": "By the coast."
+    },
+    {
+     "photo": "l02n-n",
+     "title": "Sunday coffee."
+    }
+   ]
+  },
+  "inside": {
+   "photo": "perf-exploded",
+   "headline": "A bed that *opens up.*",
+   "body": "Unzip the top and look inside. Six comfort blocks sit on six coil cores, with nothing glued in place, so every part can be chosen for you and changed later.",
+   "cta": "Look inside the bed"
+  },
+  "stores": {
+   "photo": "l26-p",
+   "headline": "Try it *in a store.*",
+   "body": "Bring your Sleep Fit result. The team builds your sides before you arrive, so you lie down on your own bed.",
+   "cta": "Find a store"
+  }
+ },
+ "beds": [
+  {
+   "slug": "fit",
+   "line": 1,
+   "tile": "daw-p",
+   "tagline": "Six comfort zones, one shared support.",
+   "headline": "*Fit*",
+   "blurb": "Three comfort zones on each side, shoulders, hips and legs, over one shared support core, with one comfort layer across the top. It ships to your door.",
+   "choose": [
+    [
+     "Six comfort zones",
+     "Shoulders, hips and legs, on your side and on theirs."
+    ],
+    [
+     "One shared support",
+     "A single support core under both of you."
+    ],
+    [
+     "One comfort layer on top",
+     "Shared across the whole bed, under a cover that zips off."
+    ]
+   ],
+   "gallery": {
+    "performance": [
+     "b01-p",
+     "daw-p",
+     "dam-p",
+     "dac-p",
+     "daxc-p",
+     "a08-p"
+    ],
+    "naturals": [
+     "dbw-n",
+     "dbm-n",
+     "dbc-n",
+     "dbxc-n",
+     "dbxw-n",
+     "l39-n"
+    ]
+   },
+   "code": "1.6.1"
+  },
+  {
+   "slug": "tailored",
+   "line": 2,
+   "tile": "l29-n",
+   "tagline": "Support in three zones on each side.",
+   "headline": "*Tailored*",
+   "blurb": "Each side gets its own support in three zones, shoulders, hips and legs, so the bed holds each of you differently. Fitted with you in a store.",
+   "choose": [
+    [
+     "Six support zones",
+     "Three on each side, set for each body."
+    ],
+    [
+     "Fitted from your answers",
+     "Sleep Fit sets the starting point."
+    ],
+    [
+     "Finished in store",
+     "Lie down on it and adjust before it is yours."
+    ]
+   ],
+   "gallery": {
+    "performance": [
+     "daxw-p",
+     "a13-p",
+     "a12-p",
+     "l22-p",
+     "a22-p",
+     "l20-p"
+    ],
+    "naturals": [
+     "dbxw-n",
+     "l29-n",
+     "l27-n",
+     "l31b-n",
+     "dbm-n",
+     "l25-n"
+    ]
+   },
+   "code": "6.1.1"
+  },
+  {
+   "slug": "bespoke",
+   "line": 3,
+   "tile": "k02b-p",
+   "tagline": "Six zones in every layer.",
+   "headline": "*Bespoke*",
+   "blurb": "Support, comfort and the top layer are each split into six zones, three on each side, so every part of the bed is chosen for the person lying on it. Fitted with you in a store.",
+   "choose": [
+    [
+     "Six support zones",
+     "Three on each side."
+    ],
+    [
+     "Six comfort zones",
+     "A feel for each zone, yours and theirs."
+    ],
+    [
+     "Six on top",
+     "Even the top layer is yours alone."
+    ]
+   ],
+   "gallery": {
+    "performance": [
+     "k02b-p",
+     "k07b-p",
+     "k05b-p",
+     "k01-p",
+     "l26-p",
+     "a18-p"
+    ],
+    "naturals": [
+     "l27-n",
+     "l29-n",
+     "l25-n",
+     "dbw-n",
+     "dbc-n",
+     "l31b-n"
+    ]
+   },
+   "code": "6.6.6"
+  }
+ ],
+ "bedPage": {
+  "overline": "together bed",
+  "from": "From",
+  "placeholder": "Queen. Other sizes are placeholder prices.",
+  "cover": "Cover",
+  "covers": {
+   "performance": "Performance",
+   "naturals": "Naturals"
+  },
+  "size": "Size",
+  "cta": "Build your bed",
+  "store": "Try it in a store",
+  "why": "There is no Add to cart. Every together bed is built for the people sleeping on it, so the next step is a few questions about each of you.",
+  "where": {
+   "online": "Order online",
+   "in store": "In store only"
+  },
+  "chooseHeadline": "What you *choose.*",
+  "craft": {
+   "label": "How the bed is made and changed",
+   "headline": "Built to be *opened.*",
+   "cards": [
+    {
+     "photo": "k04-p",
+     "title": "Fold back the top.",
+     "text": "One zip and the whole bed opens."
+    },
+    {
+     "photo": "k05b-p",
+     "title": "Swap one block.",
+     "text": "Change the hips without touching the rest."
+    },
+    {
+     "photo": "k01-p",
+     "title": "Coil cores drop in.",
+     "text": "Six pocketed coil cores, three per side."
+    },
+    {
+     "photo": "k12b-p",
+     "title": "Nothing is glued.",
+     "text": "Every part lifts out by hand."
+    },
+    {
+     "photo": "k06-p",
+     "title": "Flip a comfort block.",
+     "text": "Two feels in one block."
+    },
+    {
+     "photo": "k09-p",
+     "title": "Checked by hand.",
+     "text": "Each latex block is pressed and measured."
+    },
+    {
+     "photo": "k10-p",
+     "title": "Sewn, then piped.",
+     "text": "The top panel is finished at a sewing machine."
+    },
+    {
+     "photo": "k08-p",
+     "title": "Boucle in channels.",
+     "text": "The base is stitched like furniture."
+    },
+    {
+     "photo": "k11-p",
+     "title": "Packed flat.",
+     "text": "Blocks travel in boxes that fit through any door."
+    },
+    {
+     "photo": "k03-p",
+     "title": "One zip.",
+     "text": "It hides under the piping."
+    }
+   ]
+  },
+  "life": {
+   "label": "Life on a together bed",
+   "headline": "Made for *real mornings.*",
+   "cards": [
+    {
+     "photo": "l07-p",
+     "title": "Pillow talk."
+    },
+    {
+     "photo": "a09-p",
+     "title": "Each on your own side."
+    },
+    {
+     "photo": "l16-p",
+     "title": "Saturday, 7 AM."
+    },
+    {
+     "photo": "l10n-n",
+     "title": "A slow morning."
+    },
+    {
+     "photo": "l08nb-n",
+     "title": "Forty years in."
+    },
+    {
+     "photo": "a06-p",
+     "title": "Making the bed."
+    },
+    {
+     "photo": "l11-p",
+     "title": "Breakfast in bed."
+    },
+    {
+     "photo": "a03-p",
+     "title": "By the coast."
+    },
+    {
+     "photo": "l02n-n",
+     "title": "Sunday coffee."
+    }
+   ]
+  },
+  "others": "The other *two.*"
+ }
+}

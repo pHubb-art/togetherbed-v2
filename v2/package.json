@@ -3,6 +3,6 @@
   "private": true,
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "build": "node tools/build-home.mjs && node tools/build-headers.mjs"
+    "build": "node tools/build-home.mjs && node tools/build-inside.mjs && node tools/build-beds.mjs && node tools/build-headers.mjs"
   }
 }

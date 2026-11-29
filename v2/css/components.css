@@ -11,51 +11,73 @@
   padding-block: 0.4rem;
 }
 
-/* ---------- Header (markup comes from tools/site-header.mjs) ---------- */
-.site-header .wrap {
+/* ---------- Header (markup comes from tools/site-header.mjs) ----------
+   A linen bar that stays at the top: the logo, a link to start building, and the Menu button. */
+.site-header { position: sticky; top: 0; z-index: 40; background: var(--bg); }
+.site-header > .wrap {
+  position: relative;
+  z-index: 2;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2) var(--space-4);
-  padding-block: var(--space-3);
+  gap: var(--space-4);
+  height: var(--header-h);
 }
 .logo { display: inline-flex; color: var(--text); }
-.logo svg { width: 160px; height: auto; aspect-ratio: 492.3 / 120.56; }
-/* Phones: the four links sit on their own row under the logo, always visible, no menu button */
-.site-nav { flex: 1 0 100%; }
-.site-nav ul {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.site-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;              /* comfortable tap target */
-  text-decoration: none;
+.logo svg { width: 132px; height: auto; aspect-ratio: 492.3 / 120.56; }
+.header-actions { display: flex; align-items: center; gap: var(--space-4); }
+.header-link { display: none; min-height: 44px; align-items: center; font-size: var(--step--1); font-weight: var(--weight-bold); text-decoration: none; }
+.menu-button {
+  --sq-r: 13px;
+  min-width: 76px;
+  min-height: 40px;
+  padding: 0 var(--space-4);
   font-size: var(--step--1);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
 }
-.site-nav a[aria-current="page"] { font-weight: var(--weight-bold); box-shadow: inset 0 -2px 0 var(--text); }
+.menu-button[aria-expanded="true"] { --mold: var(--mold-pressed); }
 
-@media (min-width: 48rem) {
-  .site-nav { flex: 0 1 auto; }
-  .site-nav ul { gap: var(--space-5); }
+/* The menu fills the screen under the bar. Big plain links, one under the other. */
+.site-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow-y: auto;
+  padding: calc(var(--header-h) + env(safe-area-inset-top, 0px) + var(--space-5)) 0 var(--space-7);
+  background: var(--bg);
+}
+.site-menu ul { display: grid; gap: var(--space-1); margin: 0; list-style: none; }
+.site-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  font-size: var(--step-2);
+  font-weight: var(--weight-light);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.site-menu a[aria-current="page"] { font-weight: var(--weight-display); }
+.menu-open { overflow: hidden; }
+@media (min-width: 30rem) { .header-link { display: inline-flex; } }
+@media (min-width: 60rem) {
+  :root { --header-h: 76px; }
+  .logo svg { width: 160px; }
+  .site-menu ul { grid-template-columns: 1fr 1fr; column-gap: var(--space-8); }
+  .site-menu a { font-size: clamp(2.5rem, 4.4vw, 4.25rem); min-height: 1.35em; white-space: nowrap; }
 }
 
 /* ---------- Footer ---------- */
 .site-footer {
+  margin-top: var(--space-8);
   border-top: 1px solid var(--line);
   padding-block: var(--space-7);
   font-size: var(--step--1);
-  color: var(--text-muted);
 }
 .site-footer .wrap { display: grid; gap: var(--space-5); }
-.footer-links { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); list-style: none; margin: 0; padding: 0; }
-.footer-partner { color: var(--text); }
+.footer-mark { width: 44px; height: auto; }
+.footer-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; margin: 0; padding: 0; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* ---------- Layer sheets: the brand motif ----------
    Two translucent squircles, one per sleeper. Where they overlap
@@ -86,7 +108,7 @@
   top: var(--space-3);
   left: var(--space-3);
   padding: 0.15rem 0.6rem;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--bg);
   font-size: 0.72rem;
   font-weight: var(--weight-bold);
@@ -107,17 +129,11 @@
   row-gap: 2px;
   min-height: 56px;
   padding: var(--space-3) var(--space-4);
-  border: 0;
-  border-radius: 16px;
-  corner-shape: squircle;
-  -webkit-mask-box-image: none;
-  background: var(--linen);
-  box-shadow: var(--raised);
+  --sq-r: 16px;
   font: inherit;
   color: inherit;
   cursor: pointer;
   text-align: left;
-  transition: box-shadow 0.4s var(--ease);
 }
 .choice input { position: absolute; opacity: 0; pointer-events: none; }
 .choice strong { grid-column: 1; font-size: var(--step-0); font-weight: 500; }
@@ -125,21 +141,19 @@
 .choice::after {                       /* the check box at the end of the row */
   content: "";
   grid-column: 2; grid-row: 1 / span 2;
+  --sq-r: 7px;
   width: 22px; height: 22px;
-  border-radius: 30%; corner-shape: squircle;
-  box-shadow: var(--pressed);
+  border: 0 solid transparent;
+  border-image: var(--mold-pressed) 100 fill / calc(var(--sq-r) * 2.5) / calc(var(--sq-r) * 1.5) stretch;
 }
 button.choice::after { display: none; }   /* a row that goes somewhere, not an answer */
-.choice:has(input:checked) { box-shadow: var(--pressed); }
 .choice:has(input:checked) strong { font-weight: 700; }
 .choice:has(input:checked)::after {
-  box-shadow: none;
+  border-image: none;
+  border-radius: 7px; corner-shape: squircle;
   background: var(--text) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.4 3.4L16.2 8' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.choice:active { box-shadow: var(--pressed); }
 .choice:has(input:focus-visible), .choice:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-@media (prefers-contrast: more) { .choice, .seg-row, .field input, .field select, .field textarea, .tile { outline: 1px solid var(--text); } }
-@media (prefers-reduced-motion: reduce) { .choice { transition: none; } }
 
 /* ---------- Form fields ---------- */
 .field { display: grid; gap: var(--space-1); }
@@ -149,13 +163,7 @@ button.choice::after { display: none; }   /* a row that goes somewhere, not an a
   width: 100%;
   min-height: 48px;
   padding: 0.6rem 0.9rem;
-  border: 0;
-  border-radius: 14px;
-  corner-shape: squircle;
-  -webkit-mask-box-image: none;
-  background: var(--linen);
-  box-shadow: var(--pressed);          /* a field is a well pressed into the surface */
-}
+}                                      /* a field is a well pressed into the surface (css/mold.css) */
 .field textarea { min-height: 7rem; resize: vertical; }
 .field-hint { font-size: var(--step--1); color: var(--text-muted); }
 
@@ -168,14 +176,14 @@ button.choice::after { display: none; }   /* a row that goes somewhere, not an a
   grid-template-columns: 1fr 1fr;
   gap: 6px;
   padding: 10px;
-  background: var(--surface);
+  background: #fff;
   box-shadow: var(--shadow), inset 0 0 0 1px var(--line);
 }
 .bed-map-head {
   grid-column: 1 / -1;
   height: 18px;
   margin: -2px 8px 4px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--surface-sunk);
 }
 .bed-block {
@@ -204,7 +212,7 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
   position: absolute;
   top: 8px; right: 8px;
   width: 8px; height: 8px;
-  border-radius: 50%;
+  border-radius: 3px;
   background: var(--overlap);
 }
 .bed-block.is-swapping { animation: swap-in 0.5s var(--ease); }
@@ -217,7 +225,7 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 .shape { width: 26px; height: 26px; background: var(--side-color, var(--text)); flex: none; }
 .shape-firm { border-radius: 6px; corner-shape: squircle; }
 .shape-medium { border-radius: 0 70% 0 70%; }
-.shape-plush { border-radius: 50%; }
+.shape-plush { border-radius: 42%; corner-shape: squircle; }
 .shape-legend { display: flex; flex-wrap: wrap; gap: var(--space-4); font-size: var(--step--1); color: var(--text-muted); }
 .shape-legend span { display: inline-flex; align-items: center; gap: var(--space-2); }
 .shape-legend .shape { width: 16px; height: 16px; --side-color: var(--text-muted); }
@@ -236,11 +244,8 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
   display: grid;
   gap: var(--space-3);
   align-content: start;
+  --sq-r: 22px;
   padding: var(--space-4);
-  border-radius: 22px;
-  corner-shape: squircle;
-  background: var(--linen);
-  box-shadow: var(--raised);
 }
 
 .pill {
@@ -248,24 +253,20 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
   align-items: center;
   gap: var(--space-1);
   width: fit-content;
-  padding: 0.15rem 0.65rem;
-  border-radius: 999px;
-  background: var(--linen);
-  box-shadow: var(--pressed);
+  --sq-r: 9px;
+  padding: 0.25rem 0.7rem;
   font-size: 0.75rem;
   font-weight: var(--weight-bold);
 }
-.pill-honey { background: var(--text); color: var(--bg); box-shadow: none; }
+.pill.pill-honey { background: var(--text); color: var(--bg); border-radius: 9px; corner-shape: squircle; }
 
 /* ---------- Store handoff (shared by Sleep Fit and Store finder) ---------- */
 .handoff { display: grid; gap: var(--space-4); }
 .handoff-preview {
   --sq-r: 20px;
   padding: var(--space-4);
-  border-radius: 20px;
-  -webkit-mask-box-image: none;
-  background: var(--linen);
-  box-shadow: var(--pressed);
+  border: 0 solid transparent;
+  border-image: var(--mold-pressed) 100 fill / calc(var(--sq-r) * 2.5) / calc(var(--sq-r) * 1.5) stretch;
   font-size: var(--step--1);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -275,10 +276,8 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
   display: grid;
   gap: var(--space-2);
   padding: var(--space-4);
-  border-radius: 20px;
-  -webkit-mask-box-image: none;
-  background: var(--linen);
-  box-shadow: var(--pressed);
+  border: 0 solid transparent;
+  border-image: var(--mold-pressed) 100 fill / calc(var(--sq-r) * 2.5) / calc(var(--sq-r) * 1.5) stretch;
 }
 .call-ahead .phone { font-size: var(--step-1); font-weight: var(--weight-bold); user-select: all; }
 
@@ -360,3 +359,99 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 .pair-mark i:first-child { left: 0; }
 .pair-mark i:nth-child(2) { right: 0; }
 .pair-mark.is-solo i { left: 50%; translate: -50% 0; }
+
+/* ---------- Pickers: one molded row, the chosen option pressed in ----------
+   Used for sizes and covers on a bed page and for fine-tuning in Sleep Fit.
+   Set --seg-count on the row to the number of options. */
+.seg-group { border: 0; padding: 0; margin: 0; min-width: 0; }
+.seg-group legend { padding: 0; font-size: var(--step--1); font-weight: var(--weight-bold); margin-bottom: var(--space-2); }
+.seg-row { --sq-r: 18px; display: grid; grid-template-columns: repeat(var(--seg-count, 3), minmax(0, 1fr)); gap: 6px; padding: 6px; }
+.seg { position: relative; display: block; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg span { --sq-r: 12px; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding-inline: var(--space-1); border: 0 solid transparent; font-size: var(--step--1); font-weight: 500; text-align: center; }
+.seg input:checked + span { border-image: var(--mold-pressed) 100 fill / calc(var(--sq-r) * 2.5) / calc(var(--sq-r) * 1.5) stretch; font-weight: 800; }
+.seg input:checked + span::before { content: ""; width: 14px; height: 14px; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.5l3 3 6-6.5' fill='none' stroke='%23231f20' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- Tray: a linen sheet that rises over a full-frame photo or the glass art ----------
+   Only its top corners are cut, as squircles. Controls live on the tray, never on the picture. */
+.tray {
+  position: relative;
+  background: var(--bg);
+  border-radius: var(--tray-r, 32px) var(--tray-r, 32px) 0 0;
+  corner-shape: squircle;
+}
+@supports not (corner-shape: squircle) {
+  .tray { border-radius: 0; -webkit-mask-box-image: url("../img/squircle.svg") 40 40 0 40 / var(--tray-r, 32px) var(--tray-r, 32px) 0 var(--tray-r, 32px) stretch; }
+}
+
+/* ---------- Photos and clips ---------- */
+.clip { width: 100%; height: auto; object-fit: cover; background: var(--surface-sunk); }
+
+/* ---------- Carousel: a row of photo cards you swipe (js/shared/carousel.js adds the arrows) ---------- */
+.carousel-section { padding-block: var(--space-8) 0; }
+.carousel-head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-5); margin-bottom: var(--space-5); }
+.carousel-head h2 { font-size: var(--step-2); line-height: 1.05; }
+.carousel-buttons { display: flex; gap: var(--space-3); }
+.carousel-buttons .menu-button { min-width: 48px; min-height: 48px; padding: 0; font-size: 1.1rem; }
+.carousel-buttons .menu-button[disabled] { opacity: 0.35; cursor: default; }
+.carousel {
+  --card: 76vw;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--card);
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0 max(var(--gutter), env(safe-area-inset-left, 0px));
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.carousel::-webkit-scrollbar { display: none; }
+.photo-card { display: grid; gap: var(--space-3); align-content: start; scroll-snap-align: start; }
+.photo-card img { --sq-r: 22px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.photo-card p { font-size: var(--step-0); }
+@media (min-width: 40rem) { .carousel { --card: 22rem; gap: var(--space-4); } }
+@media (min-width: 60rem) {
+  .carousel { --card: 26rem; padding-inline: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter))); scroll-padding-inline: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter))); }
+  .carousel-head h2 { font-size: var(--step-3); }
+}
+
+/* ---------- The three beds: molded tiles you can pick up ---------- */
+.beds-row { padding-top: var(--space-8); }
+.beds-row > h2 { font-size: var(--step-2); line-height: 1.05; }
+.beds-row > .lede { margin-top: var(--space-3); }
+.bed-tiles { display: grid; gap: var(--space-5); margin: var(--space-6) 0 0; padding: 0; list-style: none; }
+.bed-tile { padding: 10px 10px var(--space-4); gap: var(--space-4); text-decoration: none; height: 100%; }
+.bed-tile img { --sq-r: 15px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.bed-tile-text { display: grid; gap: 2px; padding-inline: var(--space-2); }
+.bed-tile-text strong { font-size: var(--step-1); font-weight: var(--weight-display); letter-spacing: -0.02em; }
+.bed-tile-text .num { margin-top: var(--space-2); font-weight: var(--weight-bold); font-size: var(--step--1); }
+.bed-tile-text small { font-weight: var(--weight-regular); }
+.bed-tile:active { --mold: var(--mold-pressed); }
+@media (min-width: 48rem) {
+  .bed-tiles { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+}
+@media (min-width: 60rem) { .beds-row > h2 { font-size: var(--step-3); } }
+
+/* ---------- Feature: one photo beside one short thought ---------- */
+.feature { display: grid; gap: var(--space-5); padding-top: var(--space-8); align-items: center; }
+.feature img { --sq-r: 26px; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.feature-text { display: grid; gap: var(--space-3); justify-items: start; }
+.feature-text h2 { font-size: var(--step-2); line-height: 1.05; }
+.feature-text .btn-quiet { padding: 0; }
+@media (min-width: 60rem) {
+  .feature { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-8); }
+  .feature.is-flipped img { order: 2; }
+  .feature.is-flipped { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+  .feature-text h2 { font-size: var(--step-3); }
+  .feature-text { gap: var(--space-4); }
+}
+
+/* ---------- Things rise into place as they scroll into view (js/shared/clips.js) ---------- */
+.reveal { opacity: 0; translate: 0 28px; transition: opacity 0.7s var(--ease), translate 0.9s var(--ease); }
+.reveal.is-seen { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; translate: 0 0; } }

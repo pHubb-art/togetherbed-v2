@@ -35,13 +35,13 @@
     { "id": "ex-firm",  "name": "Together Ex-Firm",  "score": 6, "contour": "firm",   "support": "XF", "blurb": "Flat, solid and quiet for back and stomach sleepers." }
   ],
   "lines": [
-    { "id": 1, "name": "Fit",      "where": "online",   "rule": "One feel per side. Pick a pre-build for each sleeper.", "fromPrice": 3999 },
-    { "id": 2, "name": "Tailored", "where": "in store", "rule": "Each zone's comfort feel tuned to your body.",         "fromPrice": 4599 },
-    { "id": 3, "name": "Bespoke",  "where": "in store", "rule": "Every comfort and support block chosen.",             "fromPrice": 5299 }
+    { "id": 1, "name": "Fit",      "where": "online",   "rule": "One feel per side. Pick a pre-build for each sleeper.", "fromPrice": 1499 },
+    { "id": 2, "name": "Tailored", "where": "in store", "rule": "Each zone's comfort feel tuned to your body.",         "fromPrice": 2499 },
+    { "id": 3, "name": "Bespoke",  "where": "in store", "rule": "Every comfort and support block chosen.",             "fromPrice": 2999 }
   ],
   "sizes": [
     { "id": "Q", "label": "Queen",    "sides": 2, "priceAdd": 0 },
-    { "id": "K", "label": "King",     "sides": 2, "priceAdd": 600 },
-    { "id": "X", "label": "Twin XL",  "sides": 1, "priceAdd": -1400 }
+    { "id": "K", "label": "King",     "sides": 2, "priceAdd": 400 },
+    { "id": "X", "label": "Twin XL",  "sides": 1, "priceAdd": -400 }
   ]
 }

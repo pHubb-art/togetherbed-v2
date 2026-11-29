@@ -6,8 +6,8 @@
 /* ---------- The color art ---------- */
 .fit-art {
   position: fixed;
-  inset: 0 0 auto 0;
-  height: 44svh;
+  inset: var(--header-h) 0 auto 0;
+  height: 40svh;
   z-index: 0;
   overflow: hidden;
   background: var(--color-pillow);
@@ -18,7 +18,6 @@
 }
 .fit-art .zone-stack b { --sq-r: 34px; }
 .fit-page { background: var(--linen); }
-.fit-page .site-header { position: absolute; inset: 0 0 auto; z-index: 2; }
 
 /* ---------- The tray ---------- */
 .fit-shell {
@@ -26,12 +25,8 @@
   z-index: 1;
   max-width: none;
   min-height: 62svh;
-  margin-top: 38svh;
+  margin-top: 34svh;
   padding-block: var(--space-5) var(--space-8);
-  border-radius: 32px 32px 0 0;
-  corner-shape: squircle;
-  background: var(--linen);
-  box-shadow: 0 -16px 30px -18px rgb(120 80 60 / 0.3);
 }
 .fit-shell > * + * { margin-top: var(--space-5); }
 #fit-app > * + * { margin-top: var(--space-5); }
@@ -86,28 +81,17 @@
 .tune-zone h3 { font-size: var(--step-1); font-weight: var(--weight-bold); }
 .tune-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 
-/* Three-way picker: one row, the chosen option filled in */
-.seg-group { border: 0; padding: 0; margin: 0; min-width: 0; }
-.seg-group legend { padding: 0; font-size: var(--step--1); color: var(--text-muted); margin-bottom: var(--space-1); }
-.seg-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 8px; border-radius: 20px; corner-shape: squircle; -webkit-mask-box-image: none; background: var(--linen); box-shadow: var(--raised); }
-.seg { position: relative; display: block; }
-.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
-.seg span { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding-inline: var(--space-1); border-radius: 14px; corner-shape: squircle; font-size: var(--step--1); font-weight: 600; text-align: center; transition: box-shadow 0.4s var(--ease); }
-.seg input:checked + span { box-shadow: var(--pressed); font-weight: 800; }
-.seg input:checked + span::before { content: ""; width: 8px; height: 8px; border-radius: 3px; background: var(--text); flex: none; }
-.seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
-
 .tune-body summary { cursor: pointer; font-size: var(--step--1); font-weight: var(--weight-bold); min-height: 44px; display: flex; align-items: center; }
 .tune-body-fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-2); }
 .tune-body label { display: grid; gap: var(--space-1); font-size: var(--step--1); color: var(--text-muted); }
-.tune-body select, .tune-body input { font: inherit; font-size: 1rem; color: var(--text); min-height: 44px; width: 100%; padding-inline: var(--space-3); border: 0; border-radius: 14px; background: var(--linen); box-shadow: var(--pressed); }
+.tune-body select, .tune-body input { font: inherit; font-size: 1rem; color: var(--text); min-height: 44px; width: 100%; padding-inline: var(--space-3); --sq-r: 13px; border: 0 solid transparent; border-image: var(--mold-pressed) 100 fill / calc(var(--sq-r) * 2.5) / calc(var(--sq-r) * 1.5) stretch; background: none; }
 
 
 /* ---------- Wide screens: a layout of its own, not a stretched phone ---------- */
 @media (min-width: 60rem) {
   /* The bed lies on its side: shoulders, hips and legs run left to right across the whole screen,
      sleeper one along the top, sleeper two along the bottom, overlapping through the middle. */
-  .fit-art { height: 54vh; --pair-gap: 1.2vw; --shape-width: 64%; --bleed: -10%; padding: 0 1.2vw; }
+  .fit-art { height: 48vh; --pair-gap: 1.2vw; --shape-width: 64%; --bleed: -10%; padding: 0 1.2vw; }
   .fit-art .zone-pairs { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fit-art .zone-stack { left: 0; right: 0; width: auto; height: var(--shape-width); }
   .fit-art .zone-stack:first-child { top: var(--bleed); bottom: auto; }
@@ -115,7 +99,7 @@
   .fit-art .zone-pair.is-solo .zone-stack { top: 5%; bottom: 5%; height: auto; }
   .fit-art .zone-stack b { --sq-r: 56px; }
 
-  .fit-shell { margin-top: 46vh; min-height: 54vh; padding: var(--space-6) var(--gutter) var(--space-8); border-radius: 40px 40px 0 0; }
+  .fit-shell { margin-top: 40vh; min-height: 52vh; padding: var(--space-6) var(--gutter) var(--space-8); --tray-r: 40px; }
   .fit-shell > * { max-width: 75rem; margin-inline: auto; }
   /* In the tray the question sits on the left and its answers on the right */
   [data-screen="pose"], [data-screen="build"], [data-screen="pain"], [data-screen="intro"], [data-screen="partner"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-8); align-items: start; }

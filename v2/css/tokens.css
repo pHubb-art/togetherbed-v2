@@ -17,12 +17,12 @@
   --color-lilac: #b7a3d9;          /* quiet accent, night */
 
   /* Roles (components use these, never the raw brand colors) */
-  --bg: #fff;                     /* white ground, so the glass colors read true (Patrick, 2026-11-25) */
-  --surface: #fff;
-  --surface-sunk: #f4f1ef;         /* quiet grey for a hovered row or an empty shape */
+  --bg: #f3e8df;                  /* linen ground: every control is molded out of it (Foam, 2026-11-28) */
+  --surface: #f3e8df;
+  --surface-sunk: #eadcd1;         /* quiet grey for a hovered row or an empty shape */
   --text: var(--color-ink);
-  --text-muted: #5b5557;           /* use sparingly: body text is full ink */
-  --line: #e7e2df;                 /* hairline between groups */
+  --text-muted: #564e4c;           /* use sparingly: body text is full ink */
+  --line: #dccbbe;                 /* hairline between groups */
   --sleeper-a: var(--color-apricot);
   --sleeper-b: var(--color-rose);
   --overlap: var(--color-mulberry);
@@ -58,6 +58,7 @@
   --step-3: clamp(2.75rem, 1.9rem + 4.2vw, 5.5rem);       /* headline: 44px on phones, up to 88px */
   --step-4: clamp(3.25rem, 1.8rem + 7.2vw, 7.5rem);       /* the one biggest line: 52px up to 120px */
   --gutter: 20px;
+  --header-h: 64px;
 
   /* Space and shape. Shapes are squircles: see .sq in base.css.
      Corners stay tight so a shape reads as close to a square, but not quite. */
