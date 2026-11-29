@@ -18,13 +18,17 @@ const h = (level, text) => `<h${level}>${headlineHtml(text)}</h${level}>`;
 const CLIP_SIZES = { "elena-walking": [540, 960], "nico-noticing": [720, 960], "elena-and-nico-in-bed": [720, 960], "elena-and-nico-across-the-gap": [1600, 686], "elena-and-nico-together": [1280, 720] };
 
 /**
- * One clip of the story. It plays while its scene is on screen (js/story/main.js).
- * "once" clips play through one time and hold their last frame; the others loop.
+ * One clip of the story. The clip is never shown as a video box: js/story/main.js paints its
+ * frames onto the scene's own canvas (the "film"), edge to edge, and scrolling moves the film.
+ * The clip-box only says where the picture sits on the screen and how big it is (css/pages/home.css).
+ * "once" clips run from start to end one time; the others loop. "span" is how many seconds of
+ * the clip one pass through the scene scrubs.
  */
-function clipHtml(block, { once = false, first = false, inside = "" } = {}) {
+function clipHtml(block, { once = false, first = false, inside = "", span = 6 } = {}) {
   const [width, height] = CLIP_SIZES[block.clip] || [1120, 840];
-  return `<div class="clip-box" style="--ar:${(width / height).toFixed(4)}">
-          <video muted playsinline preload="${first ? "auto" : "none"}" ${once ? "data-once" : "loop"} width="${width}" height="${height}" poster="${media(block.clip)}.webp" aria-label="${escapeHtml(block.alt)}"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
+  return `<canvas class="film" aria-hidden="true"></canvas>
+        <div class="clip-box" style="--ar:${(width / height).toFixed(4)};--poster:url('${media(block.clip)}.webp')" role="img" aria-label="${escapeHtml(block.alt)}">
+          <video muted playsinline preload="${first ? "auto" : "none"}" ${once ? "data-once" : "loop"} data-span="${once ? 15 : span}" data-poster="${media(block.clip)}.webp" aria-hidden="true" tabindex="-1"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
         </div>`;
 }
 
@@ -53,7 +57,8 @@ function zonesHtml(who, color, { dealt = true } = {}) {
 }
 const glass = (name, color, alpha) => `<i class="glass sq ${name}" style="--c:var(--color-${color});--a:${alpha}"></i>`;
 
-const scene = (id, act, length, block, inner, extra = "") => `<section class="scene${extra}" id="scene-${id}" data-act="${act}" data-len="${length}" style="--ground:${block.ground || "var(--bg)"}">
+// "enter" is how a scene arrives: "cut" like a film cut, or "sheet", sliding up over the scene before it
+const scene = (id, act, length, block, inner, extra = "", enter = "cut") => `<section class="scene${extra}" id="scene-${id}" data-act="${act}" data-len="${length}" data-enter="${enter}" style="--ground:${block.ground || "var(--bg)"}">
         ${inner}
       </section>`;
 
@@ -61,28 +66,23 @@ const buildSteps = story.build.steps.map((step, index) => `<li data-step="${inde
 
 const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.stringify(story.acts))}">
     <div class="story-stage">
-      ${scene("question", "her", 1.2, story.question, `${glass("g1", "rose", 0.4)}${glass("g2", "apricot", 0.34)}
-        ${clipHtml(story.question, { first: true })}
+      ${scene("question", "her", 1.4, story.question, `${clipHtml(story.question, { first: true, span: 5 })}
         ${words(story.question, { level: 1 })}
         <p class="scroll-hint" aria-hidden="true">${escapeHtml(story.question.hint)}</p>`)}
-      ${scene("her-close", "her", 1.2, story.herClose, `${glass("g1", "rose", 0.3)}
-        ${clipHtml(story.herClose, { once: true })}
+      ${scene("her-close", "her", 1.6, story.herClose, `${clipHtml(story.herClose, { once: true })}
         ${words(story.herClose)}`)}
       ${scene("her-side", "her", 2.4, story.herSide, `${clipHtml(story.herSide, { inside: zonesHtml("her", "rose", { dealt: false }) })}
         ${words(story.herSide)}`, " scene-side")}
-      ${scene("him", "him", 1.2, story.him, `${glass("g1", "apricot", 0.4)}${glass("g2", "honey", 0.34)}
-        ${clipHtml(story.him)}
-        ${words(story.him)}`)}
-      ${scene("him-close", "him", 1.2, story.himClose, `${glass("g1", "apricot", 0.3)}
-        ${clipHtml(story.himClose, { once: true })}
+      ${scene("him", "him", 1.3, story.him, `${clipHtml(story.him, { span: 5 })}
+        ${words(story.him)}`, "", "sheet")}
+      ${scene("him-close", "him", 1.6, story.himClose, `${clipHtml(story.himClose, { once: true })}
         ${words(story.himClose)}`, " is-flipped")}
       ${scene("his-side", "him", 2.4, story.hisSide, `${clipHtml(story.hisSide, { inside: zonesHtml("him", "apricot", { dealt: false }) })}
         ${words(story.hisSide)}`, " scene-side is-flipped")}
-      ${scene("gap", "both", 3, story.gap, `${clipHtml(story.gap, { inside: `<div class="rig" aria-hidden="true">${zonesHtml("her", "rose")}${zonesHtml("him", "apricot")}</div>` })}
+      ${scene("gap", "both", 3, story.gap, `${clipHtml(story.gap, { span: 10, inside: `<div class="rig" aria-hidden="true">${zonesHtml("her", "rose")}${zonesHtml("him", "apricot")}</div>` })}
         ${words(story.gap, { to: 0.42 })}
-        ${words(story.overlap, { from: 0.56 })}`)}
-      ${scene("build", "bed", story.build.steps.length - 0.5, {}, `${glass("g1", "rose", 0.3)}${glass("g2", "apricot", 0.36)}
-        <div class="build-bed" id="bed-stage">
+        ${words(story.overlap, { from: 0.56 })}`, "", "sheet")}
+      ${scene("build", "bed", story.build.steps.length - 0.5, {}, `<div class="build-bed" id="bed-stage">
           <img src="${toRoot}img/bed-poster.webp" width="1200" height="900" alt="The together bed" loading="lazy" decoding="async">
           <canvas id="bed-canvas" aria-hidden="true"></canvas>
         </div>
@@ -91,9 +91,9 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
           <ol class="build-steps">
             ${buildSteps}
           </ol>
-        </div>`)}
-      ${scene("together", "both", 1.2, story.together, `${clipHtml(story.together, { once: true })}
-        ${words(story.together)}`)}
+        </div>`, "", "sheet")}
+      ${scene("together", "both", 1.6, story.together, `${clipHtml(story.together, { once: true })}
+        ${words(story.together)}`, "", "sheet")}
       ${scene("real", "real", 2.6, story.real, `${clipHtml(story.real)}
         ${words(story.real, { to: 0.3 })}
         ${photoHtml(story.real.photo, toRoot, { sizes: "100vw", className: "real-photo" })}

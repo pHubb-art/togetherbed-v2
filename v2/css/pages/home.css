@@ -1,27 +1,35 @@
-/* Homepage: the scroll story
-   One stage stays pinned to the screen for the whole story. The scenes are stacked on it and
-   dissolve into each other as you scroll. js/story/main.js turns the scroll position into a few
-   numbers on each scene, and everything here moves from those numbers:
-     --in   0 to 1 while the scene arrives
+/* Homepage: the scroll story, built like a film you move by scrolling
+   One stage stays pinned to the screen for the whole story, and the scenes are stacked on it.
+   Every scene with a clip has its own canvas (the "film"). js/story/main.js paints the clip's
+   frames on it edge to edge and moves the film as you scroll; when you stop, the film plays on.
+   Scenes change like a film: a straight cut inside an act, and between acts the next scene
+   slides up over the last one like a sheet. Nothing is cross-faded and nothing is cut out.
+   The script turns the scroll position into a few numbers on each scene; everything here moves from them:
+     --in   0 to 1 while a sheet scene slides up into place (a cut scene jumps to 1)
+     --out  0 to 1 while the next sheet covers this scene
      --p    0 to 1 while you scroll through the scene
      --k    on each glass pane, 0 to 1 as it drops into place
      --m    the two halves of the bed sliding over each other
-   The page settles (snaps) where a scene is complete, and the bar at the top shows where you are.
+   The bar at the top shows where you are. */
 
-   A scene is: its ground color (the background color of its clip, so the clip melts into the page),
-   the clip itself in a box that keeps the clip's shape, glass, and the words. */
-
-html:has(.story-page) { scroll-snap-type: y proximity; scroll-behavior: auto; }
 .story { position: relative; height: calc(var(--screens, 18) * 100svh); }
-.story > .snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }   /* resting points, added by the script */
 .story-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--bg); }
-.scene { --in: 0; --p: 0; isolation: isolate; position: absolute; inset: 0; overflow: hidden; background: var(--ground); opacity: var(--in); visibility: hidden; }
+.scene { --in: 0; --out: 0; --p: 0; isolation: isolate; position: absolute; inset: 0; overflow: hidden; background: var(--ground); visibility: hidden; }
 .scene.is-on { visibility: visible; }
 .scene:first-child { --in: 1; visibility: visible; }
+.scene[data-enter="sheet"] {
+  translate: 0 calc((1 - var(--in)) * 100%);
+  border-radius: calc((1 - var(--in)) * 40px) calc((1 - var(--in)) * 40px) 0 0;
+  box-shadow: 0 -18px 50px rgb(70 30 40 / calc((1 - var(--in)) * 0.3));
+}
+.scene::after { content: ""; position: absolute; z-index: 40; inset: 0; background: #3a2228; opacity: calc(var(--out) * 0.3); pointer-events: none; }   /* a scene dims a little as the next sheet covers it */
 
-/* ---------- The clip ----------
-   The box keeps the clip's own shape (--ar), --h is how tall it is and --at where its left edge sits.
-   Its top edge fades out, so there is never a visible frame around the picture. */
+/* ---------- The film ----------
+   The canvas fills the scene. The clip-box is not a picture: it only marks where the clip sits
+   (--h tall, left edge at --at, or placed by --focus) and the script paints the clip there, then
+   carries the clip's own background out to every edge of the screen. So there is never a frame
+   or a seam around it. Until the script runs, the box shows the clip's first frame. */
+.film { position: absolute; inset: 0; width: 100%; height: 100%; }
 .clip-box {
   --w: calc(var(--h) * var(--ar));
   position: absolute;
@@ -29,13 +37,10 @@ html:has(.story-page) { scroll-snap-type: y proximity; scroll-behavior: auto; }
   left: var(--at, calc((100vw - var(--w)) * var(--focus, 0.5)));
   width: var(--w);
   height: var(--h, 64svh);
-  translate: 0 calc((1 - var(--in)) * 3svh);
+  background: var(--poster) center / cover no-repeat;
 }
-.clip-box video {
-  width: 100%; height: 100%; object-fit: cover;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 14%);
-}
+.film-on .clip-box { background: none; }
+.clip-box video { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 
 /* ---------- Words ---------- */
 .scene-copy {
@@ -63,7 +68,6 @@ html:has(.story-page) { scroll-snap-type: y proximity; scroll-behavior: auto; }
   background:
     linear-gradient(152deg, rgb(255 255 255 / 0.5) 0%, rgb(255 255 255 / 0.06) 30%, rgb(255 255 255 / 0) 55%),
     color-mix(in srgb, var(--c) calc(var(--a, 0.5) * 100%), transparent);
-  mix-blend-mode: multiply;
   will-change: transform;
 }
 .scene .g1 { width: 64vw; height: 30svh; right: -22vw; top: 9svh; transform: translate(calc(var(--p) * -9vw), calc(var(--p) * 3svh)) rotate(-4deg); }
@@ -127,9 +131,9 @@ html:has(.story-page) { scroll-snap-type: y proximity; scroll-behavior: auto; }
 #scene-together .clip-box { --h: 58svh; --focus: 0.42; }
 
 /* ---------- 10. Asleep, then real, then your turn ----------
-   --a2: the real photo dissolves in over the clip. --a3: the tray with the button rises. */
+   --a2: the real photo wipes down over the clip, top to bottom, with no ghosting. --a3: the tray with the button rises. */
 #scene-real .clip-box { --h: 80svh; }
-.real-photo { position: absolute; z-index: 7; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: var(--a2, 0); }
+.real-photo { position: absolute; z-index: 7; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; clip-path: inset(0 0 calc((1 - var(--a2, 0)) * 100%) 0); }
 .end-tray { position: absolute; z-index: 8; left: 0; right: 0; bottom: 0; padding-block: var(--space-6) calc(env(safe-area-inset-bottom, 0px) + var(--space-6)); translate: 0 calc((1 - var(--a3, 0)) * 102%); }
 .end-tray .wrap { display: grid; gap: var(--space-4); }
 .end-tray h2 { font-size: var(--step-3); line-height: 0.98; }
@@ -160,11 +164,6 @@ html:has(.story-page) { scroll-snap-type: y proximity; scroll-behavior: auto; }
 /* ---------- Wide screens: its own layout. The clip stands on one side at full height, words on the other ---------- */
 @media (min-width: 60rem) {
   .clip-box { --h: calc(100svh - var(--header-h) - 28px); }
-  .clip-box video {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10%), linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, #000 10%), linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
-    -webkit-mask-composite: source-in; mask-composite: intersect;
-  }
   .scene-copy { top: 26svh; left: 7vw; right: auto; width: 38vw; gap: var(--space-4); }
   .scene-copy h1, .scene-copy h2 { font-size: clamp(4rem, 6.2vw, 7rem); }
   .scene-copy p { font-size: var(--step-2); max-width: 20ch; }
@@ -221,7 +220,6 @@ html:has(.story-page) { scroll-snap-type: y proximity; scroll-behavior: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:has(.story-page) { scroll-snap-type: none; }
   .scroll-hint::after { animation: none; }
   .glass { transform: none !important; }
 }
