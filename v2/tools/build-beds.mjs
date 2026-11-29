@@ -121,9 +121,9 @@ for (const bed of pages.beds) {
     attrs: `data-cover="${photo.cover}"${photo.shown ? "" : " hidden"}`
   });
   /* The designed cards (tools/make-carousel.mjs) sit in the sticky gallery right next to the bed (Patrick 2026-11-29 10:28 PM):
-     the bed's first photo, then the cards, then the rest of its photos. Cards show on every cover; each sits whole on a mat. */
+     the bed's first photo, then the cards, then the rest of its photos. Cards show on every cover, whole. */
   const cardItems = designedCards(bed).map(card => ({
-    html: `<span class="card-mat"><img class="sq" src="${toRoot}${card.image}-540.webp" srcset="${toRoot}${card.image}-540.webp 540w, ${toRoot}${card.image}-1080.webp 1080w" sizes="(min-width: 60rem) 40vw, 80vw" width="1080" height="1350" alt="${escapeHtml(`${card.title || ""} ${card.text || ""}`.trim())}" loading="lazy" decoding="async"></span>`,
+    html: `<img class="sq" src="${toRoot}${card.image}-540.webp" srcset="${toRoot}${card.image}-540.webp 540w, ${toRoot}${card.image}-1080.webp 1080w" sizes="(min-width: 60rem) 40vw, 80vw" width="1080" height="1350" alt="${escapeHtml(`${card.title || ""} ${card.text || ""}`.trim())}" loading="lazy" decoding="async">`,
     thumb: `${toRoot}${card.image}-540.webp`, alt: card.title || "", attrs: 'class="is-card"'
   }));
   const gallery = galleryHtml([...photos.filter(photo => photo.index === 0).map(photoItem), ...cardItems, ...photos.filter(photo => photo.index > 0).map(photoItem)], { label: text.photosLabel, photoOf: text.photoOf, back: text.back, next: text.next, expand: text.expand, close: text.close });

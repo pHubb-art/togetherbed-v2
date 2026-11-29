@@ -133,9 +133,11 @@
 @media (min-width: 60rem) {
   .product { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
   .product .gallery { position: sticky; top: calc(var(--header-h) + var(--space-3)); }
-  .product .gallery-track img { aspect-ratio: 5 / 4; }
-  .product .gallery-track .card-mat { aspect-ratio: 5 / 4; }
-  .product .gallery-track .card-mat img { aspect-ratio: 4 / 5; }
+  /* A tall picture (a 4:5 card) would not fit the screen: it stops at the screen's height and its frame narrows
+     around it, centered, so there is still no empty space inside the frame */
+  .product .gallery-track li { display: grid; justify-items: center; }
+  .product .gallery-track .frame { max-width: 100%; }
+  .product .gallery-track img { width: auto; max-width: 100%; max-height: calc(100svh - var(--header-h) - 12.5rem); }
   .buy h1 { font-size: clamp(3.5rem, 5vw, 5rem); }
   .buy-bar { display: none; }
   .product-page .site-footer { padding-bottom: var(--space-7); }

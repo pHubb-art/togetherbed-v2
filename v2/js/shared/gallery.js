@@ -7,6 +7,8 @@
  *   full screen: the whole photo, uncropped, with arrows, a count, swipe, the arrow keys and Escape.
  * The markup comes from tools/page.mjs (galleryHtml). Photos can be hidden (a bed's other covers):
  * hidden ones are skipped everywhere, and refresh() starts again from the first one shown.
+ * Each photo keeps its own shape, full width: the stage takes the height of the photo you are on and
+ * eases to the next one's height, so there is never empty space at the sides (Patrick 2026-11-29).
  */
 const SCROLL_END = "onscrollend" in window;
 const shown = list => [...list].filter(item => !item.hidden);
@@ -31,7 +33,18 @@ export function setupGallery(gallery) {
     return best;
   };
 
+  /* The stage takes the height of the photo you are on */
+  function fit(index = currentIndex()) {
+    const slide = slides()[index];
+    if (!slide || !slide.offsetHeight) return;
+    const pad = getComputedStyle(track);
+    track.style.height = `${slide.offsetHeight + parseFloat(pad.paddingTop) + parseFloat(pad.paddingBottom)}px`;
+  }
+  for (const img of track.querySelectorAll("img")) if (!img.complete) img.addEventListener("load", () => fit(), { once: true });
+  window.addEventListener("resize", () => fit(), { passive: true });
+
   function mark(index = currentIndex()) {
+    fit(index);
     const total = slides().length;
     for (const hidden of strip.querySelectorAll("li[hidden] [aria-current]")) hidden.removeAttribute("aria-current");
     thumbs().forEach((thumb, each) => {
