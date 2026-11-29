@@ -13,7 +13,10 @@
   --color-apricot: #f6a47a;        /* sleeper one */
   --color-rose: #eb86a6;           /* sleeper two */
   --color-mulberry: #8e2f5e;       /* where the two layers overlap */
-  --color-honey: #f4c866;          /* highlight, badges */
+  --color-honey: #f4c866;
+  --color-pearl: #f1e4ea;          /* material colors from the color glass tokens: coil */
+  --color-butter: #f7d774;         /* latex */
+  --color-orchid: #e3a6d6;         /* fiber */          /* highlight, badges */
   --color-lilac: #b7a3d9;          /* quiet accent, night */
 
   /* Roles (components use these, never the raw brand colors) */

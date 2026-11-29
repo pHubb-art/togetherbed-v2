@@ -49,7 +49,7 @@ function zonesHtml(who, color, { dealt = true, notes = null } = {}) {
   const zones = [0, 1, 2].map(zone => {
     const panes = [0, 1, 2].map(layer => {
       const [x, y, turn] = SCATTER[(zone * 3 + layer + (who === "him" ? 4 : 0)) % SCATTER.length];
-      const paneColor = LAYER_COLORS[layer] === "SLEEPER" ? color : LAYER_COLORS[layer];
+      const paneColor = story.layers.materials?.[who]?.[layer]?.[zone] || (LAYER_COLORS[layer] === "SLEEPER" ? color : LAYER_COLORS[layer]);
       return `<i class="pane sq" style="--c:var(--color-${paneColor});--a:${(0.42 + fullness[layer][zone] * 0.55).toFixed(2)};--x:${x}%;--y:${y}%;--turn:${turn}deg;--n:${layer * 3 + zone}"></i>`;
     }).join("");
     const note = notes ? `<span class="zone-note" style="--i:${zone}">${escapeHtml(notes[zone])}</span>` : "";
@@ -67,10 +67,10 @@ function bedHtml(sides) {
     const fullness = story.layers[who];
     const panes = [0, 1, 2].map(layer => {
       const [x, y, turn] = SCATTER[(zone * 3 + layer + (who === "him" ? 4 : 0)) % SCATTER.length];
-      const paneColor = LAYER_COLORS[layer] === "SLEEPER" ? color : LAYER_COLORS[layer];
+      const paneColor = story.layers.materials?.[who]?.[layer]?.[zone] || (LAYER_COLORS[layer] === "SLEEPER" ? color : LAYER_COLORS[layer]);
       return `<i class="pane sq" style="--c:var(--color-${paneColor});--a:${(0.42 + fullness[layer][zone] * 0.55).toFixed(2)};--x:${x / 2}%;--y:${y / 2}%;--turn:${turn / 2}deg;--z:${layer};--n:${layer * 3 + zone}"></i>`;
     }).join("");
-    return `<span class="bed-cell">${panes}</span>`;
+    return `<span class="bed-cell side-${who}">${panes}</span>`;
   }).join("")).join("");
   return `<div class="bed3d" style="--cols:${sides.length}" aria-hidden="true"><div class="bed-plane">${rows}</div></div>`;
 }
@@ -130,7 +130,7 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
         ${words(story.himClose)}`, " is-flipped")}
       ${scene("his-side", "him", 1, story.hisSide, `${clipHtml(story.hisSide, { inside: bedHtml([["him", "apricot"]]) })}
         ${words2(story.hisSide, calloutsHtml(story.hisSide.callouts, ["lilac", "apricot", "honey"]))}`, " scene-side is-flipped")}
-      ${scene("gap", "both", 2, story.gap, `${clipHtml(story.gap, { inside: `<div class="rig" aria-hidden="true"><div class="rig-side rig-her">${bedHtml([["her", "rose"]])}</div><div class="rig-side rig-him">${bedHtml([["him", "apricot"]])}</div></div>` })}
+      ${scene("gap", "both", 2, story.gap, `${clipHtml(story.gap, { inside: `<div class="rig" aria-hidden="true">${bedHtml([["her", "rose"], ["him", "apricot"]])}</div>` })}
         ${words(story.gap, { to: 0.42 })}
         ${words2(story.overlap, calloutsHtml(story.overlap.callouts, ["rose", "apricot"]), { from: 0.56 })}`, "", "sheet")}
       ${scene("build", "bed", story.build.steps.length - 0.5, {}, `<div class="build-bed" id="bed-stage">

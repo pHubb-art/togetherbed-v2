@@ -195,7 +195,44 @@
             0.4,
             0.4
           ]
-        ]
+        ],
+        "_materialsNote": "Each zone's own material color per layer, bottom up (support, comfort one, comfort two), shoulders/hips/legs. Every zone is chosen for its sleeper, so the colors vary.",
+        "materials": {
+          "her": [
+            [
+              "pearl",
+              "honey",
+              "pearl"
+            ],
+            [
+              "rose",
+              "apricot",
+              "butter"
+            ],
+            [
+              "orchid",
+              "lilac",
+              "lilac"
+            ]
+          ],
+          "him": [
+            [
+              "honey",
+              "honey",
+              "apricot"
+            ],
+            [
+              "apricot",
+              "butter",
+              "apricot"
+            ],
+            [
+              "lilac",
+              "orchid",
+              "lilac"
+            ]
+          ]
+        }
       },
       "together": {
         "headline": "Nobody *settles.*",
