@@ -25,6 +25,11 @@ const CLIP_SIZES = { "elena-walking": [540, 960], "nico-noticing": [720, 960], "
  */
 function clipHtml(block, { first = false, inside = "" } = {}) {
   const [width, height] = CLIP_SIZES[block.clip] || [1120, 840];
+  // A cut-out clip: the person alone, drawn with real transparency onto the scene's ground (js/story/cutout.js)
+  if (block.cutout) return `<div class="clip-box is-cutout" style="--ar:${(width / height).toFixed(4)};background-image:url('${media(block.clip)}.webp')" role="img" aria-label="${escapeHtml(block.alt)}">
+          <canvas class="cutout" aria-hidden="true"></canvas>
+          <video muted playsinline preload="none" data-once data-poster="${media(block.clip)}.webp" aria-hidden="true" tabindex="-1"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
+        </div>`;
   return `<canvas class="film" aria-hidden="true"></canvas>
         <div class="clip-box" style="--ar:${(width / height).toFixed(4)};background-image:url('${media(block.clip)}.webp')" role="img" aria-label="${escapeHtml(block.alt)}">
           <video muted playsinline preload="none" data-once poster="${media(block.clip)}.webp" data-poster="${media(block.clip)}.webp" aria-hidden="true" tabindex="-1"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}

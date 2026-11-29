@@ -2,7 +2,7 @@
   "_note": "Text and photo picks for the homepage and the three bed pages. DRAFT: bed names, prices, sizes and all copy here are placeholders until the team signs off. Photos are keys from data/photos.json. Run npm run build after a change.",
   "home": {
     "story": {
-      "_note": "The homepage scroll story. One entry per scene, in order. Mark the heavy word of a headline *like this*. 'ground' is the background color of that scene's clip, so the clip melts into the page.",
+      "_note": "The homepage scroll story. One entry per scene, in order. Mark the heavy word of a headline *like this*. 'ground' is the background color of that scene. 'cutout' clips are cut out (colors on top, alpha below) and drawn with real transparency.",
       "acts": {
         "her": "Elena",
         "him": "Nico",
@@ -12,14 +12,14 @@
       },
       "question": {
         "headline": "How do I get a bed for *both* of us?",
-        "clip": "elena-walking",
+        "clip": "elena-walking", "cutout": true,
         "ground": "#f0dacd",
         "alt": "Elena walking, wondering"
       },
       "herClose": {
         "headline": "Elena sleeps on her *side.*",
         "body": "Her shoulder and hip feel it by morning.",
-        "clip": "elena-worry-to-relief",
+        "clip": "elena-worry-to-relief", "cutout": true,
         "ground": "#fdf2eb",
         "alt": "Elena rubbing her shoulder, then relaxing"
       },
@@ -31,7 +31,7 @@
           "Hips",
           "Legs"
         ],
-        "clip": "elena-beside-her-side",
+        "clip": "elena-beside-her-side", "cutout": true,
         "ground": "#ebd4c0",
         "alt": "Elena showing her side of the bed",
         "callouts": [
@@ -51,21 +51,21 @@
       },
       "him": {
         "headline": "Then there is *Nico.*",
-        "clip": "nico-noticing",
+        "clip": "nico-noticing", "cutout": true,
         "ground": "#ead5c1",
         "alt": "Nico, hands in his pockets, noticing"
       },
       "himClose": {
         "headline": "He sleeps on his *back.*",
         "body": "He runs warm and likes it firm.",
-        "clip": "nico-doubt-to-grin",
+        "clip": "nico-doubt-to-grin", "cutout": true,
         "ground": "#f9e9da",
         "alt": "Nico going from doubt to a grin"
       },
       "hisSide": {
         "headline": "*His* side.",
         "body": "The same three zones, built firmer.",
-        "clip": "nico-beside-his-side",
+        "clip": "nico-beside-his-side", "cutout": true,
         "ground": "#ecd0b8",
         "alt": "Nico showing his side of the bed",
         "callouts": [
@@ -86,7 +86,7 @@
       "gap": {
         "headline": "Two people. *Two* kinds of comfort.",
         "body": "Usually, someone settles.",
-        "clip": "elena-and-nico-across-the-gap",
+        "clip": "elena-and-nico-across-the-gap", "cutout": true,
         "ground": "#eed7c1",
         "alt": "Elena and Nico facing each other across a gap"
       },

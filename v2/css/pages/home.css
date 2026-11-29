@@ -54,7 +54,12 @@
   height: var(--h, 64svh);
   background: center / cover no-repeat;   /* the picture itself is set on the box in the page (its first frame) */
 }
-.film-on .clip-box { background-image: none !important; }
+.film-on .clip-box:not(.is-cutout) { background-image: none !important; }
+/* A cut-out clip (js/story/cutout.js): the person drawn with real transparency on the scene's ground.
+   The box shows the first frame (a transparent webp) until the canvas has drawn, and the video itself stays invisible. */
+.clip-box.is-cutout.is-drawn { background-image: none !important; }
+.clip-box.is-cutout video { opacity: 0; }
+.clip-box.is-cutout canvas.cutout { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .clip-box > :not(video) { z-index: 1; }
 /* The clip is a plain video, so it always plays at its true speed. Its sides and top melt into the
    backdrop the script paints behind it (a soft mask), so there is never a frame or a seam. */

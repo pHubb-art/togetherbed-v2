@@ -19,6 +19,7 @@
  * It also fills the progress bar and builds the real 3D bed one layer per step.
  */
 import { BUILD_STEPS } from "../home/chapter-layout.js";
+import { drawCutout } from "./cutout.js";
 
 const SHEET = 0.8;            // screens of scrolling for a sheet to slide all the way up
 const EDGE = 4;               // how far inside the clip (in clip pixels) its background is sampled
@@ -47,7 +48,7 @@ const timeline = scenes.map((scene, index) => {
   const video = scene.querySelector("video");
   const canvas = scene.querySelector(".film");
   const entry = { scene, start: at, length, sheet, on: null, video, canvas,
-    box: scene.querySelector(".clip-box"),
+    box: scene.querySelector(".clip-box"), cutout: scene.querySelector("canvas.cutout"),
     context: canvas ? canvas.getContext("2d") : null,
     press: scene.querySelector("[data-press]")?.dataset.press.split(",").map(point => point.split(":").map(Number)) || null,
     poster: null, once: video ? "once" in video.dataset : false, live: false, liveSince: 0,
@@ -441,7 +442,8 @@ function frame(time) {
       entry.scene.style.setProperty("--pan", (calm ? 0.5 : pan).toFixed(4));
     }
     if (entry.press) pressFrom(entry);
-    paint(entry);
+    if (entry.cutout) drawCutout(entry);
+    else paint(entry);
   }
 }
 /* A hand pressing glass: the her-side block's data-press is a list of "seconds:how far" points.
