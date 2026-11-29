@@ -26,7 +26,8 @@ if (form && grid) {
   form.addEventListener("change", apply);
   form.addEventListener("submit", event => event.preventDefault());
   /* The header's mega menu links here with ?feel=cool and the like. */
-  const feel = new URLSearchParams(location.search).get("feel");
+  /* Shop all takes ?dept=pillows the same way. */
+  const asked = new URLSearchParams(location.search), feel = asked.get("feel") || asked.get("dept");
   const chip = feel && [...form.elements.group].find(radio => radio.value === feel);
   if (chip) { chip.checked = true; apply(); }
 }

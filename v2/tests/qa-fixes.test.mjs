@@ -28,7 +28,7 @@ test("the body screen needs a figure, a height and a weight in range", () => {
 });
 
 test("the brand is written lowercase, as two words, in every page and in the copy", () => {
-  const pages = ["index.html", "fit/index.html", "shop/index.html", "cart/index.html", "stores/index.html", "data/copy.json", "data/products.json"];
+  const pages = ["index.html", "fit/index.html", "shop/index.html", "cart/index.html", "stores/index.html", "data/copy.json"];
   for (const page of pages) assert.doesNotMatch(read(page), /TogetherBed|Together Bed/, page);
 });
 

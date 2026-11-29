@@ -1226,11 +1226,11 @@
     "headline": "Your cart",
     "ui": {
       "empty": "Your cart is empty.",
-      "emptyBody": "Build your bed first. Once Sleep Fit gives you a build code, you can add the bed here. Sheets, pillows and protectors can go in any time.",
+      "emptyBody": "Build your bed first. Once Sleep Fit gives you a bed code, you can add the bed here. Sheets, pillows and protectors can go in any time.",
       "build": "Build your bed",
       "sheets": "Shop sheets",
       "pillows": "Shop pillows",
-      "code": "Build code",
+      "code": "Bed code",
       "remove": "Remove",
       "qty": "Quantity",
       "subtotal": "Subtotal",
@@ -1475,5 +1475,121 @@
       "staff": "Store staff: the same code opens this bed on the store's screen.",
       "another": "Look up another code"
     }
+  },
+  "shopAllPage": {
+    "title": "Shop all: beds, sheets, pillows and mattress protectors | together bed",
+    "description": "Everything we sell in one place: the three together bed beds, built after a fitting, and the sheets, pillows and mattress protectors we sell with our partner PureCare.",
+    "eyebrow": "Shop all",
+    "headline": "Everything for *both sides*.",
+    "lede": "Three beds, each built after a short fitting, and the sheets, pillows and mattress protectors we sell with our partner PureCare.",
+    "deptLabel": "Show",
+    "depts": [
+      [
+        "beds",
+        "Beds"
+      ],
+      [
+        "sheets",
+        "Sheets"
+      ],
+      [
+        "pillows",
+        "Pillows"
+      ],
+      [
+        "protectors",
+        "Protectors"
+      ]
+    ],
+    "bedBrand": "together bed",
+    "bedNote": "Sleep Fit first, then the cart",
+    "closeHeadline": "Not sure where to *start*?",
+    "closeBody": "Start with the bed. Sleep Fit asks a few questions about each of you and builds it, and the rest can follow.",
+    "fitCta": "Start Sleep Fit",
+    "presetsCta": "Explore our presets"
+  },
+  "checkoutPage": {
+    "title": "Checkout | together bed",
+    "description": "Check out: your contact, delivery, the store that builds your bed, and payment.",
+    "crumbCart": "Cart",
+    "crumb": "Checkout",
+    "headline": "Almost *there*.",
+    "lede": "One page, four short steps. Nothing is saved until you place the order.",
+    "empty": "Your cart is empty, so there's nothing to check out yet.",
+    "emptyCta": "Shop all",
+    "steps": {
+      "contact": {
+        "h": "Your *contact*",
+        "email": "Email",
+        "emailHint": "For your receipt and your bed code. Nothing else unless you say so below.",
+        "news": "Send me sleep tips and offers now and then."
+      },
+      "delivery": {
+        "h": "*Delivery*",
+        "name": "Full name",
+        "street": "Street address",
+        "apt": "Apartment, suite (optional)",
+        "city": "City",
+        "state": "State",
+        "zip": "ZIP code",
+        "phone": "Phone (optional)",
+        "phoneHint": "Only to set up delivery. Never for marketing.",
+        "options": [
+          [
+            "standard",
+            "Standard delivery",
+            "Free. Arrives in three boxes in 5 to 8 days; each piece is labelled, so it zips together in about 20 minutes.",
+            0
+          ],
+          [
+            "white-glove",
+            "White glove",
+            "We bring it in, build it, and take the boxes away.",
+            199
+          ]
+        ],
+        "itemsOnly": "Sheets, pillows and protectors ship free in 3 to 5 days."
+      },
+      "store": {
+        "h": "Your *store*",
+        "body": "Your {line} is built with you in store. Pick the store that will build it. You pay for the bed there, after you lie on it.",
+        "label": "Store",
+        "shares": "The store sees your name, your email and your bed code. Never your answers or your body details.",
+        "phoneOk": "The store may call me to set up a time (shares your phone number)."
+      },
+      "payment": {
+        "h": "*Payment*",
+        "methods": [
+          [
+            "card",
+            "Card"
+          ],
+          [
+            "wallet",
+            "Apple Pay or Google Pay"
+          ],
+          [
+            "finance",
+            "Monthly payments"
+          ]
+        ],
+        "note": "Payment isn't switched on in this preview. No card details are asked for or kept."
+      }
+    },
+    "summary": {
+      "h": "Your order",
+      "subtotal": "Subtotal",
+      "delivery": "Delivery",
+      "free": "Free",
+      "tax": "Tax",
+      "taxLater": "Worked out from your address",
+      "total": "Total today",
+      "inStore": "Paid in store",
+      "bedCode": "Bed code {code}",
+      "edit": "Change the cart"
+    },
+    "place": "Place order",
+    "missing": "Please fill in: {fields}.",
+    "notYet": "Checkout isn't switched on in this preview, so nothing was charged, sent or saved."
   }
 }

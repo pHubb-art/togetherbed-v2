@@ -1,7 +1,7 @@
 /**
  * The cart page: each line with its picture, choices and price, quantity and remove,
  * then the subtotal. A bed shows its build code and cannot be doubled (one bed per code).
- * Beds sold in store only say so and point to the store finder. Checkout is not open on the concept site.
+ * Beds sold in store only say so and point to the store finder. Check out opens the checkout page (a design for now: nothing is charged).
  */
 import { readCart, setQuantity, cartTotal } from "../shared/cart-store.js";
 
@@ -21,7 +21,7 @@ function lineHtml(line) {
     : `<label class="field cart-qty"><span class="visually-hidden">${escapeHtml(text.qty)}</span>
         <select data-key="${escapeHtml(line.key)}">${Array.from({ length: Math.max(6, line.quantity) }, (_, index) => `<option${index + 1 === line.quantity ? " selected" : ""}>${index + 1}</option>`).join("")}</select></label>`;
   const bedNotes = line.kind !== "bed" ? "" : `
-        <p class="cart-code"><span>${escapeHtml(text.code)}</span> <strong class="num">${escapeHtml(line.code)}</strong></p>
+        <p class="cart-code"><span>${escapeHtml(text.code)}</span> ${/^[0-9A-Z]{3}-[0-9A-Z]{3}$/.test(line.code) ? `<a class="num" href="../build/?code=${escapeHtml(line.code)}"><strong>${escapeHtml(line.code)}</strong></a>` : `<strong class="num">${escapeHtml(line.code)}</strong>`}</p>
         ${line.where === "in store" ? `<p class="cart-instore">${escapeHtml(text.inStore)} <a href="../stores/">${escapeHtml(text.pickStore)}</a></p>` : `<p class="cart-instore">${escapeHtml(text.bedNote)}</p>`}
         <a class="cart-edit" href="../fit/">${escapeHtml(text.edit)}</a>`;
   return `<li class="cart-line mold">
@@ -48,8 +48,7 @@ function render() {
     <aside class="cart-summary well">
       <p class="cart-subtotal"><span>${escapeHtml(text.subtotal)}</span> <strong class="num">${money(cartTotal(lines))}</strong></p>
       <p class="cart-small">${escapeHtml(text.shipping)}</p>
-      <button class="btn cart-checkout" type="button" data-checkout>${escapeHtml(text.checkout)}</button>
-      <p class="cart-small" data-checkout-note hidden>${escapeHtml(text.checkoutNote)}</p>
+      <a class="btn cart-checkout" href="../checkout/">${escapeHtml(text.checkout)}</a>
     </aside>
   </div>`;
 }
@@ -58,7 +57,6 @@ app.addEventListener("change", event => { if (event.target.dataset.key) { setQua
 app.addEventListener("click", event => {
   const remove = event.target.closest("[data-remove]");
   if (remove) { setQuantity(remove.dataset.remove, 0); render(); }
-  if (event.target.closest("[data-checkout]")) app.querySelector("[data-checkout-note]").hidden = false;
 });
 addEventListener("pageshow", render);
 render();

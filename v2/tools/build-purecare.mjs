@@ -2,12 +2,13 @@
  * Our partner PureCare's sheets, pillows and mattress protectors, sold on our site like any shop:
  *   sheets/, pillows/ and protectors/   shop pages: every product, with filters for feel and size and a sort
  *   sheets/<handle>/ and so on  a product page each: photos, size, color or fill, price, add to cart
+ *   shop/                       Shop all: the three beds and every PureCare product, filtered by department
  * Everything comes from data/purecare.json (names, prices per size and fill, colors, photos, all read
  * from purecare.com on 2026-11-29; the short lines and details are our own words).
  * js/purecare/listing.js filters the shop pages; js/purecare/pdp.js picks options and adds to the cart.
  *   npm run build
  */
-import { pageHtml, writePage, readData, headlineHtml, escapeHtml, iconHtml, partnerLogo, galleryHtml } from "./page.mjs";
+import { pageHtml, writePage, readData, headlineHtml, escapeHtml, iconHtml, partnerLogo, galleryHtml, photoHtml, photoFile } from "./page.mjs";
 
 const data = readData("purecare");
 const ui = data.ui;
@@ -193,6 +194,81 @@ function productPage(kind, product) {
   }));
 }
 
+/* ---------- Shop all ---------- */
+const pages = readData("pages"), beds = readData("beds");
+
+/** A bed on Shop all: it opens the bed's page (a bed goes in the cart only after Sleep Fit). */
+function bedTile(bed, toRoot, index) {
+  const text = pages.shopAllPage, line = beds.lines.find(each => each.id === bed.line);
+  return `<li class="pc-card pc-bed mold" data-group="beds" data-sizes="${escapeHtml(beds.sizes.map(size => size.label).join("|"))}" data-price="${line.fromPrice}" data-order="${index}">
+          <a class="pc-tile" href="${toRoot}beds/${bed.slug}/">
+            <span class="pc-photos">${photoHtml(bed.tile, toRoot, { sizes: "(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw", first: index === 0, className: "pc-main" })}</span>
+            <span class="pc-text">
+              <span class="pc-brand">${escapeHtml(text.bedBrand)}</span>
+              <strong class="pc-name">${escapeHtml(line.name)} <span class="num">${escapeHtml(bed.code)}</span></strong>
+              <span class="pc-price"><span>${escapeHtml(ui.from)}</span> <b class="num">${price(line.fromPrice)}</b></span>
+              <span class="pc-line">${escapeHtml(bed.tagline)}</span>
+              <span class="pc-sizes">${escapeHtml(text.bedNote)}</span>
+            </span>
+          </a>
+        </li>`;
+}
+
+function shopAllPage() {
+  const text = pages.shopAllPage, toRoot = "../";
+  currentRoot = toRoot;
+  const items = [...pages.beds.map((bed, index) => bedTile(bed, toRoot, index)),
+    ...KINDS.flatMap(kind => data[kind].products.map(product => ({ product, kind })))
+      .map(({ product, kind }, index) => tile(product, kind, toRoot, pages.beds.length + index).replace(`data-group="${product.group}"`, `data-group="${kind}"`))];
+  const allSizes = [...new Set(KINDS.flatMap(kind => data[kind].products.flatMap(product => product.sizes)))];
+  writePage("shop/index.html", pageHtml({
+    madeBy: "build-purecare.mjs", toRoot, current: "shop", styles: ["purecare"], bodyClass: "purecare-page shop-all",
+    title: text.title, description: text.description, firstImage: photoFile(pages.beds[0].tile, toRoot, "800"),
+    scripts: ["js/purecare/listing.js"],
+    schema: { "@context": "https://schema.org", "@type": "ItemList", name: text.eyebrow, numberOfItems: items.length },
+    main: `<main id="main">
+    ${crumbs(toRoot, [[text.eyebrow]])}
+    <header class="pc-intro wrap">
+      <div>
+        <p class="eyebrow">${escapeHtml(text.eyebrow)}</p>
+        <h1>${headlineHtml(text.headline)}</h1>
+        <p class="lede">${escapeHtml(text.lede)}</p>
+      </div>
+    </header>
+    <form class="pc-filters wrap" aria-label="${escapeHtml(text.deptLabel)}" data-filters>
+      <fieldset class="pc-chips">
+        <legend class="visually-hidden">${escapeHtml(text.deptLabel)}</legend>
+        <label class="pill"><input type="radio" name="group" value="" checked> ${escapeHtml(ui.filterAll)}</label>
+        ${text.depts.map(([id, label]) => `<label class="pill"><input type="radio" name="group" value="${id}"> ${escapeHtml(label)}</label>`).join("\n        ")}
+      </fieldset>
+      <div class="pc-selects">
+        <label class="field"><span>${escapeHtml(ui.filterSize)}</span>
+          <select name="size"><option value="">${escapeHtml(ui.anySize)}</option>${allSizes.map(size => `<option>${escapeHtml(size)}</option>`).join("")}</select></label>
+        <label class="field"><span>${escapeHtml(ui.sort)}</span>
+          <select name="sort"><option value="featured">${escapeHtml(ui.sortFeatured)}</option><option value="low">${escapeHtml(ui.sortLow)}</option><option value="high">${escapeHtml(ui.sortHigh)}</option></select></label>
+      </div>
+      <p class="pc-count" role="status" data-count-template="${escapeHtml(ui.count)}" data-total="${items.length}">${escapeHtml(fill(ui.count, { n: items.length, total: items.length }))}</p>
+    </form>
+    <ol class="pc-grid wrap" data-grid>
+        ${items.join("\n        ")}
+    </ol>
+    <p class="pc-none wrap" data-none hidden>${escapeHtml(ui.none)}</p>
+    <section class="pc-close wrap">
+      <div class="well">
+        <h2>${headlineHtml(text.closeHeadline)}</h2>
+        <p>${escapeHtml(text.closeBody)}</p>
+        <div class="pc-actions">
+          <a class="btn" href="${toRoot}fit/">${escapeHtml(text.fitCta)}</a>
+          <a class="btn btn-quiet" href="${toRoot}presets/">${escapeHtml(text.presetsCta)}</a>
+        </div>
+        <p class="pc-note">${escapeHtml(ui.partner)}. ${escapeHtml(ui.priceNote)}</p>
+      </div>
+    </section>
+  </main>`
+  }));
+}
+
+shopAllPage();
 for (const kind of KINDS) {
   shopPage(kind);
   for (const product of data[kind].products) productPage(kind, product);
