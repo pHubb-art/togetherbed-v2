@@ -608,31 +608,26 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 .header-build { display: none; }
 .depts { display: none; }
 @media (min-width: 40rem) { .header-build { display: inline-flex; } .header-actions { gap: var(--space-3); } }
-/* Wide screens: the departments are a tight row of icons. Each name shows as a small label under its
-   icon on hover or focus; a caret beside the icon opens that department's mega menu. */
+/* Wide screens: two words, Mattresses and Bedding, each with a caret that opens its mega menu,
+   then the black Build your bed button right beside them; the cart and search sit on the right. */
 @media (min-width: 60rem) {
   .site-header > .header-bar { position: static; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-6); }
   .site-header .menu-button, .site-header .site-menu { display: none; }
+  .header-actions > .header-build { display: none; }    /* on wide screens the button sits with the words */
   .depts { display: block; height: 100%; }
-  .depts > ul { display: flex; justify-content: center; height: 100%; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-  .dept { display: flex; align-items: center; }
-  .dept-link { position: relative; display: inline-grid; place-items: center; width: 46px; height: 46px; text-decoration: none; border-radius: 13px; corner-shape: squircle; transition: background 0.2s linear; }
-  .dept-link .icon { width: 28px; height: 28px; }
-  .dept-link:hover, .dept.is-open .dept-link { background: rgb(255 255 255 / 0.55); }
-  .dept-link::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 1px; height: 2px; background: var(--text); transform: scaleX(0); transition: transform 0.3s var(--ease); }
-  .dept.is-here .dept-link::after, .dept-link[aria-current="page"]::after { transform: scaleX(1); }
-  .dept-name {
-    position: absolute; z-index: 3; top: calc(100% + 6px); left: 50%; translate: -50% -4px;
-    padding: 5px 10px; border-radius: 9px; background: var(--text); color: var(--bg);
-    font-size: 0.75rem; font-weight: var(--weight-bold); white-space: nowrap; pointer-events: none;
-    opacity: 0; transition: opacity 0.15s linear, translate 0.2s var(--ease);
+  .depts > ul { display: flex; align-items: center; justify-content: flex-start; height: 100%; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+  .dept { display: flex; align-items: center; height: 100%; }
+  .dept-link {
+    position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px;
+    color: var(--text); font-size: var(--step-0); font-weight: 600; text-decoration: none; white-space: nowrap;
   }
-  .dept-link:hover .dept-name, .dept-link:focus-visible .dept-name { opacity: 1; translate: -50% 0; }
-  .dept.is-open .dept-name { opacity: 0; }   /* the open menu carries the title */
-  .dept-caret { display: inline-grid; place-items: center; width: 22px; height: 34px; margin-left: -2px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--text); cursor: pointer; }
+  .dept-link::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 6px; height: 2px; background: var(--text); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
+  .dept-link:hover::after, .dept.is-open .dept-link::after, .dept.is-here .dept-link::after, .dept-link[aria-current="page"]::after { transform: scaleX(1); }
+  .dept-caret { display: inline-grid; place-items: center; width: 26px; height: 34px; margin-left: 2px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--text); cursor: pointer; }
   .dept-caret svg { transition: rotate 0.3s var(--ease); }
   .dept-caret:hover, .dept-caret:focus-visible { background: rgb(255 255 255 / 0.55); }
   .dept.is-open .dept-caret svg { rotate: 180deg; }
+  .dept-build { display: flex; align-items: center; margin-left: var(--space-2); }
   .mega-title { display: flex; align-items: center; gap: 10px; margin-bottom: var(--space-5); font-size: var(--step-1); font-weight: var(--weight-bold); }
   .mega-title .icon { width: 30px; height: 30px; }
 }
@@ -655,7 +650,7 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
   .site-header.mega-open::after { content: ""; position: fixed; inset: var(--header-h) 0 0; z-index: 0; background: rgb(58 34 40 / 0.22); pointer-events: none; animation: dim-in 0.3s linear; }
   .mega > .wrap { opacity: 0; translate: 0 -8px; transition: opacity 0.25s linear, translate 0.4s var(--ease); }
   .dept.is-open > .mega > .wrap { opacity: 1; translate: 0 0; transition-delay: 0.08s; }
-  .mega-grid { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+  .mega-grid { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: var(--space-7); align-items: start; }
   .mega-links ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
   .mega-links a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--step-0); text-decoration: none; }
   .mega-links a .icon { width: 26px; height: 26px; flex: none; }

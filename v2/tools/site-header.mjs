@@ -1,8 +1,8 @@
 /**
- * The one header every page shares, built like a store's:
- *   the logo, a row of departments (Beds, Sheets, Pillows, Inside the bed, Stores),
- *   then search, the cart and "Build your bed".
- * On wide screens, Beds, Sheets and Pillows open a mega menu on hover (or focus): links down the left,
+ * The one header every page shares, kept to a few words (Patrick, 2026-11-29):
+ *   the logo, then "Mattresses" and "Bedding" with the black "Build your bed" button beside them,
+ *   then the cart and search.
+ * On wide screens, Mattresses and Bedding open a mega menu on hover (or focus): links down the left,
  * photo cards with a see-through caption on the right. On phones the departments fold into the
  * Menu button, which drops the same content down as one list.
  * Search opens a panel under the bar and looks through a small index of the site (js/shared/search-index.json,
@@ -23,10 +23,11 @@ const EXPLORE = [
   { id: "sheets", path: "sheets/", icon: "sheets" },
   { id: "pillows", path: "pillows/", icon: "pillow" },
   { id: "protectors", path: "protectors/", icon: "cover" },
-  { id: "home", path: "", icon: "play" }
+  { id: "home", path: "", icon: "play" },
+  { id: "account", path: "account/", icon: "account" }
 ];
 
-const DEPT_ICONS = { shop: "kit", beds: "sides", sheets: "sheets", pillows: "pillow", protectors: "cover", inside: "layers", stores: "store" };
+const DEPT_ICONS = { mattresses: "sides", bedding: "sheets", shop: "kit", beds: "sides", sheets: "sheets", pillows: "pillow", protectors: "cover", inside: "layers", stores: "store" };
 const FEEL_ICONS = { cool: "cover_performance", soft: "plush", classic: "medium", natural: "cover_naturals" };
 
 const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -95,19 +96,22 @@ export function siteHeaderHtml(nav, current, toRoot) {
         </div>
       </div>`;
 
-  const bedsPanel = panel("beds", side(nav.learn, [
-    [nav.compare, `${toRoot}compare/`, false, "compare"], [nav.fitTitle, `${toRoot}fit/`, false, "tune"], [nav.manual, `${toRoot}configure/`, false, "setup"], [nav.presets, `${toRoot}presets/`, false, "body"],
-    [nav.lookup, `${toRoot}build/`, false, "code"], [nav.inside, `${toRoot}inside/`, false, "layers"], [nav.stores, `${toRoot}stores/`, false, "store"], [nav.shop, `${toRoot}shop/`, true, "kit"]
+  const mattressPanel = panel("mattresses", side(nav.learn, [
+    [nav.fitTitle, `${toRoot}fit/`, false, "tune"], [nav.manual, `${toRoot}configure/`, false, "setup"], [nav.presets, `${toRoot}presets/`, false, "body"],
+    [nav.lookup, `${toRoot}build/`, false, "code"], [nav.compare, `${toRoot}compare/`, false, "compare"], [nav.inside, `${toRoot}inside/`, false, "layers"],
+    [nav.stores, `${toRoot}stores/`, false, "store"], [nav.allMattresses, `${toRoot}shop/?dept=beds`, true, "kit"]
   ]), bedCards);
-  const purePanel = kind => panel(kind, side(nav.shopBy, [
-    ...pure[kind].groups.map(([id, label]) => [label, `${toRoot}${kind}/?feel=${id}`, false, FEEL_ICONS[id]]),
-    [{ sheets: nav.allSheets, pillows: nav.allPillows, protectors: nav.allProtectors }[kind], `${toRoot}${kind}/`, true, DEPT_ICONS[kind]]
-  ]), pureCards(kind));
+  /* Bedding: sheets, pillows and protectors in one menu, with one of each up front */
+  const firstOf = (kind, index = 0) => pureCards(kind)[index];
+  const beddingPanel = panel("bedding", side(nav.shopBedding, [
+    [nav.sheets, `${toRoot}sheets/`, false, "sheets"], [nav.pillows, `${toRoot}pillows/`, false, "pillow"], [nav.protectors, `${toRoot}protectors/`, false, "cover"],
+    [nav.shop, `${toRoot}shop/`, true, "kit"]
+  ]), [firstOf("sheets"), firstOf("pillows"), firstOf("protectors"), firstOf("sheets", 1)]);
 
-  /* Each department is an icon (a link to its page) whose name shows as a label on hover or focus.
-     The ones with a mega menu add a caret that opens it, titled, right under the bar. Hover opens it too. */
+  /* Each department is a word (a link to its page) with a caret that opens its mega menu right under
+     the bar. Hover opens it too. */
   const dept = (id, label, href, panelHtml = "", ids = [id]) => `<li class="dept${panelHtml ? " has-mega" : ""}${inDept(ids)}">
-          <a class="dept-link" href="${href}"${here(id)} aria-label="${escapeHtml(label)}">${icon(DEPT_ICONS[id])}<span class="dept-name" aria-hidden="true">${escapeHtml(label)}</span></a>${panelHtml ? `<button class="dept-caret" type="button" aria-expanded="false" aria-controls="mega-${id}" aria-label="${escapeHtml(nav.showMenu.replace("{name}", label))}"><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true" focusable="false"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : ""}
+          <a class="dept-link" href="${href}"${here(id)}>${escapeHtml(label)}</a>${panelHtml ? `<button class="dept-caret" type="button" aria-expanded="false" aria-controls="mega-${id}" aria-label="${escapeHtml(nav.showMenu.replace("{name}", label))}"><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true" focusable="false"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : ""}
           ${panelHtml}
         </li>`;
 
@@ -132,19 +136,14 @@ export function siteHeaderHtml(nav, current, toRoot) {
       </a>
       <nav class="depts" aria-label="${escapeHtml(nav.label)}">
         <ul>
-        ${dept("shop", nav.shop, `${toRoot}shop/`)}
-        ${dept("beds", nav.beds, `${toRoot}compare/`, bedsPanel, ["beds", "bed", "compare", "presets", "lookup", "configure"])}
-        ${dept("sheets", nav.sheets, `${toRoot}sheets/`, purePanel("sheets"))}
-        ${dept("pillows", nav.pillows, `${toRoot}pillows/`, purePanel("pillows"))}
-        ${dept("protectors", nav.protectors, `${toRoot}protectors/`, purePanel("protectors"))}
-        ${dept("inside", nav.inside, `${toRoot}inside/`)}
-        ${dept("stores", nav.stores, `${toRoot}stores/`)}
+        ${dept("mattresses", nav.mattresses, `${toRoot}shop/?dept=beds`, mattressPanel, ["mattresses", "bed", "compare", "presets", "lookup", "configure", "inside", "stores"])}
+        ${dept("bedding", nav.bedding, `${toRoot}shop/`, beddingPanel, ["bedding", "sheets", "pillows", "protectors"])}
+        <li class="dept-build"><a class="btn btn-small" href="${toRoot}fit/"${here("fit")}>${escapeHtml(nav.build)}</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <button class="header-icon search-button" type="button" aria-expanded="false" aria-controls="site-search" aria-label="${escapeHtml(nav.search)}">${icon("search")}</button>
-        <a class="header-icon header-account" href="${toRoot}account/"${here("account")} aria-label="${escapeHtml(nav.account)}">${icon("account")}</a>
         <a class="header-icon header-cart" href="${toRoot}cart/"${here("cart")} aria-label="${escapeHtml(nav.cart)}">${icon("cart")}<span class="cart-count" data-cart-count hidden>0</span></a>
+        <button class="header-icon search-button" type="button" aria-expanded="false" aria-controls="site-search" aria-label="${escapeHtml(nav.search)}">${icon("search")}</button>
         <a class="btn btn-small header-build" href="${toRoot}fit/"${here("fit")}>${escapeHtml(nav.build)}</a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" data-close="${escapeHtml(nav.close)}">${escapeHtml(nav.menu)}</button>
       </div>
