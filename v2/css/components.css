@@ -444,7 +444,7 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 .carousel { padding-block: 34px 44px; margin-block: -20px; }
 .photo-card { --sq-r: 26px; display: grid; gap: var(--space-4); align-content: start; padding: 12px 12px var(--space-5); scroll-snap-align: start; }
 .card-picture { display: block; }
-.card-picture > img, .card-picture picture img { --sq-r: 18px; display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.card-picture > img, .card-picture picture img { --sq-r: 14px; display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .photo-card p { padding-inline: 6px; font-size: var(--step--1); line-height: 1.45; }
 .photo-card p strong { display: block; margin-bottom: 2px; font-size: var(--step-0); }
 .card-person { object-position: 30% 50%; background: #ead8c8; }
@@ -695,3 +695,6 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 .search-hit > span { display: grid; font-size: var(--step--1); color: var(--text-muted); }
 .search-hit strong { color: var(--text); font-size: var(--step-0); }
 .search-empty { margin: 0; color: var(--text-muted); }
+
+/* A photo or drawing held in a molded frame takes the frame's corner less the gap between them,
+   so the two curves run parallel (frame 26px, 12px gap: 14px inside). */
