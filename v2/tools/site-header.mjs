@@ -63,7 +63,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
           <ul>
 ${bedLinks}
           </ul>
-          <a class="menu-more" href="${toRoot}beds/fit/#compare">${escapeHtml(nav.compare)}</a>
+          <a class="menu-more" href="${toRoot}compare/">${escapeHtml(nav.compare)}</a>
         </section>
         <div class="menu-side">
           <a class="menu-fit well" href="${toRoot}fit/"${here("fit")}>

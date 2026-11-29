@@ -191,6 +191,28 @@
       "loading": "Loading your bed…",
       "failed": "The 3D view could not load on this device. Your build is saved, and a store can show you the real thing.",
       "caption": "The top is off so you can see your comfort blocks, each in its own color."
+    },
+    "model": {
+      "from": "Starting from {name} {code}, {cover}, {size}.",
+      "change": "Change bed",
+      "eyebrow": "Your bed",
+      "match": "{name} {code} fits what you told us.",
+      "more": "You started on {chosen}. Your answers ask for zones tuned to each of you, which {name} {code} does.",
+      "less": "You started on {chosen}. {name} {code} already covers what you told us, for less.",
+      "see": "See {name}",
+      "email": "Email me my build",
+      "emailSubject": "My together bed build",
+      "emailBody": "My together bed: {name} {code}, build No. {number}.\n{sides}\nSee it again or take it to a store: {link}",
+      "emailNote": "Opens your own email, addressed to you. Nothing is saved on our side.",
+      "codes": {
+        "1": "1.6.1",
+        "2": "6.1.1",
+        "3": "6.6.6"
+      },
+      "covers": {
+        "performance": "Performance",
+        "naturals": "Naturals"
+      }
     }
   },
   "swap": {
@@ -287,8 +309,8 @@
   },
   "ui": {
     "sleepers": [
-      "Sleeper one",
-      "Sleeper two"
+      "You",
+      "Your partner"
     ],
     "back": "Back",
     "next": "Next",

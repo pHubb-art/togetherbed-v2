@@ -961,5 +961,58 @@
       "here": "This bed",
       "see": "See"
     }
+  },
+  "comparePage": {
+    "title": "Compare the three beds | together bed",
+    "description": "Fit, Tailored and Bespoke side by side: what each one lets you tune, where to buy it, and what it costs.",
+    "crumb": "Compare",
+    "headline": "Three beds. *One idea.*",
+    "lede": "Every together bed has two sides and three zones, shoulders, hips and legs. What changes is how many of its pieces are tuned to each of you.",
+    "layersLabel": "Inside, bottom to top",
+    "see": "See {name}",
+    "build": "Build your bed",
+    "tableHeadline": "Side by *side.*",
+    "rows": [
+      [
+        "Support",
+        "layer0"
+      ],
+      [
+        "Comfort layer 1",
+        "layer1"
+      ],
+      [
+        "Comfort layer 2",
+        "layer2"
+      ],
+      [
+        "Tuned for",
+        "rule"
+      ],
+      [
+        "Where to buy",
+        "where"
+      ],
+      [
+        "Queen price",
+        "price"
+      ],
+      [
+        "Sizes",
+        "sizes"
+      ],
+      [
+        "Covers",
+        "covers"
+      ]
+    ],
+    "coversValue": "Performance or Naturals",
+    "one": "1 shared",
+    "six": "6 zones",
+    "guideHeadline": "Not sure which *one?*",
+    "guideBody": "Answer a few questions about each of you. Sleep Fit suggests the bed and builds it in front of you.",
+    "guideCta": "Start Sleep Fit",
+    "storeCta": "Lie on all three in a store",
+    "note": "Prices are samples until launch."
   }
 }

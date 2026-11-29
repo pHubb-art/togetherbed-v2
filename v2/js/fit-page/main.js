@@ -5,9 +5,9 @@ import { loadJson } from "../shared/load-json.js";
 import { saveState, readState, clearState } from "../shared/storage.js";
 import { newFlow, nextScreen, previousScreen, withAnswer, skipToResult, continueSolo, progress, QUESTION_ORDER, startEngineer, openTuning, withZoneLevel, resetTuning, withBody } from "./flow.js";
 import { buildBed } from "./build-bed.js";
-import { stacksSoFar, buildColor, zoneColors } from "./build-panes.js";
+import { buildColor, zoneColors } from "./build-panes.js";
+import { glassBedHtml, resetGlassBed } from "./glass-bed.js";
 import { showRealBed, realBedIsOpen } from "./real-bed.js";
-import { zonePairsHtml } from "../shared/zone-pairs.js";
 import { introView, questionView, partnerView, resultView, tuneView } from "./views.js";
 
 const app = document.getElementById("fit-app");
@@ -20,14 +20,14 @@ function render({ moveFocus = true } = {}) {
   const color = buildColor(flow, bed);
   const finished = flow.screen === "result";
 
-  if (flow.screen === "intro") app.innerHTML = introView(copy);
+  if (flow.screen === "intro") app.innerHTML = introView(copy, flow, bedData);
   else if (flow.screen === "partner") app.innerHTML = partnerView(copy, bedData);
   else if (flow.screen === "tune") app.innerHTML = tuneView(copy, flow, bed, bedData);
   else if (finished) app.innerHTML = resultView(copy, flow, bed, bedData, color);
   else app.innerHTML = questionView(copy, flow, bedData);
 
-  // The color art fills the frame behind the questions: every answer lays a card on a stack or changes its color.
-  art.innerHTML = zonePairsHtml("sleep-fit", stacksSoFar(flow, bed));
+  // The glass bed beside the questions: every answer lays layers down, zone by zone
+  art.innerHTML = glassBedHtml(flow, bed, flow.model?.cover, copy.ui.sleepers);
 
   if (finished && realBedIsOpen()) openRealBed();
 
@@ -66,7 +66,7 @@ const ACTIONS = {
   "real-bed": () => openRealBed(),
   tune: () => go(openTuning(flow)),
   reset: button => retune(resetTuning(flow, Number(button.dataset.side))),
-  restart: () => { clearState("fit-flow"); go(newFlow()); }
+  restart: () => { clearState("fit-flow"); resetGlassBed(); go({ ...newFlow(), model: flow.model }); }
 };
 
 app.addEventListener("click", event => {
@@ -114,6 +114,12 @@ async function start() {
     return;
   }
   flow = readState("fit-flow", null) || newFlow();
+  // "Build your bed" on a bed page sends the bed, cover and size along, so the fitting starts from that bed
+  const asked = new URLSearchParams(location.search);
+  if (asked.get("bed")) {
+    flow = { ...flow, model: { bed: asked.get("bed"), cover: asked.get("cover") || "performance", size: asked.get("size") || "Q" } };
+    history.replaceState(null, "", location.pathname);
+  }
   render({ moveFocus: false });
 }
 

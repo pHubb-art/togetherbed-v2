@@ -97,6 +97,7 @@ function compareHtml(current) {
           </tbody>
         </table>
       </div>
+      <p><a class="btn btn-quiet" href="${toRoot}compare/">${escapeHtml(copy.nav.compare)}</a></p>
     </section>`;
 }
 

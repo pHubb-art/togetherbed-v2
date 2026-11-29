@@ -3,21 +3,36 @@
    that rises into the bottom of the frame: glass above for the bed building, soft molded
    controls below. Phones: zones run head to foot. Wide screens: zones run left to right. */
 
-/* ---------- The color art ---------- */
+/* ---------- The glass bed ----------
+   The same perspective bed as the homepage story: two sides by three zones, each zone a stack of
+   glass layers. It builds with every answer. Phones: above the questions. Wide screens: the right half. */
 .fit-art {
-  position: fixed;
-  inset: var(--header-h) 0 auto 0;
-  height: 40svh;
-  z-index: 0;
-  overflow: hidden;
-  background: var(--color-pillow);
-  --pair-gap: 0.8svh;
-  --shape-width: 70%;
-  --bleed: -8%;
-  padding-block: 0.8svh;
+  position: fixed; inset: var(--header-h) 0 auto 0; height: 38svh; z-index: 0; overflow: hidden;
+  display: grid; place-items: center; background: var(--linen);
 }
-.fit-art .zone-stack b { --sq-r: 34px; }
 .fit-page { background: var(--linen); }
+.glass-bed { display: grid; justify-items: center; gap: var(--space-3); width: 100%; }
+.glass-bed .bed3d { width: min(52vw, 16rem); --turn3: -32deg; --lift: 22px; margin-top: 2svh; }
+.glass-bed.is-solo .bed3d { width: min(28vw, 9rem); }
+.glass-bed .bed-plane { gap: 6px; transform-origin: 50% 55%; }
+.glass-bed .pane.is-new { animation: pane-drop 0.85s var(--ease) both; animation-delay: calc(var(--z) * 0.18s + var(--n) * 0.08s); }
+@keyframes pane-drop { from { opacity: 0; transform: translateZ(calc(var(--z) * var(--lift) + 240px)); } }
+/* A zone nobody has answered for yet: a faint pressed outline where its layers will land */
+.bed-cell.is-empty::before { content: ""; position: absolute; inset: 0; border-radius: 18%; corner-shape: squircle; background: rgb(255 255 255 / 0.28); box-shadow: inset 2px 2px 5px var(--soft-lo), inset -2px -2px 5px var(--soft-hi); }
+.glass-bed-names { display: flex; gap: var(--space-5); margin: 0; font-size: var(--step--1); font-weight: var(--weight-bold); }
+.glass-bed-name::before { content: ""; display: inline-block; width: 0.75em; height: 0.75em; margin-right: 0.45em; border-radius: 28%; background: #F7A980; vertical-align: -0.05em; }
+.glass-bed-name[data-sleeper="1"]::before { background: #F09BB8; }
+/* The cover is a thin clear sheet over each zone: a lit edge, no color of its own to speak of */
+.glass-bed .pane.is-cover { background: linear-gradient(150deg, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.08) 60%); }
+.glass-bed .pane.is-cover::before, .glass-bed .pane.is-cover::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .glass-bed .pane.is-new { animation: none; } }
+
+/* Where the visitor came from: the bed they picked on its page */
+.fit-from { display: inline-flex; flex-wrap: wrap; gap: 0.5em; font-size: var(--step--1); }
+.fit-from a { color: inherit; }
+.fit-model { display: grid; gap: var(--space-4); padding: var(--space-6); }
+.fit-model h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3); font-weight: var(--weight-light); }
+.fit-model .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
 /* ---------- The tray ---------- */
 .fit-shell {
@@ -25,7 +40,7 @@
   z-index: 1;
   max-width: none;
   min-height: 62svh;
-  margin-top: 34svh;
+  margin-top: 36svh;
   padding-block: var(--space-5) var(--space-8);
 }
 .fit-shell > * + * { margin-top: var(--space-5); }
@@ -89,28 +104,13 @@
 
 /* ---------- Wide screens: a layout of its own, not a stretched phone ---------- */
 @media (min-width: 60rem) {
-  /* The bed lies on its side: shoulders, hips and legs run left to right across the whole screen,
-     sleeper one along the top, sleeper two along the bottom, overlapping through the middle. */
-  .fit-art { height: 48vh; --pair-gap: 1.2vw; --shape-width: 64%; --bleed: -10%; padding: 0 1.2vw; }
-  .fit-art .zone-pairs { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .fit-art .zone-stack { left: 0; right: 0; width: auto; height: var(--shape-width); }
-  .fit-art .zone-stack:first-child { top: var(--bleed); bottom: auto; }
-  .fit-art .zone-stack:nth-child(2) { top: auto; bottom: var(--bleed); }
-  .fit-art .zone-pair.is-solo .zone-stack { top: 5%; bottom: 5%; height: auto; }
-  .fit-art .zone-stack b { --sq-r: 56px; }
-
-  .fit-shell { margin-top: 40vh; min-height: 52vh; padding: var(--space-6) var(--gutter) var(--space-8); --tray-r: 40px; }
-  .fit-shell > * { max-width: 75rem; margin-inline: auto; }
-  /* In the tray the question sits on the left and its answers on the right */
-  [data-screen="pose"], [data-screen="build"], [data-screen="pain"], [data-screen="intro"], [data-screen="partner"] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-8); align-items: start; }
-  #fit-app[data-screen] > * { margin-top: 0; }
-  #fit-app > .fit-who, #fit-app > h1, #fit-app > .lede { grid-column: 1; }
-  #fit-app > .fit-who { margin-bottom: var(--space-3); }
-  #fit-app > .fit-question { display: contents; }
-  #fit-app > .fit-question legend { float: left; width: calc(50% - var(--space-8) / 2); margin: 0; }
-  #fit-app > .fit-question .choices, #fit-app > .choices { grid-column: 2; grid-row: 1 / span 4; }
-  #fit-app > .field-hint, #fit-app > .btn-row { grid-column: 2; margin-top: var(--space-4); }
-  #fit-app h1 { font-size: clamp(2.5rem, 3.4vw, 3.5rem); }
-  .fit-hero h1 { font-size: clamp(3.5rem, 5vw, 5rem) !important; }
-  [data-screen="result"], [data-screen="tune"] { max-width: 56rem; }
+  /* The bed takes the right half and stays put; the questions scroll in the left half */
+  .fit-art { inset: var(--header-h) 0 0 50vw; height: auto; }
+  .glass-bed .bed3d { width: min(24vw, 26rem); --lift: 38px; margin-top: -6vh; }
+  .glass-bed.is-solo .bed3d { width: min(13vw, 14rem); }
+  .fit-shell { margin: 0; width: 50vw; min-height: calc(100svh - var(--header-h)); padding: var(--space-8) var(--space-7) var(--space-8) max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));
+    border-radius: 0 48px 48px 0; corner-shape: squircle; }
+  .fit-shell > * { max-width: 34rem; }
+  #fit-app h1 { font-size: clamp(2.25rem, 3vw, 3.25rem); }
+  .fit-hero h1 { font-size: clamp(2.75rem, 4vw, 4rem) !important; }
 }

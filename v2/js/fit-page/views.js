@@ -16,9 +16,23 @@ const sleeperLabel = (copy, index) => copy.ui.sleepers[index];
 /** A headline from the copy: words marked *like this* are set heavy, the rest light. */
 const headline = text => escapeHtml(text).replace(/\*(.+?)\*/g, "<strong>$1</strong>");
 
-export function introView(copy) {
+const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
+const slugFor = line => line.name.toLowerCase();
+
+/** "Starting from Fit 1.6.1, Performance, Queen", when the visitor came from a bed page. */
+export function modelChip(copy, flow, bedData) {
+  const model = flow.model, text = copy.fit.model;
+  if (!model) return "";
+  const line = bedData.lines.find(each => slugFor(each) === model.bed);
+  if (!line) return "";
+  const size = bedData.sizes.find(each => each.id === model.size)?.label || bedData.sizes[0].label;
+  return `<p class="fit-from pill">${escapeHtml(fill(text.from, { name: line.name, code: text.codes[line.id], cover: text.covers[model.cover] || "", size }))} <a href="../beds/${escapeHtml(model.bed)}/">${escapeHtml(text.change)}</a></p>`;
+}
+
+export function introView(copy, flow, bedData) {
   const { quick, engineer, skip } = copy.fit.paths;
   return `
+    ${modelChip(copy, flow, bedData)}
     <h1 class="is-set-light" tabindex="-1">${headline(copy.fit.headline)}</h1>
     <p class="lede">${escapeHtml(copy.fit.intro)}</p>
     <div class="choices fit-paths">
@@ -129,6 +143,32 @@ function buildChoices(copy, bed, sides, color) {
   return `<div class="fit-choices">${custom}${ready}</div>`;
 }
 
+/**
+ * The bed these answers point to, against the bed the visitor started from,
+ * with a way to keep the build: their own email, or a store.
+ */
+function modelCard(copy, flow, bed, bedData, color) {
+  const text = copy.fit.model, line = bed.line, code = text.codes[line.id];
+  const chosen = flow.model && bedData.lines.find(each => slugFor(each) === flow.model.bed);
+  const verdict = !chosen || chosen.id === line.id ? text.match : chosen.id < line.id ? text.more : text.less;
+  const sides = (flow.solo ? [bed.sides[0]] : bed.sides).map((side, index) =>
+    `${copy.ui.sleepers[index]}: ${["shoulders", "hips", "legs"].map((zone, z) => `${zone} ${side.comfort[z]} on ${side.support[z]}`).join(", ")}`).join("\n");
+  const link = new URL("./", location.href).href;
+  const mail = `mailto:?subject=${encodeURIComponent(text.emailSubject)}&body=${encodeURIComponent(fill(text.emailBody, { name: line.name, code, number: color.number, sides, link }))}`;
+  return `
+    <section class="card fit-model mold">
+      <p class="eyebrow">${escapeHtml(text.eyebrow)}</p>
+      <h2><strong>${escapeHtml(line.name)}</strong> <span class="num">${escapeHtml(code)}</span> <span class="pill">${escapeHtml(copy.fit.color.label)} ${escapeHtml(copy.fit.color.number.replace("{number}", color.number))}</span></h2>
+      <p>${escapeHtml(fill(verdict, { name: line.name, code, chosen: chosen ? `${chosen.name} ${text.codes[chosen.id]}` : "" }))}</p>
+      <div class="btn-row">
+        <a class="btn sq" href="../beds/${slugFor(line)}/">${escapeHtml(fill(text.see, { name: line.name }))}</a>
+        <a class="btn btn-quiet" href="${mail}">${escapeHtml(text.email)}</a>
+        <a class="btn btn-quiet" href="../stores/">${escapeHtml(copy.ui.sendToStore)}</a>
+      </div>
+      <p class="field-hint">${escapeHtml(text.emailNote)}</p>
+    </section>`;
+}
+
 export function resultView(copy, flow, bed, bedData, color) {
   const sides = flow.solo ? [bed.sides[0]] : bed.sides;
   return `
@@ -136,6 +176,7 @@ export function resultView(copy, flow, bed, bedData, color) {
       <h1 class="is-set-light" tabindex="-1">${headline(copy.fit.reveal.headline)}</h1>
       <p class="lede">${escapeHtml(copy.fit.reveal.body)}</p>
     </div>
+    ${modelCard(copy, flow, bed, bedData, color)}
     <div class="real-bed" id="real-bed">
       <button class="btn btn-quiet" type="button" data-action="real-bed">${escapeHtml(copy.fit.realBed.cta)}</button>
     </div>
