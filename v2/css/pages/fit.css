@@ -208,3 +208,6 @@
 .config-flag[data-level="danger"] { color: #9E1F2A; }
 .fit-why summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: var(--weight-bold); }
 .fit-why[open] > * + * { margin-top: var(--space-5); }
+
+/* The line under the weight field when the number is outside what the body types cover */
+.fit-weight-note { color: #9b2c3d; font-weight: var(--weight-bold); }

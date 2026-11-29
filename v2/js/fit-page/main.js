@@ -10,7 +10,7 @@ import { glassBedHtml, resetGlassBed } from "./glass-bed.js";
 import { showRealBed, configureRealBed } from "./real-bed.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { addLine } from "../shared/cart-store.js";
-import { introView, questionView, partnerView, resultView, tuneView, screenReady } from "./views.js";
+import { introView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange } from "./views.js";
 
 const app = document.getElementById("fit-app");
 const bar = document.getElementById("fit-progress");
@@ -67,11 +67,14 @@ async function showBuiltBed(bed) {
   if (!worked) art.innerHTML = glassBedHtml(flow, bed, flow.model?.cover, copy.ui.sleepers);
 }
 
+let wentAt = -1e4;   // when the screen last changed, so a double click cannot run through two screens
 function go(nextFlow) {
   flow = nextFlow;
+  wentAt = performance.now();
   render();
   window.scrollTo({ top: 0 });
 }
+const MOVES = ["next", "back", "skip", "solo", "engineer"];
 
 const ACTIONS = {
   next: () => go(nextScreen(flow)),
@@ -80,8 +83,8 @@ const ACTIONS = {
   solo: () => go(continueSolo(flow)),
   engineer: () => go(startEngineer(flow)),
   tune: () => document.getElementById("fit-config")?.scrollIntoView({ behavior: "smooth", block: "start" }),
-  focus: button => retune({ ...flow, focus: Number(button.dataset.side), zone: null }),
-  zone: button => { const zone = Number(button.dataset.zone); retune({ ...flow, zone: flow.zone === zone ? null : zone }); },
+  focus: button => { retune({ ...flow, focus: Number(button.dataset.side), zone: null }); refocus(`.${button.classList[0]}[data-action="focus"][data-side="${button.dataset.side}"]`); },
+  zone: button => { const zone = Number(button.dataset.zone); retune({ ...flow, zone: flow.zone === zone ? null : zone }); refocus(`[data-action="zone"][data-zone="${zone}"]`); },
   step: button => stepLevel(button),
   "add-bed": () => addBedToCart(),
   reset: button => retune(resetTuning(flow, Number(button.dataset.side))),
@@ -125,9 +128,20 @@ function stepLevel(button) {
   (again && !again.disabled ? again : app.querySelector(`[data-action="step"][data-side="${side}"][data-layer="${layer}"][data-zone="${zone}"]:not([disabled])`))?.focus({ preventScroll: true });
 }
 
+/** After a redraw, put the keyboard back on the control that was just used. */
+const refocus = selector => app.querySelector(selector)?.focus({ preventScroll: true });
+
 app.addEventListener("click", event => {
   const button = event.target.closest("[data-action]");
-  if (button && ACTIONS[button.dataset.action]) ACTIONS[button.dataset.action](button);
+  if (!button || !ACTIONS[button.dataset.action]) return;
+  if (MOVES.includes(button.dataset.action) && performance.now() - wentAt < 400) return;   // the second half of a double click
+  ACTIONS[button.dataset.action](button);
+});
+/* Enter in the weight field moves on, like the Next button (when the screen is ready). */
+app.addEventListener("keydown", event => {
+  if (event.key !== "Enter" || event.target.name !== "a-weight") return;
+  event.preventDefault();
+  app.querySelector(".btn-row [data-action='next']:not([disabled])")?.click();
 });
 
 /** Redraw the tuning screen after a change, keeping the keyboard on the control just used. */
@@ -188,6 +202,8 @@ function onAnswer(event) {
   else art.innerHTML = glassBedHtml(flow, buildBed(flow, bedData), flow.model?.cover, copy.ui.sleepers);   // the glass bed follows every answer
   const next = app.querySelector("[data-action=next]");
   if (next) next.disabled = !screenReady(flow.screen, flow.answers[flow.sleeper]);
+  const weightNote = app.querySelector("[data-weight-note]");
+  if (weightNote) weightNote.hidden = !weightOutOfRange(flow.answers[flow.sleeper].weight);
 }
 
 /** The photo option: shown on this screen only, never uploaded or kept. */
@@ -208,6 +224,15 @@ app.addEventListener("change", event => {
 });
 app.addEventListener("input", event => { if (event.target.name === "a-weight") onAnswer(event); });
 
+const SCREENS = ["intro", ...QUESTION_ORDER, "partner", "tune", "result"];
+/** The bed a visitor started from, kept only if it names a real bed. An unknown cover or size falls back to Performance, Queen. */
+function knownModel(model) {
+  if (!model || !bedData.lines.some(line => line.name.toLowerCase() === model.bed)) return undefined;
+  const cover = Object.hasOwn(copy.fit.model.covers, model.cover) ? model.cover : "performance";
+  const size = bedData.sizes.some(each => each.id === model.size) ? model.size : "Q";
+  return { bed: model.bed, cover, size };
+}
+
 async function start() {
   try {
     const [copyData, beds, presets] = await Promise.all([loadJson("data/copy.json"), loadJson("data/beds.json"), loadJson("data/fit-presets.json")]);
@@ -219,12 +244,14 @@ async function start() {
   }
   flow = readState("fit-flow", null) || newFlow();
   if (!("sits" in (flow.answers?.[0] || {}))) flow = { ...newFlow(), model: flow.model };   // a flow saved from the first prototype's questions starts over
+  if (!SCREENS.includes(flow.screen)) flow = { ...newFlow(), model: flow.model };            // a saved screen this page does not know starts over too
   // "Build your bed" on a bed page sends the bed, cover and size along, so the fitting starts from that bed
   const asked = new URLSearchParams(location.search);
   if (asked.get("bed")) {
-    flow = { ...flow, model: { bed: asked.get("bed"), cover: asked.get("cover") || "performance", size: asked.get("size") || "Q" } };
+    flow = { ...flow, model: { bed: asked.get("bed"), cover: asked.get("cover"), size: asked.get("size") } };
     history.replaceState(null, "", location.pathname);
   }
+  flow = { ...flow, model: knownModel(flow.model) };
   render({ moveFocus: false });
 }
 

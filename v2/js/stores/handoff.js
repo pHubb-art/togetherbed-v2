@@ -8,11 +8,15 @@ function storeSearchText(store) {
   return `${store.city}, ${store.region} ${store.zip}`.toLowerCase();
 }
 
-/** Stores whose city, state or ZIP contains the query. An empty query keeps every store. */
+/**
+ * Stores whose city, state or ZIP contains the query. An empty query keeps every store.
+ * A query in several words ("chicago il", "San Diego, CA") matches when every word is found.
+ */
 export function filterStores(stores, query) {
   const needle = String(query ?? "").trim().toLowerCase();
   if (!needle) return stores;
-  return stores.filter(store => storeSearchText(store).includes(needle));
+  const words = needle.split(/[\s,]+/).filter(Boolean);
+  return stores.filter(store => { const text = storeSearchText(store); return text.includes(needle) || words.every(word => text.includes(word)); });
 }
 
 function sideLines(side, sideIndex, bedData, copy) {

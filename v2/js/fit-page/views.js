@@ -60,6 +60,7 @@ const QUESTION_BODIES = {
         <label class="field">${icon("weight")}<span>${escapeHtml(text.weight)}</span>
           <span class="unit-input"><input type="number" name="a-weight" inputmode="numeric" min="80" max="450" step="1" value="${answers.weight ?? ""}" placeholder="165"><span>${escapeHtml(text.weightUnit)}</span></span></label>
       </div>
+      <p class="field-hint fit-weight-note" data-weight-note role="status"${weightOutOfRange(answers.weight) ? "" : " hidden"}>${escapeHtml(text.weightRange)}</p>
       <p class="field-hint">${escapeHtml(text.note)}</p>`;
   },
   shape(text, answers) {
@@ -68,7 +69,7 @@ const QUESTION_BODIES = {
     return `
       <div class="choices choices-icons">${options}</div>
       <div class="fit-photo" data-photo>
-        <label class="btn btn-quiet fit-photo-pick">${icon("scan")}<span>${escapeHtml(text.photo)}</span><input type="file" accept="image/*" capture="environment" data-photo-input hidden></label>
+        <label class="btn btn-quiet fit-photo-pick">${icon("scan")}<span>${escapeHtml(text.photo)}</span><input type="file" accept="image/*" data-photo-input hidden></label>
         <p class="field-hint">${escapeHtml(text.photoBlurb)}</p>
       </div>`;
   },
@@ -105,9 +106,12 @@ const QUESTION_BODIES = {
   }
 };
 
+/** A weight was typed, and it is outside what the body types cover. */
+export const weightOutOfRange = weight => weight !== null && weight !== undefined && weight !== "" && !(weight >= 80 && weight <= 450);
+
 /** Can this screen move on yet? */
 export function screenReady(screen, answers) {
-  if (screen === "body") return Boolean(answers.height && answers.weight >= 80 && answers.weight <= 450);
+  if (screen === "body") return Boolean(answers.figure && answers.height && answers.weight >= 80 && answers.weight <= 450);
   if (screen === "shape") return Boolean(answers.sits);
   if (screen === "sleep") return Boolean(answers.usual);
   if (screen === "feel") return Boolean(answers.feel);
@@ -259,7 +263,7 @@ function personCard(copy, flow, side, index, code, fit) {
         ${profile ? `<img src="../${escapeHtml(profile.character.img)}" alt="" width="80" height="160" loading="lazy">` : `<span class="fit-person-mark" aria-hidden="true"></span>`}
         <span class="fit-person-text">
           <span class="fit-who" data-sleeper="${index}">${escapeHtml(sleeperLabel(copy, index))}</span>
-          <strong>${escapeHtml(profile ? fill(v2.match.prompt, { name: profile.character.name }).replace(/\*/g, "") : sleeperLabel(copy, index))}</strong>
+          <strong>${escapeHtml(profile ? fill(index === 0 ? v2.match.prompt : v2.match.partner, { name: profile.character.name }).replace(/\*/g, "") : sleeperLabel(copy, index))}</strong>
           ${profile ? `<span class="muted">${escapeHtml(profile.type)}${profile.combination ? ` · ${escapeHtml(v2.comboChip)}` : ""}</span>` : ""}
           <span class="fit-person-code"><span class="muted">${escapeHtml(text.codeLabel)}</span> <strong class="num">${escapeHtml(code)}</strong></span>
           <span class="flag-chip" data-level="${flag}">${escapeHtml(text.status[flag])}</span>

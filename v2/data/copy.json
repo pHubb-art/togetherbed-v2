@@ -238,6 +238,7 @@
         "weight": "Weight",
         "heightPick": "Pick your height",
         "weightUnit": "lb",
+        "weightRange": "Enter a weight between 80 and 450 lb.",
         "note": "Only used on this page to find your body type. Nothing is stored."
       },
       "shape": {
@@ -280,6 +281,7 @@
       "match": {
         "eyebrow": "Your body type",
         "prompt": "You sleep most like *{name}.*",
+        "partner": "Sleeps most like {name}.",
         "body": "{type}. {size}. Your side starts from {name}'s builds, then your answers shape it.",
         "size": "{feet} ft {inches} in, {weight} lb",
         "not": "Not quite you? Go back and change your answers."
