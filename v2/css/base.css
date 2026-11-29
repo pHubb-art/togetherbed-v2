@@ -72,16 +72,11 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ---------- Squircle: the only corner shape on this site ----------
    1. Browsers with corner-shape (Chrome 139+) draw a true superellipse.
-   2. Others get a squircle 9-slice mask (Safari, older Chrome).
-   3. Anything else falls back to the radius. */
+   2. Every other browser (Safari) gets the same corner as a smooth rounded square. No masks:
+      a stretched mask drew faceted, many-sided corners there. */
 .sq {
   border-radius: var(--sq-r, var(--radius-m));
   corner-shape: squircle;
-}
-@supports not (corner-shape: squircle) {
-  .sq {
-    -webkit-mask-box-image: url("../img/squircle.svg") 40 / var(--sq-r, var(--radius-m)) stretch;
-  }
 }
 .sq-s { --sq-r: var(--radius-s); }
 .sq-l { --sq-r: var(--radius-l); }

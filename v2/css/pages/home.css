@@ -155,14 +155,14 @@
 /* ---------- The bed in perspective ----------
    It lies on the floor with its foot toward you; you look down along it from eye level. Each zone is
    30 by about 27; its three layers are loose glass cards, support at the bottom, a little apart. */
-.bed3d { position: absolute; z-index: 2; perspective: 1100px; perspective-origin: 50% 0%; }
+.bed3d { position: absolute; z-index: 2; perspective: 2600px; perspective-origin: 50% 0%; }
 .bed-plane {
   display: grid; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); gap: 4px;
-  transform: rotateX(66deg); transform-origin: 50% 100%; transform-style: preserve-3d;
+  transform: rotateX(56deg); transform-origin: 50% 100%; transform-style: preserve-3d;
 }
 .bed-cell { position: relative; aspect-ratio: 30 / 26.7; transform-style: preserve-3d; }
-.bed-cell .pane { --sq-r: 18%; transform: translateZ(calc(var(--z) * 20px)); }
-.film-on .scene:not(.is-live) .bed3d .pane { opacity: 0; transform: translateZ(calc(var(--z) * 20px + 180px)); }
+.bed-cell .pane { --sq-r: 18%; transform: translateZ(calc(var(--z) * 12px)); }
+.film-on .scene:not(.is-live) .bed3d .pane { opacity: 0; transform: translateZ(calc(var(--z) * 12px + 180px)); }
 .film-on .scene.is-live .bed3d .pane { transition: opacity 0.4s linear, transform 0.9s var(--ease); transition-delay: calc(0.5s + var(--z) * 0.55s + var(--n) * 0.06s); }
 /* Callouts under the words: a dot in each layer's color and what that layer does, dropping in one by one */
 .callouts { display: grid; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; font-size: var(--step--1); line-height: 1.35; }
@@ -195,7 +195,7 @@
 .rig-him .bed3d { perspective-origin: 0% 0%; }
 .rig-her { translate: calc((1 - var(--m)) * -140%) 0; }
 .rig-him { translate: calc((1 - var(--m)) * 140%) 0; }
-.rig .pane { opacity: min(1, var(--m) * 3) !important; transform: translateZ(calc(var(--z) * 20px)) !important; transition: none !important; }
+.rig .pane { opacity: min(1, var(--m) * 3) !important; transform: translateZ(calc(var(--z) * 12px)) !important; transition: none !important; }
 .zone-note {
   position: absolute; z-index: 2; left: 10%; right: 10%; bottom: 12%;
   font-size: clamp(0.62rem, 1.15svh, 0.8rem); font-weight: var(--weight-bold); line-height: 1.15;
@@ -261,7 +261,7 @@
   .hero-photo { height: calc(100svh - var(--header-h)); object-position: 50% 30%; }
   /* The promise reaches in from the left edge of the screen, square on that side, round on the other */
   .hero-text { position: absolute; left: 0; bottom: 4svh; width: min(40rem, 42vw); margin: 0; padding: var(--space-5) var(--space-6) var(--space-5) 0;
-    -webkit-mask-box-image: none; border-radius: 0 48px 48px 0; corner-shape: squircle; animation: reach-in 0.9s var(--ease) both 0.2s; }
+    border-radius: 0 48px 48px 0; corner-shape: squircle; animation: reach-in 0.9s var(--ease) both 0.2s; }
   .hero-text .wrap { padding-left: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter))); max-width: none; margin: 0; }
   .hero h1 { font-size: clamp(2.6rem, 3.6vw, 4rem); max-width: 13ch; }
   .hero .lede { font-size: var(--step-0); max-width: 34ch; }

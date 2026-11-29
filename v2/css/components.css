@@ -414,9 +414,7 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
   border-radius: var(--tray-r, 32px) var(--tray-r, 32px) 0 0;
   corner-shape: squircle;
 }
-@supports not (corner-shape: squircle) {
-  .tray { border-radius: 0; -webkit-mask-box-image: url("../img/squircle.svg") 40 40 0 40 / var(--tray-r, 32px) var(--tray-r, 32px) 0 var(--tray-r, 32px) stretch; }
-}
+
 
 /* ---------- Photos and clips ---------- */
 .clip { width: 100%; height: auto; object-fit: cover; background: var(--surface-sunk); }
