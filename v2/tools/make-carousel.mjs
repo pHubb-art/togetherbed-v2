@@ -56,6 +56,17 @@ const fullPage = (bed, line, card, index, total, photoId) => `<!doctype html><ht
   .c.is-top .c-panel .pane { top: -80px; right: 80px; }
   .c.is-top .c-panel .pane + .pane { top: -52px; right: 180px; }
   .c.is-top .c-panel .pane { z-index: 1; }
+  /* One format for every photo card (Patrick 2026-11-29 9:15 PM): photo on top, words below, no frosted boxes or pills.
+     The labels sit right on the photo, white, over the top shade. */
+  /* The bed name and count sit on the words side, never over a face in the photo */
+  .c.is-top .c-top { top: 820px; left: 72px; right: auto; justify-content: flex-start; gap: 28px; }
+  .c.is-top .c-top > span { padding: 0; }
+  .c.is-top .c-panel { padding-top: 116px; }
+  .c-split { position: absolute; left: 0; right: 0; top: 0; height: 780px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: #fff7f1; }
+  .c-split figure { position: relative; margin: 0; overflow: hidden; }
+  .c-split img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); }
+  .c-split figcaption { position: absolute; left: 40px; top: 40px; color: #fff; font-size: 40px; font-weight: 700; text-shadow: 0 2px 18px rgb(0 0 0 / .45); }
+  .c-split::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(40 20 25 / .35), transparent 30%); pointer-events: none; }
   .c-row { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
   /* The glass drawing is laid out at its full card size and scaled down, so its frame always fits it */
   .c-inart { flex: none; position: relative; width: 220px; height: 220px; }
@@ -85,9 +96,10 @@ const fullPage = (bed, line, card, index, total, photoId) => `<!doctype html><ht
   .c-tile .art-tier b { font-size: 40px; }
   .c-tile .art-bed { gap: 5px; }
 </style></head><body>
-<div class="c${card.layout === "top" ? " is-top" : ""}" style="--focus:${card.focus || "50% 50%"};--ground:${GROUNDS[index % GROUNDS.length]}">
-  <img src="${photoSrc(photoId)}" alt="">
-  <div class="c-top"><span class="frost">The ${escapeHtml(line.name)} <span class="num">${escapeHtml(bed.code)}</span></span><span class="frost num">${index + 1} / ${total}</span></div>
+<div class="c is-top${card.split ? " is-split" : ""}" style="--focus:${card.focus || "50% 50%"};--ground:${GROUNDS[index % GROUNDS.length]}">
+  ${card.split ? `<div class="c-split">${card.split.map(half => `<figure style="--focus:${half.focus || "50% 50%"}"><img src="${photoSrc(half.photo)}" alt=""><figcaption>${escapeHtml(half.label)}</figcaption></figure>`).join("")}</div>`
+               : `<img src="${photoSrc(photoId)}" alt="">`}
+  <div class="c-top"><span>The ${escapeHtml(line.name)} <span class="num">${escapeHtml(bed.code)}</span></span><span class="num">${index + 1} / ${total}</span></div>
   <div class="c-panel frost">
     <i class="pane sq" style="--c:var(--color-${["rose", "honey", "lilac"][index % 3]});--a:.55"></i><i class="pane sq" style="--c:var(--color-${["apricot", "rose", "honey"][index % 3]});--a:.45"></i>
     <div class="c-row"><div><h2>${headlineHtml(card.title.replace(/^(\S+)/, "*$1*"))}</h2><p>${escapeHtml(card.text)}</p></div>${card.art ? `<div class="c-inart"><div>${artHtml(card.art)}</div></div>` : ""}</div>
@@ -149,7 +161,7 @@ for (const bed of pages.beds) {
   const line = beds.lines.find(each => each.id === bed.line);
   const cards = bed.designed;
   for (const [index, card] of cards.entries()) {
-    fs.writeFileSync(new URL(tmpName, root), card.photo ? fullPage(bed, line, card, index, cards.length, card.photo) : cardPage(bed, line, card, index, cards.length));
+    fs.writeFileSync(new URL(tmpName, root), (card.photo || card.split) ? fullPage(bed, line, card, index, cards.length, card.photo) : cardPage(bed, line, card, index, cards.length));
     await page.goto(BASE + tmpName, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     const png = new URL(`${bed.slug}-${index + 1}.png`, out).pathname;

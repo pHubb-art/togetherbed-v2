@@ -490,37 +490,63 @@
             ]
           },
           "title": "1.6.1",
-          "text": "One support layer, six comfort zones, one comfort layer on top.",
-          "layout": "full"
+          "text": "One support layer, six comfort zones, one comfort layer on top."
         },
         {
           "photo": "k03-p",
           "title": "Nothing glued.",
           "text": "Every block lifts out, turns over and can be replaced on its own.",
-          "layout": "top",
           "focus": "50% 80%"
         },
         {
-          "pair": [
-            "02w",
-            "11m"
+          "split": [
+            {
+              "photo": "dbc-n",
+              "label": "Naturals"
+            },
+            {
+              "photo": "dac-p",
+              "label": "Performance"
+            }
           ],
-          "title": "Two sleepers, two sides.",
-          "text": "Imani sleeps softer, Arjun firmer. Find the sleeper like you in our presets.",
+          "title": "Naturals or Performance.",
+          "text": "Naturals: hemp latex under a cotton and Tencel quilt. Performance: hemp memory and hybrid foams."
+        },
+        {
+          "split": [
+            {
+              "photo": "dbxc-n",
+              "label": "Quilted top",
+              "focus": "40% 50%"
+            },
+            {
+              "photo": "daxc-p",
+              "label": "Smooth stretch",
+              "focus": "30% 50%"
+            }
+          ],
+          "title": "Quilted or smooth.",
+          "text": "A quilted top with a little loft, or a smooth stretch cover that moves with you."
+        },
+        {
+          "pair": [
+            "03w",
+            "08m"
+          ],
+          "title": "Her give, his firm top.",
+          "text": "Elena sleeps on her side: plush at the shoulders and legs, medium at the hips. Nico sleeps on his back: a firm top, head to foot.",
           "cta": "Try our presets"
         },
         {
           "photo": "l10n-n",
           "title": "100 nights at home.",
           "text": "Sleep on it for 100 nights. Your first swap is free.",
-          "layout": "top",
           "focus": "50% 50%"
         },
         {
           "photo": "a15-p",
           "title": "Free delivery.",
           "text": "Flat in three boxes, at your door in 5 to 8 days. White glove set-up is $199.",
-          "layout": "top",
           "focus": "50% 50%"
         },
         {
@@ -659,36 +685,63 @@
             ]
           },
           "title": "6.1.1",
-          "text": "Six support zones, then two shared comfort layers.",
-          "layout": "full"
+          "text": "Six support zones, then two shared comfort layers."
         },
         {
           "photo": "k07b-p",
           "title": "Butterfly coils.",
           "text": "Six 8 inch coil cores with no stiff edge wire. When one of you moves, the other side stays still.",
-          "layout": "full"
+          "focus": "50% 15%"
+        },
+        {
+          "split": [
+            {
+              "photo": "dbc-n",
+              "label": "Naturals"
+            },
+            {
+              "photo": "dac-p",
+              "label": "Performance"
+            }
+          ],
+          "title": "Naturals or Performance.",
+          "text": "Naturals: hemp latex under a cotton and Tencel quilt. Performance: hemp memory and hybrid foams."
+        },
+        {
+          "split": [
+            {
+              "photo": "dbxc-n",
+              "label": "Quilted top",
+              "focus": "40% 50%"
+            },
+            {
+              "photo": "daxc-p",
+              "label": "Smooth stretch",
+              "focus": "30% 50%"
+            }
+          ],
+          "title": "Quilted or smooth.",
+          "text": "A quilted top with a little loft, or a smooth stretch cover that moves with you."
         },
         {
           "pair": [
-            "07w",
-            "04m"
+            "03w",
+            "08m"
           ],
-          "title": "Firmer where he needs it.",
-          "text": "Luis gets more hold at the hips, Maya more give at the shoulders.",
+          "title": "Support for each.",
+          "text": "Elena, 165 lb: medium support, firm under her hips. Nico, 200 lb: firm support, extra firm under his middle.",
           "cta": "Try our presets"
         },
         {
           "photo": "k09-p",
           "title": "Pressed and measured.",
           "text": "Each latex block is pressed and measured before it leaves the workshop.",
-          "layout": "top",
           "focus": "30% 50%"
         },
         {
           "photo": "l25-n",
           "title": "Fitted in store.",
           "text": "A short fitting with our team sets every zone.",
-          "layout": "top",
           "focus": "50% 50%"
         },
         {
@@ -843,36 +896,57 @@
           },
           "title": "6.6.6",
           "text": "Every layer zoned on both sides. Eighteen pieces, each picked for one of you.",
-          "layout": "top",
           "focus": "50% 50%"
         },
         {
           "photo": "k10-p",
           "title": "Boucle, piped in charcoal.",
           "text": "A soft light grey shell holds every block in place, so nothing needs glue.",
-          "layout": "top",
           "focus": "30% 50%"
         },
         {
-          "pair": [
-            "05w",
-            "12m"
+          "split": [
+            {
+              "photo": "dbc-n",
+              "label": "Naturals"
+            },
+            {
+              "photo": "dac-p",
+              "label": "Performance"
+            }
           ],
-          "title": "3.3.3 for each of you.",
-          "text": "Nia and Kai each get their own nine pieces. See their builds in our presets.",
-          "cta": "Try our presets"
+          "title": "Naturals or Performance.",
+          "text": "Naturals: hemp latex under a cotton and Tencel quilt. Performance: hemp memory and hybrid foams."
         },
         {
-          "photo": "daxc-p",
-          "title": "Quilted on top.",
-          "text": "One top panel over both sides: cotton and Tencel in Naturals, cool-running in Performance.",
-          "layout": "full"
+          "split": [
+            {
+              "photo": "dbxc-n",
+              "label": "Quilted top",
+              "focus": "40% 50%"
+            },
+            {
+              "photo": "daxc-p",
+              "label": "Smooth stretch",
+              "focus": "30% 50%"
+            }
+          ],
+          "title": "Quilted or smooth.",
+          "text": "A quilted top with a little loft, or a smooth stretch cover that moves with you."
+        },
+        {
+          "pair": [
+            "03w",
+            "08m"
+          ],
+          "title": "Nine pieces each.",
+          "text": "Elena: plush over medium at the shoulders, medium over firm at the hips. Nico: firm over firm, extra firm under his middle.",
+          "cta": "Try our presets"
         },
         {
           "photo": "k05b-p",
           "title": "Swap one zone.",
           "text": "Change the hips without touching the rest.",
-          "layout": "top",
           "focus": "100% 50%"
         },
         {
