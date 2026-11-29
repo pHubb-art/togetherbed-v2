@@ -1,7 +1,9 @@
 /**
  * Writes the homepage (index.html) from data/pages.json ("home").
- * The page opens with the scroll story: pinned scenes that play as you scroll (Elena's question,
- * her side, Nico, his side, the overlap, the bed building layer by layer, the real couple).
+ * The page opens with the scroll story. One stage stays pinned to the screen and the scenes
+ * dissolve into each other as you scroll: Elena's question, her side built in glass, Nico, his side,
+ * the two halves overlapping, the real bed building layer by layer, and the real couple.
+ * The characters are the rendered clips, played as they are (no cut-outs).
  * The product sections follow: the three beds, everyday photos, inside the bed, stores.
  * Movement lives in css/pages/home.css and js/story/main.js; the words in data/pages.json.
  *   npm run build
@@ -11,111 +13,90 @@ import { pageHtml, writePage, readData, photoHtml, carouselHtml, headlineHtml, e
 const copy = readData("copy"), pages = readData("pages"), beds = readData("beds");
 const home = pages.home, toRoot = "./";
 
-const story = home.story, media = name => `${toRoot}media/story/together_bed_story_${name}`;
+const story = home.story, media = name => `${toRoot}media/story/together_bed_story_clip_${name}`;
 const h = (level, text) => `<h${level}>${headlineHtml(text)}</h${level}>`;
+const CLIP_SIZES = { "elena-walking": [540, 960], "nico-noticing": [720, 960], "elena-and-nico-in-bed": [720, 960], "elena-and-nico-across-the-gap": [1600, 686], "elena-and-nico-together": [1280, 720] };
 
-/** One pane of colored glass. Its place, size and movement are set per scene in css/pages/home.css. */
-const glass = (name, color, alpha, extra = "") => `<i class="glass sq ${name}${extra}" style="--c:var(--color-${color});--a:${alpha}"></i>`;
-const cutout = (name, file, alt, width, height, first) =>
-  `<img class="cutout ${name}" src="${media(file)}.webp" width="${width}" height="${height}" alt="${escapeHtml(alt)}" decoding="async"${first ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
-const words = (block, level = 2) => `<div class="scene-copy">
+/**
+ * One clip of the story. It plays while its scene is on screen (js/story/main.js).
+ * "once" clips play through one time and hold their last frame; the others loop.
+ */
+function clipHtml(block, { once = false, first = false, inside = "" } = {}) {
+  const [width, height] = CLIP_SIZES[block.clip] || [1120, 840];
+  return `<div class="clip-box" style="--ar:${(width / height).toFixed(4)}">
+          <video muted playsinline preload="${first ? "auto" : "none"}" ${once ? "data-once" : "loop"} width="${width}" height="${height}" poster="${media(block.clip)}.webp" aria-label="${escapeHtml(block.alt)}"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
+        </div>`;
+}
+
+/** A block of words. "from" and "to" (0 to 1) say during which part of the scene it shows. */
+const words = (block, { level = 2, from = 0, to = 1, name = "" } = {}) => `<div class="scene-copy${name ? ` ${name}` : ""}" data-from="${from}" data-to="${to}">
           ${h(level, block.headline)}${block.body ? `\n          <p>${escapeHtml(block.body)}</p>` : ""}
         </div>`;
-/** A person standing beside their half of the bed while its three zones are dealt in. */
-const sideScene = (id, act, block, color, alphas, who, alt, flip) => `<section class="scene scene-side${flip ? " is-flipped" : ""}" id="${id}" data-act="${act}" style="--len:2.4">
-      <div class="stage">
-        ${glass("wash", color, 0.2)}
-        <div class="zone-deal" aria-hidden="true">${alphas.map((alpha, index) => glass(`deal-${index + 1}`, color, alpha)).join("")}</div>
-        <div class="cutout person vloop" data-video="${media(who + "-idle")}">
-          <img src="${media(who + "-idle-poster")}.webp" width="540" height="960" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">
-        </div>
-        ${glass("front", color, 0.16)}
-        ${words(block)}
-      </div>
-    </section>`;
+
+/* ---------- Glass ----------
+   A zone of the bed is a small pile of three glass panes: support, comfort and top.
+   They sit off-center on purpose, so the layers underneath show at the edges.
+   Each pane drops in on its own as you scroll (its number is --n; the script turns scroll into --k). */
+const LAYER_COLORS = story.layers.colors;
+const SCATTER = [[-9, 7, -6, 0.96], [8, -6, 4.5, 0.9], [-3, -10, -2.5, 1.02], [10, 5, 7, 0.92], [-8, -4, -5, 1], [5, 9, 3, 0.88], [-6, 6, 5.5, 0.98], [9, -8, -7, 0.94], [-10, -5, 2, 0.9]];
+function zonesHtml(who, color, { dealt = true } = {}) {
+  const fullness = story.layers[who];
+  const zones = [0, 1, 2].map(zone => {
+    const panes = [0, 1, 2].map(layer => {
+      const [x, y, turn, size] = SCATTER[(zone * 3 + layer + (who === "him" ? 4 : 0)) % SCATTER.length];
+      const paneColor = LAYER_COLORS[layer] === "SLEEPER" ? color : LAYER_COLORS[layer];
+      return `<i class="pane sq" style="--c:var(--color-${paneColor});--a:${fullness[layer][zone]};--x:${x}%;--y:${y}%;--turn:${turn}deg;--size:${(size * [1.04, 0.94, 0.84][layer]).toFixed(3)};--n:${layer * 3 + zone}"></i>`;
+    }).join("");
+    return `<div class="zone">${panes}</div>`;
+  }).join("");
+  return `<div class="zones zones-${who}${dealt ? " is-dealt" : ""}" aria-hidden="true">${zones}</div>`;
+}
+const glass = (name, color, alpha) => `<i class="glass sq ${name}" style="--c:var(--color-${color});--a:${alpha}"></i>`;
+
+const scene = (id, act, length, block, inner, extra = "") => `<section class="scene${extra}" id="scene-${id}" data-act="${act}" data-len="${length}" style="--ground:${block.ground || "var(--bg)"}">
+        ${inner}
+      </section>`;
 
 const buildSteps = story.build.steps.map((step, index) => `<li data-step="${index}"><h3>${headlineHtml(step.title)}</h3><p>${escapeHtml(step.body)}</p></li>`).join("\n            ");
 
 const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.stringify(story.acts))}">
-    <section class="scene" id="scene-question" data-act="her" style="--len:2">
-      <div class="stage">
-        ${glass("g1", "rose", 0.5)}${glass("g2", "apricot", 0.42)}${glass("g3", "honey", 0.36)}
-        ${cutout("her", "elena-walking-wondering", "Elena walking in, wondering", 773, 1600, true)}
-        <div class="bubble">
-          ${glass("bubble-glass", "rose", 0.18)}
-          <img class="sq" src="${media("elena-thought-nico-and-a-bed")}.webp" width="900" height="900" alt="Her thought: Nico standing next to a bed" decoding="async">
-        </div>
-        ${glass("front", "apricot", 0.16)}
-        ${words(story.question, 1)}
-        <p class="scroll-hint" aria-hidden="true">${escapeHtml(story.question.hint)}</p>
-      </div>
-    </section>
-    <section class="scene scene-close" id="scene-her-close" data-act="her" style="--len:1.8">
-      <div class="stage">
-        ${glass("g1", "rose", 0.5)}${glass("g2", "lilac", 0.36)}
-        ${cutout("face", "elena-close-shoulder", "Elena rubbing her shoulder", 1116, 1330)}
-        ${words(story.herClose)}
-      </div>
-    </section>
-    ${sideScene("scene-her-side", "her", story.herSide, "rose", [0.3, 0.52, 0.3], "elena", "Elena beside her half of the bed", false)}
-    <section class="scene" id="scene-him" data-act="him" style="--len:2">
-      <div class="stage">
-        ${glass("g1", "apricot", 0.52)}${glass("g2", "honey", 0.4)}
-        <div class="bubble">
-          ${glass("bubble-glass", "apricot", 0.18)}
-          <img class="sq" src="${media("nico-thought-elena-sinking")}.webp" width="900" height="900" alt="His thought: Elena sinking into a very soft bed" loading="lazy" decoding="async">
-        </div>
-        ${cutout("him", "nico-standing", "Nico, hands in his pockets", 562, 1600)}
-        ${words(story.him)}
-      </div>
-    </section>
-    <section class="scene scene-close is-flipped" id="scene-him-close" data-act="him" style="--len:1.8">
-      <div class="stage">
-        ${glass("g1", "apricot", 0.52)}${glass("g2", "honey", 0.36)}
-        ${cutout("face", "nico-close-lower-back", "Nico with a hand on his lower back", 1197, 1334)}
-        ${words(story.himClose)}
-      </div>
-    </section>
-    ${sideScene("scene-his-side", "him", story.hisSide, "apricot", [0.4, 0.82, 0.64], "nico", "Nico beside his half of the bed", true)}
-    <section class="scene" id="scene-gap" data-act="both" style="--len:1.8">
-      <div class="stage">
-        ${glass("half-left", "rose", 0.42)}${glass("half-right", "apricot", 0.6)}
-        ${cutout("pair", "elena-and-nico-across-the-gap", "Elena and Nico facing each other across a gap", 1600, 669)}
-        ${words(story.gap)}
-      </div>
-    </section>
-    <section class="scene" id="scene-overlap" data-act="both" style="--len:2.2">
-      <div class="stage">
-        <div class="rig" aria-hidden="true">
-          <div class="rig-side rig-left">${[0.3, 0.52, 0.3].map(alpha => glass("", "rose", alpha)).join("")}</div>
-          <div class="rig-side rig-right">${[0.4, 0.82, 0.64].map(alpha => glass("", "apricot", alpha)).join("")}</div>
-        </div>
-        ${words(story.overlap)}
-      </div>
-    </section>
-    <section class="scene" id="scene-build" data-act="bed" data-steps="${story.build.steps.length}" style="--len:${story.build.steps.length + 0.5}">
-      <div class="stage">
-        ${glass("g1", "rose", 0.34)}${glass("g2", "apricot", 0.4)}
+    <div class="story-stage">
+      ${scene("question", "her", 1.2, story.question, `${glass("g1", "rose", 0.4)}${glass("g2", "apricot", 0.34)}
+        ${clipHtml(story.question, { first: true })}
+        ${words(story.question, { level: 1 })}
+        <p class="scroll-hint" aria-hidden="true">${escapeHtml(story.question.hint)}</p>`)}
+      ${scene("her-close", "her", 1.2, story.herClose, `${glass("g1", "rose", 0.3)}
+        ${clipHtml(story.herClose, { once: true })}
+        ${words(story.herClose)}`)}
+      ${scene("her-side", "her", 2.4, story.herSide, `${clipHtml(story.herSide, { inside: zonesHtml("her", "rose", { dealt: false }) })}
+        ${words(story.herSide)}`, " scene-side")}
+      ${scene("him", "him", 1.2, story.him, `${glass("g1", "apricot", 0.4)}${glass("g2", "honey", 0.34)}
+        ${clipHtml(story.him)}
+        ${words(story.him)}`)}
+      ${scene("him-close", "him", 1.2, story.himClose, `${glass("g1", "apricot", 0.3)}
+        ${clipHtml(story.himClose, { once: true })}
+        ${words(story.himClose)}`, " is-flipped")}
+      ${scene("his-side", "him", 2.4, story.hisSide, `${clipHtml(story.hisSide, { inside: zonesHtml("him", "apricot", { dealt: false }) })}
+        ${words(story.hisSide)}`, " scene-side is-flipped")}
+      ${scene("gap", "both", 3, story.gap, `${clipHtml(story.gap, { inside: `<div class="rig" aria-hidden="true">${zonesHtml("her", "rose")}${zonesHtml("him", "apricot")}</div>` })}
+        ${words(story.gap, { to: 0.42 })}
+        ${words(story.overlap, { from: 0.56 })}`)}
+      ${scene("build", "bed", story.build.steps.length - 0.5, {}, `${glass("g1", "rose", 0.3)}${glass("g2", "apricot", 0.36)}
         <div class="build-bed" id="bed-stage">
           <img src="${toRoot}img/bed-poster.webp" width="1200" height="900" alt="The together bed" loading="lazy" decoding="async">
           <canvas id="bed-canvas" aria-hidden="true"></canvas>
         </div>
         <div class="scene-copy build-copy">
-          ${h(2, story.build.headline)}
+          <p class="build-lead">${escapeHtml(story.build.headline.replace(/\*/g, ""))}</p>
           <ol class="build-steps">
             ${buildSteps}
           </ol>
-        </div>
-      </div>
-    </section>
-    <section class="scene" id="scene-real" data-act="real" style="--len:3">
-      <div class="stage">
-        ${glass("g1", "rose", 0.42)}${glass("g2", "apricot", 0.5)}
-        <div class="becoming">
-          <img class="clay sq" src="${media("elena-and-nico-asleep-overhead")}.webp" width="1120" height="1400" alt="Elena and Nico asleep, each on their own side" loading="lazy" decoding="async">
-          ${photoHtml(story.real.photo, toRoot, { sizes: "100vw", className: "real sq" })}
-        </div>
-        ${words(story.real)}
+        </div>`)}
+      ${scene("together", "both", 1.2, story.together, `${clipHtml(story.together, { once: true })}
+        ${words(story.together)}`)}
+      ${scene("real", "real", 2.6, story.real, `${clipHtml(story.real)}
+        ${words(story.real, { to: 0.3 })}
+        ${photoHtml(story.real.photo, toRoot, { sizes: "100vw", className: "real-photo" })}
         <div class="end-tray tray">
           <div class="wrap">
             ${h(2, story.real.endHeadline)}
@@ -127,10 +108,9 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-    <div class="story-progress" id="story-progress" aria-hidden="true"><span id="story-act"></span><ol></ol></div>
+        </div>`)}
+      <div class="story-progress" id="story-progress" aria-hidden="true"><span id="story-act"></span><ol></ol></div>
+    </div>
   </div>`;
 
 const bedTiles = pages.beds.map(bed => {
@@ -165,9 +145,9 @@ const feature = (block, href, flip) => `<section class="feature wrap reveal${fli
 writePage("index.html", pageHtml({
   madeBy: "build-home.mjs", toRoot, current: "home", styles: ["home"], bodyClass: "story-page", threeD: true,
   title: copy.seo.home.title, description: copy.seo.home.description,
-  firstImage: `${media("elena-walking-wondering")}.webp`,
+  firstImage: `${media("elena-walking")}.webp`,
   schema: { "@context": "https://schema.org", "@type": "Organization", name: "together bed", description: copy.seo.home.description },
-  scripts: ["js/story/main.js", "js/shared/clips.js", "js/shared/carousel.js"],
+  scripts: ["js/story/main.js", "js/shared/liquid.js", "js/shared/clips.js", "js/shared/carousel.js"],
   main: `<main id="main">
     ${storyHtml}
     ${bedsSection}

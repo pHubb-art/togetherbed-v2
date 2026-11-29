@@ -1,8 +1,11 @@
 /**
  * Writes one product page per bed (beds/<name>/index.html) from data/pages.json ("beds", "bedPage")
  * and the prices and sizes in data/beds.json.
- * A bed page looks like any product page, with one difference: the main button is
- * "Build your bed", which opens the fitting, instead of "Add to cart".
+ * A bed page works like any shop product page: photos with a thumbnail strip, a buying box
+ * (availability, price, cover, size, dimensions, what happens next, reassurance), what is inside,
+ * specs and dimensions, questions, and a comparison of the three beds.
+ * One difference: the main button is "Build your bed", which opens the fitting, instead of "Add to cart".
+ * On phones a small bar with the price and that button stays at the bottom once the main one scrolls away.
  *   npm run build
  */
 import { pageHtml, writePage, readData, photoHtml, photoFile, carouselHtml, headlineHtml, escapeHtml, money } from "./page.mjs";
@@ -18,28 +21,131 @@ function pickerHtml(name, legend, options) {
   return `<fieldset class="seg-group"><legend>${escapeHtml(legend)}</legend><div class="seg-row" style="--seg-count:${options.length}">${choices}</div></fieldset>`;
 }
 
+const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
+const dimsText = id => fill(text.dimsLine, { w: text.dims[id][0], l: text.dims[id][1], h: text.height });
+
+/** The glass picture of a bed's three layers, bottom up: support, comfort, top. Each is one piece or six. */
+function insideHtml(bed) {
+  const inside = text.inside, colors = ["honey", "rose", "lilac"];
+  const sheets = bed.layers.map((count, index) => {
+    const layer = inside.layers[index];
+    const panes = count === 1
+      ? `<i class="pane sq" style="--c:var(--color-${colors[index]})"></i>`
+      : [0, 1, 2].map(zone => `<i class="pane sq" style="--c:var(--color-rose)"></i><i class="pane sq" style="--c:var(--color-apricot)"></i>`).join("");
+    return `<li class="layer reveal" style="--order:${index}">
+          <div class="layer-art${count === 1 ? "" : " is-six"}" aria-hidden="true">${panes}</div>
+          <div class="layer-text"><p class="layer-count num">${count}</p><h3>${escapeHtml(layer.name)}</h3><p>${escapeHtml(count === 1 ? layer.one : layer.six)}</p></div>
+        </li>`;
+  });
+  return `<section class="inside wrap" id="inside">
+      <div class="inside-head">
+        <h2>${headlineHtml(inside.headline)}</h2>
+        <p class="inside-code num" aria-label="${escapeHtml(bed.code)}">${bed.layers.map(count => `<b>${count}</b>`).join("<span>.</span>")}</p>
+        <p class="lede">${escapeHtml(inside.body)}</p>
+      </div>
+      <ol class="layers" reversed>
+        ${sheets.reverse().join("\n        ")}
+      </ol>
+    </section>`;
+}
+
+const specsHtml = `<section class="specs wrap" id="specs">
+      <h2>${headlineHtml(text.specs.headline)}</h2>
+      <div class="specs-grid">
+        <table class="spec-table">
+          <thead><tr>${text.specs.sizeHead.map(head => `<th scope="col">${escapeHtml(head)}</th>`).join("")}</tr></thead>
+          <tbody>
+            ${beds.sizes.map(size => `<tr><th scope="row">${escapeHtml(size.label)}</th><td class="num">${text.dims[size.id][0]} in</td><td class="num">${text.dims[size.id][1]} in</td><td class="num">${text.height} in</td></tr>`).join("\n            ")}
+          </tbody>
+        </table>
+        <dl class="spec-list">
+          ${text.specs.rows.map(([name, value]) => `<div><dt>${escapeHtml(name)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("\n          ")}
+        </dl>
+      </div>
+      <p class="spec-note"><small>${escapeHtml(text.specs.note)}</small></p>
+    </section>`;
+
+const faqHtml = `<section class="faq wrap" id="questions">
+      <h2>${headlineHtml(text.faq.headline)}</h2>
+      <div class="faq-list">
+        ${text.faq.items.map(([question, answer]) => `<details><summary>${escapeHtml(question)}</summary><p>${escapeHtml(answer)}</p></details>`).join("\n        ")}
+      </div>
+    </section>`;
+
+function compareHtml(current) {
+  const compare = text.compare, count = value => (value === 1 ? compare.one : compare.six);
+  const column = bed => {
+    const line = beds.lines.find(each => each.id === bed.line), here = bed.slug === current.slug;
+    return { here, cells: [
+      `<th scope="col"${here ? ' class="is-here"' : ""}>${here ? `<span class="pill pill-honey">${escapeHtml(compare.here)}</span>` : ""}<strong>${escapeHtml(line.name)}</strong> <span class="num">${escapeHtml(bed.code)}</span></th>`,
+      ...bed.layers.map(value => count(value)), text.where[line.where], money(line.fromPrice),
+      here ? "" : `<a href="../${bed.slug}/">${escapeHtml(compare.see)} ${escapeHtml(line.name)}</a>` ] };
+  };
+  const columns = pages.beds.map(column);
+  const row = (label, index) => `<tr><th scope="row">${escapeHtml(label)}</th>${columns.map(each => `<td${each.here ? ' class="is-here"' : ""}>${index === 5 ? each.cells[index + 1] || "" : escapeHtml(each.cells[index + 1])}</td>`).join("")}</tr>`;
+  return `<section class="compare wrap" id="compare">
+      <h2>${headlineHtml(compare.headline)}</h2>
+      <div class="compare-scroll">
+        <table class="compare-table">
+          <thead><tr><td></td>${columns.map(each => each.cells[0]).join("")}</tr></thead>
+          <tbody>
+            ${compare.rows.map(row).join("\n            ")}
+            ${row("", 5)}
+          </tbody>
+        </table>
+      </div>
+    </section>`;
+}
+
 for (const bed of pages.beds) {
   const line = beds.lines.find(each => each.id === bed.line);
   const first = bed.gallery.performance[0];
+  const photos = COVERS.flatMap(cover => bed.gallery[cover].map((key, index) => ({ cover, key, index, shown: cover === COVERS[0] })));
 
-  const gallery = COVERS.map(cover => bed.gallery[cover].map((key, index, list) =>
-    `<li data-cover="${cover}"${index === 0 || (index === list.length - 1 && list.length % 2 === 0) ? ' class="is-wide"' : ""}${cover === COVERS[0] ? "" : " hidden"}>${photoHtml(key, toRoot, { sizes: "(min-width: 60rem) 30vw, 88vw", first: cover === COVERS[0] && index === 0, className: "sq" })}</li>`).join("\n        ")).join("\n        ");
+  const gallery = `<div class="gallery" id="gallery">
+        <ul class="gallery-track" tabindex="0" aria-label="${escapeHtml(text.photosLabel)}">
+          ${photos.map(photo => `<li data-cover="${photo.cover}"${photo.shown ? "" : " hidden"}>${photoHtml(photo.key, toRoot, { sizes: "(min-width: 60rem) 52vw, 100vw", first: photo.shown && photo.index === 0, className: "sq" })}</li>`).join("\n          ")}
+        </ul>
+        <div class="gallery-bar">
+          <button class="menu-button" type="button" data-gallery="back" aria-label="${escapeHtml(text.back)}">&larr;</button>
+          <p class="gallery-count num" id="gallery-count" data-text="${escapeHtml(text.photoOf)}" aria-live="polite"></p>
+          <button class="menu-button" type="button" data-gallery="next" aria-label="${escapeHtml(text.next)}">&rarr;</button>
+        </div>
+        <ul class="gallery-thumbs" aria-label="${escapeHtml(text.photosLabel)}">
+          ${photos.map(photo => `<li data-cover="${photo.cover}"${photo.shown ? "" : " hidden"}><button type="button" class="sq" data-photo="${photo.index}"${photo.shown && photo.index === 0 ? ' aria-current="true"' : ""}><img src="${photoFile(photo.key, toRoot, "800")}" width="96" height="96" alt="${escapeHtml(fill(text.photoOf, { n: photo.index + 1, total: bed.gallery[photo.cover].length }))}" loading="lazy" decoding="async"></button></li>`).join("\n          ")}
+        </ul>
+      </div>`;
 
   const buyBox = `<section class="buy" aria-label="${escapeHtml(line.name)}">
-        <p class="pill">${escapeHtml(text.where[line.where])}</p>
+        <p class="pill pill-honey">${escapeHtml(text.where[line.where])}</p>
         <p class="buy-overline">${escapeHtml(text.overline)} <span class="num">${escapeHtml(bed.code)}</span></p>
         <h1>${headlineHtml(bed.headline)}</h1>
-        <p class="buy-price num">${escapeHtml(text.from)} <strong id="bed-price" data-base="${line.fromPrice}">${money(line.fromPrice)}</strong> <small>${escapeHtml(text.placeholder)}</small></p>
-        <p class="lede">${escapeHtml(bed.blurb)}</p>
+        <p class="buy-promise">${escapeHtml(bed.promise)}</p>
+        <p class="buy-price num"><strong id="bed-price" data-base="${line.fromPrice}">${money(line.fromPrice)}</strong> <span id="bed-size-name">${escapeHtml(beds.sizes[0].label)}</span><small>${escapeHtml(text.placeholder)}</small></p>
         <form class="buy-form" id="buy-form" action="${toRoot}fit/" method="get">
           <input type="hidden" name="bed" value="${bed.slug}">
           ${pickerHtml("cover", text.cover, COVERS.map(cover => [cover, text.covers[cover]]))}
-          ${pickerHtml("size", text.size, beds.sizes.map(size => [size.id, size.label, ` data-add="${size.priceAdd}"`]))}
-          <button class="btn" type="submit">${escapeHtml(text.cta)}</button>
+          ${pickerHtml("size", text.size, beds.sizes.map(size => [size.id, size.label, ` data-add="${size.priceAdd}" data-dims="${dimsText(size.id)}" data-label="${escapeHtml(size.label)}"`]))}
+          <p class="buy-dims num" id="bed-dims">${dimsText(beds.sizes[0].id)} <a href="#specs">${escapeHtml(text.specs.headline.replace(/\*/g, ""))}</a></p>
+          <button class="btn" type="submit" id="buy-button">${escapeHtml(text.cta)}</button>
+          <p class="buy-why">${escapeHtml(text.why)}</p>
         </form>
-        <p class="buy-why">${escapeHtml(text.why)}</p>
+        <div class="buy-steps well">
+          <h2>${escapeHtml(text.howHeadline)}</h2>
+          <ol>
+            ${bed.steps.map(([title, body]) => `<li><strong>${escapeHtml(title)}</strong><span>${escapeHtml(body)}</span></li>`).join("\n            ")}
+          </ol>
+        </div>
+        <ul class="buy-trust">
+          ${text.trust.map(([title, body]) => `<li><strong>${escapeHtml(title)}</strong><span>${escapeHtml(body)}</span></li>`).join("\n          ")}
+        </ul>
         <a class="btn btn-quiet" href="${toRoot}stores/">${escapeHtml(text.store)}</a>
       </section>`;
+
+  const stickyBar = `<div class="buy-bar tray" id="buy-bar" hidden>
+      <p><strong>${escapeHtml(line.name)}</strong> <span class="num" data-price>${money(line.fromPrice)}</span></p>
+      <button class="btn btn-small" type="submit" form="buy-form">${escapeHtml(text.stickyCta)}</button>
+    </div>`;
 
   const choose = `<section class="choose wrap">
       <h2>${headlineHtml(text.chooseHeadline)}</h2>
@@ -48,36 +154,28 @@ for (const bed of pages.beds) {
       </ol>
     </section>`;
 
-  const others = pages.beds.filter(other => other.slug !== bed.slug).map(other => {
-    const otherLine = beds.lines.find(each => each.id === other.line);
-    return `<li><a class="tile bed-tile" href="../${other.slug}/">
-          ${photoHtml(other.tile, toRoot, { sizes: "(min-width: 60rem) 30vw, 90vw", className: "sq" })}
-          <span class="bed-tile-text"><strong>${escapeHtml(otherLine.name)}</strong><span>${escapeHtml(other.tagline)}</span><span class="num">${escapeHtml(text.from)} ${money(otherLine.fromPrice)}</span></span>
-        </a></li>`;
-  }).join("\n        ");
-
   writePage(`beds/${bed.slug}/index.html`, pageHtml({
-    madeBy: "build-beds.mjs", toRoot, current: `bed-${bed.slug}`, styles: ["product"], ogType: "product",
-    title: `${line.name} | together bed`, description: bed.blurb,
+    madeBy: "build-beds.mjs", toRoot, current: `bed-${bed.slug}`, styles: ["product"], bodyClass: "product-page", ogType: "product",
+    title: `${line.name} ${bed.code} | together bed`, description: bed.blurb,
     firstImage: photoFile(first, toRoot, "800"),
-    schema: { "@context": "https://schema.org", "@type": "Product", name: `together bed ${line.name}`, description: bed.blurb, brand: { "@type": "Brand", name: "together bed" } },
-    scripts: ["js/product/main.js", "js/shared/carousel.js"],
+    schema: { "@context": "https://schema.org", "@type": "Product", name: `together bed ${line.name}`, description: bed.blurb, brand: { "@type": "Brand", name: "together bed" },
+      offers: { "@type": "Offer", price: line.fromPrice, priceCurrency: "USD", availability: line.where === "online" ? "https://schema.org/OnlineOnly" : "https://schema.org/InStoreOnly" } },
+    scripts: ["js/product/main.js", "js/shared/liquid.js", "js/shared/carousel.js", "js/shared/clips.js"],
     main: `<main id="main">
+    <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="${toRoot}">${escapeHtml(text.crumbs.home)}</a> / <a href="${toRoot}#beds">${escapeHtml(text.crumbs.beds)}</a> / <span aria-current="page">${escapeHtml(line.name)}</span></nav>
     <div class="product wrap">
-      <ul class="gallery" id="gallery" tabindex="0" aria-label="Photos of the bed">
-        ${gallery}
-      </ul>
+      ${gallery}
       ${buyBox}
     </div>
+    <section class="about wrap"><p class="lede">${escapeHtml(bed.blurb)}</p></section>
     ${choose}
+    ${insideHtml(bed)}
+    ${specsHtml}
     ${carouselHtml(text.craft, toRoot)}
+    ${compareHtml(bed)}
+    ${faqHtml}
     ${carouselHtml(text.life, toRoot)}
-    <section class="beds-row wrap">
-      <h2>${headlineHtml(text.others)}</h2>
-      <ul class="bed-tiles">
-        ${others}
-      </ul>
-    </section>
+    ${stickyBar}
   </main>`
   }));
 }

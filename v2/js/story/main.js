@@ -1,69 +1,100 @@
 /**
  * The homepage scroll story.
  *
- * Every scene (a tall <section class="scene">) has a stage pinned to the screen. As the visitor
- * scrolls through a scene this file writes how far along they are into CSS variables on the stage,
- * and css/pages/home.css moves everything from those numbers:
- *   --p            0 at the start of the scene, 1 at the end
- *   --k1 --k2 --k3 the three zones of a side being dealt in, one after another
- *   --m            the two halves of the bed sliding together
- *   --a1 --a2 --a3 the last scene: picture grows, real photo appears, tray rises
+ * One stage stays pinned to the screen. The scenes are stacked on it, and this file turns the
+ * scroll position into a few numbers per scene; css/pages/home.css moves everything from them.
  *
- * It also: adds the resting points the page snaps to, fills the progress bar,
- * plays the cut-out loops, and builds the real 3D bed one layer per step.
+ * The story is measured in "screens" of scrolling. Each scene holds for its own length
+ * (data-len, in screens), and between two scenes there is a short dissolve (FADE).
+ *   --in   0 to 1 while a scene dissolves in over the one before it
+ *   --p    0 to 1 while you scroll through a scene
+ *   --k    on each glass pane of a side being built: 0 to 1 as that pane drops in
+ *   --m    the two halves of the bed sliding over each other
+ *   --o    on each block of words: how visible it is (blocks can share a scene, see data-from/to)
+ *
+ * It also adds the resting points the page snaps to, fills the progress bar, plays each clip
+ * only while its scene is showing, and builds the real 3D bed one layer per step.
  */
 import { BUILD_STEPS } from "../home/chapter-layout.js";
 
+const FADE = 0.45;            // screens of scrolling for one scene to dissolve into the next
+const PANES = 9;              // three zones by three layers on one side
+
 const story = document.getElementById("story");
 const scenes = [...story.querySelectorAll(".scene")];
-const progress = document.getElementById("story-progress");
+const progressBar = document.getElementById("story-progress");
 const actLabel = document.getElementById("story-act");
 const actNames = JSON.parse(story.dataset.acts || "{}");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 const ease = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-const lengthOf = scene => parseFloat(scene.style.getPropertyValue("--len")) || 2;
+const ramp = (value, from, to) => clamp((value - from) / (to - from));
+
+/* ---------- The timeline: where each scene starts, in screens ---------- */
+let at = 0;
+const timeline = scenes.map(scene => {
+  const length = Number(scene.dataset.len) || 1;
+  const entry = { scene, start: at, length, on: null,
+    copies: [...scene.querySelectorAll(".scene-copy")].map(copy => ({ copy, from: Number(copy.dataset.from || 0), to: Number(copy.dataset.to || 1) })),
+    panes: [...scene.querySelectorAll(".zones:not(.is-dealt) .pane")],
+    video: scene.querySelector("video") };
+  at += length + FADE;
+  return entry;
+});
+const totalScreens = at - FADE;
+story.style.setProperty("--screens", (totalScreens + 1).toFixed(3));
 
 /* ---------- Resting points: the page settles where a scene is complete ---------- */
-function addSnapPoints() {
-  if (calm) return;
-  const point = (scene, screens) => {
-    const mark = document.createElement("span");
-    mark.className = "snap";
-    mark.style.top = `calc(${screens} * 100svh)`;
-    scene.append(mark);
-  };
-  for (const scene of scenes) {
-    const scrub = lengthOf(scene) - 1;                      // screens of scrolling while the stage is pinned
-    const steps = Number(scene.dataset.steps || 0);
-    if (scene === scenes[0]) point(scene, 0);
-    if (steps > 1) for (let step = 1; step < steps; step++) point(scene, (scrub * step) / (steps - 1));
-    else point(scene, scrub);
+function addSnapPoint(screens) {
+  const mark = document.createElement("span");
+  mark.className = "snap";
+  mark.style.top = `calc(${screens.toFixed(3)} * 100svh)`;
+  story.append(mark);
+}
+if (!calm) {
+  addSnapPoint(0);
+  for (const { scene, start, length } of timeline) {
+    if (scene.id === "scene-build") BUILD_STEPS.forEach((_, step) => addSnapPoint(start + (length * step) / (BUILD_STEPS.length - 1)));
+    else if (scene.id === "scene-gap") { addSnapPoint(start + length * 0.4); addSnapPoint(start + length); }
+    else addSnapPoint(start + length);
   }
 }
 
 /* ---------- The progress bar: one segment per scene ---------- */
-const segments = scenes.map(scene => {
+const segments = timeline.map(({ length }) => {
   const segment = document.createElement("li");
-  segment.style.setProperty("--len", lengthOf(scene));
-  progress.querySelector("ol").append(segment);
+  segment.style.setProperty("--len", length);
+  progressBar.querySelector("ol").append(segment);
   return segment;
 });
 
-/* ---------- The build scene: caption per step, and the 3D bed ---------- */
-const buildScene = document.getElementById("scene-build");
-const buildCaptions = [...buildScene.querySelectorAll(".build-steps li")];
-let bed = null, buildProgress = 0;
+/* ---------- Clips play only while their scene is showing ---------- */
+function setPlaying(entry, on) {
+  if (entry.on === on) return;
+  entry.on = on;
+  entry.scene.classList.toggle("is-on", on);
+  const video = entry.video;
+  if (!video || calm) return;
+  if (on) {
+    if ("once" in video.dataset) video.currentTime = 0;     // a one-time clip starts over each time you arrive
+    video.play().catch(() => {});                           // a refused play just leaves the poster showing
+  } else video.pause();
+}
 
+/* ---------- The build scene: caption per step, and the 3D bed ---------- */
+const buildCaptions = [...story.querySelectorAll(".build-steps li")];
+let bed = null, buildProgress = 0;
 function showBuildStep(p) {
   buildProgress = p * (BUILD_STEPS.length - 1);
   const current = Math.round(buildProgress);
   buildCaptions.forEach((caption, index) => caption.classList.toggle("is-current", index === current));
   bed?.setProgress(buildProgress);
 }
-
+let bedAsked = false;
 async function loadBed() {
+  if (bedAsked) return;
+  bedAsked = true;
   const connection = navigator.connection || {};
   if (connection.saveData || /(^|-)2g$/.test(connection.effectiveType || "") || !window.WebGLRenderingContext) return;
   try {
@@ -71,6 +102,7 @@ async function loadBed() {
     const scene = createBedScene(document.getElementById("bed-canvas"), BUILD_STEPS);
     await scene.ready;
     bed = scene;
+    bed.resize();
     bed.setProgress(buildProgress);
     document.getElementById("bed-stage").classList.add("is-3d");
     addEventListener("resize", () => bed.resize());
@@ -83,81 +115,48 @@ async function loadBed() {
 let queued = false;
 function update() {
   queued = false;
-  const screen = innerHeight, y = scrollY;
-  let current = scenes[0];
-  scenes.forEach((scene, index) => {
-    const top = scene.offsetTop, scrub = Math.max(1, scene.offsetHeight - screen);
-    const p = calm ? 1 : clamp((y - top) / scrub);
-    const stage = scene.firstElementChild;
-    stage.style.setProperty("--p", p.toFixed(4));
-    segments[index].style.setProperty("--p", clamp((y - top + screen * 0.5) / (scrub + screen * 0.5)).toFixed(3));
-    if (scene.classList.contains("scene-side")) {
-      stage.style.setProperty("--k1", ease(clamp(p * 2.4 - 0.15)).toFixed(4));
-      stage.style.setProperty("--k2", ease(clamp(p * 2.4 - 0.45)).toFixed(4));
-      stage.style.setProperty("--k3", ease(clamp(p * 2.4 - 0.75)).toFixed(4));
+  const now = clamp((scrollY - story.offsetTop) / innerHeight, 0, totalScreens);    // where we are, in screens
+  let current = timeline[0];
+  timeline.forEach((entry, index) => {
+    const { scene, start, length } = entry, next = timeline[index + 1];
+    const arriving = index === 0 ? 1 : ramp(now, start - FADE, start);
+    const covered = next ? ramp(now, next.start - FADE, next.start) : 0;
+    const p = clamp((now - start) / length);
+    const on = arriving > 0 && covered < 1;
+    setPlaying(entry, on);
+    segments[index].style.setProperty("--p", ramp(now, start - FADE, start + length).toFixed(3));
+    if (!on) return;
+    if (arriving >= 0.5) current = entry;
+    scene.style.setProperty("--in", ease(arriving).toFixed(4));
+    scene.style.setProperty("--p", p.toFixed(4));
+
+    for (const { copy, from, to } of entry.copies) {
+      const fadeIn = from === 0 ? 1 : ramp(p, from, from + 0.08), fadeOut = to === 1 ? 1 : 1 - ramp(p, to - 0.08, to);
+      copy.style.setProperty("--o", Math.min(fadeIn, fadeOut).toFixed(3));
     }
-    if (scene.id === "scene-overlap") stage.style.setProperty("--m", ease(clamp(p * 1.4 - 0.1)).toFixed(4));
+    // A side being built: nine panes drop in one after another across the first 85% of the scene
+    entry.panes.forEach(pane => {
+      const order = Number(pane.style.getPropertyValue("--n"));
+      pane.style.setProperty("--k", ease(ramp(p, 0.06 + (order / PANES) * 0.72, 0.06 + (order / PANES) * 0.72 + 0.16)).toFixed(4));
+    });
+    if (scene.id === "scene-gap") {
+      // Phones: the camera goes from her, to him, and settles on the gap. Then the halves slide together.
+      const pan = p < 0.2 ? 0.04 + ease(ramp(p, 0.02, 0.2)) * 0.92 : 0.96 - ease(ramp(p, 0.26, 0.42)) * 0.46;
+      scene.style.setProperty("--pan", pan.toFixed(4));
+      scene.style.setProperty("--m", ease(ramp(p, 0.5, 0.92)).toFixed(4));
+    }
     if (scene.id === "scene-real") {
-      stage.style.setProperty("--a1", ease(clamp((p - 0.15) / 0.35)).toFixed(4));
-      stage.style.setProperty("--a2", clamp((p - 0.4) / 0.2).toFixed(4));
-      stage.style.setProperty("--a3", ease(clamp((p - 0.7) / 0.25)).toFixed(4));
+      scene.style.setProperty("--a2", ramp(p, 0.34, 0.6).toFixed(4));
+      scene.style.setProperty("--a3", ease(ramp(p, 0.72, 0.96)).toFixed(4));
     }
-    if (scene === buildScene) showBuildStep(p);
-    if (y + screen * 0.5 >= top) current = scene;
+    if (scene.id === "scene-build") { showBuildStep(p); loadBed(); }
+    if (next && next.scene.id === "scene-build" && p > 0.3) loadBed();
   });
-  const label = actNames[current.dataset.act] || "";
+  const label = actNames[current.scene.dataset.act] || "";
   if (actLabel.textContent !== label) actLabel.textContent = label;
-  progress.classList.toggle("is-done", y > story.offsetTop + story.offsetHeight - screen * 0.6);
 }
 const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
 
-/* ---------- Cut-out loops: a person who breathes and shifts while you read ----------
-   Two copies of the clip take turns so the loop point is hidden by a short fade.
-   Chrome and Firefox play a clip with a see-through background; Safari gets the plain clip, blended. */
-function playLoop(box) {
-  const seeThrough = !/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent);
-  if (!seeThrough) box.classList.add("is-blended");
-  const make = () => {
-    const video = document.createElement("video");
-    Object.assign(video, { muted: true, playsInline: true, preload: "auto", className: "is-off" });
-    video.setAttribute("muted", ""); video.setAttribute("playsinline", "");
-    video.src = `${box.dataset.video}.${seeThrough ? "webm" : "mp4"}`;
-    box.append(video);
-    return video;
-  };
-  let showing = make(), waiting = make(), fading = false;
-  const FADE = 0.7;
-  showing.addEventListener("playing", () => { showing.classList.remove("is-off"); box.classList.add("is-playing"); }, { once: true });
-  const watch = () => {
-    if (!fading && showing.duration && showing.currentTime > showing.duration - FADE) {
-      fading = true;
-      waiting.currentTime = 0;
-      waiting.play().catch(() => {});
-      waiting.classList.remove("is-off"); showing.classList.add("is-off");
-      setTimeout(() => { showing.pause(); [showing, waiting] = [waiting, showing]; fading = false; }, FADE * 1000 + 50);
-    }
-    requestAnimationFrame(watch);
-  };
-  showing.play().then(watch).catch(() => {});
-}
-
-/* ---------- Start ---------- */
-addSnapPoints();
 addEventListener("scroll", queue, { passive: true });
 addEventListener("resize", queue);
 update();
-
-const saveData = navigator.connection && navigator.connection.saveData;
-if (!calm && !saveData && "IntersectionObserver" in window) {
-  const nearby = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      nearby.unobserve(entry.target);
-      if (entry.target === buildScene) loadBed(); else playLoop(entry.target);
-    }
-  }, { rootMargin: "150% 0px" });
-  story.querySelectorAll(".vloop").forEach(box => nearby.observe(box));
-  nearby.observe(buildScene);
-} else if (!saveData) {
-  loadBed();
-}
