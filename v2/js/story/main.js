@@ -107,15 +107,18 @@ function setPlaying(on, { stay = false } = {}) {
     playTimer = setTimeout(advance, 900);
   }
 }
+/** Someone has the header open (search, a mega menu or the phone Menu): the story holds still. */
+const headerInUse = () => Boolean(document.querySelector(".site-header.mega-open, .site-search:not([hidden]), .site-menu:not([hidden])"));
 function advance() {
   if (!playing) return;
-  if (scrollY < restingPoints()[0] - 8) { playTimer = setTimeout(advance, 800); return; }   // the story isn't on screen yet: wait for it
+  if (scrollY < restingPoints()[0] - 8 || headerInUse()) { playTimer = setTimeout(advance, 800); return; }   // the story isn't on screen yet, or the header is open: wait
   const entry = timeline.find(each => each.live);
   const video = entry && entry.video;
   const left = video && video.duration && !video.paused ? (video.duration - video.currentTime) * 1000 : 0;
   const wait = video ? left + READ : HOLD;
   playTimer = setTimeout(() => {
     if (!playing) return;
+    if (headerInUse()) { playTimer = setTimeout(advance, 800); return; }
     if (!goTo(1)) { setPlaying(false); return; }
     playTimer = setTimeout(advance, 1100);           // after the glide has landed
   }, Math.max(wait, 1200));
@@ -174,6 +177,22 @@ addEventListener("keydown", event => {
   const down = ["ArrowDown", "PageDown"].includes(event.key) || (event.key === " " && !event.shiftKey && !(event.target instanceof Element && event.target.closest("button, a")));
   if (down && inLock()) { event.preventDefault(); if (performance.now() - lastStep > 400) stepDown(); return; }
   if (["ArrowUp", "PageUp", "Home"].includes(event.key) || (event.key === " " && event.shiftKey)) stopPlaying();
+});
+
+/* A new window size (or a phone turned on its side) moves every resting point. The story stays on the
+   part it was on, instead of being left between two. */
+let partAtRest = -1, resizeTimer = 0;
+addEventListener("scroll", () => {
+  if (resizeTimer) return;                                  // the page is being re-laid: keep the part from before
+  partAtRest = restingPoints().findIndex(point => Math.abs(point - scrollY) < 8);
+}, { passive: true });
+addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    resizeTimer = 0;
+    const point = restingPoints()[partAtRest];
+    if (point !== undefined && Math.abs(point - scrollY) >= 8) scrollTo({ top: point, behavior: "instant" });
+  }, 180);
 });
 
 /* The hint under the controls speaks to the hand in use. */

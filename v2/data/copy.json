@@ -22,9 +22,9 @@
       },
       {
         "id": "open",
-        "eyebrow": "Meet TogetherBed",
+        "eyebrow": "Meet together bed",
         "headline": "A bed that *opens up.*",
-        "body": "Unzip the top and look inside. TogetherBed is built from blocks that sit side by side, with nothing glued in place, so every part can be chosen for you."
+        "body": "Unzip the top and look inside. A together bed is built from blocks that sit side by side, with nothing glued in place, so every part can be chosen for you."
       },
       {
         "id": "zones",
@@ -40,7 +40,7 @@
         "id": "partner",
         "eyebrow": "And then there's Sam",
         "headline": "*Two* people, *one* bed.",
-        "body": "Maya sleeps on her side. Sam sleeps on his back. With TogetherBed, each side is built for the person sleeping on it, so neither of you has to meet in the middle."
+        "body": "Maya sleeps on her side. Sam sleeps on his back. With a together bed, each side is built for the person sleeping on it, so neither of you has to meet in the middle."
       },
       {
         "id": "swap",
@@ -120,7 +120,7 @@
       "body": "One bed, two builds. Each side is shaped around the person sleeping on it, zone by zone, so you can see exactly where you match and where you differ."
     },
     "result": {
-      "headline": "Your TogetherBed, built for both of you.",
+      "headline": "Your together bed, built for both of you.",
       "onlineLine": "Happy with one feel per side? Order the Fit line online.",
       "storeLine": "Want each zone tuned? Tailored and Bespoke are built with you in store.",
       "custom": {
@@ -414,7 +414,7 @@
     "headline": "Finish your bed with PureCare.",
     "body": "Sheets and pillows from PureCare, chosen to go with the bed you built.",
     "skipLink": "Skip to the shop",
-    "noscript": "The shop needs JavaScript. You can also find PureCare sheets and pillows at any TogetherBed store.",
+    "noscript": "The shop needs JavaScript. You can also find PureCare sheets and pillows at any together bed store.",
     "samplePriceNote": "Prices on this page are sample prices for the concept, not real prices.",
     "samplePrice": "Sample price",
     "imageTag": "Photo to come",
@@ -436,20 +436,20 @@
   },
   "seo": {
     "home": {
-      "title": "TogetherBed | One bed, each side your own",
+      "title": "together bed | One bed, each side your own",
       "description": "A modular mattress for two. Each side has three zones with swappable comfort and support blocks, so each of you sleeps on a bed built for you."
     },
     "fit": {
-      "title": "Sleep Fit | Find your TogetherBed build",
+      "title": "Sleep Fit | Find your together bed build",
       "description": "Answer a few questions about how you sleep and get a suggested build for each side of the bed. Do it together in a few minutes."
     },
     "stores": {
-      "title": "Find a TogetherBed store near you",
+      "title": "Find a together bed store near you",
       "description": "Find a nearby store, email them your Sleep Fit result and call ahead so they can build your bed before you visit."
     },
     "shop": {
-      "title": "PureCare sheets and pillows | TogetherBed",
-      "description": "Shop PureCare sheets and pillows chosen to go with your TogetherBed, delivered to your door."
+      "title": "PureCare sheets and pillows | together bed",
+      "description": "Shop PureCare sheets and pillows chosen to go with your together bed, delivered to your door."
     },
     "inside": {
       "title": "Inside the bed | together bed",

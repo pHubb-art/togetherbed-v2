@@ -1,6 +1,6 @@
 /**
  * Sleep Fit constants.
- * Values are copied unchanged from the existing TogetherBed site (index.html)
+ * Values are copied unchanged from the existing together bed site (index.html)
  * so that both versions recommend the same bed. Change them in one place only.
  */
 

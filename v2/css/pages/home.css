@@ -52,9 +52,9 @@
   left: var(--at, calc((100vw - var(--w)) * var(--focus, 0.5)));
   width: var(--w);
   height: var(--h, 64svh);
-  background: var(--poster) center / cover no-repeat;
+  background: center / cover no-repeat;   /* the picture itself is set on the box in the page (its first frame) */
 }
-.film-on .clip-box { background: none; }
+.film-on .clip-box { background-image: none !important; }
 .clip-box > :not(video) { z-index: 1; }
 /* The clip is a plain video, so it always plays at its true speed. Its sides and top melt into the
    backdrop the script paints behind it (a soft mask), so there is never a frame or a seam. */
@@ -321,7 +321,8 @@
 
   #scene-together .clip-box { --h: calc(100svh - var(--header-h) - 28px); --at: calc(100vw - var(--w) * 0.96); }
   #scene-real .clip-box { --h: calc(100svh - var(--header-h) - 28px); --at: calc(88vw - var(--w)); }
-  .real-photo { object-position: 50% 24%; }
+  /* Wide screens: the photo starts under the header and bar, so both faces are in view */
+  .real-photo { top: var(--header-h); height: calc(100% - var(--header-h)); object-position: 50% 0; }
   .end-tray { --tray-r: 56px; padding-block: var(--space-7); }
   .end-tray .wrap { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-7); align-items: end; }
   .end-tray h2 { font-size: clamp(2.75rem, 4.2vw, 4.75rem); }
