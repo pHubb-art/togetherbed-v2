@@ -2,9 +2,10 @@
  * The homepage scroll story: a film in sections.
  *
  * One stage stays pinned to the screen. Every scene with a clip has a canvas, and this file
- * paints the clip's frames on it, edge to edge. A clip plays by itself when its scene arrives;
- * scrolling does not move the clip, it moves you on to the next scene. Scenes change by a
- * straight cut, or the next one slides up over the last like a sheet.
+ * paints the clip's frames on it, edge to edge. A clip plays once, at normal speed, when its
+ * section arrives, and holds its last frame. Scrolling never moves a clip: it skips to the next
+ * section, and the page snaps so each section locks in place. Scenes change by a straight cut,
+ * or the next one slides up over the last like a sheet.
  *
  * The story is measured in "screens" of scrolling. Each scene holds for its own length
  * (data-len). A scene that arrives as a sheet (data-enter="sheet") takes SHEET screens to slide in.
@@ -37,7 +38,10 @@ const ramp = (value, from, to) => clamp((value - from) / (to - from));
 /* ---------- The timeline: where each scene starts, in screens ---------- */
 let at = 0;
 const timeline = scenes.map((scene, index) => {
-  const length = Number(scene.dataset.len) || 1;
+  // A scene that the next one slides over gives up the sheet's distance, so every resting point
+  // is about one screen of scrolling from the last: a normal swipe always reaches the next one.
+  const next = scenes[index + 1], nextIsSheet = next && next.dataset.enter === "sheet";
+  const length = Math.max(0.2, (Number(scene.dataset.len) || 1) - (nextIsSheet ? SHEET : 0));
   const sheet = index > 0 && scene.dataset.enter === "sheet";
   if (sheet) at += SHEET;
   const video = scene.querySelector("video");
@@ -53,6 +57,21 @@ const timeline = scenes.map((scene, index) => {
 const totalScreens = at;
 story.style.setProperty("--screens", (totalScreens + 1).toFixed(3));
 document.documentElement.classList.add("film-on");
+
+/* ---------- Resting points: the page locks onto each section ----------
+   One point per scene, just after it has fully arrived; more inside the scenes that have
+   steps of their own (the gap, the build, the ending). */
+function addSnapPoint(screens) {
+  const mark = document.createElement("span");
+  mark.className = "snap";
+  mark.style.top = `calc(${screens.toFixed(3)} * 100svh)`;
+  story.append(mark);
+}
+const STEPS = { "scene-gap": [0.01, 0.9], "scene-real": [0.01, 0.5, 1], "scene-build": BUILD_STEPS.map((_, step) => step / (BUILD_STEPS.length - 1)) };
+for (const { scene, start, length } of timeline) {
+  for (const p of STEPS[scene.id] || [0.01]) addSnapPoint(start + length * Math.max(p, 0.01));
+}
+addSnapPoint(totalScreens);
 
 /* ---------- The progress bar: one segment per scene ---------- */
 const segments = timeline.map(({ length }) => {
@@ -172,7 +191,8 @@ function setLive(entry, live, time) {
   if (!video || calm) return;
   if (!live) { video.pause(); return; }
   if (!entry.ready) { loadClip(entry); return; }
-  if (entry.once) video.currentTime = 0;                 // a one-time clip starts over each time you arrive
+  video.playbackRate = 1;
+  video.currentTime = 0;                                 // the clip starts over each time you arrive
   video.play().catch(() => {});                          // a refused play just leaves the frame showing
 }
 
@@ -226,14 +246,18 @@ function update(time) {
     if (next) { loadPoster(next); if (p > 0.3) loadClip(next); }
 
     for (const { copy, from, to } of entry.copies) {
-      const fadeIn = from === 0 ? (index === 0 || entry.sheet ? 1 : ramp(p, 0, 0.05)) : ramp(p, from, from + 0.08);
+      const fadeIn = from === 0 ? 1 : ramp(p, from, from + 0.08);   // words that open a scene come in by themselves (css: line by line)
       const fadeOut = to === 1 ? 1 : 1 - ramp(p, to - 0.08, to);
       copy.style.setProperty("--o", Math.min(fadeIn, fadeOut).toFixed(3));
     }
-    if (scene.id === "scene-gap") scene.style.setProperty("--m", ease(ramp(p, 0.5, 0.92)).toFixed(4));
+    if (scene.id === "scene-gap") {
+      const m = ease(ramp(p, 0.4, 0.85));
+      scene.style.setProperty("--m", m.toFixed(4));
+      scene.classList.toggle("is-met", m > 0.97);   // the two sides touch: the zone notes come in one by one
+    }
     if (scene.id === "scene-real") {
-      scene.style.setProperty("--a2", ramp(p, 0.34, 0.6).toFixed(4));
-      scene.style.setProperty("--a3", ease(ramp(p, 0.72, 0.96)).toFixed(4));
+      scene.style.setProperty("--a2", ramp(p, 0.15, 0.48).toFixed(4));
+      scene.style.setProperty("--a3", ease(ramp(p, 0.7, 0.98)).toFixed(4));
     }
     if (scene.id === "scene-build") { showBuildStep(p); loadBed(); }
     if (next && next.scene.id === "scene-build" && p > 0.3) loadBed();

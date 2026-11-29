@@ -26,7 +26,7 @@
       },
       "herSide": {
         "headline": "*Her* side.",
-        "body": "Three zones. Each one stacks support, comfort and a second layer of comfort. Hers reads 3.3.3.",
+        "body": "Three zones, shoulders to legs.",
         "zones": [
           "Shoulders",
           "Hips",
@@ -51,7 +51,7 @@
       },
       "hisSide": {
         "headline": "*His* side.",
-        "body": "The same three zones, built his way. Firmer under the hips, a little give at the shoulders. Another 3.3.3.",
+        "body": "The same three zones, built firmer.",
         "clip": "nico-beside-his-side",
         "ground": "#ecd0b8",
         "alt": "Nico showing his side of the bed"
@@ -65,7 +65,20 @@
       },
       "overlap": {
         "headline": "One bed, built for *both.*",
-        "body": "Her 3.3.3 beside his 3.3.3. Side by side, that is a 6.6.6."
+        "body": "Her side and his, touching in the middle.",
+        "notes": {
+          "_note": "One short line per zone, shoulders, hips, legs. Shown on the bed once the two sides meet.",
+          "her": [
+            "Softer shoulder",
+            "Some give at the hip",
+            "Even legs"
+          ],
+          "him": [
+            "Some shoulder give",
+            "Firm under the back",
+            "Steady legs"
+          ]
+        }
       },
       "build": {
         "headline": "So we built it *in pieces.*",
@@ -201,7 +214,7 @@
       ]
     },
     "inside": {
-      "photo": "perf-exploded",
+      "photo": "k06-p",
       "headline": "A bed that *opens up.*",
       "body": "Unzip the top and look inside. Six comfort blocks sit on six coil cores, with nothing glued in place, so every part can be chosen for you and changed later.",
       "cta": "Look inside the bed"
@@ -240,7 +253,7 @@
     {
       "slug": "fit",
       "line": 1,
-      "tile": "daw-p",
+      "tile": "daxw-p",
       "tagline": "Six comfort zones, one shared support.",
       "headline": "*Fit*",
       "blurb": "Three comfort zones on each side, shoulders, hips and legs, over one shared support core, with one comfort layer across the top. It ships to your door.",
@@ -260,6 +273,7 @@
       ],
       "gallery": {
         "performance": [
+          "daxw-p",
           "b01-p",
           "daw-p",
           "dam-p",
@@ -296,12 +310,72 @@
           "Delivered to your door",
           "In boxes that fit through any doorway."
         ]
-      ]
+      ],
+      "story": {
+        "label": "How the Fit works",
+        "headline": "How the *Fit* works.",
+        "cards": [
+          {
+            "kind": "stack",
+            "title": "1.6.1",
+            "text": "One support layer, six comfort zones, one comfort layer on top.",
+            "code": [
+              1,
+              6,
+              1
+            ]
+          },
+          {
+            "kind": "one",
+            "title": "One support, shared.",
+            "text": "A single coil layer holds the whole bed level under both of you.",
+            "color": "honey"
+          },
+          {
+            "kind": "six",
+            "title": "Six comfort zones.",
+            "text": "Shoulders, hips and legs on each side, each chosen for who sleeps there.",
+            "color": "rose",
+            "second": "apricot"
+          },
+          {
+            "kind": "person",
+            "who": "elena",
+            "title": "Her side, softer.",
+            "text": "Elena sleeps on her side, so her shoulder zone has more give."
+          },
+          {
+            "kind": "person",
+            "who": "nico",
+            "title": "His side, firmer.",
+            "text": "Nico sleeps on his back and likes it firm under the hips."
+          },
+          {
+            "kind": "swap",
+            "title": "Change one zone later.",
+            "text": "If something changes, one block changes. Not the whole bed.",
+            "color": "rose",
+            "second": "apricot"
+          },
+          {
+            "kind": "photo",
+            "photo": "l29-n",
+            "title": "Swap it at home.",
+            "text": "Unzip, lift one block out, drop the new one in."
+          },
+          {
+            "kind": "photo",
+            "photo": "k11-p",
+            "title": "Arrives in boxes.",
+            "text": "Flat-packed blocks that fit through any door."
+          }
+        ]
+      }
     },
     {
       "slug": "tailored",
       "line": 2,
-      "tile": "l29-n",
+      "tile": "dbxw-n",
       "tagline": "Support in three zones on each side.",
       "headline": "*Tailored*",
       "blurb": "Each side gets its own support in three zones, shoulders, hips and legs, so the bed holds each of you differently. Fitted with you in a store.",
@@ -322,19 +396,19 @@
       "gallery": {
         "performance": [
           "daxw-p",
-          "a13-p",
           "a12-p",
           "l22-p",
           "a22-p",
-          "l20-p"
+          "l20-p",
+          "l40-p"
         ],
         "naturals": [
           "dbxw-n",
           "l29-n",
-          "l27-n",
           "l31b-n",
           "dbm-n",
-          "l25-n"
+          "l25-n",
+          "l37-n"
         ]
       },
       "code": "6.1.1",
@@ -357,12 +431,66 @@
           "Finish it in a store",
           "Lie down on your build and adjust it before it is yours."
         ]
-      ]
+      ],
+      "cover": "naturals",
+      "story": {
+        "label": "How the Tailored works",
+        "headline": "How the *Tailored* works.",
+        "cards": [
+          {
+            "kind": "stack",
+            "title": "6.1.1",
+            "text": "Six support zones, then two shared comfort layers.",
+            "code": [
+              6,
+              1,
+              1
+            ]
+          },
+          {
+            "kind": "six",
+            "title": "Support, zoned.",
+            "text": "Three support zones on each side, set by how each of you is built.",
+            "color": "honey",
+            "second": "honey"
+          },
+          {
+            "kind": "person",
+            "who": "nico",
+            "title": "Firmer where he needs it.",
+            "text": "His middle zone holds his hips level."
+          },
+          {
+            "kind": "person",
+            "who": "elena",
+            "title": "Gentler where she needs it.",
+            "text": "Her support lets her shoulder settle in."
+          },
+          {
+            "kind": "one",
+            "title": "Comfort, shared.",
+            "text": "Two comfort layers across the top keep one even feel.",
+            "color": "lilac"
+          },
+          {
+            "kind": "photo",
+            "photo": "l25-n",
+            "title": "Fitted in store.",
+            "text": "A short fitting with our team sets every zone."
+          },
+          {
+            "kind": "photo",
+            "photo": "l21-n",
+            "title": "Shoulders that settle in.",
+            "text": "A side sleeper with broad shoulders, lined up straight."
+          }
+        ]
+      }
     },
     {
       "slug": "bespoke",
       "line": 3,
-      "tile": "k02b-p",
+      "tile": "l18-p",
       "tagline": "Six zones in every layer.",
       "headline": "*Bespoke*",
       "blurb": "Support, comfort and the top layer are each split into six zones, three on each side, so every part of the bed is chosen for the person lying on it. Fitted with you in a store.",
@@ -382,20 +510,21 @@
       ],
       "gallery": {
         "performance": [
-          "k02b-p",
+          "l18-p",
           "k07b-p",
           "k05b-p",
-          "k01-p",
           "l26-p",
-          "a18-p"
+          "a18-p",
+          "l36-p",
+          "l34-p"
         ],
         "naturals": [
-          "l27-n",
           "l29-n",
           "l25-n",
           "dbw-n",
           "dbc-n",
-          "l31b-n"
+          "l31b-n",
+          "l37-n"
         ]
       },
       "code": "6.6.6",
@@ -418,7 +547,75 @@
           "Finish it in a store",
           "A fitter builds it with you, and you try it before it is yours."
         ]
-      ]
+      ],
+      "story": {
+        "label": "How the Bespoke works",
+        "headline": "How the *Bespoke* works.",
+        "cards": [
+          {
+            "kind": "stack",
+            "title": "6.6.6",
+            "text": "Every layer zoned on both sides. Eighteen pieces, each picked for one of you.",
+            "code": [
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "kind": "six",
+            "title": "Support, zoned.",
+            "text": "Three support zones a side.",
+            "color": "honey",
+            "second": "honey"
+          },
+          {
+            "kind": "six",
+            "title": "Comfort one, zoned.",
+            "text": "Three comfort zones a side, over the support.",
+            "color": "rose",
+            "second": "apricot"
+          },
+          {
+            "kind": "six",
+            "title": "Comfort two, zoned.",
+            "text": "A second zoned layer to finish the feel.",
+            "color": "lilac",
+            "second": "lilac"
+          },
+          {
+            "kind": "person",
+            "who": "elena",
+            "title": "3.3.3 for her.",
+            "text": "Softer at the shoulder, a little give at the hip."
+          },
+          {
+            "kind": "person",
+            "who": "nico",
+            "title": "3.3.3 for him.",
+            "text": "Some give at the shoulders, firm under the back."
+          },
+          {
+            "kind": "photo",
+            "photo": "k05b-p",
+            "title": "Swap one zone.",
+            "text": "Change the hips without touching the rest."
+          },
+          {
+            "kind": "photo",
+            "photo": "l26-p",
+            "title": "Your sleep profile.",
+            "text": "Our team walks you through what each zone does."
+          },
+          {
+            "kind": "swap",
+            "title": "Re-tailor it any time.",
+            "text": "Swap one block as your body or taste changes.",
+            "color": "rose",
+            "second": "apricot"
+          }
+        ]
+      }
     }
   ],
   "bedPage": {
@@ -444,24 +641,14 @@
       "headline": "Built to be *opened.*",
       "cards": [
         {
-          "photo": "k04-p",
-          "title": "Fold back the top.",
-          "text": "One zip and the whole bed opens."
+          "photo": "k07b-p",
+          "title": "Layers you can see.",
+          "text": "Support, comfort, then the top, set down one by one."
         },
         {
           "photo": "k05b-p",
           "title": "Swap one block.",
           "text": "Change the hips without touching the rest."
-        },
-        {
-          "photo": "k01-p",
-          "title": "Coil cores drop in.",
-          "text": "Six pocketed coil cores, three per side."
-        },
-        {
-          "photo": "k12b-p",
-          "title": "Nothing is glued.",
-          "text": "Every part lifts out by hand."
         },
         {
           "photo": "k06-p",

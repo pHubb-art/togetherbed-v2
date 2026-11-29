@@ -19,16 +19,15 @@ const CLIP_SIZES = { "elena-walking": [540, 960], "nico-noticing": [720, 960], "
 
 /**
  * One clip of the story. The clip is never shown as a video box: js/story/main.js paints its
- * frames onto the scene's own canvas (the "film"), edge to edge, and scrolling moves the film.
+ * frames onto the scene's own canvas (the "film"), edge to edge. It plays once at normal speed
+ * when its section arrives and holds its last frame.
  * The clip-box only says where the picture sits on the screen and how big it is (css/pages/home.css).
- * "once" clips run from start to end one time; the others loop. "span" is how many seconds of
- * the clip one pass through the scene scrubs.
  */
-function clipHtml(block, { once = false, first = false, inside = "", span = 6 } = {}) {
+function clipHtml(block, { first = false, inside = "" } = {}) {
   const [width, height] = CLIP_SIZES[block.clip] || [1120, 840];
   return `<canvas class="film" aria-hidden="true"></canvas>
         <div class="clip-box" style="--ar:${(width / height).toFixed(4)};--poster:url('${media(block.clip)}.webp')" role="img" aria-label="${escapeHtml(block.alt)}">
-          <video muted playsinline preload="none" ${once ? "data-once" : "loop"} data-span="${once ? 15 : span}" data-poster="${media(block.clip)}.webp" aria-hidden="true" tabindex="-1"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
+          <video muted playsinline preload="none" data-once data-poster="${media(block.clip)}.webp" aria-hidden="true" tabindex="-1"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
         </div>`;
 }
 
@@ -42,20 +41,22 @@ const words = (block, { level = 2, from = 0, to = 1, name = "" } = {}) => `<div 
    They sit off-center on purpose, so the layers underneath show at the edges.
    Each pane drops in on its own as you scroll (its number is --n; the script turns scroll into --k). */
 const LAYER_COLORS = story.layers.colors;
-const SCATTER = [[-9, 7, -6, 0.96], [8, -6, 4.5, 0.9], [-3, -10, -2.5, 1.02], [10, 5, 7, 0.92], [-8, -4, -5, 1], [5, 9, 3, 0.88], [-6, 6, 5.5, 0.98], [9, -8, -7, 0.94], [-10, -5, 2, 0.9]];
-function zonesHtml(who, color, { dealt = true } = {}) {
+// A loose card deck: every pane is the same size (one zone, 30 by about 27 inches), and each one
+// is nudged a little off the one below so its edges peek out. [x %, y %, turn in degrees]
+const SCATTER = [[-2.5, 2, -1.5], [2.5, -1.5, 1.2], [-1, -2.5, -0.8], [2.5, 1.5, 1.8], [-2, -1, -1.2], [1.5, 2.5, 1], [-1.5, 1.5, 1.5], [2, -2, -1.8], [-2.5, -1.5, 0.8]];
+function zonesHtml(who, color, { dealt = true, notes = null } = {}) {
   const fullness = story.layers[who];
   const zones = [0, 1, 2].map(zone => {
     const panes = [0, 1, 2].map(layer => {
-      const [x, y, turn, size] = SCATTER[(zone * 3 + layer + (who === "him" ? 4 : 0)) % SCATTER.length];
+      const [x, y, turn] = SCATTER[(zone * 3 + layer + (who === "him" ? 4 : 0)) % SCATTER.length];
       const paneColor = LAYER_COLORS[layer] === "SLEEPER" ? color : LAYER_COLORS[layer];
-      return `<i class="pane sq" style="--c:var(--color-${paneColor});--a:${fullness[layer][zone]};--x:${x}%;--y:${y}%;--turn:${turn}deg;--size:${(size * [1.04, 0.94, 0.84][layer]).toFixed(3)};--n:${layer * 3 + zone}"></i>`;
+      return `<i class="pane sq" style="--c:var(--color-${paneColor});--a:${(0.42 + fullness[layer][zone] * 0.55).toFixed(2)};--x:${x}%;--y:${y}%;--turn:${turn}deg;--n:${layer * 3 + zone}"></i>`;
     }).join("");
-    return `<div class="zone">${panes}</div>`;
+    const note = notes ? `<span class="zone-note" style="--i:${zone}">${escapeHtml(notes[zone])}</span>` : "";
+    return `<div class="zone">${panes}${note}</div>`;
   }).join("");
   return `<div class="zones zones-${who}${dealt ? " is-dealt" : ""}" aria-hidden="true">${zones}</div>`;
 }
-// Two loose panes of glass behind the words. They roll in when the scene arrives and roll out when it leaves.
 const accents = (first, second) => `<i class="pane sq accent a1" style="--c:var(--color-${first});--a:0.5" aria-hidden="true"></i><i class="pane sq accent a2" style="--c:var(--color-${second});--a:0.34" aria-hidden="true"></i>`;
 const glass = (name, color, alpha) => `<i class="glass sq ${name}" style="--c:var(--color-${color});--a:${alpha}"></i>`;
 
@@ -94,20 +95,20 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
         ${accents("rose", "honey")}
         ${words(story.question)}
         <p class="scroll-hint" aria-hidden="true">${escapeHtml(story.question.hint)}</p>`)}
-      ${scene("her-close", "her", 1, story.herClose, `${clipHtml(story.herClose, { once: true })}
+      ${scene("her-close", "her", 1, story.herClose, `${clipHtml(story.herClose)}
         ${accents("rose", "lilac")}
         ${words(story.herClose)}`)}
-      ${scene("her-side", "her", 1.2, story.herSide, `${clipHtml(story.herSide, { inside: zonesHtml("her", "rose", { dealt: false }) })}
+      ${scene("her-side", "her", 1, story.herSide, `${clipHtml(story.herSide, { inside: zonesHtml("her", "rose", { dealt: false }) })}
         ${words(story.herSide)}`, " scene-side")}
       ${scene("him", "him", 1, story.him, `${clipHtml(story.him)}
         ${accents("apricot", "honey")}
         ${words(story.him)}`, "", "sheet")}
-      ${scene("him-close", "him", 1, story.himClose, `${clipHtml(story.himClose, { once: true })}
+      ${scene("him-close", "him", 1, story.himClose, `${clipHtml(story.himClose)}
         ${accents("apricot", "lilac")}
         ${words(story.himClose)}`, " is-flipped")}
-      ${scene("his-side", "him", 1.2, story.hisSide, `${clipHtml(story.hisSide, { inside: zonesHtml("him", "apricot", { dealt: false }) })}
+      ${scene("his-side", "him", 1, story.hisSide, `${clipHtml(story.hisSide, { inside: zonesHtml("him", "apricot", { dealt: false }) })}
         ${words(story.hisSide)}`, " scene-side is-flipped")}
-      ${scene("gap", "both", 2.4, story.gap, `${clipHtml(story.gap, { inside: `<div class="rig" aria-hidden="true">${zonesHtml("her", "rose")}${zonesHtml("him", "apricot")}</div>` })}
+      ${scene("gap", "both", 2, story.gap, `${clipHtml(story.gap, { inside: `<div class="rig" aria-hidden="true">${zonesHtml("her", "rose", { notes: story.overlap.notes.her })}${zonesHtml("him", "apricot", { notes: story.overlap.notes.him })}</div>` })}
         ${words(story.gap, { to: 0.42 })}
         ${words(story.overlap, { from: 0.56 })}`, "", "sheet")}
       ${scene("build", "bed", story.build.steps.length - 0.5, {}, `<div class="build-bed" id="bed-stage">
@@ -120,11 +121,10 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
             ${buildSteps}
           </ol>
         </div>`, "", "sheet")}
-      ${scene("together", "both", 1, story.together, `${clipHtml(story.together, { once: true })}
-        ${accents("rose", "apricot")}
+      ${scene("together", "both", 1, story.together, `${clipHtml(story.together)}
         ${words(story.together)}`, "", "sheet")}
-      ${scene("real", "real", 2.6, story.real, `${clipHtml(story.real)}
-        ${words(story.real, { to: 0.3 })}
+      ${scene("real", "real", 2, story.real, `${clipHtml(story.real)}
+        ${words(story.real, { to: 0.2 })}
         ${photoHtml(story.real.photo, toRoot, { sizes: "100vw", className: "real-photo" })}
         <div class="end-tray tray">
           <div class="wrap">
@@ -176,7 +176,7 @@ writePage("index.html", pageHtml({
   title: copy.seo.home.title, description: copy.seo.home.description,
   firstImage: photoFile(hero.photoPhone, toRoot, "800"),
   schema: { "@context": "https://schema.org", "@type": "Organization", name: "together bed", description: copy.seo.home.description },
-  scripts: ["js/story/main.js", "js/shared/liquid.js", "js/shared/clips.js", "js/shared/carousel.js"],
+  scripts: ["js/story/main.js", "js/shared/clips.js", "js/shared/carousel.js"],
   main: `<main id="main">
     ${heroHtml}
     ${storyHtml}

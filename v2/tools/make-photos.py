@@ -14,8 +14,8 @@ WIDTHS = [800, 1600]
 
 # Shot ids to bring in, by cover: p = Performance (blue top), n = Naturals (cream top)
 CHOSEN = {
-    "p": "l03 l02 daw dam dac daxc daxw b01 a08 a13 a12 l07 a09 l16 a06 l11 a03 l26 a18 k02b k07b k01 k05b k04 k12b k06 k09 k10 k08 k11 k03 a22 l22 l20 a15 l30b".split(),
-    "n": "dbw dbm dbc dbxc dbxw l29 l27 l10n l08nb l02n l31b l39 l25".split(),
+    "p": "l03 l02 daw dam dac daxc daxw b01 a08 a13 a12 l07 a09 l16 a06 l11 a03 l26 a18 k02b k07b k01 k05b k04 k12b k06 k09 k10 k08 k11 k03 a22 l22 l20 a15 l30b l18 l40 l36 l38 l34 l28 l13 l14 l12".split(),
+    "n": "dbw dbm dbc dbxc dbxw l29 l27 l10n l08nb l02n l31b l39 l25 l37 l21 l19 l23 l33 l35 l06nb l03n".split(),
 }
 RENDERS = {"perf-exploded": "The bed opened up: cover, comfort blocks, coil cores and base", "nat-exploded": "The Naturals bed opened up, layer by layer",
            "inside": "Inside the bed: six comfort blocks over six coil cores", "perf-top": "The Performance top panel from above"}

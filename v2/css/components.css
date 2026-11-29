@@ -38,25 +38,36 @@
 }
 .menu-button[aria-expanded="true"] { --mold: var(--mold-pressed); }
 
-/* The menu fills the screen under the bar. Phones: the three beds first, each a row with its
-   photo, then the way in to Sleep Fit, then the rest of the site. Wide screens: beds as three
-   cards on the left, Sleep Fit and the rest in a column on the right. */
+/* The menu drops down from the bar like a store's mega menu; the page stays behind it, dimmed.
+   Phones: the three beds first, each a row with its photo, then the way in to Sleep Fit, then the
+   rest of the site. Wide screens: beds as three cards on the left, Sleep Fit and the rest on the right. */
 .site-menu {
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
   z-index: 1;
+  max-height: calc(100svh - var(--header-h));
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: calc(var(--header-h) + env(safe-area-inset-top, 0px) + var(--space-4)) 0 calc(env(safe-area-inset-bottom, 0px) + var(--space-7));
+  padding: var(--space-5) 0 var(--space-6);
   background: var(--bg);
+  border-radius: 0 0 32px 32px;
+  box-shadow: 0 24px 40px -18px var(--soft-lo), 0 0 0 100vmax rgb(58 34 40 / 0.28);
+  clip-path: inset(0 0 100% 0 round 0 0 32px 32px);
+  transition: clip-path 0.45s var(--ease);
 }
+.site-menu.is-open { clip-path: inset(0 0 -100vmax 0); }
+.site-menu > .wrap { opacity: 0; translate: 0 -10px; transition: opacity 0.3s linear, translate 0.45s var(--ease); }
+.site-menu.is-open > .wrap { opacity: 1; translate: 0 0; transition-delay: 0.12s; }
 .site-menu ul { display: grid; margin: 0; padding: 0; list-style: none; }
 .site-menu a { text-decoration: none; }
 .menu-grid, .menu-side { display: grid; gap: var(--space-6); }
 .menu-label { margin-bottom: var(--space-3); font-size: var(--step--1); font-weight: var(--weight-bold); }
 .menu-beds ul { gap: var(--space-2); }
 .menu-bed { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--space-4); align-items: center; padding: var(--space-2) 0; }
-.menu-bed img { --sq-r: 22px; width: 92px; height: 92px; object-fit: cover; }
+.menu-bed .frame { --sq-r: 20px; display: block; padding: 6px; }
+.menu-bed img { --sq-r: 15px; display: block; width: 80px; height: 80px; object-fit: cover; }
 .menu-bed-text { display: grid; gap: 2px; font-size: var(--step--1); }
 .menu-bed-text strong { font-size: var(--step-2); font-weight: var(--weight-light); letter-spacing: -0.02em; line-height: 1.05; }
 .menu-bed-text strong .num { font-size: var(--step--1); font-weight: var(--weight-bold); letter-spacing: 0; margin-left: 0.3em; }
@@ -74,16 +85,18 @@
 .menu-link > span { display: grid; font-size: var(--step--1); }
 .menu-link strong { font-size: var(--step-1); font-weight: var(--weight-regular); }
 .menu-open { overflow: hidden; }
+@media (min-width: 60rem) { .menu-open { overflow: auto; } }
 @media (min-width: 30rem) { .header-link { display: inline-flex; } }
 @media (min-width: 60rem) {
   :root { --header-h: 76px; }
   .logo svg { width: 160px; }
-  .site-menu { padding-top: calc(var(--header-h) + var(--space-6)); }
+  .site-menu { padding: var(--space-6) 0 var(--space-7); border-radius: 0 0 44px 44px; }
   .menu-grid { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
   .menu-beds ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
   .menu-bed { grid-template-columns: none; gap: var(--space-4); align-content: start; padding: 0; }
-  .menu-bed img { --sq-r: 36px; width: 100%; height: auto; aspect-ratio: 4 / 5; transition: scale 0.5s var(--ease); }
-  .menu-bed:hover img { scale: 1.02; }
+  .menu-bed .frame { --sq-r: 26px; padding: 8px; transition: translate 0.4s var(--ease); }
+  .menu-bed img { --sq-r: 19px; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+  .menu-bed:hover .frame { translate: 0 -3px; }
   .menu-more { margin-top: var(--space-5); }
 }
 
@@ -431,13 +444,35 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
   scrollbar-width: none;
 }
 .carousel::-webkit-scrollbar { display: none; }
-.photo-card { display: grid; gap: var(--space-3); align-content: start; scroll-snap-align: start; }
-.photo-card img { --sq-r: 22px; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.photo-card p { font-size: var(--step-0); }
+/* Each card is molded out of the page and stands proud of it; its picture is set into the card. */
+.carousel { padding-block: 34px 44px; margin-block: -20px; }
+.photo-card { --sq-r: 26px; display: grid; gap: var(--space-4); align-content: start; padding: 12px 12px var(--space-5); scroll-snap-align: start; }
+.card-picture { display: block; }
+.card-picture > img, .card-picture picture img { --sq-r: 18px; display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.photo-card p { padding-inline: 6px; font-size: var(--step--1); line-height: 1.45; }
+.photo-card p strong { display: block; margin-bottom: 2px; font-size: var(--step-0); }
+.card-person { object-position: 30% 50%; background: #ead8c8; }
+/* Glass drawings on a card: the bed's layers, never photos */
+.art { --sq-r: 18px; position: relative; display: grid; place-content: center; aspect-ratio: 4 / 5; padding: 14%; border: 0 solid transparent; border-image: var(--mold-pressed) 100 fill / 45px / 27px stretch; }
+.art .pane { position: absolute; inset: 0; }
+.art-cell { position: relative; display: block; }
+/* Seen from above: two sides of three zones, each zone 30 by about 27, the sides touching */
+.art-bed { grid-template-columns: repeat(2, 30fr); gap: 3px; width: 100%; height: 100%; align-content: center; }
+.art-bed .art-cell { aspect-ratio: 30 / 26.7; }
+.art-bed .art-cell.is-whole { grid-column: 1 / -1; aspect-ratio: 60 / 80; width: 74%; justify-self: center; }
+.art-bed .art-cell .pane { --sq-r: 16%; }
+.art-swap .is-lifted { translate: -38% -6%; rotate: -9deg; z-index: 2; }
+.art-swap .is-lifted .pane { box-shadow: 0 18px 22px -10px rgb(90 40 50 / 0.4); }
+/* Side on: three layers, bottom up, each one piece or zoned, with its count beside it */
+.art-stack { grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: center; height: 100%; }
+.art-tier { display: grid; grid-template-columns: minmax(0, 1fr) 2.2em; align-items: center; gap: 12px; translate: calc(var(--n) * 4px - 4px) 0; }
+.art-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; height: 46px; }
+.art-tier .art-cell .pane { --sq-r: 30%; }
+.art-tier b { font-size: var(--step-2); font-weight: var(--weight-light); }
 @media (min-width: 40rem) { .carousel { --card: 22rem; gap: var(--space-4); } }
 @media (min-width: 60rem) {
   .carousel { --card: 26rem; padding-inline: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter))); scroll-padding-inline: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter))); }
-  .carousel-head h2 { font-size: var(--step-3); }
+  .carousel-head h2 { font-size: clamp(2.25rem, 3.4vw, 3.25rem); }
 }
 
 /* ---------- The three beds: molded tiles you can pick up ---------- */
@@ -500,12 +535,6 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
     0 16px 22px -12px rgb(90 40 50 / 0.34),
     0 3px 5px -2px rgb(90 40 50 / 0.16);
 }
-/* Chromium on wide screens bends what is behind the glass for real (the #liquid filter that
-   js/shared/liquid.js adds). Safari and Firefox cannot do that yet, so they get clear tinted glass,
-   which also keeps the film underneath smooth. */
-@media (min-width: 900px) and (hover: hover) {
-  .can-refract .pane { backdrop-filter: url(#liquid) saturate(1.5); }
-}
 
 /* ---------- Icons ----------
    Inline SVGs from img/icons: a fine line in the text color over two glass squircles.
@@ -516,3 +545,4 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 
 /* While the menu is open, the bar stays solid above it so the menu scrolls underneath */
 .menu-open .site-header > .wrap { position: relative; z-index: 2; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+.site-header .site-menu[hidden] { display: none; }

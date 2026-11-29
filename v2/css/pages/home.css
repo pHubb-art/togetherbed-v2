@@ -24,6 +24,12 @@
 .hero-points { display: grid; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; font-size: var(--step--1); font-weight: var(--weight-bold); }
 .hero-points li { display: flex; align-items: center; gap: var(--space-3); }
 
+/* The page locks onto each section of the story (the resting points are added by the script),
+   and onto each section of the store below it. */
+html:has(.story-page) { scroll-snap-type: y mandatory; }
+.story > .snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
+.story-page main > section, .story-page .site-footer { scroll-snap-align: start; }
+.story-page .hero { scroll-snap-align: start; }
 .story { position: relative; height: calc(var(--screens, 18) * 100svh); }
 .story-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--bg); }
 .scene { --in: 0; --out: 0; --p: 0; isolation: isolate; position: absolute; inset: 0; overflow: hidden; background: var(--ground); visibility: hidden; }
@@ -67,8 +73,13 @@
   opacity: var(--o);
   translate: 0 calc((1 - var(--o)) * 16px);
 }
-.scene-copy h2 { font-size: clamp(2.5rem, 10.5vw, 6.5rem); line-height: 0.98; max-width: 11ch; }
-.scene-copy p { font-size: var(--step-1); font-weight: var(--weight-light); max-width: 24ch; }
+.scene-copy h2 { font-size: clamp(2.1rem, 8.6vw, 4rem); line-height: 1; max-width: 12ch; }
+.scene-copy p { font-size: var(--step-0); font-weight: var(--weight-light); max-width: 26ch; }
+/* The words come in line by line once their scene is the one you are looking at. */
+.film-on .scene-copy > * { opacity: 0; translate: 0 18px; }
+.film-on .scene.is-live .scene-copy > * { opacity: 1; translate: 0 0; transition: opacity 0.6s var(--ease), translate 0.8s var(--ease); }
+.film-on .scene.is-live .scene-copy > :nth-child(2) { transition-delay: 0.35s; }
+.film-on .scene.is-live .scene-copy > :nth-child(3) { transition-delay: 0.7s; }
 .scroll-hint { position: absolute; z-index: 6; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); text-align: center; font-size: var(--step--1); font-weight: var(--weight-bold); opacity: calc(1 - var(--p) * 5); }
 .scroll-hint::after { content: ""; display: block; width: 2px; height: 22px; margin: 6px auto 0; background: var(--text); animation: hint 1.6s var(--ease) infinite; transform-origin: top; }
 @keyframes hint { 0% { scale: 1 0; } 60% { scale: 1 1; } 100% { scale: 1 1; opacity: 0; } }
@@ -96,25 +107,26 @@
   opacity: 0;
   translate: var(--x) calc(var(--y) - 26svh);
   rotate: calc(var(--turn) * 6);
-  scale: calc(var(--size, 1) * 1.12);
+  scale: 1.08;
 }
 .scene.is-live .zones:not(.is-dealt) .pane {
   opacity: 1;
   translate: var(--x) var(--y);
   rotate: var(--turn);
-  scale: var(--size, 1);
+  scale: 1;
   transition: opacity 0.35s linear, translate 0.8s var(--ease), rotate 0.8s var(--ease), scale 0.8s var(--ease);
   transition-delay: calc(0.9s + var(--n) * 0.3s);
 }
 
 /* ---------- Glass accents behind the words ----------
-   Two loose panes roll in from the side when a scene arrives and roll back out when it leaves. */
-.accent { inset: auto; z-index: 5; --x: 0%; --y: 0%; opacity: 0; transition: translate 0.9s var(--ease), rotate 0.9s var(--ease), opacity 0.4s linear; }
-.accent.a1 { width: 38vw; height: 38vw; top: calc(var(--header-h) + 30px); left: 56vw; translate: 70vw 0; rotate: 200deg; }
-.accent.a2 { width: 22vw; height: 22vw; top: calc(var(--header-h) + 22px); left: 40vw; translate: -90vw 0; rotate: -200deg; }
+   Two big loose panes. They never cross a person: they sit in the open part of the screen,
+   behind the words, and arrive from the top and from the side, then leave the same way. */
+.accent { inset: auto; z-index: 5; --x: 0%; --y: 0%; opacity: 0; transition: translate 1s var(--ease), rotate 1s var(--ease), opacity 0.5s linear; }
+.accent.a1 { width: 74vw; height: 74vw; top: calc(var(--header-h) - 30vw); right: -24vw; translate: 0 -110%; rotate: -24deg; }
+.accent.a2 { width: 46vw; height: 46vw; top: calc(var(--header-h) - 4vw); left: -16vw; translate: -110% 0; rotate: 30deg; }
 .scene.is-live .accent { opacity: 1; translate: 0 0; }
-.scene.is-live .accent.a1 { rotate: 8deg; transition-delay: 0.15s; }
-.scene.is-live .accent.a2 { rotate: -11deg; transition-delay: 0.35s; }
+.scene.is-live .accent.a1 { rotate: 7deg; transition-delay: 0.1s; }
+.scene.is-live .accent.a2 { rotate: -9deg; transition-delay: 0.3s; }
 
 /* ---------- 1. Her question, 4. Nico ---------- */
 #scene-question .clip-box { --h: 72svh; }
@@ -125,23 +137,32 @@
 #scene-him-close .clip-box { --h: 62svh; --focus: 0.5; }
 
 /* ---------- 3 and 6. One side of the bed is built beside its sleeper ---------- */
-/* The three zones lie in a row at the height of the hand, shoulders to legs, like one side of a bed.
-   Phones: the sleeper stands at the edge of the screen so the row has room next to the hand. */
-.scene-side .clip-box { --h: 54svh; }
-.zones { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4%; aspect-ratio: 3.1 / 1; }
-#scene-her-side .clip-box { --at: calc(var(--w) * -0.075); }
-#scene-her-side .zones { left: 37.5%; width: 34%; top: 40%; }
-#scene-his-side .clip-box { --at: calc(100vw - var(--w) * 0.86); }
-#scene-his-side .zones { left: 23%; width: 30%; top: 49%; }
+/* One side of the bed stands up beside its sleeper, the way the bed is shaped: 30 inches wide,
+   80 long, as three zones of about 30 by 27, shoulders at the top. The zones nearly touch. */
+.zones { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 1.5%; aspect-ratio: 30 / 80; }
+.scene-side .clip-box { --h: 56svh; }
+#scene-her-side .clip-box { --at: calc(var(--w) * -0.1); }
+#scene-her-side .zones { left: 44%; height: 52%; top: 16%; }
+#scene-his-side .clip-box { --at: calc(100vw - var(--w) * 0.84); }
+#scene-his-side .zones { left: 31%; height: 52%; top: 18%; }
 
 /* ---------- 7. The gap, then the overlap ----------
    Phones: the camera travels from her, across the gap, to him, and comes back to rest on the gap
    (--pan is set by the script). Then the two halves slide in from each side and overlap. */
 #scene-gap .clip-box { --h: 58svh; --at: calc((100vw - var(--w)) * var(--pan, 0.5)); }
-.rig { position: absolute; left: calc(50% - 42vw); width: 84vw; top: -6%; bottom: 8%; isolation: isolate; }
-.rig .zones { top: 0; bottom: 0; width: 56%; aspect-ratio: auto; grid-template-columns: none; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 12%; opacity: min(1, var(--m) * 3); }
-.rig .zones-her { left: 0; transform: translateX(calc((1 - var(--m)) * -70%)) rotate(calc((1 - var(--m)) * -6deg)); }
-.rig .zones-him { right: 0; transform: translateX(calc((1 - var(--m)) * 70%)) rotate(calc((1 - var(--m)) * 6deg)); }
+/* The whole bed stands up between them, 60 by 80: her side slides in from the left, his from the
+   right, and they meet in the middle, touching, never overlapping. Then each zone says what it does. */
+.rig { position: absolute; left: 50%; top: 10%; height: 50%; aspect-ratio: 60 / 80; translate: -50% 0; isolation: isolate; }
+.rig .zones { top: 0; height: 100%; width: 50%; opacity: min(1, var(--m) * 3); }
+.rig .zones-her { left: 0; transform: translateX(calc((1 - var(--m)) * -130%)) rotate(calc((1 - var(--m)) * -8deg)); }
+.rig .zones-him { right: 0; transform: translateX(calc((1 - var(--m)) * 130%)) rotate(calc((1 - var(--m)) * 8deg)); }
+.zone-note {
+  position: absolute; z-index: 2; left: 10%; right: 10%; bottom: 12%;
+  font-size: clamp(0.62rem, 1.15svh, 0.8rem); font-weight: var(--weight-bold); line-height: 1.15;
+  opacity: 0; translate: 0 8px; transition: opacity 0.25s linear, translate 0.25s var(--ease);
+}
+.is-met .zone-note { opacity: 1; translate: 0 0; transition: opacity 0.6s var(--ease), translate 0.7s var(--ease); transition-delay: calc(0.2s + var(--i) * 0.35s); }
+.is-met .zones-him .zone-note { transition-delay: calc(0.35s + var(--i) * 0.35s); }
 
 /* ---------- 8. The bed builds, one layer for each step of scrolling ---------- */
 #scene-build .g1 { width: 74vw; height: 54svh; left: -12vw; right: auto; top: 14svh; transform: translateX(calc(var(--p) * 10vw)) rotate(-2deg); }
@@ -156,7 +177,7 @@
 .build-steps { position: relative; margin: 0; padding: 0; list-style: none; }
 .build-steps li { position: absolute; inset: 0 0 auto; display: grid; gap: var(--space-2); opacity: 0; translate: 0 14px; transition: opacity 0.35s var(--ease), translate 0.5s var(--ease); }
 .build-steps li.is-current { opacity: 1; translate: 0 0; }
-.build-steps h3 { font-size: clamp(2.25rem, 9vw, 5rem); font-weight: var(--weight-light); line-height: 1; letter-spacing: -0.025em; }
+.build-steps h3 { font-size: clamp(2rem, 8vw, 3.75rem); font-weight: var(--weight-light); line-height: 1; letter-spacing: -0.025em; }
 .build-steps h3 strong { font-weight: var(--weight-display); }
 .build-steps p { font-size: var(--step-1); font-weight: var(--weight-light); max-width: 28ch; }
 
@@ -201,14 +222,14 @@
   .hero-text { --tray-r: 48px; position: absolute; left: 4vw; bottom: 5svh; width: min(40rem, 46vw); margin: 0; padding: var(--space-6) 0; }
   .hero h1 { font-size: clamp(3.5rem, 5vw, 5.5rem); }
   .hero-points { grid-auto-flow: column; justify-content: start; gap: var(--space-5); }
-  .accent.a1 { width: 20vw; height: 20vw; top: 20svh; left: 30vw; }
-  .accent.a2 { width: 13vw; height: 13vw; top: 44svh; left: 22vw; }
-  #scene-question .accent.a1, #scene-her-close .accent.a1 { left: 70vw; }
-  #scene-question .accent.a2, #scene-her-close .accent.a2 { left: 62vw; }
-  #scene-together .accent.a1 { left: 26vw; }
+  /* Nico's scenes: he stands on the right, the panes fill the open left. Elena's are mirrored. */
+  .accent.a1 { width: 34vw; height: 34vw; top: -12svh; right: auto; left: -6vw; }
+  .accent.a2 { width: 20vw; height: 20vw; top: 66svh; left: -5vw; translate: -110% 0; }
+  #scene-question .accent.a1, #scene-her-close .accent.a1 { left: 76vw; }
+  #scene-question .accent.a2, #scene-her-close .accent.a2 { left: 85vw; translate: 110% 0; }
   .scene-copy { top: 26svh; left: 7vw; right: auto; width: 38vw; gap: var(--space-4); }
-  .scene-copy h2 { font-size: clamp(4rem, 6.2vw, 7rem); }
-  .scene-copy p { font-size: var(--step-2); max-width: 20ch; }
+  .scene-copy h2 { font-size: clamp(2.75rem, 4.2vw, 4.75rem); }
+  .scene-copy p { font-size: var(--step-1); max-width: 24ch; }
   .story-progress { padding-block: 12px; }
   .scene .g1 { width: 30vw; height: 44svh; right: auto; left: 30vw; top: 16svh; }
   .scene .g2 { width: 22vw; height: 34svh; right: auto; left: 22vw; top: 46svh; }
@@ -225,32 +246,28 @@
   #scene-him-close .clip-box { --h: calc(100svh - var(--header-h) - 28px); --at: calc(100vw - var(--w) * 0.92); }
 
   .scene-side .clip-box { --h: calc(100svh - var(--header-h) - 28px); }
-  .zones { gap: 10%; aspect-ratio: 3.3 / 1; }
-  .rig .zones { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10%; }
   #scene-her-side .clip-box { --at: 2vw; }
-  #scene-her-side .zones { left: 40%; width: 56%; top: 46%; }
+  #scene-her-side .zones { left: 42%; height: 46%; top: 26%; }
   #scene-her-side .scene-copy { left: 46vw; top: 14svh; width: 46vw; }
   #scene-his-side .clip-box { --at: calc(98vw - var(--w)); }
-  #scene-his-side .zones { left: 0; width: 52%; top: 46%; }
+  #scene-his-side .zones { left: 40%; height: 46%; top: 26%; }
   #scene-his-side .scene-copy { left: 7vw; top: 14svh; width: 46vw; }
   .scene-side .scene-copy h2 { max-width: none; }
-  .scene-side .scene-copy p { max-width: 30ch; font-size: var(--step-1); }
+  .scene-side .scene-copy p { max-width: 30ch; font-size: var(--step-0); }
 
   #scene-gap .clip-box { --h: min(calc(100vw / var(--ar)), calc(100svh - var(--header-h) - 28px)); --at: calc((100vw - var(--w)) / 2); }
   #scene-gap .scene-copy { left: 0; right: 0; width: auto; top: calc(var(--header-h) + 7svh); text-align: center; justify-items: center; }
-  #scene-gap .scene-copy h2 { max-width: none; font-size: clamp(3rem, 4.6vw, 5rem); }
-  #scene-gap .scene-copy p { max-width: 44ch; font-size: var(--step-1); }
-  .rig { left: 27%; width: 46%; top: 30%; bottom: 14%; }
-  .rig .zones { left: 0; right: 0; width: auto; height: 60%; top: auto; bottom: auto; }
-  .rig .zones-her { top: 0; transform: translateY(calc((1 - var(--m)) * -60%)) rotate(calc((1 - var(--m)) * -4deg)); }
-  .rig .zones-him { top: auto; bottom: 0; transform: translateY(calc((1 - var(--m)) * 60%)) rotate(calc((1 - var(--m)) * 4deg)); }
+  #scene-gap .scene-copy h2 { max-width: none; font-size: clamp(2.5rem, 3.6vw, 4rem); }
+  #scene-gap .scene-copy p { max-width: 44ch; font-size: var(--step-0); }
+  .rig { top: 30%; height: 56%; }
+  .zone-note { font-size: 0.78rem; }
 
   #scene-build .g1 { width: 34vw; height: 74svh; left: 44vw; top: 16svh; }
   #scene-build .g2 { width: 34vw; height: 74svh; left: 62vw; top: 16svh; }
   .build-bed { inset: calc(var(--header-h) + 8svh) 2vw 4svh 42vw; height: auto; }
   .build-copy { left: 7vw; right: 58vw; width: auto; top: 26svh; bottom: auto; }
-  .build-steps h3 { font-size: clamp(3.5rem, 5.6vw, 6rem); }
-  .build-steps p { font-size: var(--step-2); max-width: 20ch; }
+  .build-steps h3 { font-size: clamp(2.75rem, 4.2vw, 4.75rem); }
+  .build-steps p { font-size: var(--step-1); max-width: 24ch; }
   .build-steps li { gap: var(--space-4); }
 
   #scene-together .clip-box { --h: calc(100svh - var(--header-h) - 28px); --at: calc(100vw - var(--w) * 0.96); }
@@ -258,11 +275,12 @@
   .real-photo { object-position: 50% 24%; }
   .end-tray { --tray-r: 56px; padding-block: var(--space-7); }
   .end-tray .wrap { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-7); align-items: end; }
-  .end-tray h2 { font-size: clamp(3.5rem, 5.6vw, 6rem); }
+  .end-tray h2 { font-size: clamp(2.75rem, 4.2vw, 4.75rem); }
   .end-side p { font-size: var(--step-1); font-weight: var(--weight-light); }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html:has(.story-page) { scroll-snap-type: none; }
   .scroll-hint::after { animation: none; }
   .glass { transform: none !important; }
 }

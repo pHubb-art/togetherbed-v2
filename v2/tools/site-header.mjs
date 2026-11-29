@@ -35,7 +35,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
     const line = beds.lines.find(each => each.id === bed.line);
     const photo = photos[bed.tile];
     return `          <li><a class="menu-bed" href="${toRoot}beds/${bed.slug}/"${here(`bed-${bed.slug}`)}>
-            <img class="sq" src="${toRoot}${photo.files["800"]}" width="160" height="160" alt="" loading="lazy" decoding="async">
+            <span class="frame mold"><img class="sq" src="${toRoot}${photo.files["800"]}" width="${photo.width}" height="${photo.height}" alt="" loading="lazy" decoding="async"></span>
             <span class="menu-bed-text">
               <strong>${escapeHtml(line.name)} <span class="num">${escapeHtml(bed.code)}</span></strong>
               <span>${escapeHtml(bed.tagline)}</span>

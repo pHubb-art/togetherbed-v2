@@ -102,12 +102,14 @@ function compareHtml(current) {
 
 for (const bed of pages.beds) {
   const line = beds.lines.find(each => each.id === bed.line);
-  const first = bed.gallery.performance[0];
-  const photos = COVERS.flatMap(cover => bed.gallery[cover].map((key, index) => ({ cover, key, index, shown: cover === COVERS[0] })));
+  // Each bed opens on its own cover (Fit and Bespoke blue, Tailored natural); its first photo is the empty-room wide
+  const cover0 = bed.cover || COVERS[0], covers = [cover0, ...COVERS.filter(each => each !== cover0)];
+  const first = bed.gallery[cover0][0];
+  const photos = covers.flatMap(cover => bed.gallery[cover].map((key, index) => ({ cover, key, index, shown: cover === cover0 })));
 
   const gallery = `<div class="gallery" id="gallery">
         <ul class="gallery-track" tabindex="0" aria-label="${escapeHtml(text.photosLabel)}">
-          ${photos.map(photo => `<li data-cover="${photo.cover}"${photo.shown ? "" : " hidden"}>${photoHtml(photo.key, toRoot, { sizes: "(min-width: 60rem) 52vw, 100vw", first: photo.shown && photo.index === 0, className: "sq" })}</li>`).join("\n          ")}
+          ${photos.map(photo => `<li data-cover="${photo.cover}"${photo.shown ? "" : " hidden"}><span class="frame mold">${photoHtml(photo.key, toRoot, { sizes: "(min-width: 60rem) 52vw, 100vw", first: photo.shown && photo.index === 0, className: "sq" })}</span></li>`).join("\n          ")}
         </ul>
         <div class="gallery-bar">
           <button class="menu-button" type="button" data-gallery="back" aria-label="${escapeHtml(text.back)}">&larr;</button>
@@ -128,7 +130,7 @@ for (const bed of pages.beds) {
         <p class="buy-price num"><strong id="bed-price" data-base="${line.fromPrice}">${money(line.fromPrice)}</strong> <span id="bed-size-name">${escapeHtml(beds.sizes[0].label)}</span><small>${escapeHtml(text.placeholder)}</small></p>
         <form class="buy-form" id="buy-form" action="${toRoot}fit/" method="get">
           <input type="hidden" name="bed" value="${bed.slug}">
-          ${pickerHtml("cover", text.cover, COVERS.map(cover => [cover, text.covers[cover]]))}
+          ${pickerHtml("cover", text.cover, covers.map(cover => [cover, text.covers[cover]]))}
           ${pickerHtml("size", text.size, beds.sizes.map(size => [size.id, size.label, ` data-add="${size.priceAdd}" data-dims="${dimsText(size.id)}" data-label="${escapeHtml(size.label)}"`]))}
           <p class="buy-dims num" id="bed-dims">${dimsText(beds.sizes[0].id)} <a href="#specs">${escapeHtml(text.specs.headline.replace(/\*/g, ""))}</a></p>
           <button class="btn" type="submit" id="buy-button">${escapeHtml(text.cta)}</button>
@@ -164,7 +166,7 @@ for (const bed of pages.beds) {
     firstImage: photoFile(first, toRoot, "800"),
     schema: { "@context": "https://schema.org", "@type": "Product", name: `together bed ${line.name}`, description: bed.blurb, brand: { "@type": "Brand", name: "together bed" },
       offers: { "@type": "Offer", price: line.fromPrice, priceCurrency: "USD", availability: line.where === "online" ? "https://schema.org/OnlineOnly" : "https://schema.org/InStoreOnly" } },
-    scripts: ["js/product/main.js", "js/shared/liquid.js", "js/shared/carousel.js", "js/shared/clips.js"],
+    scripts: ["js/product/main.js", "js/shared/carousel.js", "js/shared/clips.js"],
     main: `<main id="main">
     <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="${toRoot}">${escapeHtml(text.crumbs.home)}</a> / <a href="${toRoot}#beds">${escapeHtml(text.crumbs.beds)}</a> / <span aria-current="page">${escapeHtml(line.name)}</span></nav>
     <div class="product wrap">
@@ -172,6 +174,7 @@ for (const bed of pages.beds) {
       ${buyBox}
     </div>
     <section class="about wrap"><p class="lede">${escapeHtml(bed.blurb)}</p></section>
+    ${carouselHtml(bed.story, toRoot, { name: "story-carousel" })}
     ${choose}
     ${insideHtml(bed)}
     ${specsHtml}
