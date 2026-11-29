@@ -15,18 +15,23 @@ const text = readData("pages").presetsPage, presets = readData("fit-presets"), b
 const pages = readData("pages"), toRoot = "../";
 
 /* The roster: women on the first row, men on the second, body types in the same columns */
-const people = ["w", "m"].flatMap(figure => presets.bodies.map(body => ({ body, figure, id: `${body.id}${figure}`, ...body.people[figure] })));
+const people = ["w", "m"].flatMap(figure => [...presets.bodies].sort((a, b) => a.height - b.height || a.weight - b.weight).map(body => ({ body, figure, id: `${body.id}${figure}`, ...body.people[figure] })));
 const feet = inches => `${Math.floor(inches / 12)}′${inches % 12}″`;
 const heights = presets.bodies.map(body => body.height), weights = presets.bodies.map(body => body.weight);
 const range = { height: [Math.min(...heights) - 3, Math.max(...heights) + 3], weight: [Math.floor((Math.min(...weights) - 20) / 10) * 10, Math.ceil((Math.max(...weights) + 20) / 10) * 10] };
 
-const rosterCard = person => `<li>
-          <a class="roster-card" href="?who=${person.id}" data-who="${person.id}" aria-label="${escapeHtml(`${person.name}, ${person.body.type}`)}">
-            <span class="roster-face"><img src="${toRoot}${person.img}" alt="" width="344" height="900" loading="lazy" decoding="async"></span>
-            <span class="roster-name">${escapeHtml(person.name)}</span>
-            <span class="visually-hidden">${escapeHtml(person.body.type)}, ${feet(person.body.height)}, ${person.body.weight} lb</span>
-          </a>
-        </li>`;
+/* The lineup (Patrick 2026-11-29 9:29 PM): twelve full figures standing in a row, a little in front of each
+   other like the tune-up game. Hover brings one forward (accordion), a click picks them. Each body type has
+   its woman and its man; the filter shows a mix (alternating), the women or the men. */
+/* Shortest to tallest, and at the same height the slimmest first (Patrick 2026-11-29 9:31 PM) */
+const byHeight = [...presets.bodies].sort((a, b) => a.height - b.height || a.weight - b.weight);
+const lineupCard = (person, mix) => `<a class="roster-card is-${person.figure}" href="?who=${person.id}" data-who="${person.id}"${mix ? " data-mix" : ""} aria-label="${escapeHtml(`${person.name}, ${person.body.type}`)}">
+              <img src="${toRoot}${person.img}" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">${escapeHtml(person.name)}</span>
+            </a>`;
+const lineupSlot = (body, index) => `<li style="--h:${body.height}">
+            ${["w", "m"].map(figure => lineupCard(people.find(each => each.id === `${body.id}${figure}`), (index % 2 === 0) === (figure === "w"))).join("\n            ")}
+          </li>`;
 
 const slider = (name, label, [min, max], step) => `<div class="select-slider">
             <label for="slide-${name}"><span>${escapeHtml(label)}</span> <output class="num" for="slide-${name}" data-out="${name}"></output></label>
@@ -82,9 +87,19 @@ writePage("presets/index.html", pageHtml({
           </div>
         </form>
       </div>
-      <h2 class="roster-title">${escapeHtml(text.rosterLabel)}</h2>
-      <ul class="roster" aria-label="${escapeHtml(text.gridLabel)}">
-        ${people.map(rosterCard).join("\n        ")}
+      <div class="lineup-head">
+        <div>
+          <h2 class="roster-title">${escapeHtml(text.rosterLabel)}</h2>
+          <p class="lineup-hint">${escapeHtml(text.lineupHint)}</p>
+        </div>
+        <fieldset class="seg-group lineup-filter">
+          <legend class="visually-hidden">${escapeHtml(text.lineupShowLabel)}</legend>
+          <div class="seg-row well" style="--seg-count:3">${text.lineupShow.map(([value, word], index) =>
+            `<label class="seg"><input type="radio" name="show" value="${value}"${index ? "" : " checked"}><span>${escapeHtml(word)}</span></label>`).join("")}</div>
+        </fieldset>
+      </div>
+      <ul class="roster lineup" data-show="mix" aria-label="${escapeHtml(text.gridLabel)}">
+        ${byHeight.map(lineupSlot).join("\n        ")}
       </ul>
     </section>
     <section class="tour" id="tour" aria-live="polite" hidden></section>

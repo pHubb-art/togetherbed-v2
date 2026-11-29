@@ -67,6 +67,7 @@ const state = { who: null, pose: null, height: 0, weight: 0, line: 0 };   // lin
 function standUp(who, direction) {
   const figure = document.createElement("figure");
   figure.className = "select-figure-clip";
+  figure.style.setProperty("--h", bodyOf(who).height);           // to scale: shorter sleepers stand shorter
   figure.innerHTML = `<video muted loop playsinline autoplay preload="auto" poster="${clip(who, "webp")}" width="540" height="960">
       <source src="${clip(who, "mp4")}" type="video/mp4"></video>`;
   const old = [...track.children];
@@ -145,7 +146,7 @@ function markRoster() {
     link.classList.toggle("is-on", on);
     if (on) link.setAttribute("aria-current", "true"); else link.removeAttribute("aria-current");
   }
-  const on = roster.querySelector(".is-on");
+  const on = roster.querySelector(".is-on")?.closest("li");
   if (on && roster.scrollWidth > roster.clientWidth) {
     const left = on.offsetLeft - (roster.clientWidth - on.offsetWidth) / 2;
     roster.scrollTo({ left, behavior: still.matches ? "auto" : "smooth" });
@@ -213,6 +214,8 @@ panel.addEventListener("change", event => {
   }
 });
 panel.addEventListener("submit", event => event.preventDefault());
+/* The lineup filter: a mix, the women or the men */
+select.querySelector(".lineup-filter").addEventListener("change", event => { roster.dataset.show = event.target.value; });
 build.addEventListener("change", event => {
   if (event.target.name !== "line") return;
   state.line = Number(event.target.value);
@@ -234,7 +237,7 @@ select.addEventListener("click", event => {
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
   event.preventDefault();
   choose(link.dataset.who, { push: true });
-  if (innerWidth < 960) select.querySelector("[data-stage]").scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
+  select.querySelector("[data-stage]").scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
 });
 
 /* ---------- The tour ---------- */

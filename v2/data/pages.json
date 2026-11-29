@@ -1650,7 +1650,7 @@
       "other": "Pick someone else",
       "codeLabel": "Their bed code:"
     },
-    "rosterLabel": "All twenty-four",
+    "rosterLabel": "Pick a body type",
     "prev": "Previous sleeper",
     "next": "Next sleeper",
     "figureLabel": "Show",
@@ -1679,7 +1679,23 @@
       "1": "One support level, {support}, head to foot. Comfort by zone.",
       "2": "Support by zone. One comfort level, {comfort}, head to foot.",
       "3": "Every block by zone."
-    }
+    },
+    "lineupHint": "Twelve body types. Hover to bring someone forward, click to see their bed.",
+    "lineupShow": [
+      [
+        "mix",
+        "Mix"
+      ],
+      [
+        "w",
+        "Women"
+      ],
+      [
+        "m",
+        "Men"
+      ]
+    ],
+    "lineupShowLabel": "Show"
   },
   "lookupPage": {
     "title": "Enter your code: see your bed | together bed",
