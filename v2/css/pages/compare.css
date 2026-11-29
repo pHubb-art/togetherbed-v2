@@ -18,15 +18,16 @@
 
 /* The layers, bottom up: a shared layer is one wide glass piece, a zoned layer is two sides by three zones */
 .cmp-layers { display: grid; gap: 10px; padding: var(--space-4); }
-.cmp-layer { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; height: 2.6rem; }
-.cmp-layer.is-one { grid-template-columns: 1fr; }
+.cmp-layers { margin: 0; }
+.cmp-layer { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 7.5rem; gap: 5px; height: 2.6rem; align-items: stretch; }
+.cmp-layer.is-one { grid-template-columns: 1fr 7.5rem; }
+.cmp-layer small { align-self: center; padding-left: var(--space-2); font-size: 0.72rem; font-weight: var(--weight-bold); line-height: 1.15; }
+.cmp-layers figcaption { margin-top: var(--space-2); font-size: var(--step--1); color: var(--text-muted); line-height: 1.45; }
 .cmp-layer i {
   --sq-r: 9px; display: block; border-radius: var(--sq-r); corner-shape: squircle;
   background: linear-gradient(160deg, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0) 55%), color-mix(in srgb, var(--c) 62%, transparent);
   box-shadow: inset 1.5px 2px 1px rgb(255 255 255 / 0.85), inset -1.5px -2px 3px color-mix(in srgb, var(--c) 60%, rgb(110 40 60 / 0.3)), 0 8px 12px -8px rgb(90 40 50 / 0.35);
 }
-/* The middle line between the two sides */
-.cmp-layer:not(.is-one) i:nth-child(3) { margin-right: 4px; }
 
 .cmp-table { padding-block: var(--space-7); }
 .cmp-table .compare-table { min-width: 40rem; }

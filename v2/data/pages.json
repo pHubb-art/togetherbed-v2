@@ -1013,7 +1013,10 @@
     "guideBody": "Answer a few questions about each of you. Sleep Fit suggests the bed and builds it in front of you.",
     "guideCta": "Start Sleep Fit",
     "storeCta": "Lie on all three in a store",
-    "note": "Prices are samples until launch."
+    "note": "Prices are samples until launch.",
+    "layerShared": "Shared",
+    "layerZoned": "3 zones x 2 sides",
+    "layersCaption": "Seen from the side. Every zoned layer repeats on the other side: two customizable sides."
   },
   "insidePage": {
     "_cms": "Inside the bed page (tools/build-inside.mjs). Screens run base to top. Each gallery lists photo keys from photos.json; 'art:<name>' is a glass drawing made in code.",

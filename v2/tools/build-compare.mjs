@@ -12,11 +12,13 @@ const text = pages.comparePage, where = pages.bedPage.where, toRoot = "../";
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 const lineOf = bed => beds.lines.find(line => String(line.id) === String(bed.line));
 
-/** The bed's three layers as glass, bottom up: one wide shared piece, or two sides by three zones. */
-const layersArt = bed => `<div class="cmp-layers" aria-label="${escapeHtml(text.layersLabel)}: ${bed.code}">
+/** The bed's three layers as glass, seen from the side, bottom up: a shared layer is one wide piece,
+ *  a zoned layer shows its three zones (shoulders, hips, legs), and the same three repeat on the other side. */
+const layersArt = bed => `<figure class="cmp-layers" aria-label="${escapeHtml(text.layersLabel)}: ${bed.code}">
           ${[...bed.layers].map((count, index) => `<div class="cmp-layer${count === 1 ? " is-one" : ""}" style="--c:var(--color-${["honey", "apricot", "lilac"][index]})">${
-            count === 1 ? `<i class="sq"></i>` : Array.from({ length: 6 }, () => `<i class="sq"></i>`).join("")}</div>`).reverse().join("\n          ")}
-        </div>`;
+            count === 1 ? `<i class="sq"></i>` : `<i class="sq"></i><i class="sq"></i><i class="sq"></i>`}<small>${escapeHtml(count === 1 ? text.layerShared : text.layerZoned)}</small></div>`).reverse().join("\n          ")}
+          <figcaption>${escapeHtml(text.layersCaption)}</figcaption>
+        </figure>`;
 
 const card = bed => {
   const line = lineOf(bed);
