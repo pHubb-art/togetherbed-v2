@@ -8,6 +8,7 @@
  * The markup comes from tools/page.mjs (galleryHtml). Photos can be hidden (a bed's other covers):
  * hidden ones are skipped everywhere, and refresh() starts again from the first one shown.
  */
+const SCROLL_END = "onscrollend" in window;
 const shown = list => [...list].filter(item => !item.hidden);
 const biggest = img => {                 // the largest file in the photo's srcset, for full screen
   const options = (img.getAttribute("srcset") || "").split(",").map(part => part.trim().split(/\s+/)).filter(([url]) => url);
@@ -44,14 +45,26 @@ export function setupGallery(gallery) {
     gallery.querySelector("[data-gallery='next']").disabled = index >= total - 1;
   }
 
+  /* Where an arrow is heading. A glide takes a moment, so a second click counts from the photo the
+     first one is going to, not from wherever the glide happens to be. Cleared once the strip is still. */
+  let aim = null, aimTimer = 0;
+  const heading = () => aim ?? currentIndex();
+  const settle = (wait = 2000) => { clearTimeout(aimTimer); aimTimer = setTimeout(() => { aim = null; }, wait); };
+  const forget = () => { aim = null; clearTimeout(aimTimer); };
+  track.addEventListener("scrollend", forget);                          // the glide has landed
+  ["pointerdown", "touchstart", "wheel"].forEach(type => track.addEventListener(type, forget, { passive: true }));   // a hand took over
+
   function goTo(index, smooth = true) {
-    const list = slides(), slide = list[Math.max(0, Math.min(list.length - 1, index))];
+    const list = slides(), to = Math.max(0, Math.min(list.length - 1, index)), slide = list[to];
     if (!slide) return;
+    aim = smooth ? to : null;
+    settle();
     track.scrollTo({ left: track.scrollLeft + slide.getBoundingClientRect().left - track.getBoundingClientRect().left - parseFloat(getComputedStyle(track).scrollPaddingLeft || 0), behavior: smooth ? "smooth" : "instant" });
   }
 
   let waiting = false;
   track.addEventListener("scroll", () => {
+    if (aim !== null && !SCROLL_END) settle(250);            // browsers without "scrollend": still for a moment means landed
     if (waiting) return;
     waiting = true;
     requestAnimationFrame(() => { waiting = false; mark(); });
@@ -61,7 +74,7 @@ export function setupGallery(gallery) {
     const thumb = event.target.closest("[data-photo]"), control = event.target.closest("[data-gallery]");
     if (thumb) goTo(thumbs().indexOf(thumb.parentElement));
     else if (control?.dataset.gallery === "expand") openViewer(currentIndex());
-    else if (control) goTo(currentIndex() + (control.dataset.gallery === "next" ? 1 : -1));
+    else if (control) goTo(heading() + (control.dataset.gallery === "next" ? 1 : -1));
     else if (event.target.closest(".gallery-track img")) openViewer(currentIndex());
   });
   track.addEventListener("keydown", event => {
@@ -84,22 +97,32 @@ export function setupGallery(gallery) {
     const vtrack = viewer.querySelector(".viewer-track");
     let lastIndex = 0;                              // remembered, because a closed dialog has no width to measure
     const vindex = () => (vtrack.clientWidth ? Math.round(vtrack.scrollLeft / vtrack.clientWidth) : lastIndex);
-    const vgo = index => vtrack.scrollTo({ left: Math.max(0, Math.min(vtrack.children.length - 1, index)) * vtrack.clientWidth, behavior: "smooth" });
+    let vaim = null, vaimTimer = 0;                 // the same aim as the strip's: fast key presses count from where the glide is going
+    const vsettle = wait => { clearTimeout(vaimTimer); vaimTimer = setTimeout(() => { vaim = null; }, wait); };
+    const vforget = () => { vaim = null; clearTimeout(vaimTimer); };
+    vtrack.addEventListener("scrollend", vforget);
+    ["pointerdown", "touchstart", "wheel"].forEach(type => vtrack.addEventListener(type, vforget, { passive: true }));
+    const vheading = () => vaim ?? vindex();
+    const vgo = index => {
+      vaim = Math.max(0, Math.min(vtrack.children.length - 1, index));
+      vsettle(2000);
+      vtrack.scrollTo({ left: vaim * vtrack.clientWidth, behavior: "smooth" });
+    };
     const vmark = () => {
       const index = lastIndex = vindex(), total = vtrack.children.length;
       viewer.querySelector(".viewer-count").textContent = text.photoOf.replace("{n}", index + 1).replace("{total}", total);
       viewer.querySelector("[data-viewer='back']").disabled = index === 0;
       viewer.querySelector("[data-viewer='next']").disabled = index >= total - 1;
     };
-    vtrack.addEventListener("scroll", () => requestAnimationFrame(vmark), { passive: true });
+    vtrack.addEventListener("scroll", () => { if (vaim !== null && !SCROLL_END) vsettle(250); requestAnimationFrame(vmark); }, { passive: true });
     viewer.addEventListener("click", event => {
       const control = event.target.closest("[data-viewer]");
       if (control?.dataset.viewer === "close" || event.target === viewer) viewer.close();
-      else if (control) vgo(vindex() + (control.dataset.viewer === "next" ? 1 : -1));
+      else if (control) vgo(vheading() + (control.dataset.viewer === "next" ? 1 : -1));
     });
     viewer.addEventListener("keydown", event => {
-      if (event.key === "ArrowRight") { event.preventDefault(); vgo(vindex() + 1); }
-      if (event.key === "ArrowLeft") { event.preventDefault(); vgo(vindex() - 1); }
+      if (event.key === "ArrowRight") { event.preventDefault(); vgo(vheading() + 1); }
+      if (event.key === "ArrowLeft") { event.preventDefault(); vgo(vheading() - 1); }
     });
     viewer.addEventListener("close", () => {
       document.documentElement.classList.remove("viewer-open");

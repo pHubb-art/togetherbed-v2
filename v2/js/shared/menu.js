@@ -137,7 +137,8 @@ function closeSearch() {
   search.classList.remove("is-open");
   searchClosing = setTimeout(() => { search.hidden = true; }, 360);
 }
-searchButton?.addEventListener("click", () => (search.hidden ? openSearch() : closeSearch()));
+// A click while the panel is still sliding shut opens it again (it is not hidden until the slide ends)
+searchButton?.addEventListener("click", () => (search.hidden || !search.classList.contains("is-open") ? openSearch() : closeSearch()));
 input?.addEventListener("input", draw);
 search?.querySelector("form").addEventListener("submit", event => {
   event.preventDefault();
