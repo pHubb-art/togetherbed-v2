@@ -26,7 +26,7 @@ export function modelChip(copy, flow, bedData) {
   const line = bedData.lines.find(each => slugFor(each) === model.bed);
   if (!line) return "";
   const size = bedData.sizes.find(each => each.id === model.size)?.label || bedData.sizes[0].label;
-  return `<p class="fit-from pill">${escapeHtml(fill(text.from, { name: line.name, code: text.codes[line.id], cover: text.covers[model.cover] || "", size }))} <a href="../beds/${escapeHtml(model.bed)}/">${escapeHtml(text.change)}</a></p>`;
+  return `<p class="fit-from pill">${escapeHtml(fill(text.from, { name: line.name, code: text.codes[line.id], cover: text.covers[model.cover] || "", size }))} <a href="../beds/${escapeHtml(model.bed)}/index.html">${escapeHtml(text.change)}</a></p>`;
 }
 
 export function introView(copy, flow, bedData) {
@@ -127,7 +127,7 @@ function buildChoices(copy, bed, sides, color) {
         <h2>${escapeHtml(text.custom.headline)} <span class="pill pill-honey">${escapeHtml(bed.line.name)}</span></h2>
         <p>${escapeHtml(text.custom.body)}</p>
         ${number}
-        <a class="btn sq" href="../stores/">${escapeHtml(copy.ui.sendToStore)}</a>
+        <a class="btn sq" href="../stores/index.html">${escapeHtml(copy.ui.sendToStore)}</a>
       </section>`;
   const ready = `
       <section class="card fit-choice">
@@ -138,7 +138,7 @@ function buildChoices(copy, bed, sides, color) {
         ${alreadyReadyMade ? "" : `<p class="muted">${escapeHtml(text.ready.differs.replace("{count}", changed).replace("{total}", sides.length * 6))}</p>`}
         ${alreadyReadyMade ? number : ""}
         <p class="field-hint">${escapeHtml(text.ready.soon)}</p>
-        ${alreadyReadyMade ? `<a class="btn sq" href="../stores/">${escapeHtml(copy.ui.sendToStore)}</a>` : ""}
+        ${alreadyReadyMade ? `<a class="btn sq" href="../stores/index.html">${escapeHtml(copy.ui.sendToStore)}</a>` : ""}
       </section>`;
   return `<div class="fit-choices">${custom}${ready}</div>`;
 }
@@ -161,9 +161,9 @@ function modelCard(copy, flow, bed, bedData, color) {
       <h2><strong>${escapeHtml(line.name)}</strong> <span class="num">${escapeHtml(code)}</span> <span class="pill">${escapeHtml(copy.fit.color.label)} ${escapeHtml(copy.fit.color.number.replace("{number}", color.number))}</span></h2>
       <p>${escapeHtml(fill(verdict, { name: line.name, code, chosen: chosen ? `${chosen.name} ${text.codes[chosen.id]}` : "" }))}</p>
       <div class="btn-row">
-        <a class="btn sq" href="../beds/${slugFor(line)}/">${escapeHtml(fill(text.see, { name: line.name }))}</a>
+        <a class="btn sq" href="../beds/${slugFor(line)}/index.html">${escapeHtml(fill(text.see, { name: line.name }))}</a>
         <a class="btn btn-quiet" href="${mail}">${escapeHtml(text.email)}</a>
-        <a class="btn btn-quiet" href="../stores/">${escapeHtml(copy.ui.sendToStore)}</a>
+        <a class="btn btn-quiet" href="../stores/index.html">${escapeHtml(copy.ui.sendToStore)}</a>
       </div>
       <p class="field-hint">${escapeHtml(text.emailNote)}</p>
     </section>`;
