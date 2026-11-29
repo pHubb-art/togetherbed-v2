@@ -1333,43 +1333,8 @@
     "title": "Explore our presets: twenty-four sleepers and their beds | together bed",
     "description": "Twelve body types, two people each. Pick the one closest to you and watch the bed we would build for them go together, layer by layer.",
     "crumb": "Explore our presets",
-    "headline": "Find someone *built like you*.",
-    "lede": "Twelve body types, two people each. Pick the one closest to you and watch the bed we'd build for them go together, layer by layer.",
-    "whoLabel": "Show",
-    "who": [
-      [
-        "all",
-        "Everyone"
-      ],
-      [
-        "w",
-        "Women"
-      ],
-      [
-        "m",
-        "Men"
-      ]
-    ],
-    "sleepsLabel": "Sleeps on",
-    "sleeps": [
-      [
-        "all",
-        "Any"
-      ],
-      [
-        "side",
-        "Side"
-      ],
-      [
-        "back",
-        "Back"
-      ],
-      [
-        "stomach",
-        "Stomach"
-      ]
-    ],
-    "empty": "Nobody here matches both. Try another filter.",
+    "headline": "Pick someone *built like you*.",
+    "lede": "Twenty-four sleepers, twelve body types. Pick one, or slide the height and weight to yours, and see the bed we'd build for them.",
     "gridLabel": "Twenty-four sleepers",
     "stats": {
       "height": "Height",
@@ -1395,7 +1360,6 @@
       "hips",
       "legs"
     ],
-    "buildLabel": "Their build",
     "comfortLabel": "Comfort",
     "supportLabel": "Support",
     "see": "See their build",
@@ -1442,7 +1406,30 @@
       "ctaCompare": "Compare the three beds",
       "other": "Pick someone else",
       "codeLabel": "Their bed code:"
-    }
+    },
+    "rosterLabel": "All twenty-four",
+    "prev": "Previous sleeper",
+    "next": "Next sleeper",
+    "figureLabel": "Show",
+    "figures": [
+      [
+        "w",
+        "Women"
+      ],
+      [
+        "m",
+        "Men"
+      ]
+    ],
+    "match": "Closest of our twelve bodies: {name}, {type}.",
+    "matchExact": "{name}'s own height and weight.",
+    "bars": {
+      "support": "Support",
+      "comfort": "Softness on top"
+    },
+    "lineLabel": "Their bed",
+    "from": "From {price}, queen",
+    "codeLabel": "Their bed code"
   },
   "lookupPage": {
     "title": "Enter your code: see your bed | together bed",

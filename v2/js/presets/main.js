@@ -1,11 +1,15 @@
 /**
- * Explore our presets (presets/index.html, written by tools/build-presets.mjs).
- * - Filters: who (everyone, women, men) and how they mostly sleep. Cards that don't match hide.
- * - Tap a card: their stats pop up in a sheet (height, weight, where they carry weight, their build).
- * - "See their build": a tour where their side of the bed goes together piece by piece, base first,
+ * Explore our presets (presets/index.html, written by tools/build-presets.mjs): a character select.
+ * - The picked sleeper stands large in their looping idle clip. Picking another slides the lineup
+ *   left or right, like a game's player select. Arrows on the stage and arrow keys step through.
+ * - Next to them: their side of the bed in glass (the other side is left for a partner), the bed line
+ *   it makes and the price. Beside that: their stats as bars.
+ * - Height and weight sliders find the closest of the twelve bodies (women or men), so the
+ *   character, the stats and the bed all change as you drag. The pose switch re-lays the layers.
+ * - "See their build": a tour where their side goes together piece by piece, base first,
  *   then support zone by zone, comfort, the cover, and last which of the three beds it is.
- *   Switching how they sleep re-lays the layers. The other side stays empty: it's for their partner.
- * The address carries who you're looking at (?who=3w), so Back and a shared link both work.
+ * The address carries who you're looking at (?who=3w) and the tour (&view=build), so Back and a
+ * shared link both work. Nothing is saved.
  */
 import { lineForSide } from "../fit/bed-lines.js";
 import { bedArtHtml } from "../shared/bed-art.js";
@@ -13,9 +17,12 @@ import { encodeBed } from "../shared/bed-code.js";
 
 const data = JSON.parse(document.getElementById("presets-data").textContent);
 const { text } = data, tourText = text.tour, toRoot = "../";
-const grid = document.querySelector(".preset-grid"), list = document.getElementById("presets");
-const tour = document.getElementById("tour"), sheet = document.querySelector(".preset-sheet");
-const empty = document.querySelector(".presets-empty"), filters = document.querySelector("[data-filters]");
+const select = document.getElementById("presets"), tour = document.getElementById("tour");
+const track = select.querySelector("[data-track]"), plate = select.querySelector("[data-plate]");
+const build = select.querySelector("[data-build]"), panel = select.querySelector("[data-panel]");
+const stats = panel.querySelector("[data-stats]"), match = panel.querySelector("[data-match]");
+const roster = select.querySelector(".roster");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
 
 const person = id => data.people.find(each => each.id === id);
 const bodyOf = who => data.bodies.find(body => body.id === who.body);
@@ -24,23 +31,182 @@ const escape = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;
 const headline = value => escape(value).replace(/\*(.+?)\*/g, "<strong>$1</strong>");
 const feet = inches => `${Math.floor(inches / 12)}′${inches % 12}″`;
 const money = dollars => "$" + Number(dollars).toLocaleString("en-US");
-
-/* ---------- Filters ---------- */
-function applyFilters() {
-  const who = filters.elements.who.value, sleeps = filters.elements.sleeps.value;
-  let shown = 0;
-  for (const item of grid.children) {
-    const match = (who === "all" || item.dataset.figure === who) && (sleeps === "all" || item.dataset.sleeps === sleeps);
-    item.hidden = !match;
-    if (match) shown++;
-  }
-  empty.hidden = shown > 0;
-}
-filters.addEventListener("change", applyFilters);
+const clip = who => `${toRoot}img/characters/idle/${who.id.padStart(3, "0")}`;      // 8m -> 08m
 
 /* ---------- One side of the bed, as levels ---------- */
 const sideFor = (body, pose) => ({ comfort: body.levels[pose].map(([top]) => top), support: body.levels[pose].map(([, support]) => support) });
 const lineOf = side => data.lines.find(line => line.id === lineForSide(side));
+const STEP = { Plush: 1, Medium: 2, Firm: 3, "Extra Firm": 4 };
+const average = levels => levels.reduce((sum, level) => sum + STEP[level], 0) / levels.length;
+
+/* ---------- The select screen ---------- */
+const state = { who: null, pose: null, height: 0, weight: 0 };
+
+/** The character stands in the lineup; the old one slides out the side we're moving away from. */
+function standUp(who, direction) {
+  const figure = document.createElement("figure");
+  figure.className = "select-figure-clip";
+  figure.innerHTML = `<video muted loop playsinline autoplay preload="auto" poster="${clip(who)}.webp" width="540" height="960">
+      <source src="${clip(who)}.mp4" type="video/mp4"></video>`;
+  const old = [...track.children];
+  track.append(figure);
+  const video = figure.querySelector("video");
+  video.play?.().catch(() => {});
+  if (!direction || still.matches || !old.length) { old.forEach(each => each.remove()); return; }
+  const ease = "cubic-bezier(.2,.8,.2,1)", time = 520;
+  figure.animate([{ translate: `${direction * 100}% 0` }, { translate: "0 0" }], { duration: time, easing: ease });
+  old.forEach(each => each.animate([{ translate: "0 0" }, { translate: `${-direction * 100}% 0` }], { duration: time, easing: ease, fill: "forwards" })
+    .finished.then(() => each.remove(), () => each.remove()));
+}
+
+function bar(label, value, max, words) {
+  const share = Math.max(0.06, Math.min(1, value / max));
+  return `<div class="stat"><dt>${escape(label)}</dt><dd><span class="stat-words num">${escape(words)}</span>
+      <span class="stat-bar" aria-hidden="true"><i style="--v:${share.toFixed(3)}"></i></span></dd></div>`;
+}
+
+function renderStats() {
+  const { who, pose } = state, body = bodyOf(who), side = sideFor(body, pose);
+  const [minH, maxH] = data.range.height, [minW, maxW] = data.range.weight;
+  const support = average(side.support), comfort = average(side.comfort);
+  stats.innerHTML = [
+    bar(text.stats.height, body.height - minH + 2, maxH - minH + 2, feet(body.height)),
+    bar(text.stats.weight, body.weight - minW + 10, maxW - minW + 10, `${body.weight} lb`),
+    bar(text.bars.support, support, 4, side.support.every(level => level === side.support[0]) ? side.support[0] : side.support.join(" · ")),
+    bar(text.bars.comfort, 5 - comfort, 4, side.comfort.every(level => level === side.comfort[0]) ? side.comfort[0] : side.comfort.join(" · ")),
+    `<div class="stat is-words"><dt>${escape(text.stats.carries)}</dt><dd>${escape(text.carries[body.sits] || body.sits)}</dd></div>`,
+    `<div class="stat is-words"><dt>${escape(text.stats.sleeps)}</dt><dd>${escape(text.positions[body.usual])}</dd></div>`
+  ].join("");
+}
+
+function renderBuild({ fresh = true } = {}) {
+  const { who, pose } = state, body = bodyOf(who), side = sideFor(body, pose), line = lineOf(side);
+  const code = encodeBed({ sides: [side, side] });
+  build.innerHTML = `<div class="bed-art">${bedArtHtml({ sides: [side, null], layers: 3, fresh: fresh ? 0 : 3, baseNew: false,
+      names: [who.name, { text: tourText.partner, muted: true }] })}</div>
+    <div class="select-line">
+      <p class="select-line-label">${escape(text.lineLabel)}</p>
+      <p class="select-line-name"><a href="${toRoot}beds/${line.slug}/">${escape(line.name)}</a> <span class="num">${escape(fill(text.from, { price: money(line.fromPrice) }))}</span></p>
+      <p class="select-line-code">${escape(text.codeLabel)} <a class="num" href="${toRoot}build/?code=${code}">${code}</a></p>
+    </div>`;
+}
+
+function renderPlate() {
+  const { who } = state, body = bodyOf(who);
+  plate.innerHTML = `<p class="select-name">${escape(who.name)}</p><p class="select-type">${escape(body.type)}</p>`;
+}
+
+function renderMatch(exact) {
+  const { who } = state, body = bodyOf(who);
+  match.textContent = exact ? fill(text.matchExact, { name: who.name }) : fill(text.match, { name: who.name, type: body.type.toLowerCase() });
+}
+
+function setSliders() {
+  for (const name of ["height", "weight"]) {
+    panel.elements[name].value = state[name];
+    paintSlider(name);
+  }
+}
+function paintSlider(name) {
+  const input = panel.elements[name], value = Number(input.value);
+  input.style.setProperty("--fill", ((value - input.min) / (input.max - input.min)).toFixed(3));
+  panel.querySelector(`[data-out="${name}"]`).textContent = name === "height" ? feet(value) : `${value} lb`;
+}
+
+function markRoster() {
+  for (const link of roster.querySelectorAll("[data-who]")) {
+    const on = link.dataset.who === state.who.id;
+    link.classList.toggle("is-on", on);
+    if (on) link.setAttribute("aria-current", "true"); else link.removeAttribute("aria-current");
+  }
+  const on = roster.querySelector(".is-on");
+  if (on && roster.scrollWidth > roster.clientWidth) {
+    const left = on.offsetLeft - (roster.clientWidth - on.offsetWidth) / 2;
+    roster.scrollTo({ left, behavior: still.matches ? "auto" : "smooth" });
+  }
+}
+
+/** Pick a sleeper. `direction` slides the lineup; `fromSliders` leaves the sliders where they are. */
+function choose(id, { direction = 0, fromSliders = false, push = false, replace = false } = {}) {
+  const who = person(id);
+  if (!who) return;
+  const changed = state.who?.id !== who.id;
+  state.who = who;
+  const body = bodyOf(who);
+  if (!fromSliders) { state.pose = body.usual; state.height = body.height; state.weight = body.weight; setSliders(); }
+  panel.elements.figure.value = who.figure;
+  panel.elements.pose.value = state.pose;
+  if (changed) {
+    if (!direction && track.children.length) {
+      const order = data.people.map(each => each.id);
+      direction = Math.sign(order.indexOf(who.id) - order.indexOf(track.dataset.who || who.id)) || 1;
+    }
+    track.dataset.who = who.id;
+    standUp(who, direction);
+    renderPlate();
+  }
+  renderStats();
+  renderBuild({ fresh: changed });
+  renderMatch(!fromSliders || (state.height === body.height && state.weight === body.weight));
+  markRoster();
+  const url = `?who=${who.id}`;
+  if (push && location.search !== url) history.pushState({ who: who.id }, "", url);
+  else if (replace) history.replaceState({ who: who.id }, "", url);
+}
+
+/** The closest body to the sliders, among the women or the men */
+function closest() {
+  const figure = panel.elements.figure.value;
+  let best = null, gap = Infinity;
+  for (const who of data.people.filter(each => each.figure === figure)) {
+    const body = bodyOf(who);
+    const distance = ((state.height - body.height) / 5) ** 2 + ((state.weight - body.weight) / 35) ** 2;
+    if (distance < gap) { gap = distance; best = who; }
+  }
+  return best;
+}
+
+let replaceTimer = 0;
+panel.addEventListener("input", event => {
+  const { name } = event.target;
+  if (name === "height" || name === "weight") {
+    state[name] = Number(event.target.value);
+    paintSlider(name);
+    const who = closest();
+    choose(who.id, { fromSliders: true });
+    clearTimeout(replaceTimer);
+    replaceTimer = setTimeout(() => history.replaceState({ who: who.id }, "", `?who=${who.id}`), 300);
+  }
+});
+panel.addEventListener("change", event => {
+  const { name, value } = event.target;
+  if (name === "pose") { state.pose = value; renderStats(); renderBuild({ fresh: false }); }
+  if (name === "figure") {
+    const twin = `${state.who.body}${value}`;          // the same body, the other figure
+    choose(twin, { fromSliders: true, replace: true });
+  }
+});
+panel.addEventListener("submit", event => event.preventDefault());
+
+function move(by) {
+  const list = data.people.filter(each => each.figure === state.who.figure);
+  const index = list.findIndex(each => each.id === state.who.id);
+  choose(list[(index + by + list.length) % list.length].id, { direction: by, push: true });
+}
+select.addEventListener("click", event => {
+  const step = event.target.closest("[data-move]");
+  if (step) return move(Number(step.dataset.move));
+  if (event.target.closest("[data-tour]")) return showTour(state.who.id, { push: true });
+  const link = event.target.closest(".roster [data-who]");
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  choose(link.dataset.who, { push: true });
+  if (innerWidth < 960) select.querySelector("[data-stage]").scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
+});
+
+/* ---------- The tour ---------- */
+const STEPS = tourText.steps.length;           // base, support, comfort, cover, the bed
+let current = null;                             // { who, body, pose, step, shown }
 
 /** "firm at the shoulders, extra firm at the hips and firm at the legs", or "Firm all the way down" */
 function levelsInWords(levels) {
@@ -48,55 +214,6 @@ function levelsInWords(levels) {
   const parts = levels.map((level, zone) => `${level.toLowerCase()} at the ${text.zones[zone]}`);
   return `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}`;
 }
-
-/* ---------- The stats sheet ---------- */
-const FULLNESS = { Plush: 0.22, Medium: 0.42, Firm: 0.64, "Extra Firm": 0.82 };
-const swatch = (level, color) => `<i class="sq" style="--c:${color};--a:${FULLNESS[level] ?? 0.42}" aria-hidden="true"></i>`;
-
-function openSheet(who) {
-  const body = bodyOf(who), side = sideFor(body, body.usual);
-  sheet.innerHTML = `<div class="sheet-inner mold">
-      <button class="sheet-close" type="button" aria-label="${escape(text.close)}" data-close>×</button>
-      <span class="sheet-figure well"><img src="${toRoot}${who.img}" alt="" width="344" height="900"></span>
-      <div class="sheet-words">
-        <h2 id="sheet-name">${escape(who.name)}</h2>
-        <p class="sheet-type">${escape(body.type)}</p>
-        <dl class="sheet-stats">
-          <div><dt>${escape(text.stats.height)}</dt><dd class="num">${feet(body.height)}</dd></div>
-          <div><dt>${escape(text.stats.weight)}</dt><dd class="num">${body.weight} lb</dd></div>
-          <div><dt>${escape(text.stats.carries)}</dt><dd>${escape(text.carries[body.sits] || body.sits)}</dd></div>
-          <div><dt>${escape(text.stats.sleeps)}</dt><dd>${escape(text.positions[body.usual])}</dd></div>
-        </dl>
-      </div>
-        <table class="sheet-build">
-          <caption>${escape(text.buildLabel)}</caption>
-          <thead><tr><td></td><th scope="col">${escape(text.comfortLabel)}</th><th scope="col">${escape(text.supportLabel)}</th></tr></thead>
-          <tbody>${text.zones.map((zone, index) => `<tr><th scope="row">${escape(zone[0].toUpperCase() + zone.slice(1))}</th><td>${swatch(side.comfort[index], "#F7A980")}${escape(side.comfort[index])}</td><td>${swatch(side.support[index], "#D9B3C6")}${escape(side.support[index])}</td></tr>`).join("")}</tbody>
-        </table>
-        <div class="sheet-actions">
-          <button class="btn" type="button" data-tour="${who.id}">${escape(text.see)}</button>
-          <button class="btn btn-quiet" type="button" data-close>${escape(text.close)}</button>
-        </div>
-    </div>`;
-  sheet.showModal();
-  sheet.querySelector("[data-tour]").focus();
-}
-sheet.addEventListener("click", event => {
-  if (event.target === sheet || event.target.closest("[data-close]")) sheet.close();
-  const go = event.target.closest("[data-tour]");
-  if (go) { sheet.close(); showTour(go.dataset.tour, { push: true }); }
-});
-
-grid.addEventListener("click", event => {
-  const link = event.target.closest("[data-who]");
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
-  event.preventDefault();
-  openSheet(person(link.dataset.who));
-});
-
-/* ---------- The tour ---------- */
-const STEPS = tourText.steps.length;           // base, support, comfort, cover, the bed
-let current = null;                             // { who, body, pose, step, shown }
 
 /** Their side (left) and the empty side for their partner (right), three zones head to foot. */
 function bedHtml() {
@@ -109,18 +226,13 @@ function bedHtml() {
 
 function stepWords() {
   const { who, body, pose, step } = current, side = sideFor(body, pose), line = lineOf(side);
-  const values = {
-    name: who.name, line: line.name,
-    list: step === 1 ? levelsInWords(side.support) : levelsInWords(side.comfort),
-    why: tourText.why[line.id]
-  };
+  const values = { name: who.name, line: line.name, list: step === 1 ? levelsInWords(side.support) : levelsInWords(side.comfort), why: tourText.why[line.id] };
   const words = tourText.steps[step];
-  const code = encodeBed({ sides: [side, side] });        // their build on both sides, queen
-  return { h: fill(words.h, values), p: fill(words.p, values), line, code };
+  return { h: fill(words.h, values), p: fill(words.p, values), line, code: encodeBed({ sides: [side, side] }) };
 }
 
-function renderTour({ focus = false, still = false } = {}) {
-  const { who, body, pose, step } = current;
+function renderTour({ focus = false, still: quiet = false } = {}) {
+  const { who, pose, step } = current;
   const words = stepWords(), last = step === STEPS - 1;
   tour.innerHTML = `<div class="tour-head wrap">
       <button class="btn btn-quiet tour-other" type="button" data-other>← ${escape(tourText.other)}</button>
@@ -131,7 +243,7 @@ function renderTour({ focus = false, still = false } = {}) {
         <img class="tour-figure" src="${toRoot}${who.img}" alt="${escape(who.name)}" width="344" height="900">
         <div class="tour-bed bed-art">${bedHtml()}</div>
       </div>
-      <div class="tour-panel${still ? " is-still" : ""}">
+      <div class="tour-panel${quiet ? " is-still" : ""}">
         <fieldset class="seg-group tour-pose">
           <legend>${escape(tourText.positionLabel)}</legend>
           <div class="seg-row well" style="--seg-count:3">${["side", "back", "stomach"].map(each =>
@@ -160,26 +272,24 @@ function renderTour({ focus = false, still = false } = {}) {
 
 function showTour(id, { push = false } = {}) {
   const who = person(id);
-  if (!who) return showGrid();
+  if (!who) return showSelect();
   const body = bodyOf(who);
-  current = { who, body, pose: body.usual, step: 0, shown: 0 };
-  if (push) history.pushState({ who: id }, "", `?who=${id}`);
-  list.hidden = true;
+  current = { who, body, pose: state.who?.id === id ? state.pose : body.usual, step: 0, shown: 0 };
+  if (push) history.pushState({ who: id, view: "build" }, "", `?who=${id}&view=build`);
+  select.hidden = true;
   tour.hidden = false;
+  track.querySelectorAll("video").forEach(video => video.pause());
   renderTour();
   scrollTo({ top: 0 });
   tour.querySelector(".tour-title").focus({ preventScroll: true });
 }
 
-function showGrid({ push = false } = {}) {
-  const was = current?.who.id;
+function showSelect() {
   current = null;
-  if (push) history.pushState({}, "", location.pathname);
   tour.hidden = true;
   tour.innerHTML = "";
-  list.hidden = false;
-  const card = was && grid.querySelector(`[data-who="${was}"]`);
-  if (card) { card.scrollIntoView({ block: "center" }); card.focus({ preventScroll: true }); }
+  select.hidden = false;
+  track.querySelectorAll("video").forEach(video => video.play?.().catch(() => {}));
 }
 
 function goTo(step) {
@@ -194,7 +304,11 @@ tour.addEventListener("click", event => {
   const step = event.target.closest("[data-step]");
   if (step) return goTo(current.step + Number(step.dataset.step));
   if (event.target.closest("[data-replay]")) { current.shown = 0; return goTo(0); }
-  if (event.target.closest("[data-other]")) history.length > 1 && history.state?.who ? history.back() : showGrid({ push: true });
+  if (event.target.closest("[data-other]")) {
+    const id = current.who.id;
+    if (history.state?.view === "build") history.back();
+    else { history.pushState({ who: id }, "", `?who=${id}`); showSelect(); choose(id); }
+  }
 });
 tour.addEventListener("change", event => {
   if (event.target.name !== "pose") return;
@@ -204,16 +318,20 @@ tour.addEventListener("change", event => {
   tour.querySelector(`input[name="pose"][value="${current.pose}"]`).focus();
 });
 document.addEventListener("keydown", event => {
-  if (!current || sheet.open || event.target.matches("input, select, textarea")) return;
-  if (event.key === "ArrowRight") goTo(current.step + 1);
-  if (event.key === "ArrowLeft") goTo(current.step - 1);
+  if (event.target.matches("input, select, textarea") || event.metaKey || event.ctrlKey || event.altKey) return;
+  const by = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+  if (!by) return;
+  if (current) goTo(current.step + by);
+  else if (select.querySelector("[data-stage]").getBoundingClientRect().bottom > 0) move(by);
 });
 
 /* ---------- The address ---------- */
 function fromAddress() {
-  const id = new URLSearchParams(location.search).get("who");
-  if (id && person(id)) showTour(id); else if (current) showGrid();
+  const params = new URLSearchParams(location.search);
+  const id = person(params.get("who")) ? params.get("who") : "3w";
+  if (params.get("view") === "build") return showTour(id);
+  showSelect();
+  if (state.who?.id !== id) choose(id);
 }
 addEventListener("popstate", fromAddress);
 fromAddress();
-applyFilters();
