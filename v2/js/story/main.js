@@ -1,8 +1,9 @@
 /**
  * The homepage scroll story: a film in sections.
  *
- * One stage stays pinned to the screen. Every scene with a clip has a canvas, and this file
- * paints the clip's frames on it, edge to edge. A clip plays once, at normal speed, when its
+ * One stage stays pinned to the screen. Every clip is a plain video in the page, so the browser plays
+ * it at its own speed. Behind it a canvas carries the clip's own background out to every edge of
+ * the screen, and the video's edges melt into it (a soft mask in css). A clip plays once, at normal speed, when its
  * section arrives, and holds its last frame. Scrolling never moves a clip: it skips to the next
  * section, and the page snaps so each section locks in place. Scenes change by a straight cut,
  * or the next one slides up over the last like a sheet.
@@ -21,7 +22,6 @@ import { BUILD_STEPS } from "../home/chapter-layout.js";
 
 const SHEET = 0.8;            // screens of scrolling for a sheet to slide all the way up
 const EDGE = 4;               // how far inside the clip (in clip pixels) its background is sampled
-const FEATHER = 10;           // steps in the soft edge where the clip melts into its backdrop
 
 const story = document.getElementById("story");
 const stage = story.querySelector(".story-stage");
@@ -48,7 +48,7 @@ const timeline = scenes.map((scene, index) => {
   const canvas = scene.querySelector(".film");
   const entry = { scene, start: at, length, sheet, on: null, video, canvas,
     box: scene.querySelector(".clip-box"),
-    context: canvas ? canvas.getContext("2d", { alpha: false }) : null,
+    context: canvas ? canvas.getContext("2d") : null,
     poster: null, once: video ? "once" in video.dataset : false, live: false, liveSince: 0,
     copies: [...scene.querySelectorAll(".scene-copy")].map(copy => ({ copy, from: Number(copy.dataset.from || 0), to: Number(copy.dataset.to || 1) })) };
   at += length;
@@ -72,6 +72,70 @@ for (const { scene, start, length } of timeline) {
   for (const p of STEPS[scene.id] || [0.01]) addSnapPoint(start + length * Math.max(p, 0.01));
 }
 addSnapPoint(totalScreens);
+
+/* ---------- One swipe, one section ----------
+   The browser's own snapping lets a hard flick (or a trackpad's long glide) fly past several sections,
+   so inside the story the page moves itself: any wheel, swipe or key press goes to the next or the
+   previous resting point, and the rest of that gesture is ignored until it has landed.
+   Above the story the landing photo is a resting point too; below it, the page scrolls freely. */
+function restingPoints() {
+  const top = story.offsetTop;
+  const points = [0, ...[...story.querySelectorAll(".snap")].map(mark => top + mark.offsetTop)];
+  const after = story.nextElementSibling;
+  if (after) points.push(top + story.offsetHeight);
+  return [...new Set(points.map(Math.round))].sort((a, b) => a - b);
+}
+let gliding = false, quietTimer = 0, landTimer = 0;
+const menuOpen = () => document.documentElement.classList.contains("menu-open");
+function stepper(direction) {
+  if (menuOpen()) return false;                                            // the open menu scrolls on its own
+  const points = restingPoints(), y = scrollY, last = points[points.length - 1];
+  if (direction > 0 && y >= last - 2) return false;                       // past the story: scroll as usual
+  if (direction < 0 && y > last + 2) return false;
+  if (!gliding) {
+    const target = direction > 0 ? points.find(point => point > y + 4) : [...points].reverse().find(point => point < y - 4);
+    if (target === undefined) return false;
+    gliding = true;
+    scrollTo({ top: target, behavior: calm ? "auto" : "smooth" });
+    clearTimeout(landTimer);
+    landTimer = setTimeout(() => { landTimer = 0; }, 650);                 // the shortest time between two steps
+  }
+  return true;
+}
+function settle() {                                                         // the gesture has stopped: the next one may move again
+  clearTimeout(quietTimer);
+  quietTimer = setTimeout(function wait() {
+    if (landTimer) { quietTimer = setTimeout(wait, 80); return; }
+    gliding = false;
+  }, 160);
+}
+addEventListener("wheel", event => {
+  if (event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;   // pinch zoom and sideways swipes are left alone
+  if (Math.abs(event.deltaY) < 2 && !gliding) return;
+  if (stepper(Math.sign(event.deltaY))) { event.preventDefault(); settle(); }
+}, { passive: false });
+let touchY = null;
+addEventListener("touchstart", event => { touchY = event.touches[0].clientY; }, { passive: true });
+addEventListener("touchmove", event => {
+  if (touchY === null || menuOpen()) return;
+  const dy = touchY - event.touches[0].clientY;
+  if (Math.abs(dy) < 6) return;
+  const points = restingPoints(), last = points[points.length - 1];
+  if ((dy > 0 && scrollY < last - 2) || (dy < 0 && scrollY <= last + 2)) event.preventDefault();   // inside the story the finger does not drag the page
+}, { passive: false });
+addEventListener("touchend", event => {
+  if (touchY === null) return;
+  const dy = touchY - event.changedTouches[0].clientY;
+  touchY = null;
+  if (Math.abs(dy) > 30) { gliding = false; stepper(Math.sign(dy)); settle(); }
+});
+addEventListener("keydown", event => {
+  if (event.target.closest("input, textarea, select, [contenteditable]")) return;
+  const keys = { ArrowDown: 1, PageDown: 1, " ": event.shiftKey ? -1 : 1, ArrowUp: -1, PageUp: -1 };
+  if (!(event.key in keys)) return;
+  gliding = false;
+  if (stepper(keys[event.key])) { event.preventDefault(); settle(); }
+});
 
 /* ---------- The progress bar: one segment per scene ---------- */
 const segments = timeline.map(({ length }) => {
@@ -114,6 +178,7 @@ function loadClip(entry) {
 function sizeCanvas(entry) {
   const { canvas } = entry;
   if (!canvas) return;
+  entry.paintedFor = "";
   if (!entry.on) { canvas.width = canvas.height = 0; return; }           // a scene off screen holds no picture memory
   const scale = Math.min(devicePixelRatio || 1, 2, 2200 / stage.clientWidth);
   canvas.width = Math.round(stage.clientWidth * scale);
@@ -148,30 +213,24 @@ function makeBackdrop(entry, x, y, w, h, W, H) {
   context.drawImage(edges, 0, 0, 2, 24, left, top, width, height);                      // and the blend from one to the other across the clip
   if (top > 0) context.drawImage(entry.backdrop, 0, top, 96, 1, 0, 0, 96, top + 0.5);   // above the clip: its top row carried up
 }
-/** Paint the backdrop over the whole screen, the clip's current frame where its clip-box sits, and a soft edge between them. */
+/**
+ * Paint the backdrop over the whole screen, from the clip's first frame (its poster). The video itself
+ * is never drawn here: it plays in the page, in front of the backdrop. Until the poster has loaded the
+ * canvas stays clear, so the scene shows its own ground color, never black.
+ */
 function paint(entry) {
-  const { canvas, context, video, box } = entry;
+  const { canvas, context, box } = entry;
   if (!canvas || !canvas.width) return;
-  const frame = video.readyState >= 2 ? video : entry.poster && entry.poster.complete && entry.poster.naturalWidth ? entry.poster : null;
+  const frame = entry.poster && entry.poster.complete && entry.poster.naturalWidth ? entry.poster : null;
   if (!frame) return;
-  const fw = frame.videoWidth || frame.naturalWidth, fh = frame.videoHeight || frame.naturalHeight;
-  if (!entry.edges) makeEdges(entry, frame, fw, fh);
+  if (!entry.edges) makeEdges(entry, frame, frame.naturalWidth, frame.naturalHeight);
   const k = canvas.width / stage.clientWidth, W = canvas.width, H = canvas.height;
   const x = Math.round(box.offsetLeft * k), y = Math.round(box.offsetTop * k), w = Math.round(box.offsetWidth * k), h = H - y;
+  const key = [x, y, w, h, W, H].join();
+  if (entry.paintedFor === key) return;              // nothing moved: the picture on the canvas is still right
   makeBackdrop(entry, x, y, w, h, W, H);
-  const backdrop = entry.backdrop, sx = 96 / W, sy = 96 / H;
-  context.globalAlpha = 1;
-  context.drawImage(backdrop, 0, 0, W, H);
-  context.drawImage(frame, x, y, w, h);
-  // The soft edge: thin bands of backdrop over the clip's border, each a little fainter than the last
-  const side = Math.round(w * 0.07 / FEATHER), above = Math.round(h * 0.06 / FEATHER);
-  for (let step = 0; step < FEATHER; step++) {
-    context.globalAlpha = 1 - (step + 0.5) / FEATHER;
-    if (x > 0) { const at = x + step * side; context.drawImage(backdrop, at * sx, y * sy, side * sx, h * sy, at, y, side, h); }
-    if (x + w < W) { const at = x + w - (step + 1) * side; context.drawImage(backdrop, at * sx, y * sy, side * sx, h * sy, at, y, side, h); }
-    if (y > 0) { const at = y + step * above; context.drawImage(backdrop, 0, at * sy, 96, above * sy, 0, at, W, above); }
-  }
-  context.globalAlpha = 1;
+  entry.paintedFor = key;
+  context.drawImage(entry.backdrop, 0, 0, W, H);
 }
 function setOn(entry, on) {
   if (entry.on === on) return;

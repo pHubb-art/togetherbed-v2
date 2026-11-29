@@ -26,10 +26,7 @@
 
 /* The page locks onto each section of the story (the resting points are added by the script),
    and onto each section of the store below it. */
-html:has(.story-page) { scroll-snap-type: y mandatory; }
-.story > .snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
-.story-page main > section, .story-page .site-footer { scroll-snap-align: start; }
-.story-page .hero { scroll-snap-align: start; }
+.story > .snap { position: absolute; left: 0; width: 1px; height: 1px; }   /* the resting points; js/story/main.js moves one per swipe */
 .story { position: relative; height: calc(var(--screens, 18) * 100svh); }
 .story-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--bg); }
 .scene { --in: 0; --out: 0; --p: 0; isolation: isolate; position: absolute; inset: 0; overflow: hidden; background: var(--ground); visibility: hidden; }
@@ -58,7 +55,16 @@ html:has(.story-page) { scroll-snap-type: y mandatory; }
   background: var(--poster) center / cover no-repeat;
 }
 .film-on .clip-box { background: none; }
-.clip-box video { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: 0.01; pointer-events: none; }   /* kept in the page, almost invisible: Safari stops decoding a hidden video */
+.clip-box > :not(video) { z-index: 1; }
+/* The clip is a plain video, so it always plays at its true speed. Its sides and top melt into the
+   backdrop the script paints behind it (a soft mask), so there is never a frame or a seam. */
+.clip-box video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; background: transparent;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 14%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 14%);
+  mask-composite: intersect;
+}
 
 /* ---------- Words ---------- */
 .scene-copy {
@@ -142,9 +148,9 @@ html:has(.story-page) { scroll-snap-type: y mandatory; }
 .zones { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 1.5%; aspect-ratio: 30 / 80; }
 .scene-side .clip-box { --h: 56svh; }
 #scene-her-side .clip-box { --at: calc(var(--w) * -0.1); }
-#scene-her-side .zones { left: 44%; height: 52%; top: 16%; }
+#scene-her-side .zones { left: 44%; height: 62%; bottom: 5%; }
 #scene-his-side .clip-box { --at: calc(100vw - var(--w) * 0.84); }
-#scene-his-side .zones { left: 31%; height: 52%; top: 18%; }
+#scene-his-side .zones { left: 31%; height: 62%; bottom: 5%; }
 
 /* ---------- 7. The gap, then the overlap ----------
    Phones: the camera travels from her, across the gap, to him, and comes back to rest on the gap
@@ -247,11 +253,12 @@ html:has(.story-page) { scroll-snap-type: y mandatory; }
 
   .scene-side .clip-box { --h: calc(100svh - var(--header-h) - 28px); }
   #scene-her-side .clip-box { --at: 2vw; }
-  #scene-her-side .zones { left: 42%; height: 46%; top: 26%; }
-  #scene-her-side .scene-copy { left: 46vw; top: 14svh; width: 46vw; }
+  /* Wide screens: the side stands on the floor beside its sleeper, as tall as the person (80 inches, about head height) */
+  #scene-her-side .zones { left: 43%; height: 84%; top: auto; bottom: 4%; }
+  #scene-her-side .scene-copy { left: 62vw; top: 22svh; width: 32vw; }
   #scene-his-side .clip-box { --at: calc(98vw - var(--w)); }
-  #scene-his-side .zones { left: 40%; height: 46%; top: 26%; }
-  #scene-his-side .scene-copy { left: 7vw; top: 14svh; width: 46vw; }
+  #scene-his-side .zones { left: 33%; height: 84%; top: auto; bottom: 4%; }
+  #scene-his-side .scene-copy { left: 7vw; top: 22svh; width: 30vw; }
   .scene-side .scene-copy h2 { max-width: none; }
   .scene-side .scene-copy p { max-width: 30ch; font-size: var(--step-0); }
 
@@ -259,7 +266,7 @@ html:has(.story-page) { scroll-snap-type: y mandatory; }
   #scene-gap .scene-copy { left: 0; right: 0; width: auto; top: calc(var(--header-h) + 7svh); text-align: center; justify-items: center; }
   #scene-gap .scene-copy h2 { max-width: none; font-size: clamp(2.5rem, 3.6vw, 4rem); }
   #scene-gap .scene-copy p { max-width: 44ch; font-size: var(--step-0); }
-  .rig { top: 30%; height: 56%; }
+  .rig { top: auto; bottom: 4%; height: 78%; }   /* the whole bed stands as tall as the two of them */
   .zone-note { font-size: 0.78rem; }
 
   #scene-build .g1 { width: 34vw; height: 74svh; left: 44vw; top: 16svh; }
@@ -280,7 +287,6 @@ html:has(.story-page) { scroll-snap-type: y mandatory; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:has(.story-page) { scroll-snap-type: none; }
   .scroll-hint::after { animation: none; }
   .glass { transform: none !important; }
 }
