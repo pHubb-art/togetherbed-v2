@@ -1,0 +1,60 @@
+/* PureCare sheets and pillows (tools/build-purecare.mjs): a molded card per product with PureCare's
+   own photos, grouped by feel. The second photo fades in on hover. Squares and squircles only. */
+.pc-intro { display: grid; gap: var(--space-6); padding-block: var(--space-5) var(--space-6); align-items: center; }
+.pc-intro h1 { font-size: clamp(2.5rem, 1.8rem + 3.4vw, 4.5rem); font-weight: var(--weight-light); line-height: 1; letter-spacing: -0.02em; max-width: 12ch; margin-top: var(--space-2); }
+.pc-intro .lede { margin-top: var(--space-4); max-width: 42ch; font-size: var(--step-0); line-height: 1.5; }
+.pc-jump { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.pc-jump .pill { text-decoration: none; }
+
+/* Three photos fanned like cards */
+.pc-hero { position: relative; aspect-ratio: 5 / 4; width: 100%; max-width: 36rem; justify-self: center; }
+.pc-hero-card { --sq-r: 24px; position: absolute; padding: 7px; width: 52%; }
+.pc-hero-card img { --sq-r: 18px; display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.pc-hero-card:nth-child(1) { left: 22%; top: 8%; z-index: 2; width: 58%; }
+.pc-hero-card:nth-child(2) { left: 0; top: 0; width: 40%; rotate: -4deg; }
+.pc-hero-card:nth-child(3) { right: 0; bottom: 0; width: 40%; rotate: 4deg; z-index: 3; }
+
+.pc-bysleep { padding-block: var(--space-4) var(--space-6); }
+.pc-bysleep .well { --sq-r: 30px; display: grid; gap: var(--space-4); padding: var(--space-6) var(--space-5); }
+.pc-bysleep h2 { font-size: var(--step-2); font-weight: var(--weight-light); line-height: 1.05; }
+.pc-bysleep ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.pc-bysleep li { display: grid; grid-template-columns: 36px 1fr; gap: var(--space-3); align-items: start; font-size: var(--step--1); line-height: 1.5; }
+.pc-bysleep li .icon { width: 36px; height: 36px; }
+.pc-bysleep li strong { display: block; font-size: var(--step-0); }
+.pc-bysleep a { font-weight: var(--weight-bold); }
+
+.pc-group { padding-block: var(--space-6) var(--space-4); }
+.pc-group > h2 { font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem); font-weight: var(--weight-light); line-height: 1.05; }
+.pc-grid { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-6); }
+.pc-card { --sq-r: 28px; display: grid; gap: var(--space-4); align-content: start; padding: 10px 10px var(--space-5); transition-delay: calc(var(--i, 0) * 110ms); }
+.pc-photos { --sq-r: 20px; position: relative; display: block; padding: 0; overflow: hidden; border-radius: var(--sq-r); corner-shape: squircle; background: #fff; }
+.pc-photos img { --sq-r: 20px; display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.pc-alt { position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity 0.5s var(--ease); }
+@media (hover: hover) { .pc-photos:hover .pc-alt { opacity: 1; } }
+.pc-text { display: grid; gap: var(--space-2); padding-inline: var(--space-3); justify-items: start; }
+.pc-text h3 { font-size: var(--step-1); font-weight: var(--weight-bold); line-height: 1.15; }
+.pc-price { margin: 0; font-size: var(--step-0); }
+.pc-price span { color: var(--text-muted); font-size: var(--step--1); }
+.pc-line { margin: 0; color: var(--text-muted); font-size: var(--step--1); line-height: 1.5; max-width: 36ch; }
+.pc-meta { display: grid; gap: var(--space-2); }
+.pc-dots { display: flex; gap: 6px; margin: 0; }
+.pc-dots i { --sq-r: 6px; display: block; width: 20px; height: 20px; background: var(--dot); border-radius: 6px; corner-shape: squircle; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), 0 2px 4px -2px rgb(90 40 50 / 0.35); }
+.pc-sizes { margin: 0; font-size: var(--step--1); font-weight: var(--weight-bold); }
+.pc-sizes span { font-weight: var(--weight-regular); color: var(--text-muted); }
+.pc-link { padding-inline: 0; }
+
+.pc-close { padding-block: var(--space-7) var(--space-8); }
+.pc-close .well { --sq-r: 32px; display: grid; gap: var(--space-4); padding: var(--space-7) var(--space-6); justify-items: start; }
+.pc-close h2 { font-size: var(--step-2); font-weight: var(--weight-light); line-height: 1.05; }
+.pc-close p { margin: 0; max-width: 46ch; }
+.pc-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.pc-note { font-size: var(--step--1); color: var(--text-muted); }
+
+@media (min-width: 40rem) { .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 60rem) {
+  .pc-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-8); padding-block: var(--space-7); }
+  .pc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+  .pc-bysleep .well { grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); column-gap: var(--space-8); padding: var(--space-7); }
+  .pc-bysleep ol { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-column: 2; grid-row: 1 / span 2; }
+  .pc-bysleep .pc-note { grid-column: 1; }
+}

@@ -347,12 +347,16 @@
       "inside": "Every layer, piece by piece.",
       "stores": "Lie on it before you decide.",
       "shop": "Pillows and sheets for each side.",
-      "home": "The story of a bed built for two."
+      "home": "The story of a bed built for two.",
+      "sheets": "PureCare sheets for both of you.",
+      "pillows": "A pillow for each side."
     },
     "where": {
       "online": "Online",
       "in store": "In store only"
-    }
+    },
+    "sheets": "Sheets",
+    "pillows": "Pillows"
   },
   "_headlines": "In a headline, put *asterisks* around the key word or words. They are set heavy, the rest light, like the logo.",
   "footer": {

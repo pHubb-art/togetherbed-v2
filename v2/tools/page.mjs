@@ -95,7 +95,7 @@ export function carouselHtml(carousel, toRoot, { name = "" } = {}) {
 }
 
 function footerHtml(copy, toRoot) {
-  const links = [["Sleep Fit", "fit/"], ["Inside the bed", "inside/"], ["Stores", "stores/"], ["Shop", "shop/"]]
+  const links = [["Sleep Fit", "fit/"], ["Inside the bed", "inside/"], ["Stores", "stores/"], ["Sheets", "sheets/"], ["Pillows", "pillows/"]]
     .map(([label, path]) => `<li><a href="${toRoot}${path}">${label}</a></li>`).join("");
   return `<footer class="site-footer">
     <div class="wrap">

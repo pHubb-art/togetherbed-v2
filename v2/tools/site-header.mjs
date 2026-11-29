@@ -15,7 +15,8 @@ const pages = read("pages"), beds = read("beds"), photos = read("photos");
 const EXPLORE = [
   { id: "inside", path: "inside/", icon: "layers" },
   { id: "stores", path: "stores/", icon: "pin" },
-  { id: "shop", path: "shop/", icon: "pillow" },
+  { id: "sheets", path: "sheets/", icon: "sheets" },
+  { id: "pillows", path: "pillows/", icon: "pillow" },
   { id: "home", path: "", icon: "play" }
 ];
 

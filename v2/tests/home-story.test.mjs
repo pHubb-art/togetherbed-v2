@@ -38,7 +38,7 @@ test("scroll position maps to a chapter number", () => {
 
 test("every page carries the shared header and marks its own link as current", async () => {
   const fs = await import("node:fs");
-  const pages = { home: "index.html", fit: "fit/index.html", stores: "stores/index.html", shop: "shop/index.html" };
+  const pages = { home: "index.html", fit: "fit/index.html", stores: "stores/index.html", sheets: "sheets/index.html", pillows: "pillows/index.html" };
   for (const [id, file] of Object.entries(pages)) {
     const html = fs.readFileSync(new URL("../" + file, import.meta.url), "utf8");
     assert.equal((html.match(/<header class="site-header">/g) || []).length, 1, file);
