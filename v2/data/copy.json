@@ -364,7 +364,23 @@
         "support-softer": "Less support than your body needs. This zone can sag and pull your spine out of line."
       },
       "why": "Why each zone",
-      "solo": "One side"
+      "solo": "One side",
+      "edition": "Edition",
+      "editions": {
+        "naturals": "Naturals",
+        "performance": "Performance"
+      },
+      "editionNote": {
+        "naturals": "Hemp latex blocks under a quilted cotton and Tencel top.",
+        "performance": "Hemp memory or hybrid foam blocks under a smooth, cool stretch cover."
+      },
+      "foam": "Foam",
+      "foams": {
+        "latex": "Hemp latex",
+        "memory": "Memory",
+        "hybrid": "Hybrid"
+      },
+      "latexOnly": "Naturals is all hemp latex. Switch to Performance for memory or hybrid foam."
     },
     "elsewhere": {
       "presets": "Rather look around first?",

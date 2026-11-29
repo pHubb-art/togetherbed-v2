@@ -9,6 +9,7 @@ import { zoneColors } from "./build-panes.js";
 import { pairMarkHtml } from "../shared/zone-pairs.js";
 import { blocksDifferent } from "../fit/bed-lines.js";
 import { zoneFlag, sideFlag } from "./guardrails.js";
+import { EDITIONS, EDITION_FOAMS, coverOf, foamsFor, foamColor } from "./foams.js";
 
 const escapeHtml = text => String(text ?? "").replace(/[&<>"']/g, char =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -260,13 +261,13 @@ function modelCard(copy, flow, bed, bedData, color) {
 }
 
 /** The bed code (js/shared/bed-code.js): the whole bed in six characters, sides, top and size. */
-export const bedCodeFor = (flow, bed) => encodeBed({ sides: flow.solo ? [bed.sides[0]] : bed.sides, cover: flow.model?.cover, size: flow.model?.size || (flow.solo ? "X" : "Q") });
+export const bedCodeFor = (flow, bed) => encodeBed({ sides: flow.solo ? [bed.sides[0]] : bed.sides, cover: coverOf(flow), size: flow.model?.size || (flow.solo ? "X" : "Q") });
 
 /** A person's card: who they sleep like, their side's glass, and the side's code. */
 function personCard(copy, flow, side, index, code, fit) {
   const v2 = copy.fit.v2, text = copy.fit.config, profile = side.profile;
   const flag = sideFlag(side, fit, flow.manual ? 0 : side.alignmentRank);   // by hand there is no body to check against
-  const stack = [0, 1, 2].map(zone => `<span class="mini-zone"><i class="pane sq is-coil" style="--c:#E4C9D6;--a:${{ Medium: 0.38, Firm: 0.7, "Extra Firm": 0.94 }[side.support[zone]]}"></i><i class="pane sq" style="--c:${index ? "#EB86A6" : "#F6A47A"};--a:${{ Plush: 0.12, Medium: 0.38, Firm: 0.7 }[side.comfort[zone]]}"></i></span>`).join("");
+  const stack = [0, 1, 2].map(zone => `<span class="mini-zone"><i class="pane sq is-coil" style="--c:#E4C9D6;--a:${{ Medium: 0.38, Firm: 0.7, "Extra Firm": 0.94 }[side.support[zone]]}"></i><i class="pane sq" style="--c:${foamColor(foamsFor(flow, index)[zone])};--a:${{ Plush: 0.12, Medium: 0.38, Firm: 0.7 }[side.comfort[zone]]}"></i></span>`).join("");
   return `
       <button class="fit-person mold${(flow.focus ?? 0) === index ? " is-active" : ""}" type="button" data-action="focus" data-side="${index}" aria-pressed="${(flow.focus ?? 0) === index}">
         ${profile ? `<img src="../${escapeHtml(profile.character.img)}" alt="" width="80" height="160" loading="lazy">` : `<span class="fit-person-mark" aria-hidden="true"></span>`}
@@ -293,6 +294,28 @@ function stepper(text, layer, side, sideIndex, zone, levels) {
         </div>`;
 }
 
+/** Naturals or Performance, for the whole bed */
+function editionSwitch(text, flow) {
+  const cover = coverOf(flow);
+  return `<div class="config-edition">
+      <p class="stepper-label" id="edition-label">${escapeHtml(text.edition)}</p>
+      <div class="seg-row sq config-tabs" role="group" aria-labelledby="edition-label">${EDITIONS.map(each =>
+        `<button class="seg-tab${each === cover ? " is-on" : ""}" type="button" aria-pressed="${each === cover}" data-action="edition" data-cover="${each}">${escapeHtml(text.editions[each])}</button>`).join("")}</div>
+      <p class="config-edition-note muted">${escapeHtml(text.editionNote[cover])}</p>
+    </div>`;
+}
+
+/** The comfort foam of one zone: memory or hybrid in Performance; Naturals is latex throughout */
+function foamRow(text, flow, sideIndex, zone) {
+  const allowed = EDITION_FOAMS[coverOf(flow)], now = foamsFor(flow, sideIndex)[zone];
+  if (allowed.length < 2) return `<p class="config-foam is-fixed"><span class="stepper-label">${escapeHtml(text.foam)}</span> <strong>${escapeHtml(text.foams[now])}</strong></p>`;
+  return `<div class="config-foam" role="group" aria-label="${escapeHtml(`${text.zones[zone]}, ${text.foam}`)}">
+          <span class="stepper-label">${escapeHtml(text.foam)}</span>
+          <div class="seg-row sq config-tabs">${allowed.map(foam =>
+            `<button class="seg-tab${foam === now ? " is-on" : ""}" type="button" aria-pressed="${foam === now}" data-action="foam" data-side="${sideIndex}" data-zone="${zone}" data-foam="${foam}"><i class="foam-chip" data-foam="${foam}" aria-hidden="true"></i>${escapeHtml(text.foams[foam])}</button>`).join("")}</div>
+        </div>`;
+}
+
 /** The configurator for the side in focus: three zones, two layers each, with the guardrail under each zone. */
 function configurator(copy, flow, bed, fits) {
   const text = copy.fit.config, sideIndex = flow.solo ? 0 : (flow.focus ?? 0), side = bed.sides[sideIndex], fit = fits[sideIndex];
@@ -309,6 +332,7 @@ function configurator(copy, flow, bed, fits) {
           ${stepper(text, "comfort", side, sideIndex, zone, COMFORT_LEVELS)}
           ${stepper(text, "support", side, sideIndex, zone, SUPPORT_LEVELS)}
         </div>
+        ${foamRow(text, flow, sideIndex, zone)}
         <p class="config-flag" data-level="${flag.level}">${flag.level === "danger" ? `<strong>${escapeHtml(text.status.danger)}</strong> ` : ""}${escapeHtml(text.flags[flag.reason])}</p>
       </li>`;
   }).join("");
@@ -317,6 +341,7 @@ function configurator(copy, flow, bed, fits) {
   return `
     <section class="fit-config" id="fit-config" aria-labelledby="config-heading">
       <h2 id="config-heading" class="visually-hidden">${escapeHtml(text.eyebrow)}</h2>
+      ${editionSwitch(text, flow)}
       ${tabs}
       <ol class="config-zones">${zones}</ol>
       ${side.isTuned ? `<button class="btn btn-quiet" type="button" data-action="reset" data-side="${sideIndex}">${escapeHtml(text.reset)}</button>` : ""}

@@ -6,9 +6,9 @@
  * their comfort. Firmer layers are fuller in color, so the stacks visibly differ zone by zone.
  * Only layers that are new since the last screen drop in; the rest stay still.
  */
-import { MATERIALS, FEEL_BY_NAME } from "../fit/build-color.js";
+import { FEEL_BY_NAME } from "../fit/build-color.js";
+import { foamsFor, foamColor } from "./foams.js";
 
-const COMFORT_MATERIAL = ["memory", "hybrid"];                  // sleeper one apricot, sleeper two rose
 const COVER = { performance: "#B9A6DE", naturals: "#EBCB8B" };
 const FULLNESS = { plush: 0.12, medium: 0.38, firm: 0.7, xfirm: 0.94, cover: 0.06 };   // the cover is a thin clear sheet
 
@@ -35,7 +35,7 @@ export function glassBedHtml(flow, bed, cover = "performance", names = []) {
     const side = bed.sides[sideIndex];
     const layers = [
       { color: "#E4C9D6", feel: FEEL_BY_NAME[side.support[zone]] },   // coil support: Pearl, a shade deeper so it reads on linen
-      { color: MATERIALS[COMFORT_MATERIAL[sideIndex]].color, feel: FEEL_BY_NAME[side.comfort[zone]] },
+      { color: foamColor(foamsFor(flow, sideIndex)[zone]), feel: FEEL_BY_NAME[side.comfort[zone]] },   // the foam picked for this block
       { color: COVER[cover] || COVER.performance, feel: "cover" }
     ];
     const panes = layers.slice(0, earned[sideIndex]).map((layer, z) => {
