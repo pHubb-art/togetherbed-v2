@@ -1,0 +1,121 @@
+/* Explore our presets (tools/build-presets.mjs, js/presets/main.js)
+   A grid of twenty-four molded character cards with two filters, a stats sheet that pops up,
+   and a tour where one sleeper's side of the bed goes together piece by piece.
+   Phones first: two cards across, the sheet rises from the bottom, the tour stacks bed over words.
+   Wide screens: six cards across, the sheet sits in the middle, the tour puts the bed left and words right. */
+
+.presets-page { background: var(--linen); }
+.presets { padding-bottom: var(--space-8); }
+.presets-intro { padding-block: var(--space-4) var(--space-5); }
+.presets-intro h1 { font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem); font-weight: var(--weight-light); line-height: 1; letter-spacing: -0.02em; max-width: 14ch; }
+.presets-intro .lede { max-width: 44ch; margin-top: var(--space-4); }
+
+.presets-filters { display: grid; gap: var(--space-4); margin-bottom: var(--space-5); }
+.presets-filters .seg-group { border: 0; margin: 0; padding: 0; min-width: 0; }
+.presets-filters legend { padding: 0; margin-bottom: var(--space-2); font-size: var(--step--1); font-weight: var(--weight-bold); }
+.presets-empty { margin: var(--space-5) 0 0; font-weight: var(--weight-bold); }
+
+/* ---------- The cards ---------- */
+.preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.preset-grid li[hidden] { display: none; }
+.preset-card {
+  --sq-r: 26px;
+  display: grid; gap: 4px; align-content: start; height: 100%; padding: 10px 10px var(--space-4);
+  color: var(--text); text-decoration: none;
+  transition: translate 0.25s var(--ease);
+}
+.preset-card:hover { translate: 0 -3px; }
+.preset-card:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+/* The figure from the head to about the knees: the whole person is in the pop-up and the tour */
+.preset-figure { --sq-r: 18px; position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: var(--space-3); }
+.preset-figure img { position: absolute; inset: 8% 0 0; width: 100%; height: 92%; object-fit: cover; object-position: 50% 0; transition: scale 0.35s var(--ease); transform-origin: 50% 20%; }
+.preset-card:hover .preset-figure img { scale: 1.04; }
+.preset-name { padding-inline: 6px; font-size: var(--step-1); line-height: 1.1; }
+.preset-type { padding-inline: 6px; font-size: var(--step--1); line-height: 1.3; color: var(--text-muted); }
+.preset-stats { padding-inline: 6px; font-size: var(--step--1); }
+.preset-card .pill { justify-self: start; margin: var(--space-2) 0 0 6px; }
+
+/* ---------- The stats sheet ---------- */
+.preset-sheet { width: 100%; max-width: none; max-height: 92dvh; margin: auto 0 0; padding: 0; border: 0; background: none; overflow: visible; }
+.preset-sheet::backdrop { background: rgb(40 24 30 / 0.4); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.preset-sheet[open] { animation: sheet-up 0.32s var(--ease); }
+@keyframes sheet-up { from { translate: 0 60px; } }
+.sheet-inner {
+  --sq-r: 32px; position: relative; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--space-4);
+  max-height: 92dvh; overflow-y: auto; padding: var(--space-5) var(--gutter) max(var(--space-5), env(safe-area-inset-bottom));
+  background: var(--bg);
+}
+.sheet-close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; padding: 0; border: 0; background: none; font-size: 1.8rem; line-height: 1; cursor: pointer; color: var(--text); }
+.sheet-figure { --sq-r: 18px; position: relative; display: block; align-self: start; aspect-ratio: 3 / 5; overflow: hidden; }
+.sheet-figure img { position: absolute; inset: 6% 0 2%; width: 100%; height: 92%; object-fit: contain; object-position: 50% 100%; }
+.sheet-words { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+.sheet-words h2 { margin: 0; padding-right: 44px; font-size: var(--step-3); line-height: 1; }
+.sheet-type { margin: 0; color: var(--text-muted); font-size: var(--step--1); }
+.sheet-stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3) var(--space-4); margin: 0; }
+.sheet-stats div { display: grid; gap: 2px; }
+.sheet-stats dt { font-size: var(--step--1); color: var(--text-muted); }
+.sheet-stats dd { margin: 0; font-weight: var(--weight-bold); }
+.sheet-build { grid-column: 1 / -1; width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+.sheet-build caption { text-align: left; font-weight: var(--weight-bold); padding-bottom: var(--space-2); }
+.sheet-build th, .sheet-build td { padding: 6px 4px; text-align: left; border-top: 1px solid rgb(60 30 40 / 0.1); }
+.sheet-build thead td, .sheet-build thead th { border-top: 0; color: var(--text-muted); font-weight: 500; }
+.sheet-build i.sq { --sq-r: 4px; display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border-radius: var(--sq-r); corner-shape: squircle;
+  background: color-mix(in srgb, var(--c) calc((0.35 + var(--a) * 0.65) * 100%), white); box-shadow: inset 0 0 0 1px rgb(60 30 40 / 0.18); }
+.sheet-build td { white-space: nowrap; }
+.sheet-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+
+/* ---------- The tour ---------- */
+.tour { padding-bottom: var(--space-8); }
+.tour-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-3); }
+.tour-label { margin: 0; font-weight: var(--weight-bold); }
+.tour-body { display: grid; gap: var(--space-5); }
+.tour-stage {
+  --sq-r: 34px; position: relative; display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); align-items: end; gap: var(--space-2);
+  min-height: 21rem; padding: var(--space-4) var(--space-3) var(--space-3); overflow: hidden;
+}
+.tour-figure { display: block; justify-self: center; width: auto; height: min(19rem, 52svh); max-width: 100%; object-fit: contain; object-position: bottom; }
+/* The bed itself: css/components.css (.bed-art) */
+.tour-bed { align-self: center; }
+
+.tour-panel { display: grid; gap: var(--space-3); align-content: start; }
+.tour-pose { border: 0; margin: 0 0 var(--space-2); padding: 0; min-width: 0; }
+.tour-pose legend { padding: 0; margin-bottom: var(--space-2); font-size: var(--step--1); font-weight: var(--weight-bold); }
+.tour-progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tour-progress li { height: 5px; border-radius: 3px; background: rgb(60 30 40 / 0.12); transition: background 0.3s var(--ease); }
+.tour-progress li.is-done { background: var(--text); }
+.tour-count { margin: 0; font-size: var(--step--1); color: var(--text-muted); }
+.tour-title { margin: 0; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.2rem); font-weight: var(--weight-light); line-height: 1.02; letter-spacing: -0.015em; outline: none; animation: words-in 0.5s var(--ease) both; }
+.tour-text { margin: 0; max-width: 42ch; line-height: 1.5; animation: words-in 0.5s 0.08s var(--ease) both; }
+@keyframes words-in { from { opacity: 0; translate: 0 10px; } }
+.tour-panel.is-still .tour-title, .tour-panel.is-still .tour-text { animation: none; }
+.tour-price { margin: 0; font-weight: var(--weight-bold); }
+.tour-code { margin: 0; font-size: var(--step--1); }
+.tour-code a { font-weight: var(--weight-bold); letter-spacing: 0.04em; }
+.tour-ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.tour-nav { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-3); }
+.tour-nav .btn:disabled { opacity: 0.4; }
+@media (prefers-reduced-motion: reduce) {
+  .tour-title, .tour-text, .preset-sheet[open] { animation: none; }
+}
+
+/* ---------- Wider phones and tablets ---------- */
+@media (min-width: 40rem) {
+  .preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .presets-filters { grid-template-columns: minmax(0, 18rem) minmax(0, 24rem); }
+}
+
+/* ---------- Wide screens: a layout of their own ---------- */
+@media (min-width: 60rem) {
+  .preset-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+  .preset-sheet { width: min(46rem, 92vw); margin: auto; }
+  .preset-sheet[open] { animation-name: sheet-in; }
+  @keyframes sheet-in { from { scale: 0.96; } }
+  .sheet-inner { grid-template-columns: 12rem minmax(0, 1fr); gap: var(--space-5) var(--space-6); padding: var(--space-6); }
+  .sheet-figure { grid-row: span 3; }
+  .sheet-build, .sheet-actions { grid-column: 2; }
+  .tour-body { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-7); align-items: center; min-height: calc(100svh - var(--header-h) - 8rem); }
+  .tour-stage { min-height: 34rem; padding: var(--space-6); grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr); }
+  .tour-figure { height: min(30rem, 62svh); }
+  .tour-bed .bed3d { width: min(17vw, 17rem); --lift: 30px; }
+  .tour-bed { gap: var(--space-6); }
+}

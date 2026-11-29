@@ -202,7 +202,7 @@
       "see": "See {name}",
       "email": "Email me my build",
       "emailSubject": "My together bed build",
-      "emailBody": "My together bed: {name} {code}, build No. {number}.\n{sides}\nSee it again or take it to a store: {link}",
+      "emailBody": "My together bed: {name} {code}, bed code {bedCode}.\n{sides}\nSee it again, or show it in a store: {link}",
       "emailNote": "Opens your own email, addressed to you. Nothing is saved on our side.",
       "codes": {
         "1": "1.6.1",
@@ -217,14 +217,15 @@
       "customize": "Customize",
       "added": "Your bed is in the cart with its build code.",
       "seeCart": "See cart",
-      "codeLabel": "Your build code",
+      "codeLabel": "Your bed code",
       "cartName": "together bed {name} {code}",
       "cartOption": "{size}, {cover} top",
       "sizes": {
         "Q": "Queen",
         "K": "King",
         "X": "Twin XL"
-      }
+      },
+      "codeNote": "Six characters that describe the bed, never you. Type it on Enter your code, or show it in a store, to see this bed again."
     },
     "v2": {
       "body": {
@@ -500,7 +501,9 @@
       "home": "The story of a bed built for two.",
       "sheets": "PureCare sheets for both of you.",
       "pillows": "A pillow for each side.",
-      "protectors": "A washable layer that keeps your bed fresh."
+      "protectors": "A washable layer that keeps your bed fresh.",
+      "presets": "Twenty-four sleepers and the beds we'd build them.",
+      "lookup": "See any bed from its six-character code."
     },
     "where": {
       "online": "Online",
@@ -523,7 +526,9 @@
     "showMenu": "Show the {name} menu",
     "protectors": "Protectors",
     "allProtectors": "Shop all protectors",
-    "account": "Sign in"
+    "account": "Sign in",
+    "presets": "Explore our presets",
+    "lookup": "Enter your code"
   },
   "_headlines": "In a headline, put *asterisks* around the key word or words. They are set heavy, the rest light, like the logo.",
   "footer": {

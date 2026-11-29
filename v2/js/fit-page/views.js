@@ -2,6 +2,7 @@
  * Sleep Fit screens. Each function returns the HTML for one screen.
  * All visible words come from data/copy.json; nothing is written here.
  */
+import { encodeBed } from "../shared/bed-code.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { reasonsFor, EXPLAIN_ZONES } from "../fit/explain.js";
 import { zoneColors } from "./build-panes.js";
@@ -232,14 +233,16 @@ function modelCard(copy, flow, bed, bedData, color) {
   const verdict = !chosen || chosen.id === line.id ? text.match : chosen.id < line.id ? text.more : text.less;
   const sides = (flow.solo ? [bed.sides[0]] : bed.sides).map((side, index) =>
     `${copy.ui.sleepers[index]}: ${["shoulders", "hips", "legs"].map((zone, z) => `${zone} ${side.comfort[z]} on ${side.support[z]}`).join(", ")}`).join("\n");
-  const link = new URL("./", location.href).href;
-  const mail = `mailto:?subject=${encodeURIComponent(text.emailSubject)}&body=${encodeURIComponent(fill(text.emailBody, { name: line.name, code, number: color.number, sides, link }))}`;
+  const bedCode = bedCodeFor(flow, bed);
+  const link = new URL(`../build/?code=${bedCode}`, location.href).href;
+  const mail = `mailto:?subject=${encodeURIComponent(text.emailSubject)}&body=${encodeURIComponent(fill(text.emailBody, { name: line.name, code, number: color.number, bedCode, sides, link }))}`;
   return `
     <section class="card fit-model mold">
       <p class="eyebrow">${escapeHtml(text.eyebrow)}</p>
       <h2><strong>${escapeHtml(line.name)}</strong> <span class="num">${escapeHtml(code)}</span> <span class="pill">${escapeHtml(copy.fit.color.label)} ${escapeHtml(copy.fit.color.number.replace("{number}", color.number))}</span></h2>
       <p>${escapeHtml(fill(verdict, { name: line.name, code, chosen: chosen ? `${chosen.name} ${text.codes[chosen.id]}` : "" }))}</p>
-      <p class="fit-code"><span>${escapeHtml(text.codeLabel)}</span> <strong class="num">${escapeHtml(color.number)}</strong></p>
+      <p class="fit-code"><span>${escapeHtml(text.codeLabel)}</span> <a class="num" href="../build/?code=${bedCode}"><strong>${bedCode}</strong></a></p>
+      <p class="field-hint">${escapeHtml(text.codeNote)}</p>
       <div class="btn-row">
         <button class="btn" type="button" data-action="add-bed">${escapeHtml(text.add)}</button>
         <button class="btn btn-quiet" type="button" data-action="tune">${escapeHtml(text.customize)}</button>
@@ -252,6 +255,9 @@ function modelCard(copy, flow, bed, bedData, color) {
       <p class="field-hint">${escapeHtml(text.emailNote)}</p>
     </section>`;
 }
+
+/** The bed code (js/shared/bed-code.js): the whole bed in six characters, sides, top and size. */
+export const bedCodeFor = (flow, bed) => encodeBed({ sides: flow.solo ? [bed.sides[0]] : bed.sides, cover: flow.model?.cover, size: flow.model?.size || (flow.solo ? "X" : "Q") });
 
 /** A person's card: who they sleep like, their side's glass, and the side's code. */
 function personCard(copy, flow, side, index, code, fit) {

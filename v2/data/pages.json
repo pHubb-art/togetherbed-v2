@@ -1312,5 +1312,168 @@
       "An account you don't use for six months is deleted, with everything in it.",
       "A store sees your name and email only if you say yes. Your phone number is a separate yes."
     ]
+  },
+  "presetsPage": {
+    "title": "Explore our presets: twenty-four sleepers and their beds | together bed",
+    "description": "Twelve body types, two people each. Pick the one closest to you and watch the bed we would build for them go together, layer by layer.",
+    "crumb": "Explore our presets",
+    "headline": "Find someone *built like you*.",
+    "lede": "Twelve body types, two people each. Pick the one closest to you and watch the bed we'd build for them go together, layer by layer.",
+    "whoLabel": "Show",
+    "who": [
+      [
+        "all",
+        "Everyone"
+      ],
+      [
+        "w",
+        "Women"
+      ],
+      [
+        "m",
+        "Men"
+      ]
+    ],
+    "sleepsLabel": "Sleeps on",
+    "sleeps": [
+      [
+        "all",
+        "Any"
+      ],
+      [
+        "side",
+        "Side"
+      ],
+      [
+        "back",
+        "Back"
+      ],
+      [
+        "stomach",
+        "Stomach"
+      ]
+    ],
+    "empty": "Nobody here matches both. Try another filter.",
+    "gridLabel": "Twenty-four sleepers",
+    "stats": {
+      "height": "Height",
+      "weight": "Weight",
+      "carries": "Carries weight",
+      "sleeps": "Sleeps mostly on",
+      "pillow": "Pillow"
+    },
+    "carries": {
+      "Even": "Evenly",
+      "Hips": "In the hips",
+      "Middle": "Around the middle",
+      "Shoulders": "In the shoulders",
+      "All over": "All over"
+    },
+    "positions": {
+      "side": "Side",
+      "back": "Back",
+      "stomach": "Stomach"
+    },
+    "zones": [
+      "shoulders",
+      "hips",
+      "legs"
+    ],
+    "buildLabel": "Their build",
+    "comfortLabel": "Comfort",
+    "supportLabel": "Support",
+    "see": "See their build",
+    "close": "Close",
+    "tour": {
+      "label": "{name}'s build",
+      "positionLabel": "Sleeping on",
+      "stepOf": "Step {n} of {total}",
+      "partner": "The other side",
+      "steps": [
+        {
+          "h": "Start with the *base*.",
+          "p": "Every together bed sits on the same base. Its cover zips open, so every layer can come out and go back in."
+        },
+        {
+          "h": "Support, *zone by zone*.",
+          "p": "Support carries the weight, so it follows the body. For {name}: {list}."
+        },
+        {
+          "h": "Comfort *on top*.",
+          "p": "The comfort layer is how the bed feels when you lie down. For {name}: {list}."
+        },
+        {
+          "h": "Zip the *cover* on.",
+          "p": "The cover goes over everything. Its zippers meet at the head end and run down each long side."
+        },
+        {
+          "h": "{name} sleeps on a *{line}*.",
+          "p": "{why} The other side is built for whoever sleeps next to them."
+        }
+      ],
+      "same": "{level} all the way down",
+      "why": {
+        "1": "One feel along the whole side, so this build is ready to order online.",
+        "2": "The comfort changes from zone to zone, so it's built with you in store.",
+        "3": "The support changes from zone to zone too, so every block is picked for this body in store."
+      },
+      "from": "From {price}, queen",
+      "back": "Back",
+      "next": "Next",
+      "replay": "Watch it again",
+      "ctaFit": "Find your own fit",
+      "ctaBed": "See the {line}",
+      "ctaCompare": "Compare the three beds",
+      "other": "Pick someone else",
+      "codeLabel": "Their bed code:"
+    }
+  },
+  "lookupPage": {
+    "title": "Enter your code: see your bed | together bed",
+    "description": "Type the six-character code from Sleep Fit, your email or your receipt and see the bed it describes, side by side and zone by zone. No sign-in.",
+    "crumb": "Enter your code",
+    "headline": "Enter your code, *see your bed*.",
+    "lede": "Every bed we build has a six-character code. It describes the bed, never you, so you can share it, bring it to a store or come back to it any time. No sign-in.",
+    "label": "Your bed code",
+    "placeholder": "1G3-V1B",
+    "hint": "On your Sleep Fit result, in your email or on your receipt. Six letters and numbers.",
+    "button": "See the bed",
+    "bad": "That code doesn't match a bed. Check for a swapped letter or number and try again.",
+    "emptyInput": "Type the six characters of your code first.",
+    "noCode": "No code yet?",
+    "noCodeBody": "Sleep Fit asks a few questions about each of you and gives you one at the end.",
+    "noCodeCta": "Start Sleep Fit",
+    "presetsCta": "Or explore our presets",
+    "result": {
+      "eyebrow": "Bed {code}",
+      "headline": "A *{line}*, {size}.",
+      "sides": [
+        "Left side",
+        "Right side"
+      ],
+      "one": "One sleeper",
+      "same": "Both sides are built the same.",
+      "zones": [
+        "Shoulders",
+        "Hips",
+        "Legs"
+      ],
+      "comfort": "Comfort",
+      "support": "Support",
+      "top": "{cover} top",
+      "price": "From {price}",
+      "why": {
+        "1": "One feel along each side, so this bed is ready to order online.",
+        "2": "The comfort changes from zone to zone, so it's built with you in store.",
+        "3": "The support changes from zone to zone too, so every block is picked in store."
+      },
+      "add": "Add this bed to cart",
+      "added": "The bed is in your cart with its code.",
+      "seeCart": "See cart",
+      "store": "Try it in a store",
+      "see": "About the {line}",
+      "staff": "Store staff: the same code opens this bed on the store's screen.",
+      "another": "Look up another code"
+    }
   }
 }

@@ -10,7 +10,7 @@ import { glassBedHtml, resetGlassBed } from "./glass-bed.js";
 import { showRealBed, configureRealBed } from "./real-bed.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { addLine } from "../shared/cart-store.js";
-import { introView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange } from "./views.js";
+import { introView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange, bedCodeFor } from "./views.js";
 
 const app = document.getElementById("fit-app");
 const bar = document.getElementById("fit-progress");
@@ -97,7 +97,7 @@ const ACTIONS = {
  */
 function addBedToCart() {
   const text = copy.fit.model, bed = buildBed(flow, bedData), line = bed.line;
-  const code = buildColor(flow, bed).number;
+  const code = bedCodeFor(flow, bed);
   const sizeId = flow.model?.size || "Q", cover = flow.model?.cover || "performance";
   const size = bedData.sizes.find(each => each.id === sizeId) || bedData.sizes[0];
   const slug = line.name.toLowerCase();

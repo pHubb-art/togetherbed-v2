@@ -16,6 +16,8 @@ const read = name => JSON.parse(fs.readFileSync(new URL(`data/${name}.json`, roo
 const pages = read("pages"), beds = read("beds"), photos = read("photos"), pure = read("purecare");
 
 const EXPLORE = [
+  { id: "presets", path: "presets/", icon: "body" },
+  { id: "lookup", path: "build/", icon: "code" },
   { id: "inside", path: "inside/", icon: "layers" },
   { id: "stores", path: "stores/", icon: "pin" },
   { id: "sheets", path: "sheets/", icon: "sheets" },
@@ -38,6 +40,8 @@ const searchIndex = [
   ...pages.beds.map(bed => { const line = lineOf(bed); return { t: `${line.name} ${bed.code}`, d: bed.tagline, k: `bed mattress ${line.where} ${money(line.fromPrice)}`, u: `beds/${bed.slug}/`, i: photos[bed.tile].files["800"] }; }),
   ...["sheets", "pillows", "protectors"].flatMap(kind => pure[kind].products.map(product => ({ t: product.name, d: product.line, k: `${kind} purecare ${product.group} ${(product.colors || []).map(([name]) => name).join(" ")} ${(product.fills || []).join(" ")}`, u: `${kind}/${product.h}/`, i: pureImg(product.img[0], 400) }))),
   { t: "Sleep Fit", d: "Answer a few questions about each of you and get your build code.", k: "fitting quiz build your bed customize code", u: "fit/" },
+  { t: "Explore our presets", d: "Twenty-four sleepers and the beds we'd build them, layer by layer.", k: "presets characters body types people examples sleepers builds tour", u: "presets/" },
+  { t: "Enter your code", d: "See any bed from its six-character code. No sign-in.", k: "code build code bed code lookup look up receipt order see my bed", u: "build/" },
   { t: "Compare the three beds", d: "Fit, Tailored and Bespoke side by side.", k: "compare models layers zones", u: "compare/" },
   { t: "Inside the bed", d: "Every layer, piece by piece: coils, comfort, zipper, swap.", k: "inside layers butterfly coil latex foam zipper swap no glue support comfort", u: "inside/" },
   { t: "Stores", d: "Lie on it before you decide.", k: "stores try in store near me showroom", u: "stores/" },
