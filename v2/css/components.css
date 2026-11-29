@@ -13,7 +13,13 @@
 
 /* ---------- Header (markup comes from tools/site-header.mjs) ----------
    A linen bar that stays at the top: the logo, a link to start building, and the Menu button. */
-.site-header { position: sticky; top: 0; z-index: 40; background: var(--bg); }
+/* The bar is molded out of the linen across its whole width: lit along the top, a soft shadow under it
+   (Patrick 2026-11-29: the header gets the same soft UI, not a flat color). */
+.site-header {
+  position: sticky; top: 0; z-index: 40;
+  background: linear-gradient(to bottom, #f8f0ea, var(--bg) 70%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(255 255 255 / 0.55), 0 14px 26px -18px rgb(160 120 98 / 0.55), 0 2px 4px -2px rgb(160 120 98 / 0.25);
+}
 .site-header > .wrap {
   position: relative;
   z-index: 2;
@@ -101,13 +107,21 @@
 /* ---------- Footer ----------
    A molded closing band with the promise and the one black button, then the links in columns by what
    people come for (two columns on phones, five on wide screens), then PureCare and the small print. */
-.site-footer { margin-top: var(--space-8); padding-block: var(--space-6) var(--space-7); font-size: var(--step--1); }
+/* The whole footer is one molded panel from edge to edge, with a soft wash of the palette in its corners. */
+.site-footer {
+  position: relative; overflow: hidden; margin-top: var(--space-8); padding-block: var(--space-7) var(--space-7); font-size: var(--step--1);
+  background:
+    radial-gradient(48rem 30rem at 100% 0%, color-mix(in srgb, var(--color-lilac) 30%, transparent), transparent 65%),
+    radial-gradient(44rem 30rem at 0% 100%, color-mix(in srgb, var(--color-apricot) 26%, transparent), transparent 65%),
+    linear-gradient(to bottom, #f8f0ea, var(--bg) 30%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 -16px 30px -20px rgb(160 120 98 / 0.5);
+}
 .site-footer .wrap { display: grid; gap: var(--space-7); }
-.footer-band { --sq-r: 34px; position: relative; overflow: hidden; display: grid; gap: var(--space-4); justify-items: start; padding: var(--space-6) var(--space-5); }
+.footer-band { position: relative; display: grid; gap: var(--space-4); justify-items: start; padding-bottom: var(--space-6); border-bottom: 1px solid var(--line); }
 .footer-word { position: relative; width: min(220px, 60vw); height: auto; }
 .footer-promise { position: relative; margin: 0; font-size: clamp(1.7rem, 1.2rem + 2vw, 2.8rem); font-weight: var(--weight-light); line-height: 1.05; max-width: 14ch; }
 .footer-actions { position: relative; display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.footer-glass { position: absolute; right: -6%; bottom: -18%; width: min(46vw, 260px); aspect-ratio: 1; pointer-events: none; }
+.footer-glass { position: absolute; right: -60px; top: -120px; width: min(46vw, 260px); aspect-ratio: 1; pointer-events: none; }
 .footer-glass .pane { inset: 0 18% 18% 0; --c: var(--color-apricot); --a: 0.28; --turn: -8deg; }
 .footer-glass .pane + .pane { inset: 18% 0 0 18%; --c: var(--color-lilac); --a: 0.34; --turn: 6deg; }
 .footer-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
@@ -120,9 +134,9 @@
 .footer-legal { display: flex; align-items: center; gap: var(--space-3); }
 .footer-mark { width: 34px; height: auto; }
 @media (min-width: 60rem) {
-  .footer-band { grid-template-columns: auto 1fr auto; align-items: center; column-gap: var(--space-7); padding: var(--space-7); }
+  .footer-band { grid-template-columns: auto 1fr auto; align-items: center; column-gap: var(--space-7); }
   .footer-promise { max-width: none; }
-  .footer-glass { right: 22%; bottom: -40%; width: 300px; }
+  .footer-glass { right: -70px; bottom: auto; top: -150px; width: 260px; }
   .footer-cols { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .footer-base { grid-template-columns: auto 1fr auto; align-items: center; column-gap: var(--space-6); }
 }
@@ -853,6 +867,10 @@ html.viewer-open { overflow: hidden; }
   .mega-bed { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border-radius: 22px; corner-shape: squircle; background: #fff; color: var(--text); text-decoration: none; box-shadow: 0 16px 30px -24px rgb(90 40 50 / 0.5); transition: translate 0.35s var(--ease), box-shadow 0.35s var(--ease); }
   .mega-bed:hover { translate: 0 -3px; box-shadow: 0 22px 36px -24px rgb(90 40 50 / 0.55); }
   .mega-bed-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .mega-bed.is-product .mega-bed-tag { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .mega-fit-art.is-bedding .pane { --c: var(--color-lilac); }
+  .mega-fit-art.is-bedding .pane:nth-child(2) { --c: var(--color-honey); }
+  .mega-fit-art.is-bedding .pane:nth-child(3) { --c: var(--color-apricot); }
   .mega-bed-text { display: grid; gap: 4px; align-content: start; padding: var(--space-3) var(--space-4) var(--space-4); }
   .mega-bed-text strong { font-size: var(--step-0); }
   .mega-bed-text strong .num { font-weight: var(--weight-regular); color: var(--text-muted); margin-left: 0.2em; }
@@ -866,13 +884,4 @@ html.viewer-open { overflow: hidden; }
   .mega-learn a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 12px 4px 8px; border-radius: 999px; background: rgb(255 255 255 / 0.55); color: var(--text); font-size: var(--step--1); text-decoration: none; transition: background 0.2s; }
   .mega-learn a:hover { background: #fff; }
   .mega-learn .icon { width: 22px; height: 22px; }
-  .mega-products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
-  .mega-product { display: grid; gap: 4px; align-content: start; color: var(--text); text-decoration: none; font-size: var(--step--1); }
-  .mega-product-photo { display: block; padding: 10px; border-radius: 20px; corner-shape: squircle; background: linear-gradient(160deg, #e9ddd3, #dccbbe); transition: translate 0.35s var(--ease); }
-  .mega-product-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; corner-shape: squircle; mix-blend-mode: multiply; }
-  .mega-product:hover .mega-product-photo { translate: 0 -3px; }
-  .mega-product strong { margin-top: 6px; line-height: 1.25; }
-  .mega-product .num { color: var(--text-muted); }
-  .mega-tip { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; padding: var(--space-3) var(--space-4); border-radius: 18px; corner-shape: squircle; background: rgb(255 255 255 / 0.55); color: var(--text); font-size: var(--step--1); text-decoration: none; }
-  .mega-tip .icon { width: 28px; height: 28px; }
 }

@@ -27,6 +27,7 @@ const TINT = { elena: ["rose", "apricot", "lilac"], nico: ["apricot", "honey", "
 
 const art = (card, slug) => {
   if (card.badge) return `<div class="c-badge"><i class="pane sq" style="--c:var(--color-honey);--a:.6"></i><i class="pane sq" style="--c:var(--color-rose);--a:.5"></i><b>${escapeHtml(card.badge.value)}</b><span>${escapeHtml(card.badge.unit)}</span></div>`;
+  if (card.pair) return `<div class="c-pair">${card.pair.map((id, side) => `<div class="c-one" style="--side:${side}">${(side ? TINT.nico : TINT.elena).map((color, i) => `<i class="pane sq" style="--c:var(--color-${color});--a:${0.3 + i * 0.12};--i:${i}"></i>`).join("")}<img src="img/characters/${id}.webp" alt=""></div>`).join("")}</div>`;
   if (card.art) return `<div class="c-art c-${card.art.kind}">${artHtml(card.art)}</div>`;
   if (card.kind === "photo") {
     const photo = photos[card.photo];
@@ -45,7 +46,25 @@ const fullPage = (bed, line, card, index, total, photoId) => `<!doctype html><ht
 <style>
   html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; background: #000; }
   .c { position: relative; width: 1080px; height: 1350px; overflow: hidden; color: var(--text); font-family: var(--font-sans); }
-  .c > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .c > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
+  /* layout "top" (wide photos): the photo across the top, the words below on the card's own ground, nothing over the photo's action */
+  .c.is-top { background: radial-gradient(120% 70% at 85% 100%, var(--ground) 0%, #fff7f1 70%); }
+  .c.is-top > img { bottom: auto; height: 780px; }
+  .c.is-top::after { bottom: auto; height: 780px; background: linear-gradient(to bottom, rgb(0 0 0 / .16), transparent 24%); }
+  .c.is-top .c-panel { left: 0; right: 0; bottom: 0; top: 780px; padding: 64px 72px 56px; border-radius: 0; background: none; box-shadow: none; backdrop-filter: none; display: flex; flex-direction: column; }
+  .c.is-top .c-foot { margin-top: auto; }
+  .c.is-top .c-panel .pane { top: -80px; right: 80px; }
+  .c.is-top .c-panel .pane + .pane { top: -52px; right: 180px; }
+  .c.is-top .c-panel .pane { z-index: 1; }
+  .c-row { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+  /* The glass drawing is laid out at its full card size and scaled down, so its frame always fits it */
+  .c-inart { flex: none; position: relative; width: 220px; height: 220px; }
+  .c-inart > div { position: absolute; left: 0; top: 0; width: 640px; height: 640px; transform: scale(0.34375); transform-origin: 0 0; }
+  .c-inart .art { width: 100%; height: 100%; border-image: none; padding: 8%; }
+  .c-inart .art-tier { grid-template-columns: minmax(0, 1fr) 2.4em; }
+  .c-inart .art-row { height: 120px; gap: 8px; }
+  .c-inart .art-tier b { font-size: 84px; }
+  .c-inart .art-bed { gap: 10px; }
   .c::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(0 0 0 / .18), transparent 22%, transparent 55%, rgb(40 20 25 / .25)); pointer-events: none; }
   .frost { background: linear-gradient(150deg, rgb(255 255 255 / .86), rgb(255 247 241 / .72)); backdrop-filter: blur(22px) saturate(1.2); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .7), 0 30px 60px -30px rgb(40 20 25 / .5); }
   .c-top { position: absolute; z-index: 2; left: 48px; right: 48px; top: 48px; display: flex; justify-content: space-between; align-items: center; font-size: 26px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
@@ -66,13 +85,12 @@ const fullPage = (bed, line, card, index, total, photoId) => `<!doctype html><ht
   .c-tile .art-tier b { font-size: 40px; }
   .c-tile .art-bed { gap: 5px; }
 </style></head><body>
-<div class="c">
+<div class="c${card.layout === "top" ? " is-top" : ""}" style="--focus:${card.focus || "50% 50%"};--ground:${GROUNDS[index % GROUNDS.length]}">
   <img src="${photoSrc(photoId)}" alt="">
   <div class="c-top"><span class="frost">The ${escapeHtml(line.name)} <span class="num">${escapeHtml(bed.code)}</span></span><span class="frost num">${index + 1} / ${total}</span></div>
-  ${card.art ? `<div class="c-tile frost">${artHtml(card.art)}</div>` : ""}
   <div class="c-panel frost">
     <i class="pane sq" style="--c:var(--color-${["rose", "honey", "lilac"][index % 3]});--a:.55"></i><i class="pane sq" style="--c:var(--color-${["apricot", "rose", "honey"][index % 3]});--a:.45"></i>
-    <h2>${headlineHtml(card.title.replace(/^(\S+)/, "*$1*"))}</h2><p>${escapeHtml(card.text)}</p>
+    <div class="c-row"><div><h2>${headlineHtml(card.title.replace(/^(\S+)/, "*$1*"))}</h2><p>${escapeHtml(card.text)}</p></div>${card.art ? `<div class="c-inart"><div>${artHtml(card.art)}</div></div>` : ""}</div>
     <div class="c-foot"><svg viewBox="0 0 492.3 120.56" role="img" aria-label="together bed"><use href="img/logo.svg#wordmark"></use></svg><span>Build yours at togetherbed.com</span></div>
   </div>
 </div></body></html>`;
@@ -106,6 +124,11 @@ const cardPage = (bed, line, card, index, total) => `<!doctype html><html><head>
   .c-badge .pane + .pane { left: 150px; top: 150px; rotate: 5deg; }
   .c-badge b { position: relative; font-size: 330px; line-height: .8; font-weight: 700; letter-spacing: -.05em; }
   .c-badge span { position: relative; font-size: 54px; font-weight: 300; margin-top: 18px; }
+  .c-pair { position: relative; width: 900px; height: 600px; align-self: start; display: grid; grid-template-columns: 1fr 1fr; }
+  .c-one { position: relative; }
+  .c-one .pane { inset: auto; width: 200px; height: 180px; left: calc(50% - 100px + (var(--i) - 1) * 14px); bottom: calc(120px + var(--i) * 130px); rotate: calc((var(--i) - 1) * 4deg); }
+  .c-one img { position: absolute; left: 50%; translate: -50% 0; bottom: 0; height: 590px; width: auto; }
+  .c-cta { display: inline-block; margin-top: 26px; padding: 14px 26px; border-radius: 999px; background: #231f20; color: #fff; font-size: 28px; font-weight: 700; }
   .c-person { position: relative; width: 640px; height: 720px; }
   .c-person .pane { inset: auto; width: 300px; height: 270px; right: calc(var(--i) * 30px); bottom: calc(40px + var(--i) * 210px); left: auto; rotate: calc(var(--i) * 3deg - 3deg); }
   .c-person img { position: absolute; left: 40px; bottom: 0; height: 720px; width: auto; }
@@ -113,7 +136,7 @@ const cardPage = (bed, line, card, index, total) => `<!doctype html><html><head>
 <div class="c">
   <div class="c-top"><span>The ${escapeHtml(line.name)} <span class="num">${escapeHtml(bed.code)}</span></span><span class="num">${index + 1} / ${total}</span></div>
   <div class="c-stage">${art(card, bed.slug)}</div>
-  <div class="c-words"><h2>${headlineHtml(card.title.replace(/^(\S+)/, "*$1*"))}</h2><p>${escapeHtml(card.text)}</p></div>
+  <div class="c-words"><h2>${headlineHtml(card.title.replace(/^(\S+)/, "*$1*"))}</h2><p>${escapeHtml(card.text)}</p>${card.cta ? `<span class="c-cta">${escapeHtml(card.cta)} →</span>` : ""}</div>
   <div class="c-foot"><svg viewBox="0 0 492.3 120.56" role="img" aria-label="together bed"><use href="img/logo.svg#wordmark"></use></svg><span>Build yours at togetherbed.com</span></div>
 </div></body></html>`;
 

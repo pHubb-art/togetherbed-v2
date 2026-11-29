@@ -102,7 +102,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
             </a>`;
   }).join("");
   const quickLinks = links => `<ul class="mega-quick">${links.map(([text, href, iconName, note]) => `<li><a href="${href}">${icon(iconName)}<span><strong>${escapeHtml(text)}</strong>${note ? `<span>${escapeHtml(note)}</span>` : ""}</span></a></li>`).join("")}</ul>`;
-  const learnStrip = links => `<div class="mega-learn"><p class="menu-label">Learn before you choose</p><ul>${links.map(([text, href, iconName]) => `<li><a href="${href}">${icon(iconName)}<span>${escapeHtml(text)}</span></a></li>`).join("")}</ul></div>`;
+  const learnStrip = (links, label = "Learn before you choose") => `<div class="mega-learn"><p class="menu-label">${escapeHtml(label)}</p><ul>${links.map(([text, href, iconName]) => `<li><a href="${href}">${icon(iconName)}<span>${escapeHtml(text)}</span></a></li>`).join("")}</ul></div>`;
   const panel = (id, inner) => `<div class="mega" id="mega-${id}" data-mega>
         <div class="wrap mega-inner">
           ${inner}
@@ -126,20 +126,32 @@ export function siteHeaderHtml(nav, current, toRoot) {
           </div>`);
 
   const kinds = [["sheets", nav.sheets, "sheets", "Cool, soft or recovery fabrics"], ["pillows", nav.pillows, "pillow", "A loft and fill for each of you"], ["protectors", nav.protectors, "cover", "Keeps the cover clean and fresh"]];
-  const productTile = (kind, product) => `<a class="mega-product" href="${toRoot}${kind}/${product.h}/">
-              <span class="mega-product-photo"><img src="${toRoot}${pureImg(product.img[0], 400)}" alt="" loading="lazy" decoding="async" width="400" height="400"></span>
-              <strong>${escapeHtml(product.name)}</strong>
-              <span class="num">${escapeHtml(nav.from)} ${money(product.from)}</span>
+  // Bedding works like Mattresses: a feature card and quick links on the left, three photo cards with the
+  // facts underneath, then a strip of things worth knowing (Patrick 2026-11-29: "it needs to look all the same").
+  const kindName = { sheets: "Sheets", pillows: "Pillows", protectors: "Mattress protector" };
+  const productCard = (kind, product) => `<a class="mega-bed is-product" href="${toRoot}${kind}/${product.h}/">
+              <span class="mega-bed-photo"><img src="${toRoot}${pureImg(product.img[0], 400)}" alt="" loading="lazy" decoding="async" width="400" height="400"></span>
+              <span class="mega-bed-text">
+                <strong>${escapeHtml(product.name)}</strong>
+                <span class="mega-bed-layers">${escapeHtml(kindName[kind])} by PureCare</span>
+                <span class="mega-bed-tag">${escapeHtml(product.line)}</span>
+                <span class="mega-bed-meta"><span class="num">${escapeHtml(nav.from)} ${money(product.from)}</span><span class="pill">${escapeHtml(product.sizes.join(", "))}</span></span>
+              </span>
             </a>`;
   const beddingPanel = panel("bedding", `<div class="mega-start">
             <p class="menu-label">${escapeHtml(nav.shopBedding)}</p>
+            <a class="mega-fit" href="${toRoot}shop/">
+              <span class="mega-fit-art is-bedding" aria-hidden="true"><i class="pane sq"></i><i class="pane sq"></i><i class="pane sq"></i></span>
+              <strong>Bedding for both sides.</strong>
+              <span>Sheets, pillows and protectors from PureCare, picked for each of you.</span>
+              <span class="btn">Shop bedding</span>
+            </a>
             ${quickLinks(kinds.map(([kind, label, iconName, note]) => [label, `${toRoot}${kind}/`, iconName, note]))}
-            <a class="mega-all" href="${toRoot}shop/">${escapeHtml(nav.shop)} →</a>
           </div>
           <div class="mega-main">
-            <div class="mega-head"><p class="menu-label">Best sellers</p></div>
-            <div class="mega-products">${productTile("sheets", pure.sheets.products[0])}${productTile("pillows", pure.pillows.products[0])}${productTile("protectors", pure.protectors.products[0])}${productTile("sheets", pure.sheets.products[1])}</div>
-            <a class="mega-tip" href="${toRoot}pillows/">${icon("sides")}<span><strong>Tip: one pillow for each side.</strong> A side sleeper needs more loft than a back sleeper. Pick each pillow for the person, like the bed.</span></a>
+            <div class="mega-head"><p class="menu-label">Best sellers, one of each</p><a class="mega-all" href="${toRoot}shop/">${escapeHtml(nav.shop)} →</a></div>
+            <div class="mega-beds">${productCard("sheets", pure.sheets.products[0])}${productCard("pillows", pure.pillows.products[0])}${productCard("protectors", pure.protectors.products[0])}</div>
+            ${learnStrip([["One pillow for each side", `${toRoot}pillows/`, "sides"], ["Sheets that run cool", `${toRoot}sheets/`, "sheets"], ["Keep the cover fresh", `${toRoot}protectors/`, "cover"], [nav.stores, `${toRoot}stores/`, "store"]], "Good to know")}
           </div>`);
 
   /* Each department is a word (a link to its page) with a caret that opens its mega menu right under
