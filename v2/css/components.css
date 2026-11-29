@@ -542,6 +542,9 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 .icon { display: inline-block; width: 24px; height: 24px; flex: none; }
 .icon-line { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: 0.4em; }
 .icon-line .tb-glass { display: none; }
+/* On a black button or any black fill the icon drops its color: line only (Patrick, 2026-11-29) */
+.btn:not(.btn-quiet) .tb-glass, .pill-honey .tb-glass { display: none; }
+.btn:not(.btn-quiet) .icon, .pill-honey .icon { color: currentColor; }
 
 /* While the menu is open, the bar stays solid above it so the menu scrolls underneath */
 .menu-open .site-header > .wrap { position: relative; z-index: 2; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
