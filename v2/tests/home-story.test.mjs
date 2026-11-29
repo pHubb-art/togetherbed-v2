@@ -42,7 +42,7 @@ test("every page carries the shared header and marks its own link as current", a
   for (const [id, file] of Object.entries(pages)) {
     const html = fs.readFileSync(new URL("../" + file, import.meta.url), "utf8");
     assert.equal((html.match(/<header class="site-header">/g) || []).length, 1, file);
-    assert.equal((html.match(/aria-current="page"/g) || []).length, 1, file);
+    assert.equal((html.match(/<a [^>]*aria-current="page"/g) || []).length, 1, file);   // a breadcrumb's own span may also carry it
     const current = html.match(/<a [^>]*href="([^"]*)" aria-current="page">/)[1];
     const expected = (id === "home" ? "./" : "../") + (id === "home" ? "" : id + "/");
     assert.equal(current, expected, file);

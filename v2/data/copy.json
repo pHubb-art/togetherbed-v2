@@ -225,17 +225,17 @@
     ]
   },
   "storeHandoff": {
-    "headline": "Take your result to a store.",
-    "body": "Pick a store near you and email them your Sleep Fit result. It includes both sides, zone by zone, so the team can see exactly what to build.",
+    "headline": "Choose a store.",
+    "body": "Pick a store and email them your result. It lists both sides, zone by zone, so the team knows exactly what to build.",
     "emailCta": "Email my result to this store",
     "callAhead": {
       "headline": "Give them a call first.",
       "body": "A quick call ahead lets the store build your bed before you arrive, so you can lie down on your own setup when you walk in."
     },
-    "emailSubject": "My TogetherBed Sleep Fit result",
-    "emailBodyIntro": "Hello, I used Sleep Fit on the TogetherBed site and would like to try this build in store. My result is below, side by side and zone by zone.",
+    "emailSubject": "My together bed Sleep Fit result",
+    "emailBodyIntro": "Hello, I used Sleep Fit on the together bed site and would like to try this build in store. My result is below, side by side and zone by zone.",
     "skipLink": "Skip to the store finder",
-    "noscript": "The store finder needs JavaScript. You can still visit any TogetherBed store and the team will build your bed with you.",
+    "noscript": "The store finder needs JavaScript. You can still visit any together bed store and the team will build your bed with you.",
     "resultReady": "Your Sleep Fit result is ready to send: {left} on one side, {right} on the other, in the {line} line.",
     "noResult": "You have not taken Sleep Fit yet. You can still pick a store and call them, or take Sleep Fit first so the team knows what to build.",
     "fitLink": "Take Sleep Fit",
@@ -259,7 +259,8 @@
     "emailStoreLine": "For the team at {store}, {city}",
     "emailPrebuild": "Closest pre-build",
     "emailLine": "Product line",
-    "emailSignoff": "I will call ahead before I visit. Thank you."
+    "emailSignoff": "I will call ahead before I visit. Thank you.",
+    "hasLines": "Try {lines} here"
   },
   "shop": {
     "headline": "Finish your bed with PureCare.",

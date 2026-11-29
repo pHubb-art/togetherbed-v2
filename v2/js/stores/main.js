@@ -27,21 +27,23 @@ function savedBed() {
 function resultNote() {
   const text = copy.storeHandoff;
   if (!bed) {
-    return `<div class="card sq stores-note"><p>${escapeHtml(text.noResult)}</p><a class="btn btn-accent sq" href="../fit/">${escapeHtml(text.fitLink)}</a></div>`;
+    return `<div class="well stores-note"><p>${escapeHtml(text.noResult)}</p><a class="btn" href="../fit/index.html">${escapeHtml(text.fitLink)}</a></div>`;
   }
   const summary = fillTemplate(text.resultReady, { left: bed.sides[0].prebuild.name, right: bed.sides[1].prebuild.name, line: bed.line.name });
-  return `<div class="card sq stores-note"><span class="pill pill-honey">${escapeHtml(bed.line.name)}</span><p>${escapeHtml(summary)}</p></div>`;
+  return `<div class="well stores-note"><span class="pill pill-honey">${escapeHtml(bed.line.name)}</span><p>${escapeHtml(summary)}</p></div>`;
 }
 
 function storeItem(store) {
   const text = copy.storeHandoff;
-  const samples = store.hasSamples ? `<span class="pill">${escapeHtml(text.hasSamples)}</span>` : "";
+  const lines = store.lines.map(id => bedData.lines.find(line => line.id === id)?.name).filter(Boolean);
+  const samples = store.hasSamples && lines.length
+    ? `<p class="store-lines">${escapeHtml(fillTemplate(text.hasLines, { lines: lines.join(" and ") }))}</p>` : "";
   return `
-    <li class="card sq store-card">
-      <h2>${escapeHtml(store.name)}</h2>
+    <li class="store-card mold">
+      <h3>${escapeHtml(store.name)}</h3>
       <p class="muted">${escapeHtml(store.address)}<br>${escapeHtml(`${store.city}, ${store.region} ${store.zip}`)}</p>
       ${samples}
-      <button class="btn btn-quiet sq" type="button" data-action="choose" data-store="${escapeHtml(store.id)}">${escapeHtml(bed ? text.chooseCta : text.chooseCtaNoResult)}</button>
+      <button class="btn${bed ? "" : " btn-quiet"}" type="button" data-action="choose" data-store="${escapeHtml(store.id)}">${escapeHtml(bed ? text.chooseCta : text.chooseCtaNoResult)}</button>
     </li>`;
 }
 
@@ -57,12 +59,11 @@ function storeListHtml() {
 function listView() {
   const text = copy.storeHandoff;
   return `
-    <h1 tabindex="-1">${escapeHtml(text.headline)}</h1>
-    <p class="lede">${escapeHtml(text.body)}</p>
+    <p class="finder-lede" tabindex="-1" data-focus>${escapeHtml(text.body)}</p>
     ${resultNote()}
     <div class="field">
       <label for="store-filter">${escapeHtml(text.filterLabel)}</label>
-      <input id="store-filter" class="sq" type="search" autocomplete="off" aria-describedby="store-filter-hint" value="${escapeHtml(query)}">
+      <input id="store-filter" type="search" autocomplete="off" aria-describedby="store-filter-hint" value="${escapeHtml(query)}">
       <p id="store-filter-hint" class="field-hint">${escapeHtml(text.filterHint)}</p>
     </div>
     <div id="store-results">${storeListHtml()}</div>
@@ -72,7 +73,7 @@ function listView() {
 function emailBlock(store) {
   const text = copy.storeHandoff;
   if (!bed) {
-    return `<div class="card sq stores-note"><p>${escapeHtml(text.noResult)}</p><a class="btn btn-accent sq" href="../fit/">${escapeHtml(text.fitLink)}</a></div>`;
+    return `<div class="well stores-note"><p>${escapeHtml(text.noResult)}</p><a class="btn" href="../fit/index.html">${escapeHtml(text.fitLink)}</a></div>`;
   }
   const body = emailText(bed, bedData, copy, store);
   const lineNote = store.lines.includes(bed.line.id) || bed.line.where === "online"
@@ -80,13 +81,13 @@ function emailBlock(store) {
     : `<p class="muted">${escapeHtml(fillTemplate(text.lineNotListed, { line: bed.line.name }))}</p>`;
   return `
     <section class="handoff" aria-labelledby="preview-heading">
-      <h2 id="preview-heading">${escapeHtml(fillTemplate(text.previewHeading, { store: store.name }))}</h2>
+      <h3 id="preview-heading">${escapeHtml(fillTemplate(text.previewHeading, { store: store.name }))}</h3>
       <p class="muted">${escapeHtml(text.previewHint)}</p>
       ${lineNote}
-      <div id="email-preview" class="handoff-preview sq" tabindex="0">${escapeHtml(body)}</div>
+      <div id="email-preview" class="handoff-preview well" tabindex="0">${escapeHtml(body)}</div>
       <div class="btn-row">
-        <button class="btn btn-quiet sq" type="button" data-action="copy">${escapeHtml(text.copyCta)}</button>
-        <a class="btn btn-accent sq" href="${escapeHtml(mailtoLink(store, text.emailSubject, body))}">${escapeHtml(text.emailCta)}</a>
+        <button class="btn btn-quiet" type="button" data-action="copy">${escapeHtml(text.copyCta)}</button>
+        <a class="btn" href="${escapeHtml(mailtoLink(store, text.emailSubject, body))}">${escapeHtml(text.emailCta)}</a>
       </div>
     </section>`;
 }
@@ -94,12 +95,12 @@ function emailBlock(store) {
 function storeView(store) {
   const text = copy.storeHandoff;
   return `
-    <button class="btn btn-quiet btn-small sq" type="button" data-action="list">${escapeHtml(text.changeStore)}</button>
-    <h1 tabindex="-1">${escapeHtml(store.name)}</h1>
+    <button class="btn btn-quiet" type="button" data-action="list">${escapeHtml(text.changeStore)}</button>
+    <h3 class="store-name" tabindex="-1" data-focus>${escapeHtml(store.name)}</h3>
     <p class="muted">${escapeHtml(store.address)}<br>${escapeHtml(`${store.city}, ${store.region} ${store.zip}`)}</p>
     ${emailBlock(store)}
-    <section class="call-ahead sq" aria-labelledby="call-heading">
-      <h2 id="call-heading">${escapeHtml(text.callAhead.headline)}</h2>
+    <section class="call-ahead mold" aria-labelledby="call-heading">
+      <h3 id="call-heading">${escapeHtml(text.callAhead.headline)}</h3>
       <p>${escapeHtml(text.callAhead.body)}</p>
       <a class="phone" href="${escapeHtml(telLink(store.phone))}" aria-label="${escapeHtml(`${fillTemplate(text.callLabel, { store: store.name })}, ${store.phone}`)}">${escapeHtml(store.phone)}</a>
     </section>`;
@@ -107,8 +108,9 @@ function storeView(store) {
 
 function show(html) {
   app.innerHTML = html;
-  window.scrollTo({ top: 0 });
-  app.querySelector("h1")?.focus({ preventScroll: true });
+  const finder = app.closest("section") || app;
+  if (finder.getBoundingClientRect().top < 0) finder.scrollIntoView({ block: "start" });
+  app.querySelector("[data-focus]")?.focus({ preventScroll: true });
 }
 
 function showToast(message) {

@@ -1,5 +1,5 @@
 /**
- * Stamps the shared header into the Sleep Fit, stores and shop pages,
+ * Stamps the shared header into the Sleep Fit and shop pages,
  * between their "site-header:start" and "site-header:end" comments.
  * Run after changing the navigation labels in data/copy.json:
  *   npm run build
@@ -11,7 +11,7 @@ const root = new URL("../", import.meta.url);
 const copy = JSON.parse(fs.readFileSync(new URL("data/copy.json", root), "utf8"));
 const SLOT = /(<!-- site-header:start -->)[\s\S]*?(<!-- site-header:end -->)/;
 
-for (const page of ["fit", "stores", "shop"]) {
+for (const page of ["fit", "shop"]) {
   const file = new URL(`${page}/index.html`, root);
   const html = fs.readFileSync(file, "utf8");
   if (!SLOT.test(html)) throw new Error(`${page}/index.html has no site-header slot`);

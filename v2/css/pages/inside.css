@@ -1,76 +1,122 @@
-/* Homepage: the bed stays pinned and fills the frame while the story scrolls over it. */
-.story { position: relative; }
-.bed-stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);   /* stops the picture's natural width from stretching the stage */
-  overflow: hidden;
-  z-index: 0;
-}
-.bed-stage img, .bed-stage canvas {
+/* Inside the bed: one screen per part, base to top (tools/build-inside.mjs).
+   Each screen washes the full width in its part's color, its lines rise in one after another,
+   and its stills float as molded cards that sway left, then back, and drift as you scroll (--p from
+   js/inside/main.js). Squares and squircles only. Glass sits behind the cards, never over a face. */
+
+.inside-page main { overflow-x: clip; }
+.inside .crumbs { padding-top: var(--space-3); }
+
+.feat {
+  --p: 0.5;
   position: relative;
-  grid-area: 1 / 1;
-  width: 100%;
-  height: 58svh;
-  align-self: start;
-  margin-top: 8svh;
-  object-fit: contain;
-}
-.bed-stage canvas { opacity: 0; transition: opacity 0.6s var(--ease); }
-.bed-stage.is-3d canvas { opacity: 1; }
-.bed-stage.is-3d img { opacity: 0; transition: opacity 0.6s var(--ease); }
-
-/* The color art behind the bed: two near-square shapes that fill the frame, one per sleeper.
-   They start apart and slide over each other as the story brings the two people together.
-   --together runs from 0 (only the first sleeper's color) to 1 (overlapping), set by js/home/main.js. */
-.story-pair { grid-area: 1 / 1; position: relative; isolation: isolate; --together: 0; }
-.story-pair i {
-  --sq-r: 18%;
-  position: absolute;
-  top: -8svh;                 /* runs off the top and both sides of the screen: full frame, no margin */
-  height: 82svh;
-  width: 104vw;
-  mix-blend-mode: multiply;
-  will-change: transform;
-}
-.story-pair i:first-child { background: var(--color-apricot); left: -18vw; transform: translateX(calc(var(--together) * -22vw)) rotate(-1.5deg); }
-.story-pair i:nth-child(2) { background: var(--color-rose); left: 0; transform: translateX(calc(104vw - var(--together) * 74vw)) rotate(1.5deg); }
-
-.chapters { position: relative; z-index: 1; margin-top: -100svh; }
-.chapter { min-height: 100svh; display: grid; align-items: end; padding-bottom: 5svh; }
-.chapter-card {
   display: grid;
-  gap: var(--space-3);
-  max-width: 34rem;
-  opacity: 0.2;
-  transform: translateY(12px);
-  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+  gap: var(--space-6);
+  align-items: center;
+  padding: var(--space-7) var(--gutter) var(--space-8);
+  background:
+    radial-gradient(70% 55% at 50% 72%, color-mix(in srgb, var(--c) 26%, transparent), transparent 72%),
+    var(--bg);
 }
-.chapter.is-current .chapter-card, .chapter:first-child .chapter-card { opacity: 1; transform: none; }
-.chapter-card h1, .chapter-card h2 { font-size: var(--step-3); font-weight: var(--weight-light); line-height: 0.98; }
-.chapter-card p { max-width: var(--text-max); }
-.chapter-card .btn { margin-top: var(--space-3); }
-/* This page keeps a white ground so the glass colors read true; the header floats over the story */
-.inside-page { --bg: #fff; }
-.inside-page .site-header { position: absolute; inset: 0 0 auto; background: none; }
-.inside-page .site-menu { background: var(--linen); }
-.inside-page .site-footer { margin-top: 0; }
+.feat-text { display: grid; gap: var(--space-3); justify-items: start; max-width: 30rem; }
+.feat-text .eyebrow { display: inline-flex; align-items: center; margin: 0; }
+.feat h1, .feat h2, .feat-section h2 {
+  font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.6rem); font-weight: var(--weight-light); line-height: 1.02; letter-spacing: -0.02em; max-width: 13ch; margin: 0;
+}
+.feat h1 { font-size: clamp(2.6rem, 1.8rem + 3.4vw, 4.4rem); }
+.feat-body { margin: 0; max-width: 34ch; font-size: var(--step-0); line-height: 1.5; }
 
-/* ---------- Wide screens: words on the left at full size, the bed and its color fill the right ---------- */
-@media (min-width: 60rem) {
-  .bed-stage img, .bed-stage canvas { height: 84vh; margin-top: 8vh; width: 58%; justify-self: end; }
-  .story-pair i { top: -6vh; height: 112vh; width: 46vw; }
-  .story-pair i:first-child { left: 47vw; transform: translateX(calc(var(--together) * -6vw)) rotate(-1.5deg); }
-  .story-pair i:nth-child(2) { left: 0; transform: translateX(calc(104vw - var(--together) * 46vw)) rotate(1.5deg); }
-  .chapter { align-items: center; padding-bottom: 0; }
-  .chapter-card { max-width: 40vw; gap: var(--space-5); }
-  .chapter-card h1, .chapter-card h2 { font-size: clamp(4.5rem, 6.4vw, 7.5rem); }
-  .chapter-card p { font-size: var(--step-1); max-width: 30rem; }
-  .chapter-card .btn { justify-self: start; min-width: 16rem; }
+/* Lines rise in one after the other */
+.feat .reveal, .feat-section .reveal { transition-delay: calc(var(--i, 0) * 120ms); }
+
+/* ---------- The floating gallery ---------- */
+.float { isolation: isolate; position: relative; width: 100%; max-width: 36rem; justify-self: center; aspect-ratio: 1 / 1; perspective: 1300px; }
+.float-ring { position: absolute; inset: 0; transform-style: preserve-3d; animation: float-sway 14s ease-in-out infinite alternate; }
+@keyframes float-sway { from { transform: rotateY(12deg) rotateX(2deg); } to { transform: rotateY(-16deg) rotateX(-1deg); } }
+.float-card {
+  --sq-r: 26px; position: absolute; margin: 0; padding: 8px; display: block;
+  transform: translate3d(0, calc((var(--p) - 0.5) * var(--drift)), var(--depth));
+  transition: transform 0.25s linear;
 }
-@media (max-width: 59.99rem) { .chapter-card .btn { width: 100%; } }
+.float-card img, .float-art { --sq-r: 18px; display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+/* The big card, a small one up and behind, a small one down and in front */
+.float-card:nth-child(1) { --depth: 0px; --drift: -40px; left: 14%; top: 14%; width: 62%; z-index: 1; }
+.float-card:nth-child(2) { --depth: -90px; --drift: 70px; right: 0; top: 0; width: 38%; z-index: 0; }
+.float-card:nth-child(3) { --depth: 80px; --drift: -110px; left: 0; bottom: 2%; width: 36%; z-index: 2; }
+/* A wash of glass behind the cards, in the part's color */
+.float-glass { --a: 0.12; --sq-r: 22%; inset: 20% 6% 8% 22%; z-index: -1; filter: blur(1px); animation: float-glass 14s ease-in-out infinite alternate; }
+@keyframes float-glass { from { translate: -3% 2%; } to { translate: 4% -3%; } }
+
+/* Glass drawings inside a gallery card */
+.float-art { position: relative; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 10%, var(--bg)); border-radius: var(--sq-r); corner-shape: squircle; }
+.art-coils { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8%; width: 80%; align-items: end; }
+.coil { display: grid; gap: 14px; justify-items: center; }
+.coil-block { position: relative; display: block; width: 100%; aspect-ratio: 1; margin-top: 28%; }
+.coil-block .pane { --sq-r: 24%; }
+.coil small { font-size: clamp(0.6rem, 0.5rem + 0.4vw, 0.75rem); font-weight: var(--weight-bold); line-height: 1.1; text-align: center; min-height: 2.2em; }
+.art-lift { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; width: 54%; }
+.lift-cell { position: relative; aspect-ratio: 30 / 26.7; }
+.lift-cell .pane { --sq-r: 18%; }
+.lift-cell.is-lifted { translate: 26% -26%; rotate: 8deg; z-index: 1; }
+.lift-cell.is-lifted .pane { box-shadow: 0 22px 26px -12px rgb(90 40 50 / 0.45); }
+
+/* ---------- Two sides, three zones: the glass bed ---------- */
+.feat-art { position: relative; width: 100%; max-width: 30rem; justify-self: center; display: grid; place-items: center; padding-block: var(--space-6); }
+.feat-art .bed3d { width: 52%; }
+.art-zones { --lift: 30px; }
+.art-zones .bed-cell .pane { transition: transform 0.9s var(--ease); }
+.zone-list { display: flex; gap: var(--space-2); list-style: none; margin: var(--space-2) 0 0; padding: 0; flex-wrap: wrap; }
+.zone-list li { padding: 6px 14px; border-radius: 12px; corner-shape: squircle; background: color-mix(in srgb, var(--c) 22%, var(--bg)); font-size: var(--step--1); font-weight: var(--weight-bold); }
+
+/* ---------- All of it: the layers come apart as you scroll ---------- */
+.feat-section {
+  --open: 0;
+  position: relative; height: 240svh;
+  background: radial-gradient(60% 40% at 50% 50%, color-mix(in srgb, var(--c) 22%, transparent), transparent 72%), var(--bg);
+}
+.section-stick {
+  position: sticky; top: 0; height: 100svh; display: grid; align-content: center; gap: var(--space-4);
+  padding: calc(var(--header-h, 64px) + var(--space-3)) var(--gutter) var(--space-5);
+}
+.art-section { --lift: calc(6px + var(--open) * 40px); width: 44%; }
+.feat-section .feat-art { padding-block: var(--space-8) 0; }
+.layer-list { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-2); }
+.layer-list li {
+  display: grid; grid-template-columns: 8rem 1fr; gap: var(--space-3); align-items: baseline; font-size: var(--step--1);
+  opacity: clamp(0.2, calc((var(--open) * 4 - var(--l) * 0.9) * 1), 1);
+}
+.layer-list strong { font-weight: var(--weight-bold); }
+
+/* ---------- Closing ---------- */
+.feat-close .feat-photo { --sq-r: 30px; display: block; padding: 8px; width: 100%; max-width: 40rem; justify-self: center; }
+.feat-close .feat-photo img { --sq-r: 22px; display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.feat-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-2); }
+
+/* ---------- Wide screens: words on one side, the part on the other, alternating ---------- */
+@media (min-width: 60rem) {
+  .feat {
+    min-height: 92svh; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-8);
+    padding-inline: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));
+    background:
+      radial-gradient(45% 60% at 72% 50%, color-mix(in srgb, var(--c) 28%, transparent), transparent 72%),
+      var(--bg);
+  }
+  .feat.is-flipped { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); background: radial-gradient(45% 60% at 28% 50%, color-mix(in srgb, var(--c) 28%, transparent), transparent 72%), var(--bg); }
+  .feat.is-flipped > :first-child { order: 2; }
+  .feat-text { gap: var(--space-4); }
+  .float { max-width: 44rem; }
+  .feat-art { max-width: 36rem; }
+  .section-stick {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; column-gap: var(--space-8);
+    padding-inline: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));
+  }
+  .art-section { --lift: calc(8px + var(--open) * 64px); width: 52%; }
+  .feat-section .feat-art { padding-block: var(--space-7) var(--space-4); }
+  .feat-art .bed3d { width: 58%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .chapter-card { opacity: 1; transform: none; transition: none; }
+  .float-ring, .float-glass { animation: none; }
+  .float-card { transform: translate3d(0, 0, var(--depth)); }
+  .feat-section { --open: 1 !important; height: auto; }
+  .section-stick { position: static; height: auto; }
 }

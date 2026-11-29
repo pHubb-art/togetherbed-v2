@@ -17,7 +17,7 @@ function photoKeys(node, found = []) {
   else if (node && typeof node === "object") {
     for (const [name, value] of Object.entries(node)) {
       if (["photo", "photoPhone", "photoWide", "tile"].includes(name) && typeof value === "string") found.push(value);
-      else if (name === "gallery") Object.values(value).flat().forEach(key => found.push(key));
+      else if (name === "gallery") Object.values(value).flat().filter(key => !key.startsWith("art:")).forEach(key => found.push(key));   // "art:" = a glass drawing made in code
       else photoKeys(value, found);
     }
   }

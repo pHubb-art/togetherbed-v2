@@ -1014,5 +1014,203 @@
     "guideCta": "Start Sleep Fit",
     "storeCta": "Lie on all three in a store",
     "note": "Prices are samples until launch."
+  },
+  "insidePage": {
+    "_cms": "Inside the bed page (tools/build-inside.mjs). Screens run base to top. Each gallery lists photo keys from photos.json; 'art:<name>' is a glass drawing made in code.",
+    "title": "Inside the bed | together bed",
+    "description": "Two sides, three zones, six blocks per layer, nothing glued. See how a together bed is built, from the boucle base to the zip-on top.",
+    "crumb": "Inside the bed",
+    "screens": [
+      {
+        "id": "open",
+        "eyebrow": "Inside the bed",
+        "headline": "Built in blocks. *Nothing glued.*",
+        "body": "Lift the top and every layer is six near-square blocks: two sides, three zones. Each one comes out.",
+        "gallery": [
+          "b01-p",
+          "nat-exploded",
+          "a12-p"
+        ],
+        "color": "lilac"
+      },
+      {
+        "id": "zones",
+        "eyebrow": "Two sides, three zones",
+        "headline": "Your side. *Their side.*",
+        "body": "Shoulders, hips and legs each get their own block, so one side can be soft where the other is firm.",
+        "art": "zones",
+        "color": "rose",
+        "points": [
+          "Shoulders",
+          "Hips",
+          "Legs"
+        ]
+      },
+      {
+        "id": "base",
+        "eyebrow": "The base",
+        "headline": "A soft boucle shell.",
+        "body": "A 12 inch shell in light grey boucle with charcoal piping. It holds the blocks in place, so nothing needs glue.",
+        "gallery": [
+          "l34-p",
+          "l33-n",
+          "k08-p"
+        ],
+        "color": "pearl",
+        "icon": "base"
+      },
+      {
+        "id": "coils",
+        "eyebrow": "Butterfly coils",
+        "headline": "One coil block *per zone.*",
+        "body": "Six 8 inch coil cores in medium, firm or extra firm. No stiff edge wire, so when one of you moves, the block beside it stays still.",
+        "gallery": [
+          "art:coils",
+          "k07b-p",
+          "nat-exploded"
+        ],
+        "color": "pearl",
+        "icon": "support"
+      },
+      {
+        "id": "comfort",
+        "eyebrow": "Comfort blocks",
+        "headline": "Picked by feel.",
+        "body": "Six 4 inch blocks on the coils: latex, memory foam, hybrid foam or fiber, each in plush, medium or firm.",
+        "gallery": [
+          "k09-p",
+          "l23-n",
+          "dac-p"
+        ],
+        "color": "apricot",
+        "icon": "comfort"
+      },
+      {
+        "id": "top",
+        "eyebrow": "The top",
+        "headline": "One top, *quilted.*",
+        "body": "A single top panel covers both sides. Naturals is cotton and Tencel. Performance runs cool.",
+        "gallery": [
+          "perf-top",
+          "k10-p",
+          "dbxc-n"
+        ],
+        "color": "lilac",
+        "icon": "cover"
+      },
+      {
+        "id": "zipper",
+        "eyebrow": "The zipper",
+        "headline": "Opens from *the head end.*",
+        "body": "Two zippers meet at the head and run down each long side, so you can open just your half.",
+        "gallery": [
+          "l31b-n",
+          "k03-p",
+          "daxc-p"
+        ],
+        "color": "honey",
+        "icon": "zipper"
+      },
+      {
+        "id": "swap",
+        "eyebrow": "Swap",
+        "headline": "Change one zone, *not the bed.*",
+        "body": "Shoulder sore? Swap that block. Rotate or flip the rest to keep them even.",
+        "gallery": [
+          "k05b-p",
+          "l29-n",
+          "k06-p"
+        ],
+        "color": "rose",
+        "icon": "swap"
+      },
+      {
+        "id": "glue",
+        "eyebrow": "No glue",
+        "headline": "Nothing glued. *Nothing wasted.*",
+        "body": "The layers simply sit on each other. It arrives flat in three boxes, and any part can be replaced on its own.",
+        "gallery": [
+          "a15-p",
+          "k11-p",
+          "art:lift"
+        ],
+        "color": "apricot",
+        "icon": "box"
+      },
+      {
+        "id": "section",
+        "eyebrow": "Base to top",
+        "headline": "All of it, *in one picture.*",
+        "body": "Scroll and the layers come apart.",
+        "art": "section",
+        "color": "lilac",
+        "layers": [
+          [
+            "Top panel",
+            "Zips on, covers both sides"
+          ],
+          [
+            "Comfort blocks",
+            "Six, 4 inches, picked by feel"
+          ],
+          [
+            "Coil cores",
+            "Six, 8 inches, picked by weight"
+          ],
+          [
+            "Boucle base",
+            "12 inch shell, holds it all"
+          ]
+        ]
+      },
+      {
+        "id": "close",
+        "eyebrow": "Try it",
+        "headline": "Lie on it *before you buy it.*",
+        "body": "Take Sleep Fit to find your build, then try it at a store near you.",
+        "photo": "l25-n",
+        "color": "honey"
+      }
+    ],
+    "fitCta": "Build your bed",
+    "storeCta": "Find a store",
+    "artLabels": {
+      "coils": "Three coil blocks: medium, firm, extra firm",
+      "lift": "One block lifted out of its zone",
+      "zones": "Two sides of three zones, three layers each",
+      "section": "The bed's four layers, seen from the side"
+    },
+    "coilLevels": [
+      "Medium",
+      "Firm",
+      "Extra firm"
+    ]
+  },
+  "storesPage": {
+    "_cms": "Stores page intro (tools/build-stores.mjs). The finder below it reads copy.storeHandoff and data/stores.json.",
+    "title": "Find a store | together bed",
+    "description": "Lie on your build before you buy it. Find a together bed store near you and send them your Sleep Fit result. No booking needed.",
+    "crumb": "Stores",
+    "headline": "Lie on it *before you buy it.*",
+    "lede": "Every store has the blocks on hand. Send them your build and they will set it up, so your side and theirs are waiting when you walk in.",
+    "photo": "l25-n",
+    "steps": [
+      {
+        "icon": "tune",
+        "title": "Find your build",
+        "body": "Take Sleep Fit, or start from one of our beds."
+      },
+      {
+        "icon": "email",
+        "title": "Send it to a store",
+        "body": "One email from your own mail app. We store nothing."
+      },
+      {
+        "icon": "in_store",
+        "title": "Lie on it",
+        "body": "Walk in or call ahead. No booking needed."
+      }
+    ],
+    "finderHeadline": "Find a store near you"
   }
 }
