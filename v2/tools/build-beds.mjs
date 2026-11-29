@@ -8,6 +8,7 @@
  * On phones a small bar with the price and that button stays at the bottom once the main one scrolls away.
  *   npm run build
  */
+import { existsSync } from "node:fs";
 import { pageHtml, writePage, readData, photoHtml, photoFile, carouselHtml, headlineHtml, escapeHtml, money, iconHtml, galleryHtml } from "./page.mjs";
 
 const copy = readData("copy"), pages = readData("pages"), beds = readData("beds");
@@ -70,6 +71,13 @@ const specsHtml = `<section class="specs wrap" id="specs">
 
 /* Bed page carousels hold six cards at most (Patrick: five or six, white see-through cards) */
 const six = carousel => ({ ...carousel, cards: carousel.cards.slice(0, 6) });
+/* The story carousel: the six designed cards from tools/make-carousel.mjs (same picks), when they have been made */
+const DESIGNED = { fit: [0, 1, 2, 3, 4, 5], tailored: [0, 1, 2, 3, 4, 5], bespoke: [0, 1, 2, 4, 5, 6] };
+const designed = bed => {
+  const picks = DESIGNED[bed.slug];
+  if (!picks || !existsSync(new URL(`../img/carousel/${bed.slug}-1-540.webp`, import.meta.url))) return six(bed.story);
+  return { ...bed.story, cards: picks.map((pick, index) => ({ ...bed.story.cards[pick], kind: "designed", image: `img/carousel/${bed.slug}-${index + 1}` })) };
+};
 const faqHtml = `<section class="faq wrap" id="questions">
       <h2>${headlineHtml(text.faq.headline)}</h2>
       <div class="faq-list">
@@ -170,7 +178,7 @@ for (const bed of pages.beds) {
       ${buyBox}
     </div>
     <section class="about wrap"><p class="lede">${escapeHtml(bed.blurb)}</p></section>
-    ${carouselHtml(six(bed.story), toRoot, { name: "story-carousel" })}
+    ${carouselHtml(designed(bed), toRoot, { name: "story-carousel" })}
     ${choose}
     ${insideHtml(bed)}
     ${specsHtml}

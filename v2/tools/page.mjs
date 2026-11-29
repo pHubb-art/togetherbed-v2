@@ -77,7 +77,7 @@ export function clipHtml(clip, toRoot) {
 const PEOPLE = { elena: "elena-beside-her-side", nico: "nico-beside-his-side" };
 const LAYER_COLORS = ["honey", "rose", "lilac"];
 const glassPane = (color, alpha, extra = "") => `<i class="pane sq" style="--c:var(--color-${color});--a:${alpha}${extra}"></i>`;
-function artHtml(card) {
+export function artHtml(card) {
   const color = card.color || "rose", second = card.second || color;
   const grid = lifted => [0, 1, 2].flatMap(zone => [color, second].map((each, side) =>
     `<span class="art-cell${lifted && zone === 1 && side === 0 ? " is-lifted" : ""}">${glassPane(each, zone === 1 ? 0.75 : 0.5)}</span>`)).join("");
@@ -93,8 +93,14 @@ function artHtml(card) {
 }
 
 function cardHtml(card, toRoot) {
-  const words = `<p><strong>${escapeHtml(card.title)}</strong>${card.text ? ` ${escapeHtml(card.text)}` : ""}</p>`;
   const kind = card.kind || "photo";
+  // A designed card (tools/make-carousel.mjs): the words are in the picture, so they are kept for screen readers only
+  const words = `<p${kind === "designed" ? ' class="visually-hidden"' : ""}><strong>${escapeHtml(card.title)}</strong>${card.text ? ` ${escapeHtml(card.text)}` : ""}</p>`;
+  if (kind === "designed") return `
+        <li class="photo-card mold card-designed">
+          <span class="card-picture"><img class="sq" src="${toRoot}${card.image}-540.webp" srcset="${toRoot}${card.image}-540.webp 540w, ${toRoot}${card.image}-1080.webp 1080w" sizes="(min-width: 60rem) 26rem, 78vw" width="1080" height="1350" alt="" loading="lazy" decoding="async"></span>
+          ${words}
+        </li>`;
   let picture;
   if (kind === "photo") picture = photoHtml(card.photo, toRoot, { sizes: "(min-width: 60rem) 26rem, 78vw", className: "sq" });
   else if (kind === "person") picture = `<img class="sq card-person" src="${toRoot}media/story/together_bed_story_clip_${PEOPLE[card.who]}.webp" width="1120" height="840" alt="" loading="lazy" decoding="async">`;
