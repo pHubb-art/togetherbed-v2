@@ -25,6 +25,7 @@ export function panesForSide(side, sideIndex) {
 function panesEarned(flow, sideIndex) {
   if (flow.skipped || ["result", "tune"].includes(flow.screen)) return 2;
   const answers = flow.answers[sideIndex];
+  if ("sits" in answers) return (answers.sits ? 1 : 0) + (answers.feel ? 1 : 0);   // body-type questions: shape brings support, feel brings comfort
   return (answers.pose ? 1 : 0) + (answers.build ? 1 : 0);
 }
 

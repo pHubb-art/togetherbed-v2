@@ -7,6 +7,7 @@ import { reasonsFor, EXPLAIN_ZONES } from "../fit/explain.js";
 import { zoneColors } from "./build-panes.js";
 import { pairMarkHtml } from "../shared/zone-pairs.js";
 import { blocksDifferent } from "../fit/bed-lines.js";
+import { zoneFlag, sideFlag } from "./guardrails.js";
 
 const escapeHtml = text => String(text ?? "").replace(/[&<>"']/g, char =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -42,25 +43,90 @@ export function introView(copy, flow, bedData) {
     </div>`;
 }
 
-export function questionView(copy, flow, bedData) {
-  const question = copy.fit.questions[flow.screen];
-  const chosen = flow.answers[flow.sleeper][flow.screen];
-  const many = flow.screen === "pain";
-  const options = Object.entries(question.options).map(([id, label]) => {
-    const checked = many ? chosen.includes(id) : chosen === id;
-    return `<label class="choice sq"><input type="${many ? "checkbox" : "radio"}" name="answer" value="${escapeHtml(id)}"${checked ? " checked" : ""}><strong>${escapeHtml(label)}</strong></label>`;
-  }).join("");
-  const canContinue = many || chosen;
+const icon = name => `<img class="icon" src="../img/icons/icon_${name}.svg" alt="" width="28" height="28">`;
+const feetAndInchesShort = inches => `${Math.floor(inches / 12)} ft ${inches % 12} in`;
+
+/** The question screens. Each draws its own controls; main.js reads them back by their names (a-figure, a-height ...). */
+const QUESTION_BODIES = {
+  body(text, answers) {
+    const figures = Object.entries(text.figures).map(([id, label]) =>
+      `<label class="choice choice-figure sq"><input type="radio" name="a-figure" value="${id}"${answers.figure === id ? " checked" : ""}><img src="../img/characters/${id === "w" ? "03w" : "08m"}.webp" alt="" width="120" height="240" loading="lazy"><strong>${escapeHtml(label)}</strong></label>`).join("");
+    const heights = HEIGHTS.map(inches => `<option value="${inches}"${answers.height === inches ? " selected" : ""}>${feetAndInchesShort(inches)}</option>`).join("");
+    return `
+      <fieldset class="fit-sub"><legend>${escapeHtml(text.figure)}</legend><div class="choices choices-2">${figures}</div></fieldset>
+      <div class="fit-measures">
+        <label class="field">${icon("height")}<span>${escapeHtml(text.height)}</span>
+          <select name="a-height"><option value="">${escapeHtml(text.heightPick)}</option>${heights}</select></label>
+        <label class="field">${icon("weight")}<span>${escapeHtml(text.weight)}</span>
+          <span class="unit-input"><input type="number" name="a-weight" inputmode="numeric" min="80" max="450" step="1" value="${answers.weight ?? ""}" placeholder="165"><span>${escapeHtml(text.weightUnit)}</span></span></label>
+      </div>
+      <p class="field-hint">${escapeHtml(text.note)}</p>`;
+  },
+  shape(text, answers) {
+    const options = Object.entries(text.options).map(([id, [label, hint]]) =>
+      `<label class="choice sq"><input type="radio" name="a-sits" value="${escapeHtml(id)}"${answers.sits === id ? " checked" : ""}>${icon(text.icons[id])}<strong>${escapeHtml(label)}</strong><span>${escapeHtml(hint)}</span></label>`).join("");
+    return `
+      <div class="choices choices-icons">${options}</div>
+      <div class="fit-photo" data-photo>
+        <label class="btn btn-quiet fit-photo-pick">${icon("scan")}<span>${escapeHtml(text.photo)}</span><input type="file" accept="image/*" capture="environment" data-photo-input hidden></label>
+        <p class="field-hint">${escapeHtml(text.photoBlurb)}</p>
+      </div>`;
+  },
+  match(text, answers, side) {
+    const profile = side?.profile;
+    if (!profile) return "";
+    const size = fill(text.size, { feet: Math.floor(profile.body.height / 12), inches: profile.body.height % 12, weight: profile.body.weight });
+    return `
+      <figure class="fit-match mold">
+        <img src="../${escapeHtml(profile.character.img)}" alt="${escapeHtml(profile.character.name)}" width="300" height="600">
+        <figcaption class="glass-caption"><strong>${escapeHtml(profile.character.name)}</strong><span>${escapeHtml(profile.type)}</span></figcaption>
+      </figure>
+      <p class="lede">${escapeHtml(fill(text.body, { name: profile.character.name, type: profile.type, size }))}</p>
+      <p class="field-hint">${escapeHtml(text.not)}</p>`;
+  },
+  sleep(text, answers) {
+    const usual = Object.entries(text.options).map(([id, label]) =>
+      `<label class="choice sq"><input type="radio" name="a-usual" value="${id}"${answers.usual === id ? " checked" : ""}>${icon(id)}<strong>${escapeHtml(label)}</strong></label>`).join("");
+    const also = Object.entries(text.options).filter(([id]) => id !== answers.usual).map(([id, label]) =>
+      `<label class="pill-check"><input type="checkbox" name="a-also" value="${id}"${(answers.also || []).includes(id) ? " checked" : ""}><span class="pill">${escapeHtml(label)}</span></label>`).join("");
+    return `
+      <div class="choices choices-icons">${usual}</div>
+      ${answers.usual ? `<fieldset class="fit-sub"><legend>${escapeHtml(text.also)}</legend><div class="pill-row">${also}</div><p class="field-hint">${escapeHtml((answers.also || []).length ? text.combo : text.alsoNone)}</p></fieldset>` : ""}`;
+  },
+  feel(text, answers) {
+    const options = Object.entries(text.options).map(([id, [label, hint]]) =>
+      `<label class="choice sq"><input type="radio" name="a-feel" value="${id}"${answers.feel === id ? " checked" : ""}>${icon(id === "softer" ? "plush" : id === "firmer" ? "firm" : "medium")}<strong>${escapeHtml(label)}</strong><span>${escapeHtml(hint)}</span></label>`).join("");
+    return `<div class="choices choices-icons">${options}</div><p class="field-hint">${escapeHtml(text.note)}</p>`;
+  },
+  allergy(text, answers) {
+    const options = Object.entries(text.options).map(([id, label]) =>
+      `<label class="choice sq"><input type="checkbox" name="a-allergies" value="${id}"${(answers.allergies || []).includes(id) ? " checked" : ""}><strong>${escapeHtml(label)}</strong></label>`).join("");
+    return `<div class="choices choices-2">${options}</div><p class="field-hint">${escapeHtml(text.none)}</p>`;
+  }
+};
+
+/** Can this screen move on yet? */
+export function screenReady(screen, answers) {
+  if (screen === "body") return Boolean(answers.height && answers.weight >= 80 && answers.weight <= 450);
+  if (screen === "shape") return Boolean(answers.sits);
+  if (screen === "sleep") return Boolean(answers.usual);
+  if (screen === "feel") return Boolean(answers.feel);
+  return true;
+}
+
+export function questionView(copy, flow, bedData, bed) {
+  const text = copy.fit.v2[flow.screen], answers = flow.answers[flow.sleeper];
+  const side = bed?.sides?.[flow.sleeper];
+  const prompt = flow.screen === "match" && side?.profile ? fill(text.prompt, { name: side.profile.character.name }) : text.prompt;
   return `
-    <p class="fit-who" data-sleeper="${flow.sleeper}">${escapeHtml(sleeperLabel(copy, flow.sleeper))}</p>
-    <fieldset class="fit-question">
-      <legend><h1 tabindex="-1">${escapeHtml(question.prompt)}</h1></legend>
-      <div class="choices">${options}</div>
-    </fieldset>
-    ${many ? `<p class="field-hint">${escapeHtml(question.none)}</p>` : ""}
+    <p class="fit-who" data-sleeper="${flow.sleeper}">${escapeHtml(sleeperLabel(copy, flow.sleeper))}${flow.screen === "match" ? ` · <span class="muted">${escapeHtml(text.eyebrow)}</span>` : ""}</p>
+    <div class="fit-question fit-q-${flow.screen}">
+      <h1 tabindex="-1">${headline(prompt)}</h1>
+      ${QUESTION_BODIES[flow.screen](text, answers, side)}
+    </div>
     <div class="btn-row">
       <button class="btn btn-quiet" type="button" data-action="back">${escapeHtml(copy.ui.back)}</button>
-      <button class="btn sq" type="button" data-action="next"${canContinue ? "" : " disabled"}>${escapeHtml(copy.ui.next)}</button>
+      <button class="btn sq" type="button" data-action="next"${screenReady(flow.screen, answers) ? "" : " disabled"}>${escapeHtml(copy.ui.next)}</button>
     </div>`;
 }
 
@@ -94,13 +160,22 @@ function zoneExplained(copy, side, zone, zoneIndex, pair, reasonIds) {
 }
 
 function sideExplained(copy, flow, bed, side, index, zones) {
-  const reasons = reasonsFor(flow.skipped ? {} : flow.answers[index]);
+  const reasons = reasonsFor(flow.skipped ? {} : side.profile ? { pose: side.profile.pose } : flow.answers[index]);
+  const v2 = copy.fit.v2, profile = side.profile;
+  const who = profile ? `
+      <div class="fit-side-who">
+        <img src="../${escapeHtml(profile.character.img)}" alt="" width="64" height="128" loading="lazy">
+        <p><strong>${escapeHtml(profile.character.name)}</strong><span class="muted">${escapeHtml(profile.type)}</span>
+          ${profile.combination ? `<span class="pill">${escapeHtml(v2.comboChip)}</span>` : ""}
+          ${profile.allergies.length ? `<span class="muted">${escapeHtml(fill(v2.allergy.noted, { list: profile.allergies.map(id => v2.allergy.options[id]).join(", ") }))}</span>` : ""}</p>
+      </div>` : "";
   // Each zone's small mark shows both sleepers' colors for that zone, never one flat swatch
   const both = bed.sides.map((each, sideIndex) => zoneColors(each, sideIndex));
   const pairs = [0, 1, 2].map(zone => flow.solo ? { left: both[0][zone] } : { left: both[0][zone], right: both[1][zone] });
   return `
     <section class="card fit-side" data-sleeper="${index}">
       <p class="fit-who" data-sleeper="${index}">${escapeHtml(sleeperLabel(copy, index))}</p>
+      ${who}
       <ul class="zone-list">${zones.map((zone, zoneIndex) =>
         zoneExplained(copy, side, zone, zoneIndex, pairs[zoneIndex], reasons[EXPLAIN_ZONES[zoneIndex]])).join("")}</ul>
       <p class="muted">${escapeHtml(copy.ui.pillow)}: ${escapeHtml(side.pillow)} · ${escapeHtml(copy.fit.tune.alignment)}: ${escapeHtml(side.alignment)}</p>
@@ -174,21 +249,91 @@ function modelCard(copy, flow, bed, bedData, color) {
     </section>`;
 }
 
-export function resultView(copy, flow, bed, bedData, color) {
+/** A person's card: who they sleep like, their side's glass, and the side's code. */
+function personCard(copy, flow, side, index, code, fit) {
+  const v2 = copy.fit.v2, text = copy.fit.config, profile = side.profile;
+  const flag = sideFlag(side, fit, side.alignmentRank);
+  const stack = [0, 1, 2].map(zone => `<span class="mini-zone"><i class="pane sq is-coil" style="--c:#E4C9D6;--a:${{ Medium: 0.42, Firm: 0.64, "Extra Firm": 0.82 }[side.support[zone]]}"></i><i class="pane sq" style="--c:${index ? "#EB86A6" : "#F6A47A"};--a:${{ Plush: 0.22, Medium: 0.42, Firm: 0.64 }[side.comfort[zone]]}"></i></span>`).join("");
+  return `
+      <button class="fit-person mold${(flow.focus ?? 0) === index ? " is-active" : ""}" type="button" data-action="focus" data-side="${index}" aria-pressed="${(flow.focus ?? 0) === index}">
+        ${profile ? `<img src="../${escapeHtml(profile.character.img)}" alt="" width="80" height="160" loading="lazy">` : `<span class="fit-person-mark" aria-hidden="true"></span>`}
+        <span class="fit-person-text">
+          <span class="fit-who" data-sleeper="${index}">${escapeHtml(sleeperLabel(copy, index))}</span>
+          <strong>${escapeHtml(profile ? fill(v2.match.prompt, { name: profile.character.name }).replace(/\*/g, "") : sleeperLabel(copy, index))}</strong>
+          ${profile ? `<span class="muted">${escapeHtml(profile.type)}${profile.combination ? ` · ${escapeHtml(v2.comboChip)}` : ""}</span>` : ""}
+          <span class="fit-person-code"><span class="muted">${escapeHtml(text.codeLabel)}</span> <strong class="num">${escapeHtml(code)}</strong></span>
+          <span class="flag-chip" data-level="${flag}">${escapeHtml(text.status[flag])}</span>
+        </span>
+        <span class="mini-stack" aria-hidden="true">${stack}</span>
+      </button>`;
+}
+
+/** One layer of one zone: softer, the level now, firmer. */
+function stepper(text, layer, side, sideIndex, zone, levels) {
+  const now = side[layer][zone], at = levels.indexOf(now);
+  const label = layer === "comfort" ? text.top : text.support;
+  return `<div class="stepper" role="group" aria-label="${escapeHtml(`${text.zones[zone]}, ${label}`)}">
+          <span class="stepper-label">${escapeHtml(label)}</span>
+          <button class="step-btn mold" type="button" data-action="step" data-side="${sideIndex}" data-layer="${layer}" data-zone="${zone}" data-dir="-1" aria-label="${escapeHtml(text.softer)}"${at <= 0 ? " disabled" : ""}><img src="../img/icons/icon_minus.svg" alt="" width="18" height="18"></button>
+          <strong class="step-value" aria-live="polite">${escapeHtml(now)}</strong>
+          <button class="step-btn mold" type="button" data-action="step" data-side="${sideIndex}" data-layer="${layer}" data-zone="${zone}" data-dir="1" aria-label="${escapeHtml(text.firmer)}"${at >= levels.length - 1 ? " disabled" : ""}><img src="../img/icons/icon_plus.svg" alt="" width="18" height="18"></button>
+        </div>`;
+}
+
+/** The configurator for the side in focus: three zones, two layers each, with the guardrail under each zone. */
+function configurator(copy, flow, bed, fits) {
+  const text = copy.fit.config, sideIndex = flow.solo ? 0 : (flow.focus ?? 0), side = bed.sides[sideIndex], fit = fits[sideIndex];
+  const zones = [0, 1, 2].map(zone => {
+    const flag = zoneFlag(side, fit, zone);
+    return `
+      <li class="config-zone${flow.zone === zone ? " is-open" : ""}" data-level="${flag.level}">
+        <button class="config-zone-head" type="button" data-action="zone" data-zone="${zone}">
+          <img class="icon" src="../img/icons/icon_${["shoulders", "hips", "legs"][zone]}.svg" alt="" width="28" height="28">
+          <strong>${escapeHtml(text.zones[zone])}</strong>
+          <span class="muted">${escapeHtml(fill(text.fit, { comfort: fit.comfort[zone], support: fit.support[zone] }))}</span>
+        </button>
+        <div class="config-steppers">
+          ${stepper(text, "comfort", side, sideIndex, zone, COMFORT_LEVELS)}
+          ${stepper(text, "support", side, sideIndex, zone, SUPPORT_LEVELS)}
+        </div>
+        <p class="config-flag" data-level="${flag.level}">${flag.level === "danger" ? `<strong>${escapeHtml(text.status.danger)}</strong> ` : ""}${escapeHtml(text.flags[flag.reason])}</p>
+      </li>`;
+  }).join("");
+  const tabs = flow.solo ? "" : `<div class="seg-row sq config-tabs" role="tablist">${bed.sides.map((each, index) =>
+    `<button class="seg-tab${index === sideIndex ? " is-on" : ""}" type="button" role="tab" aria-selected="${index === sideIndex}" data-action="focus" data-side="${index}">${escapeHtml(each.profile ? fill(text.sideTab, { name: each.profile.character.name }) : sleeperLabel(copy, index))}</button>`).join("")}</div>`;
+  return `
+    <section class="fit-config" id="fit-config" aria-labelledby="config-heading">
+      <h2 id="config-heading" class="visually-hidden">${escapeHtml(text.eyebrow)}</h2>
+      ${tabs}
+      <ol class="config-zones">${zones}</ol>
+      ${side.isTuned ? `<button class="btn btn-quiet" type="button" data-action="reset" data-side="${sideIndex}">${escapeHtml(text.reset)}</button>` : ""}
+    </section>`;
+}
+
+/**
+ * The result: each person's card, the bed built to the right (the 3D bed in the art panel),
+ * a configurator to change any layer with guardrails, then the bed these answers point to and how to buy it.
+ * @param fits  each side's fit before any hand changes: [{ comfort, support }]
+ */
+export function resultView(copy, flow, bed, bedData, color, fits) {
   const sides = flow.solo ? [bed.sides[0]] : bed.sides;
+  const codes = color.number.split(" / ");
+  const text = copy.fit.config;
   return `
     <div class="fit-hero">
-      <h1 class="is-set-light" tabindex="-1">${headline(copy.fit.reveal.headline)}</h1>
-      <p class="lede">${escapeHtml(copy.fit.reveal.body)}</p>
+      <p class="eyebrow">${escapeHtml(text.eyebrow)}</p>
+      <h1 class="is-set-light" tabindex="-1">${headline(text.headline)}</h1>
+      <p class="lede">${escapeHtml(text.body)}</p>
     </div>
+    <div class="fit-people" data-count="${sides.length}">${sides.map((side, index) => personCard(copy, flow, side, index, codes[index] || codes[0], fits[index])).join("")}</div>
+    ${configurator(copy, flow, bed, fits)}
     ${modelCard(copy, flow, bed, bedData, color)}
-    <div class="real-bed" id="real-bed">
-      <button class="btn btn-quiet" type="button" data-action="real-bed">${escapeHtml(copy.fit.realBed.cta)}</button>
-    </div>
-    <div class="fit-sides" data-count="${sides.length}">${sides.map((side, index) => sideExplained(copy, flow, bed, side, index, bedData.zones)).join("")}</div>
-    ${buildChoices(copy, bed, sides, color)}
+    <details class="fit-why">
+      <summary>${escapeHtml(text.why)}</summary>
+      <div class="fit-sides" data-count="${sides.length}">${sides.map((side, index) => sideExplained(copy, flow, bed, side, index, bedData.zones)).join("")}</div>
+      ${buildChoices(copy, bed, sides, color)}
+    </details>
     <div class="btn-row">
-      <button class="btn btn-quiet" type="button" data-action="tune">${escapeHtml(copy.fit.paths.engineer.label)}</button>
       <button class="btn btn-quiet" type="button" data-action="back">${escapeHtml(copy.ui.back)}</button>
       <button class="btn btn-quiet" type="button" data-action="restart">${escapeHtml(copy.ui.startOver)}</button>
     </div>`;

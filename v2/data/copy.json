@@ -66,11 +66,11 @@
   },
   "fit": {
     "headline": "Find the bed that fits you *both.*",
-    "intro": "A few questions about how you sleep, and we will suggest a build for your side. Then hand the phone to your partner for theirs.",
+    "intro": "Six quick questions for each of you: your build, how you sleep and how you like a bed to feel. We match you to one of twelve body types, then build your side zone by zone. Then hand the phone to your partner.",
     "paths": {
       "quick": {
-        "label": "Quick fit",
-        "blurb": "Three questions, about a minute. A great place to start."
+        "label": "Start the fitting",
+        "blurb": "Six questions each, about two minutes. Nothing is saved or sent."
       },
       "engineer": {
         "label": "Fine-tune it",
@@ -225,6 +225,142 @@
         "K": "King",
         "X": "Twin XL"
       }
+    },
+    "v2": {
+      "body": {
+        "prompt": "Let's start with *you.*",
+        "figure": "Which figure should stand in for you?",
+        "figures": {
+          "w": "Her",
+          "m": "Him"
+        },
+        "height": "Height",
+        "weight": "Weight",
+        "heightPick": "Pick your height",
+        "weightUnit": "lb",
+        "note": "Only used on this page to find your body type. Nothing is stored."
+      },
+      "shape": {
+        "prompt": "Where does your weight *sit?*",
+        "options": {
+          "Even": [
+            "Evenly",
+            "About the same all the way down"
+          ],
+          "Shoulders": [
+            "Shoulders and chest",
+            "Broad up top, narrower hips"
+          ],
+          "Middle": [
+            "Around the middle",
+            "Most of it at the waist"
+          ],
+          "Hips": [
+            "Hips and seat",
+            "Fuller below the waist"
+          ],
+          "All over": [
+            "All over",
+            "Broad from top to bottom"
+          ]
+        },
+        "icons": {
+          "Even": "body",
+          "Shoulders": "shoulders",
+          "Middle": "stomach",
+          "Hips": "hips",
+          "All over": "full"
+        },
+        "photo": "Or use a photo",
+        "photoBlurb": "Take or pick a full-length photo. It stays on this screen, is never uploaded, and is gone when you leave.",
+        "photoScanning": "Reading your outline",
+        "photoDone": "In the app, the photo picks this for you. For now, choose the one closest to the photo.",
+        "photoRemove": "Remove photo"
+      },
+      "match": {
+        "eyebrow": "Your body type",
+        "prompt": "You sleep most like *{name}.*",
+        "body": "{type}. {size}. Your side starts from {name}'s builds, then your answers shape it.",
+        "size": "{feet} ft {inches} in, {weight} lb",
+        "not": "Not quite you? Go back and change your answers."
+      },
+      "sleep": {
+        "prompt": "How do you usually fall *asleep?*",
+        "options": {
+          "side": "On my side",
+          "back": "On my back",
+          "stomach": "On my stomach"
+        },
+        "also": "Where else do you end up during the night?",
+        "alsoNone": "Leave these empty if you stay put.",
+        "combo": "Combination sleeper: your bed sits between those positions."
+      },
+      "feel": {
+        "prompt": "How do you like a bed to *feel?*",
+        "options": {
+          "softer": [
+            "Softer",
+            "I like to sink in"
+          ],
+          "between": [
+            "In between",
+            "Not too soft, not too firm"
+          ],
+          "firmer": [
+            "Firmer",
+            "I like to lie on top"
+          ]
+        },
+        "note": "This only changes the top layer. The support underneath stays matched to your body."
+      },
+      "allergy": {
+        "prompt": "Anything we should keep *off* your side?",
+        "options": {
+          "latex": "Latex",
+          "wool": "Wool"
+        },
+        "none": "Leave empty if nothing.",
+        "noted": "Kept off this side: {list}."
+      },
+      "matchChip": "Body type: {type}",
+      "comboChip": "Combination sleeper"
+    },
+    "config": {
+      "eyebrow": "Your bed",
+      "headline": "Built from your answers. *Make it yours.*",
+      "body": "Each side starts from its fit. Change any layer and watch the bed change. We'll tell you when a change goes somewhere your body won't like.",
+      "sideTab": "{name}'s side",
+      "both": "Both sides",
+      "top": "Top layer",
+      "support": "Support",
+      "softer": "Softer",
+      "firmer": "Firmer",
+      "fit": "Your fit: {comfort} on {support}",
+      "reset": "Back to the fit",
+      "codeLabel": "Side code",
+      "zones": [
+        "Shoulders",
+        "Hips",
+        "Legs"
+      ],
+      "status": {
+        "ok": "Right on the fit.",
+        "taste": "Your call. Comfort is personal.",
+        "caution": "Check this one.",
+        "danger": "Danger zone."
+      },
+      "flags": {
+        "fit": "Matched to your body.",
+        "comfort-softer": "A softer top than your fit. Fine if you like to sink in.",
+        "comfort-firmer": "A firmer top than your fit. Fine if you like to lie on top.",
+        "comfort-much-softer": "Two steps softer on top. You may sink past the support and wake up stiff.",
+        "comfort-much-firmer": "Two steps firmer on top. Expect pressure where you press hardest.",
+        "support-firmer": "Firmer support than your body needs. It won't hurt your spine, but pressure builds here.",
+        "support-much-firmer": "Much firmer support than your body needs. This zone will push back and leave gaps in your spine's line.",
+        "support-softer": "Less support than your body needs. This zone can sag and pull your spine out of line."
+      },
+      "why": "Why each zone",
+      "solo": "One side"
     }
   },
   "swap": {

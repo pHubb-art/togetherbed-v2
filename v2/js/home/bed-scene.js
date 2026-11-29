@@ -42,10 +42,15 @@ export function createBedScene(canvas, steps) {
   scene.add(turntable);
 
   const parts = {};          // name -> { object, rest }
+  let cameraFrame = { distance: 5.2, height: 0.52 };
   const cubeMaterials = {};  // cube name -> [{ material, original }]
   const sideColors = { left: readCssColor("--sleeper-a"), right: readCssColor("--sleeper-b") };
   let buildColors = null;    // cube name -> color, when showing one visitor's own build
   let progress = 0, frameQueued = false, loaded = false;
+  let config = null;         // Sleep Fit configurator: a pose of its own instead of the story's chapters
+  let shown = null;          // the configurator pose on screen now, easing toward its target
+  const coilsBySide = { left: [], right: [] };   // worked out from where each coil sits under the comfort blocks
+  const coilMaterials = {};
 
   function addPart(name, object) {
     if (object) parts[name] = { object, rest: object.position.clone() };
@@ -60,8 +65,39 @@ export function createBedScene(canvas, steps) {
     });
   }
 
+  /** The configurator's pose: top layers off, the side being changed lifted toward the viewer, its zone higher still. */
+  function configPose() {
+    const offsets = { cover: [0, 2.6, 0], relief: [0, 2.6, 0], mid: [0, 2.6, 0] };
+    for (const [sideIndex, side] of ["left", "right"].entries()) {
+      const lifted = config.focus === sideIndex;
+      CUBES_BY_SIDE[side].forEach((cube, zone) => {
+        const pop = config.pop && config.pop.side === sideIndex && config.pop.zone === zone ? 0.28 : 0;
+        const zoneUp = lifted && config.zone === zone ? 0.14 : 0;
+        offsets[cube] = [0, (lifted ? 0.2 : 0) + zoneUp + pop, 0];
+        const coil = coilsBySide[side][zone];
+        if (coil) offsets[coil] = [0, (lifted ? 0.07 : 0) + zoneUp * 0.5 + pop * 0.4, 0];
+      });
+    }
+    const yaw = config.focus === 0 ? -0.55 : config.focus === 1 ? 0.55 : -0.2;
+    return { offsets, yaw, sideTint: 0 };
+  }
+
+  /** Ease the configurator pose toward its target; true while still moving. */
+  function easeConfig(target) {
+    if (!shown) { shown = { offsets: structuredClone(target.offsets), yaw: target.yaw }; return false; }
+    let moving = false;
+    const step = (a, b) => { const next = a + (b - a) * 0.16; if (Math.abs(b - next) > 0.0015) moving = true; else return b; return next; };
+    for (const part of Object.keys(parts)) {
+      const from = shown.offsets[part] || [0, 0, 0], to = target.offsets[part] || [0, 0, 0];
+      shown.offsets[part] = [step(from[0], to[0]), step(from[1], to[1]), step(from[2], to[2])];
+    }
+    shown.yaw = step(shown.yaw, target.yaw);
+    return moving;
+  }
+
   function applyPose() {
-    const pose = poseAt(progress, steps);
+    let pose = poseAt(progress, steps), moving = false;
+    if (config) { moving = easeConfig(configPose()); pose = { ...shown, sideTint: 0 }; }
     for (const [name, part] of Object.entries(parts)) {
       const [x, y, z] = pose.offsets[name] || [0, 0, 0];
       part.object.position.set(part.rest.x + x, part.rest.y + y, part.rest.z + z);
@@ -73,14 +109,22 @@ export function createBedScene(canvas, steps) {
           if (buildColors) entry.material.color.copy(entry.original).lerp(buildColors[cube], 0.85);
           else entry.material.color.copy(entry.original).lerp(sideColors[side], pose.sideTint * 0.75);
         }
+    for (const [side, coils] of Object.entries(coilsBySide))
+      coils.forEach((coil, zone) => {
+        for (const entry of coilMaterials[coil] || [])
+          if (buildColors?.coils) entry.material.color.copy(entry.original).lerp(buildColors.coils[side][zone], 0.7);
+          else entry.material.color.copy(entry.original);
+      });
     turntable.rotation.y = pose.yaw;
+    return moving;
   }
 
   function draw() {
     frameQueued = false;
     if (!loaded) return;
-    applyPose();
+    const moving = applyPose();
     renderer.render(scene, camera);
+    if (moving) queueFrame();
   }
 
   function queueFrame() {
@@ -93,8 +137,8 @@ export function createBedScene(canvas, steps) {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     // Pull the camera back on tall, narrow screens so the whole bed stays in frame.
-    const distance = 5.2 * Math.max(1, 1.15 / camera.aspect);
-    camera.position.set(0, distance * 0.52, distance * 0.86);
+    const distance = cameraFrame.distance * Math.max(1, 1.15 / camera.aspect);
+    camera.position.set(0, distance * cameraFrame.height, distance * 0.86);
     camera.lookAt(0, 0.42, 0);
     camera.updateProjectionMatrix();
     queueFrame();
@@ -112,6 +156,25 @@ export function createBedScene(canvas, steps) {
     addPart("relief", findByName(relief.scene, "ReliefLayer") || relief.scene);
     addPart("cover", findByName(cover.scene, "Cover") || cover.scene);
     CUBES.forEach(rememberCubeMaterials);
+    // Each coil belongs to the comfort block above it: same side, same zone.
+    const centre = object => new THREE.Box3().setFromObject(object).getCenter(new THREE.Vector3());
+    for (const coil of COILS) {
+      if (!parts[coil]) continue;
+      const at = centre(parts[coil].object);
+      let best = null;
+      for (const [side, cubes] of Object.entries(CUBES_BY_SIDE)) cubes.forEach((cube, zone) => {
+        if (!parts[cube]) return;
+        const c = centre(parts[cube].object), d = (c.x - at.x) ** 2 + (c.z - at.z) ** 2;
+        if (!best || d < best.d) best = { d, side, zone };
+      });
+      if (best) coilsBySide[best.side][best.zone] = coil;
+      coilMaterials[coil] = [];
+      parts[coil].object.traverse(node => {
+        if (!node.isMesh) return;
+        node.material = node.material.clone();
+        coilMaterials[coil].push({ material: node.material, original: node.material.color.clone() });
+      });
+    }
     loaded = true;
     resize();
     draw();
@@ -128,7 +191,14 @@ export function createBedScene(canvas, steps) {
     setBuildColors(colors) {
       buildColors = colors && Object.fromEntries(Object.entries(CUBES_BY_SIDE).flatMap(([side, cubes]) =>
         cubes.map((cube, zone) => [cube, new THREE.Color(colors[side][zone])])));
+      if (buildColors && colors.coils) buildColors.coils = Object.fromEntries(Object.entries(colors.coils).map(([side, list]) => [side, list.map(hex => new THREE.Color(hex))]));
       queueFrame();
-    }
+    },
+    /**
+     * Sleep Fit's configurator: which side is being changed (0 left, 1 right, null both), which zone,
+     * and a zone that just changed ({ side, zone }) so it lifts out and settles back.
+     */
+    setConfig(next) { config = next; queueFrame(); },
+    setCamera({ distance = 5.2, height = 0.52 } = {}) { cameraFrame = { distance, height }; resize(); }
   };
 }

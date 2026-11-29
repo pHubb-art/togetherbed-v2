@@ -10,7 +10,8 @@ test("the full two-person path visits every screen in order", () => {
   let flow = newFlow();
   const seen = [];
   for (let step = 0; step < 20 && flow.screen !== "result"; step++) { seen.push(`${flow.screen}${flow.sleeper}`); flow = nextScreen(flow); }
-  assert.deepEqual(seen, ["intro0", "pose0", "build0", "pain0", "partner0", "pose1", "build1", "pain1"]);
+  const each = ["body", "shape", "match", "sleep", "feel", "allergy"];
+  assert.deepEqual(seen, ["intro0", ...each.map(screen => screen + 0), "partner0", ...each.map(screen => screen + 1)]);
   assert.equal(flow.screen, "result");
 });
 
@@ -31,9 +32,9 @@ test("progress only ever moves forward", () => {
 });
 
 test("answers are stored for the sleeper on screen only", () => {
-  let flow = withAnswer({ ...newFlow(), screen: "pose", sleeper: 1 }, "pose", "side");
-  assert.equal(flow.answers[1].pose, "side");
-  assert.equal(flow.answers[0].pose, null);
+  let flow = withAnswer({ ...newFlow(), screen: "sleep", sleeper: 1 }, "usual", "side");
+  assert.equal(flow.answers[1].usual, "side");
+  assert.equal(flow.answers[0].usual, null);
 });
 
 test("two different sleepers get two different sides", () => {
@@ -54,7 +55,7 @@ test("skip and solo give a mirrored bed", () => {
 test("engineer path: questions end on the tuning screen, then the result", async () => {
   const { startEngineer } = await import("../js/fit-page/flow.js");
   let flow = startEngineer(newFlow());
-  assert.equal(flow.screen, "pose");
+  assert.equal(flow.screen, "body");
   for (let step = 0; step < 20 && flow.screen !== "tune"; step++) flow = nextScreen(flow);
   assert.equal(flow.screen, "tune");
   assert.equal(nextScreen(flow).screen, "result");
@@ -105,4 +106,30 @@ test("counts how many blocks the ready-made bed changes", async () => {
   const prebuild = { contour: "medium", support: "F" };
   assert.equal(blocksDifferent({ comfort: ["Medium", "Medium", "Medium"], support: ["Firm", "Firm", "Firm"] }, prebuild), 0);
   assert.equal(blocksDifferent({ comfort: ["Plush", "Medium", "Medium"], support: ["Firm", "Extra Firm", "Firm"] }, prebuild), 2);
+});
+
+test("body-type answers pick the closest body type and its builds, blend positions and move only the top layer for feel", async () => {
+  const { profileSide, matchBody, positionWeights } = await import("../js/fit-page/fit-profile.js");
+  const { bodies } = JSON.parse(fs.readFileSync(new URL("../data/fit-presets.json", import.meta.url), "utf8"));
+  assert.equal(bodies.length, 12);
+  for (const body of bodies) for (const pose of ["side", "back", "stomach"]) assert.equal(body.levels[pose].length, 3);
+  assert.equal(matchBody(bodies, { height: 64, weight: 166, sits: "Hips" }).people.w.name, "Elena");
+  assert.equal(matchBody(bodies, { height: 69, weight: 202, sits: "Middle" }).people.m.name, "Nico");
+  const elena = bodies.find(body => body.people.w.name === "Elena");
+  const side = profileSide(bodies, { height: 64, weight: 165, sits: "Hips", usual: "side" });
+  assert.deepEqual(side.comfort, elena.levels.side.map(([top]) => top));
+  assert.deepEqual(side.support, elena.levels.side.map(([, support]) => support));
+  const firmer = profileSide(bodies, { height: 64, weight: 165, sits: "Hips", usual: "side", feel: "firmer" });
+  assert.deepEqual(firmer.support, side.support, "feel never moves the support");
+  assert.deepEqual(positionWeights({ usual: "side", also: ["back", "side"] }), { side: 1, back: 0.5 });
+  assert.equal(profileSide(bodies, { height: 64, weight: 165, sits: "Hips", usual: "side", also: ["stomach"] }).combination, true);
+
+  let flow = { ...newFlow(), screen: "result" };
+  flow.answers = [{ ...flow.answers[0], figure: "w", height: 64, weight: 165, sits: "Hips", usual: "side", feel: "between" },
+    { ...flow.answers[1], figure: "m", height: 75, weight: 300, sits: "All over", usual: "back", feel: "firmer", allergies: ["latex"] }];
+  const bed = buildBed(flow, { ...beds, bodies });
+  assert.equal(bed.sides[0].profile.character.name, "Elena");
+  assert.equal(bed.sides[1].profile.character.name, "Andre");
+  assert.deepEqual(bed.sides[1].profile.allergies, ["latex"]);
+  assert.equal(bed.sameBothSides, false);
 });

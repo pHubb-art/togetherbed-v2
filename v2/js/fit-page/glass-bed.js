@@ -16,6 +16,7 @@ const FULLNESS = { plush: 0.22, medium: 0.42, firm: 0.64, xfirm: 0.82, cover: 0.
 export function layersEarned(flow, sideIndex) {
   if (flow.skipped || ["result", "tune"].includes(flow.screen)) return 3;
   const answers = flow.answers[sideIndex];
+  if ("sits" in answers) return (answers.sits ? 1 : 0) + (answers.feel ? 1 : 0);   // shape brings the support, feel the comfort
   return (answers.pose ? 1 : 0) + (answers.build ? 1 : 0);
 }
 

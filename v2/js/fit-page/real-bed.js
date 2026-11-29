@@ -5,7 +5,7 @@
  */
 const OPEN_BED_CHAPTER = 5;   // the story pose with the cover off and both sides showing (see home/chapter-layout.js)
 
-let holder = null, scene = null, opened = false;
+let holder = null, scene = null, opened = false, pending = null;
 
 function makeHolder() {
   holder = document.createElement("div");
@@ -31,9 +31,11 @@ export async function showRealBed(slot, colors) {
       scene = createBedScene(holder.querySelector("canvas"));
       await scene.ready;
       scene.setProgress(OPEN_BED_CHAPTER);
+      scene.setCamera({ distance: 3.7, height: 0.56 });
       addEventListener("resize", () => scene.resize());
     }
     scene.setBuildColors(colors);
+    if (pending) scene.setConfig(pending);
     scene.resize();
     holder.classList.add("is-ready");
     return true;
@@ -42,4 +44,16 @@ export async function showRealBed(slot, colors) {
     scene = null; opened = false;
     return false;
   }
+}
+
+/**
+ * The configurator view: which side is being changed (0, 1 or null for both), which zone,
+ * and a zone that just changed ({ side, zone }), which lifts out and settles back like a part being swapped.
+ */
+export function configureRealBed(view, colors) {
+  pending = view;
+  if (!scene) return;
+  if (colors) scene.setBuildColors(colors);
+  scene.setConfig(view);
+  if (view.pop) setTimeout(() => { if (pending === view) { pending = { ...view, pop: null }; scene?.setConfig(pending); } }, 520);
 }

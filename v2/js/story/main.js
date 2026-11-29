@@ -270,7 +270,7 @@ async function loadBed() {
     const scene = createBedScene(document.getElementById("bed-canvas"), BUILD_STEPS);
     await scene.ready;
     bed = scene;
-    bed.resize();
+    bed.setCamera({ distance: 3.9, height: 0.5 });   // close in: the bed being built is the hero of this screen
     bed.setProgress(buildProgress);
     document.getElementById("bed-stage").classList.add("is-3d");
     addEventListener("resize", () => bed.resize());

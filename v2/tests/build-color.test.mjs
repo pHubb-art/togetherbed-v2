@@ -33,16 +33,16 @@ test("each answer colors that sleeper's shape in every zone, and the color chang
   let flow = nextScreen(newFlow());
   const pairs = () => pairsSoFar(flow, buildBed(flow, beds));
   assert.deepEqual(pairs(), [0, 1, 2].map(() => ({ left: null, right: null })));
-  flow = withAnswer(flow, "pose", "side");
+  flow = withAnswer(flow, "sits", "Hips");
   const afterPose = pairs();
   assert.deepEqual(stacksSoFar(newFlow(), buildBed(newFlow(), beds)).map(zone => [zone.left.length, zone.right.length]), [[2, 2], [2, 2], [2, 2]]);
   afterPose.forEach(pair => { assert.match(pair.left, /^#[0-9A-F]{6}$/); assert.equal(pair.right, null); });
-  flow = withAnswer(flow, "build", "lighter");
+  flow = withAnswer(flow, "feel", "softer");
   stacksSoFar(flow, buildBed(flow, beds)).forEach(zone => {
     assert.equal(zone.left.length, 2); assert.equal(zone.left[0].color, MATERIALS.coil.color);
     assert.deepEqual(zone.right.map(card => card.opacity), [0.4, 0.4], "the sleeper who has not answered keeps the generic bed");
   });
-  flow = withAnswer({ ...flow, sleeper: 1 }, "pose", "back");
+  flow = withAnswer({ ...flow, sleeper: 1 }, "sits", "Even");
   pairs().forEach(pair => assert.match(pair.right, /^#[0-9A-F]{6}$/));
 
   const bed = buildBed({ ...flow, screen: "result" }, beds);
