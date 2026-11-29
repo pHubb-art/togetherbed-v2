@@ -98,17 +98,34 @@
   .menu-more { margin-top: var(--space-5); }
 }
 
-/* ---------- Footer ---------- */
-.site-footer {
-  margin-top: var(--space-8);
-  border-top: 1px solid var(--line);
-  padding-block: var(--space-7);
-  font-size: var(--step--1);
+/* ---------- Footer ----------
+   A molded closing band with the promise and the one black button, then the links in columns by what
+   people come for (two columns on phones, five on wide screens), then PureCare and the small print. */
+.site-footer { margin-top: var(--space-8); padding-block: var(--space-6) var(--space-7); font-size: var(--step--1); }
+.site-footer .wrap { display: grid; gap: var(--space-7); }
+.footer-band { --sq-r: 34px; position: relative; overflow: hidden; display: grid; gap: var(--space-4); justify-items: start; padding: var(--space-6) var(--space-5); }
+.footer-word { position: relative; width: min(220px, 60vw); height: auto; }
+.footer-promise { position: relative; margin: 0; font-size: clamp(1.7rem, 1.2rem + 2vw, 2.8rem); font-weight: var(--weight-light); line-height: 1.05; max-width: 14ch; }
+.footer-actions { position: relative; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.footer-glass { position: absolute; right: -6%; bottom: -18%; width: min(46vw, 260px); aspect-ratio: 1; pointer-events: none; }
+.footer-glass .pane { inset: 0 18% 18% 0; --c: var(--color-apricot); --a: 0.28; --turn: -8deg; }
+.footer-glass .pane + .pane { inset: 18% 0 0 18%; --c: var(--color-lilac); --a: 0.34; --turn: 6deg; }
+.footer-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
+.footer-col h2 { margin: 0 0 var(--space-2); font-size: var(--step--1); font-weight: var(--weight-bold); letter-spacing: 0.06em; text-transform: uppercase; }
+.footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.footer-col a { display: inline-flex; align-items: center; min-height: 40px; color: var(--text-muted); text-decoration: none; transition: color 0.2s, translate 0.25s var(--ease); }
+.footer-col a:hover, .footer-col a:focus-visible { color: var(--text); translate: 3px 0; }
+.footer-base { display: grid; gap: var(--space-3); padding-top: var(--space-5); border-top: 1px solid var(--line); color: var(--text-muted); }
+.footer-base p { margin: 0; }
+.footer-legal { display: flex; align-items: center; gap: var(--space-3); }
+.footer-mark { width: 34px; height: auto; }
+@media (min-width: 60rem) {
+  .footer-band { grid-template-columns: auto 1fr auto; align-items: center; column-gap: var(--space-7); padding: var(--space-7); }
+  .footer-promise { max-width: none; }
+  .footer-glass { right: 22%; bottom: -40%; width: 300px; }
+  .footer-cols { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .footer-base { grid-template-columns: auto 1fr auto; align-items: center; column-gap: var(--space-6); }
 }
-.site-footer .wrap { display: grid; gap: var(--space-5); }
-.footer-mark { width: 44px; height: auto; }
-.footer-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; margin: 0; padding: 0; }
-.footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* ---------- Layer sheets: the brand motif ----------
    Two translucent squircles, one per sleeper. Where they overlap
@@ -611,17 +628,18 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 /* Wide screens: two words, Mattresses and Bedding, each with a caret that opens its mega menu,
    then the black Build your bed button right beside them; the cart and search sit on the right. */
 @media (min-width: 60rem) {
-  .site-header > .header-bar { position: static; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-6); }
+  .site-header > .header-bar { position: static; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--space-6); }
+  .site-header > .header-bar > .header-actions { justify-self: end; }   /* the words sit in the middle of the bar (Patrick, 2026-11-29) */
   .site-header .menu-button, .site-header .site-menu { display: none; }
   .header-actions > .header-build { display: none; }    /* on wide screens the button sits with the words */
   .depts { display: block; height: 100%; }
-  .depts > ul { display: flex; align-items: center; justify-content: flex-start; height: 100%; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+  .depts > ul { display: flex; align-items: center; justify-content: center; height: 100%; gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
   .dept { display: flex; align-items: center; height: 100%; }
   .dept-link {
     position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px;
-    color: var(--text); font-size: var(--step-0); font-weight: 600; text-decoration: none; white-space: nowrap;
+    color: var(--text); font-size: 0.94rem; font-weight: 400; letter-spacing: 0.01em; text-decoration: none; white-space: nowrap;
   }
-  .dept-link::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 6px; height: 2px; background: var(--text); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
+  .dept-link::after { content: ""; position: absolute; left: 2px; right: 2px; bottom: 7px; height: 1.5px; background: var(--text); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
   .dept-link:hover::after, .dept.is-open .dept-link::after, .dept.is-here .dept-link::after, .dept-link[aria-current="page"]::after { transform: scaleX(1); }
   .dept-caret { display: inline-grid; place-items: center; width: 26px; height: 34px; margin-left: 2px; padding: 0; border: 0; border-radius: 8px; background: none; color: var(--text); cursor: pointer; }
   .dept-caret svg { transition: rotate 0.3s var(--ease); }
