@@ -8,7 +8,7 @@
  * On phones a small bar with the price and that button stays at the bottom once the main one scrolls away.
  *   npm run build
  */
-import { pageHtml, writePage, readData, photoHtml, photoFile, carouselHtml, headlineHtml, escapeHtml, money } from "./page.mjs";
+import { pageHtml, writePage, readData, photoHtml, photoFile, carouselHtml, headlineHtml, escapeHtml, money, iconHtml } from "./page.mjs";
 
 const copy = readData("copy"), pages = readData("pages"), beds = readData("beds");
 const text = pages.bedPage, toRoot = "../../";
@@ -119,8 +119,9 @@ for (const bed of pages.beds) {
         </ul>
       </div>`;
 
+  const TRUST_ICONS = ["in_store", "swap", "layers"];
   const buyBox = `<section class="buy" aria-label="${escapeHtml(line.name)}">
-        <p class="pill pill-honey">${escapeHtml(text.where[line.where])}</p>
+        <p class="pill pill-honey">${iconHtml(line.where === "online" ? "online" : "in_store", { line: true })}${escapeHtml(text.where[line.where])}</p>
         <p class="buy-overline">${escapeHtml(text.overline)} <span class="num">${escapeHtml(bed.code)}</span></p>
         <h1>${headlineHtml(bed.headline)}</h1>
         <p class="buy-promise">${escapeHtml(bed.promise)}</p>
@@ -140,9 +141,9 @@ for (const bed of pages.beds) {
           </ol>
         </div>
         <ul class="buy-trust">
-          ${text.trust.map(([title, body]) => `<li><strong>${escapeHtml(title)}</strong><span>${escapeHtml(body)}</span></li>`).join("\n          ")}
+          ${text.trust.map(([title, body], index) => `<li>${iconHtml(TRUST_ICONS[index] || "check")}<strong>${escapeHtml(title)}</strong><span>${escapeHtml(body)}</span></li>`).join("\n          ")}
         </ul>
-        <a class="btn btn-quiet" href="${toRoot}stores/">${escapeHtml(text.store)}</a>
+        <a class="btn btn-quiet" href="${toRoot}stores/">${iconHtml("pin", { line: true })}${escapeHtml(text.store)}</a>
       </section>`;
 
   const stickyBar = `<div class="buy-bar tray" id="buy-bar" hidden>
@@ -153,7 +154,7 @@ for (const bed of pages.beds) {
   const choose = `<section class="choose wrap">
       <h2>${headlineHtml(text.chooseHeadline)}</h2>
       <ol class="choose-list">
-        ${bed.choose.map(([title, body]) => `<li><h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></li>`).join("\n        ")}
+        ${bed.choose.map(([title, body]) => `<li>${iconHtml(/support/i.test(title) ? "support" : /zones/i.test(title) ? "zones" : "comfort")}<h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></li>`).join("\n        ")}
       </ol>
     </section>`;
 

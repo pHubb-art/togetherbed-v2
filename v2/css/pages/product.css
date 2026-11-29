@@ -58,8 +58,8 @@
 .buy-steps li strong, .buy-trust strong { font-weight: var(--weight-bold); }
 .buy-steps li span { grid-column: 2; color: var(--text-muted); }
 .buy-trust { display: grid; gap: var(--space-3); margin: var(--space-3) 0 0; padding: 0; list-style: none; font-size: var(--step--1); }
-.buy-trust li { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); column-gap: var(--space-2); }
-.buy-trust li::before { content: ""; grid-row: 1 / span 2; width: 18px; height: 18px; margin-top: 2px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.5l3 3 6-6.5' fill='none' stroke='%23231f20' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.buy-trust li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--space-3); align-items: start; }
+.buy-trust .icon { grid-row: 1 / span 2; width: 28px; height: 28px; }
 .buy-trust span { grid-column: 2; color: var(--text-muted); }
 .buy > .btn-quiet { justify-self: center; }
 
@@ -90,7 +90,7 @@
 .choose h2, .inside h2, .specs h2, .faq h2, .compare h2 { font-size: var(--step-2); line-height: 1.05; }
 .choose-list { counter-reset: choose; display: grid; gap: var(--space-5); margin: var(--space-6) 0 0; padding: 0; list-style: none; }
 .choose-list li { counter-increment: choose; display: grid; gap: var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--text); }
-.choose-list li::before { content: counter(choose); font-size: var(--step-2); font-weight: var(--weight-light); line-height: 1; }
+.choose-list .icon { width: 44px; height: 44px; }
 .choose-list h3 { font-size: var(--step-1); }
 
 /* ---------- What is inside: the three layers in glass ----------

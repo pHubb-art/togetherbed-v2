@@ -486,3 +486,10 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
   .pane { -webkit-backdrop-filter: blur(1.5px) saturate(1.5); backdrop-filter: blur(1.5px) saturate(1.5); }
   .can-refract .pane { backdrop-filter: url(#liquid) saturate(1.5); }
 }
+
+/* ---------- Icons ----------
+   Inline SVGs from img/icons: a fine line in the text color over two glass squircles.
+   Under 20px the glass is dropped and only the line is drawn (.icon-line). */
+.icon { display: inline-block; width: 24px; height: 24px; flex: none; }
+.icon-line { width: 1.15em; height: 1.15em; vertical-align: -0.2em; margin-right: 0.4em; }
+.icon-line .tb-glass { display: none; }

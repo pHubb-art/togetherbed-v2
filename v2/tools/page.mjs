@@ -116,3 +116,10 @@ export function writePage(path, html) {
   fs.writeFileSync(file, html);
   console.log(`${path} written`);
 }
+
+/** One icon from img/icons, inline, so its line follows the text color. `line: true` drops the
+ *  glass behind it (the rule for icons drawn smaller than 20px). */
+export function iconHtml(name, { line = false } = {}) {
+  const svg = fs.readFileSync(new URL(`img/icons/icon_${name}.svg`, root), "utf8");
+  return svg.replace("<svg ", `<svg class="icon${line ? " icon-line" : ""}" aria-hidden="true" focusable="false" `);
+}
