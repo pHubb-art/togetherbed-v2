@@ -15,7 +15,7 @@ const bedArt = () => `<span class="cart-bed-art" aria-hidden="true">${Array.from
   `<i class="pane sq${index % 2 ? " is-right" : ""}" style="--c:var(--color-${index % 2 ? "rose" : "apricot"});--a:${[0.42, 0.64, 0.42][Math.floor(index / 2)]}"></i>`).join("")}</span>`;
 
 function lineHtml(line) {
-  const picture = line.kind === "bed" ? bedArt() : `<img src="${escapeHtml(line.image)}" alt="" width="300" height="300" loading="lazy">`;
+  const picture = line.kind === "bed" ? bedArt() : `<img src="${/^https?:/.test(line.image || "") ? "" : "../"}${escapeHtml(line.image)}" alt="" width="300" height="300" loading="lazy">`;
   const quantity = line.kind === "bed"
     ? ""
     : `<label class="field cart-qty"><span class="visually-hidden">${escapeHtml(text.qty)}</span>

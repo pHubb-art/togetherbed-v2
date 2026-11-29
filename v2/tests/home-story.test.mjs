@@ -41,11 +41,12 @@ test("every page carries the shared header and marks its own link as current", a
   const pages = { home: "index.html", fit: "fit/index.html", stores: "stores/index.html", sheets: "sheets/index.html", pillows: "pillows/index.html" };
   for (const [id, file] of Object.entries(pages)) {
     const html = fs.readFileSync(new URL("../" + file, import.meta.url), "utf8");
-    assert.equal((html.match(/<header class="site-header">/g) || []).length, 1, file);
-    assert.equal((html.match(/<a [^>]*aria-current="page"/g) || []).length, 1, file);   // a breadcrumb's own span may also carry it
-    const current = html.match(/<a [^>]*href="([^"]*)" aria-current="page">/)[1];
+    assert.equal((html.match(/<header class="site-header"[ >]/g) || []).length, 1, file);
+    // The page's link is marked in the bar and again in the phone menu; every marked link must point at the page itself.
+    const marked = [...html.matchAll(/<a [^>]*href="([^"]*)"[^>]*aria-current="page"/g)].map(match => match[1]);
     const expected = (id === "home" ? "./" : "../") + (id === "home" ? "" : id + "/");
-    assert.equal(current, expected, file);
+    assert.ok(marked.length >= 1, file);
+    for (const href of marked) assert.equal(href, expected, file);
   }
 });
 

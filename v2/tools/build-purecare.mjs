@@ -7,7 +7,7 @@
  * js/purecare/listing.js filters the shop pages; js/purecare/pdp.js picks options and adds to the cart.
  *   npm run build
  */
-import { pageHtml, writePage, readData, headlineHtml, escapeHtml, iconHtml } from "./page.mjs";
+import { pageHtml, writePage, readData, headlineHtml, escapeHtml, iconHtml, partnerLogo } from "./page.mjs";
 
 const data = readData("purecare");
 const ui = data.ui;
@@ -16,9 +16,13 @@ const price = dollars => "$" + Number(dollars).toLocaleString("en-US", { minimum
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 
 /** A PureCare photo at a few widths (their image CDN resizes on request). All of them are square. */
-function pureImg(path, alt, { sizes, eager = false, className = "" }) {
-  const url = width => `${data.cdn}${path}?width=${width}`;
-  return `<img${className ? ` class="${className}"` : ""} src="${url(600)}" srcset="${[300, 600, 900, 1200].map(width => `${url(width)} ${width}w`).join(", ")}" sizes="${sizes}" width="1000" height="1000" alt="${escapeHtml(alt)}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+/** PureCare's photos, kept on our own host at three widths (copied from their store, see data/purecare.json "local"). */
+let currentRoot = "../"; // set by each page writer before drawing photos
+const localImg = (path, width) => `${data.local}${path.split("/").pop().replace(/\.\w+$/, "")}-${width}.webp`;
+
+function pureImg(path, alt, { sizes, eager = false, className = "", toRoot = currentRoot }) {
+  const url = width => `${toRoot}${localImg(path, width)}`;
+  return `<img${className ? ` class="${className}"` : ""} src="${url(800)}" srcset="${[400, 800, 1200].map(width => `${url(width)} ${width}w`).join(", ")}" sizes="${sizes}" width="1000" height="1000" alt="${escapeHtml(alt)}" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 }
 
 const colorDots = product => product.colors
@@ -65,6 +69,7 @@ const crumbs = (toRoot, trail) => `<nav class="crumbs wrap" aria-label="Breadcru
 
 function shopPage(kind) {
   const page = data[kind], toRoot = "../";
+  currentRoot = toRoot;
   const other = kind === "sheets" ? "pillows" : "sheets";
   const allSizes = [...new Set(page.products.flatMap(product => product.sizes))];
   const filters = `<form class="pc-filters wrap" aria-label="${escapeHtml(ui.filterFeel)}" data-filters>
@@ -85,7 +90,7 @@ function shopPage(kind) {
   writePage(`${kind}/index.html`, pageHtml({
     madeBy: "build-purecare.mjs", toRoot, current: kind, styles: ["purecare"], bodyClass: "purecare-page",
     title: page.title, description: page.description,
-    firstImage: `${data.cdn}${page.products[0].img[0]}?width=600`,
+    firstImage: `${toRoot}${localImg(page.products[0].img[0], 800)}`,
     scripts: ["js/purecare/listing.js"],
     schema: { "@context": "https://schema.org", "@type": "ItemList", name: page.eyebrow,
       itemListElement: page.products.map((product, index) => ({ "@type": "ListItem", position: index + 1, name: product.name, url: `${kind}/${product.h}/` })) },
@@ -93,6 +98,7 @@ function shopPage(kind) {
     ${crumbs(toRoot, [[page.eyebrow]])}
     <header class="pc-intro wrap">
       <div>
+        <p class="pc-partner"><svg viewBox="0 0 492.3 120.56" width="118" height="29" role="img" aria-label="together bed"><use href="${toRoot}img/logo.svg#wordmark"></use></svg><span aria-hidden="true">+</span>${partnerLogo(toRoot)}</p>
         <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>
         <h1>${headlineHtml(page.headline)}</h1>
         <p class="lede">${escapeHtml(page.lede)}</p>
@@ -124,7 +130,8 @@ function shopPage(kind) {
 
 function productPage(kind, product) {
   const page = data[kind], toRoot = "../../";
-  const options = { h: product.h, name: product.name, kind, prices: product.prices, image: `${data.cdn}${product.img[0]}?width=300`, url: `${kind}/${product.h}/` };
+  currentRoot = toRoot;
+  const options = { h: product.h, name: product.name, kind, prices: product.prices, image: localImg(product.img[0], 400), url: `${kind}/${product.h}/` };
   const firstSize = product.sizes.includes("Queen") ? "Queen" : product.sizes[0];
   const firstFill = product.fills ? product.fills[0] : "";
   const startPrice = product.prices[firstFill ? `${firstSize}|${firstFill}` : firstSize];
@@ -140,10 +147,10 @@ function productPage(kind, product) {
   writePage(`${kind}/${product.h}/index.html`, pageHtml({
     madeBy: "build-purecare.mjs", toRoot, current: kind, styles: ["purecare"], bodyClass: "purecare-page pdp-page",
     title: `${product.name} | together bed`, description: `${product.line} From ${price(product.from)}, by our partner PureCare.`,
-    firstImage: `${data.cdn}${product.img[0]}?width=900`,
+    firstImage: `${toRoot}${localImg(product.img[0], 800)}`,
     scripts: ["js/purecare/pdp.js"],
     schema: { "@context": "https://schema.org", "@type": "Product", name: product.name, brand: { "@type": "Brand", name: "PureCare" },
-      image: product.img.map(path => `${data.cdn}${path}`), description: product.line,
+      image: product.img.map(path => localImg(path, 1200)), description: product.line,
       offers: { "@type": "AggregateOffer", priceCurrency: "USD", lowPrice: Math.min(...Object.values(product.prices)), highPrice: Math.max(...Object.values(product.prices)), offerCount: Object.keys(product.prices).length } },
     main: `<main id="main">
     ${crumbs(toRoot, [[page.eyebrow, `${toRoot}${kind}/`], [product.name]])}
@@ -169,7 +176,8 @@ function productPage(kind, product) {
         <div class="pdp-details">
           <h2>${escapeHtml(ui.details)}</h2>
           <ul>${product.details.map(line => `<li>${iconHtml("check", { line: true })}${escapeHtml(line)}</li>`).join("")}</ul>
-          <p class="pc-note">${escapeHtml(ui.partner)}. ${escapeHtml(ui.priceNote)}</p>
+          <p class="pc-by">${escapeHtml(ui.partnerLine)} ${partnerLogo(toRoot)}</p>
+          <p class="pc-note">${escapeHtml(ui.priceNote)}</p>
         </div>
       </form>
     </section>

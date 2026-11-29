@@ -103,3 +103,11 @@
   .pc-bysleep ol { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-column: 2; grid-row: 1 / span 2; }
   .pc-bysleep .pc-note { grid-column: 1; }
 }
+
+/* Our partner's own logo beside ours: an association, not a takeover. */
+.pc-partner { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-4); }
+.pc-partner svg { width: 118px; height: auto; }
+.pc-partner span { font-size: var(--step-1); font-weight: var(--weight-light); color: var(--text-muted); }
+.pc-partner .partner-logo { width: 112px; height: auto; }
+.pc-by { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-4) 0 0; font-size: var(--step--1); color: var(--text-muted); }
+.pc-by .partner-logo { width: 92px; height: auto; }

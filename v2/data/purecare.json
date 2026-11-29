@@ -1,567 +1,577 @@
 {
- "_cms": "PureCare sheets and pillows (tools/build-purecare.mjs). Names, prices, options and photos read from purecare.com/products.json on 2026-11-29 (prices are PureCare's 'from' prices that day). Photos load from PureCare's Shopify CDN at the width asked for. 'lines' are our own short words, not PureCare's. 'prices' are PureCare's lowest price per size (and fill) that day, keyed 'Size' or 'Size|Fill'.",
- "cdn": "https://cdn.shopify.com/s/files/1/0452/6109/5080/",
- "store": "https://purecare.com/products/",
- "sheets": {
-  "title": "Sheets by PureCare | together bed",
-  "description": "Sheets for the together bed from our partner PureCare: cooling TENCEL, bamboo, modal, Supima cotton and Dr. Weil percale, in Queen, King and Twin XL.",
-  "eyebrow": "Sheets by PureCare",
-  "headline": "Sheets that suit *both of you.*",
-  "lede": "Our partner PureCare makes the sheets we put on every together bed. Run warm? Go cool. Like it cozy? Go soft. Each set is shown in the together bed sizes it comes in.",
-  "groups": [
-   [
-    "cool",
-    "Cooling"
-   ],
-   [
-    "soft",
-    "Soft"
-   ],
-   [
-    "natural",
-    "Natural"
-   ]
-  ],
-  "products": [
-   {
-    "h": "refreshing-tencel-lyocell-sheet-set",
-    "name": "Refreshing TENCEL™ Lyocell Sheet Set",
-    "group": "cool",
-    "from": 219.0,
-    "line": "Silky sateen that stays cool and dry. Made for the one who runs warm.",
-    "colors": [
-     [
-      "Light Blue",
-      "#C9D6E6"
-     ],
-     [
-      "Dove Grey",
-      "#BDBBBE"
-     ],
-     [
-      "Celestial Blue",
-      "#9DB3CF"
-     ],
-     [
-      "White",
-      "#FBFAF8"
-     ]
+  "_cms": "PureCare sheets and pillows (tools/build-purecare.mjs). Names, prices, options and photos read from purecare.com/products.json on 2026-11-29 (prices are PureCare's 'from' prices that day). Photos load from PureCare's Shopify CDN at the width asked for. 'lines' are our own short words, not PureCare's. 'prices' are PureCare's lowest price per size (and fill) that day, keyed 'Size' or 'Size|Fill'.",
+  "cdn": "https://cdn.shopify.com/s/files/1/0452/6109/5080/",
+  "store": "https://purecare.com/products/",
+  "sheets": {
+    "title": "Sheets by PureCare | together bed",
+    "description": "Sheets for the together bed from our partner PureCare: cooling TENCEL, bamboo, modal, Supima cotton and Dr. Weil percale, in Queen, King and Twin XL.",
+    "eyebrow": "Sheets by PureCare",
+    "headline": "Sheets that suit *both of you.*",
+    "lede": "Our partner PureCare makes the sheets we put on every together bed. Run warm? Go cool. Like it cozy? Go soft. Each set is shown in the together bed sizes it comes in.",
+    "groups": [
+      [
+        "cool",
+        "Cooling"
+      ],
+      [
+        "soft",
+        "Soft"
+      ],
+      [
+        "natural",
+        "Natural"
+      ]
     ],
-    "img": [
-     "files/Img_WebCollection_RefreshingTENCEL_SheetSet_LightBlue_Purecare1.jpg",
-     "files/Img_WebCollection_RefreshingTENCEL_SheetSet_LightBlue_Purecare3.jpg",
-     "files/Img_WebCollection_RefreshingTENCEL_SheetSet_LightBlue_Purecare5.jpg"
-    ],
-    "sizes": [
-     "Queen",
-     "King",
-     "Twin XL"
-    ],
-    "prices": {
-     "Queen": 274.99,
-     "King": 329.99,
-     "Twin XL": 219.0
-    },
-    "details": [
-     "TENCEL™ Lyocell in a sateen weave",
-     "Cool and dry to the touch, made for warm sleepers",
-     "Fibers from sustainably harvested trees"
+    "products": [
+      {
+        "h": "refreshing-tencel-lyocell-sheet-set",
+        "name": "Refreshing TENCEL™ Lyocell Sheet Set",
+        "group": "cool",
+        "from": 219.0,
+        "line": "Silky sateen that stays cool and dry. Made for the one who runs warm.",
+        "colors": [
+          [
+            "Light Blue",
+            "#C9D6E6"
+          ],
+          [
+            "Dove Grey",
+            "#BDBBBE"
+          ],
+          [
+            "Celestial Blue",
+            "#9DB3CF"
+          ],
+          [
+            "White",
+            "#FBFAF8"
+          ]
+        ],
+        "img": [
+          "files/Img_WebCollection_RefreshingTENCEL_SheetSet_LightBlue_Purecare1.jpg",
+          "files/Img_WebCollection_RefreshingTENCEL_SheetSet_LightBlue_Purecare3.jpg",
+          "files/Img_WebCollection_RefreshingTENCEL_SheetSet_LightBlue_Purecare5.jpg"
+        ],
+        "sizes": [
+          "Queen",
+          "King",
+          "Twin XL"
+        ],
+        "prices": {
+          "Queen": 274.99,
+          "King": 329.99,
+          "Twin XL": 219.0
+        },
+        "details": [
+          "TENCEL™ Lyocell in a sateen weave",
+          "Cool and dry to the touch, made for warm sleepers",
+          "Fibers from sustainably harvested trees"
+        ]
+      },
+      {
+        "h": "recovery-sheet-set",
+        "name": "Recovery Sheet Set",
+        "group": "cool",
+        "from": 149.97,
+        "line": "Celliant fibers in a smooth weave, for nights that help you bounce back.",
+        "colors": [
+          [
+            "Sand",
+            "#D9CBB6"
+          ],
+          [
+            "Ivory",
+            "#F3EBDC"
+          ],
+          [
+            "Dove Gray",
+            "#BDBBBE"
+          ],
+          [
+            "Sage",
+            "#B5BFA4"
+          ]
+        ],
+        "img": [
+          "files/Img_Sheets_Elements_Celliant_SheetSet_DoveGray_2_a8bcee1c-3866-4413-a286-d319845f1000.jpg",
+          "files/Img_Sheets_Elements_Celliant_SheetSet_DoveGray_1_5530cee7-b444-4ccc-8254-7ffa7177f898.jpg",
+          "files/Img_Sheets_Elements_Celliant_SheetSet_Sage_2_ee325564-427a-4083-ab5b-8b4f4bab8c91.jpg"
+        ],
+        "sizes": [
+          "Queen",
+          "King"
+        ],
+        "prices": {
+          "Queen": 149.97,
+          "King": 174.97
+        },
+        "details": [
+          "Celliant fibers woven in",
+          "A smooth, cool hand",
+          "Made to help your body recover overnight"
+        ]
+      },
+      {
+        "h": "bamboo-rayon-sheet-set",
+        "name": "Bamboo Rayon Sheet Set",
+        "group": "soft",
+        "from": 199.99,
+        "line": "Rayon from bamboo woven with long-staple cotton. Soft from the first night.",
+        "colors": [
+          [
+            "Dove Gray",
+            "#BDBBBE"
+          ],
+          [
+            "Sage",
+            "#B5BFA4"
+          ],
+          [
+            "Lilac",
+            "#C9BBD9"
+          ],
+          [
+            "Ivory",
+            "#F3EBDC"
+          ],
+          [
+            "Sand",
+            "#D9CBB6"
+          ],
+          [
+            "Midnight",
+            "#2E3445"
+          ]
+        ],
+        "img": [
+          "files/Img_WebCollection_Bamboo_SheetSet_DoveGray_Purecare1_3aeb0131-e5ef-4c8d-a7d4-5b4ed4465eb0.jpg",
+          "files/Img_WebCollection_Bamboo_SheetSet_DoveGray_Purecare3_5764b82d-43b0-4612-aad8-4b8de20942cb.jpg",
+          "files/Img_WebCollection_Bamboo_SheetSet_DoveGray_Purecare5_dc6ee77f-c233-4dbe-872e-d18ae028d64a.jpg"
+        ],
+        "sizes": [
+          "Queen",
+          "King",
+          "Twin XL"
+        ],
+        "prices": {
+          "Queen": 249.99,
+          "King": 304.99,
+          "Twin XL": 199.99
+        },
+        "details": [
+          "Rayon from bamboo with long-staple cotton",
+          "Sateen weave, strong and very soft",
+          "Eight colors"
+        ]
+      },
+      {
+        "h": "soft-touch-tencel-modal-sheet-set",
+        "name": "Soft Touch TENCEL™ Modal Sheet Set",
+        "group": "soft",
+        "from": 164.99,
+        "line": "Modal and long-staple cotton. The cozy one.",
+        "colors": [
+          [
+            "Ivory",
+            "#F3EBDC"
+          ],
+          [
+            "Clay",
+            "#C9A08A"
+          ],
+          [
+            "Moss",
+            "#8E9677"
+          ],
+          [
+            "Light Blue",
+            "#C9D6E6"
+          ],
+          [
+            "Midnight",
+            "#2E3445"
+          ]
+        ],
+        "img": [
+          "files/Img_WebCollection_SoftTouchModal_SheetSet_Ivory_Purecare1_New_3f2ae015-2972-4542-8246-1093afcf434d.jpg",
+          "files/Img_WebCollection_SoftTouchModal_SheetSet_Ivory_Purecare5_741c9373-9bf4-4a37-b6dc-7b635cf77cc9.jpg",
+          "files/Img_WebCollection_SoftTouchModal_SheetSet_Ivory_Purecare3_New_16280949-08df-426b-a38b-9e1c81133cf3.jpg"
+        ],
+        "sizes": [
+          "Queen",
+          "King",
+          "Twin XL"
+        ],
+        "prices": {
+          "Queen": 199.99,
+          "King": 259.99,
+          "Twin XL": 164.99
+        },
+        "details": [
+          "TENCEL™ Modal with long-staple cotton",
+          "Extra soft and cozy",
+          "Seven colors"
+        ]
+      },
+      {
+        "h": "supima-cotton-sheet-set",
+        "name": "Supima® Cotton Sheet Set",
+        "group": "natural",
+        "from": 99.99,
+        "line": "Long, fine American cotton. Crisp, classic and easy to care for.",
+        "colors": [
+          [
+            "White",
+            "#FBFAF8"
+          ],
+          [
+            "Ivory",
+            "#F3EBDC"
+          ],
+          [
+            "Light Blue",
+            "#C9D6E6"
+          ],
+          [
+            "Dove Gray",
+            "#BDBBBE"
+          ]
+        ],
+        "img": [
+          "products/supima-cotton-sheet-set-656684.jpg",
+          "products/supima-cotton-sheet-set-238898.jpg",
+          "products/supima-cotton-sheet-set-287868.jpg"
+        ],
+        "sizes": [
+          "Queen",
+          "King",
+          "Twin XL"
+        ],
+        "prices": {
+          "Queen": 149.0,
+          "King": 460.0,
+          "Twin XL": 99.99
+        },
+        "details": [
+          "Supima® long-staple American cotton",
+          "Crisp, breathable and easy care",
+          "Classic colors"
+        ]
+      },
+      {
+        "h": "dr-weil-garment-washed-percale-sheet-set",
+        "name": "Dr. Weil Garment Washed Percale Sheet Set",
+        "group": "natural",
+        "from": 279.99,
+        "line": "Washed percale in earth tones, from the Dr. Weil line. Pairs with the Naturals top.",
+        "colors": [
+          [
+            "Pink Sandstone",
+            "#D9A59A"
+          ],
+          [
+            "Desert Sand",
+            "#D4BC9C"
+          ],
+          [
+            "Ecru",
+            "#EEE4D2"
+          ],
+          [
+            "Ochre",
+            "#C9973F"
+          ]
+        ],
+        "img": [
+          "files/Img_Collection_Sheets_GarmentWashedPercale_DrWeil_Purecare3.jpg",
+          "files/Img_Collection_Sheets_GarmentWashedPercale_DrWeil_Purecare11.jpg",
+          "files/Img_Collection_Sheets_GarmentWashedPercale_DrWeil_Purecare13_d4eca6eb-ebf9-4506-b0da-2b20da422780.jpg"
+        ],
+        "sizes": [
+          "Queen",
+          "King",
+          "Twin XL"
+        ],
+        "prices": {
+          "Queen": 334.99,
+          "King": 374.99,
+          "Twin XL": 279.99
+        },
+        "details": [
+          "Garment-washed percale, soft and relaxed",
+          "Earth tones from the Dr. Weil line",
+          "Pairs with the together bed Naturals top"
+        ]
+      }
     ]
-   },
-   {
-    "h": "recovery-sheet-set",
-    "name": "Recovery Sheet Set",
-    "group": "cool",
-    "from": 149.97,
-    "line": "Celliant fibers in a smooth weave, for nights that help you bounce back.",
-    "colors": [
-     [
-      "Sand",
-      "#D9CBB6"
-     ],
-     [
-      "Ivory",
-      "#F3EBDC"
-     ],
-     [
-      "Dove Gray",
-      "#BDBBBE"
-     ],
-     [
-      "Sage",
-      "#B5BFA4"
-     ]
-    ],
-    "img": [
-     "files/Img_Sheets_Elements_Celliant_SheetSet_DoveGray_2_a8bcee1c-3866-4413-a286-d319845f1000.jpg",
-     "files/Img_Sheets_Elements_Celliant_SheetSet_DoveGray_1_5530cee7-b444-4ccc-8254-7ffa7177f898.jpg",
-     "files/Img_Sheets_Elements_Celliant_SheetSet_Sage_2_ee325564-427a-4083-ab5b-8b4f4bab8c91.jpg"
-    ],
-    "sizes": [
-     "Queen",
-     "King"
-    ],
-    "prices": {
-     "Queen": 149.97,
-     "King": 174.97
-    },
-    "details": [
-     "Celliant fibers woven in",
-     "A smooth, cool hand",
-     "Made to help your body recover overnight"
-    ]
-   },
-   {
-    "h": "bamboo-rayon-sheet-set",
-    "name": "Bamboo Rayon Sheet Set",
-    "group": "soft",
-    "from": 199.99,
-    "line": "Rayon from bamboo woven with long-staple cotton. Soft from the first night.",
-    "colors": [
-     [
-      "Dove Gray",
-      "#BDBBBE"
-     ],
-     [
-      "Sage",
-      "#B5BFA4"
-     ],
-     [
-      "Lilac",
-      "#C9BBD9"
-     ],
-     [
-      "Ivory",
-      "#F3EBDC"
-     ],
-     [
-      "Sand",
-      "#D9CBB6"
-     ],
-     [
-      "Midnight",
-      "#2E3445"
-     ]
-    ],
-    "img": [
-     "files/Img_WebCollection_Bamboo_SheetSet_DoveGray_Purecare1_3aeb0131-e5ef-4c8d-a7d4-5b4ed4465eb0.jpg",
-     "files/Img_WebCollection_Bamboo_SheetSet_DoveGray_Purecare3_5764b82d-43b0-4612-aad8-4b8de20942cb.jpg",
-     "files/Img_WebCollection_Bamboo_SheetSet_DoveGray_Purecare5_dc6ee77f-c233-4dbe-872e-d18ae028d64a.jpg"
-    ],
-    "sizes": [
-     "Queen",
-     "King",
-     "Twin XL"
-    ],
-    "prices": {
-     "Queen": 249.99,
-     "King": 304.99,
-     "Twin XL": 199.99
-    },
-    "details": [
-     "Rayon from bamboo with long-staple cotton",
-     "Sateen weave, strong and very soft",
-     "Eight colors"
-    ]
-   },
-   {
-    "h": "soft-touch-tencel-modal-sheet-set",
-    "name": "Soft Touch TENCEL™ Modal Sheet Set",
-    "group": "soft",
-    "from": 164.99,
-    "line": "Modal and long-staple cotton. The cozy one.",
-    "colors": [
-     [
-      "Ivory",
-      "#F3EBDC"
-     ],
-     [
-      "Clay",
-      "#C9A08A"
-     ],
-     [
-      "Moss",
-      "#8E9677"
-     ],
-     [
-      "Light Blue",
-      "#C9D6E6"
-     ],
-     [
-      "Midnight",
-      "#2E3445"
-     ]
-    ],
-    "img": [
-     "files/Img_WebCollection_SoftTouchModal_SheetSet_Ivory_Purecare1_New_3f2ae015-2972-4542-8246-1093afcf434d.jpg",
-     "files/Img_WebCollection_SoftTouchModal_SheetSet_Ivory_Purecare5_741c9373-9bf4-4a37-b6dc-7b635cf77cc9.jpg",
-     "files/Img_WebCollection_SoftTouchModal_SheetSet_Ivory_Purecare3_New_16280949-08df-426b-a38b-9e1c81133cf3.jpg"
-    ],
-    "sizes": [
-     "Queen",
-     "King",
-     "Twin XL"
-    ],
-    "prices": {
-     "Queen": 199.99,
-     "King": 259.99,
-     "Twin XL": 164.99
-    },
-    "details": [
-     "TENCEL™ Modal with long-staple cotton",
-     "Extra soft and cozy",
-     "Seven colors"
-    ]
-   },
-   {
-    "h": "supima-cotton-sheet-set",
-    "name": "Supima® Cotton Sheet Set",
-    "group": "natural",
-    "from": 99.99,
-    "line": "Long, fine American cotton. Crisp, classic and easy to care for.",
-    "colors": [
-     [
-      "White",
-      "#FBFAF8"
-     ],
-     [
-      "Ivory",
-      "#F3EBDC"
-     ],
-     [
-      "Light Blue",
-      "#C9D6E6"
-     ],
-     [
-      "Dove Gray",
-      "#BDBBBE"
-     ]
-    ],
-    "img": [
-     "products/supima-cotton-sheet-set-656684.jpg",
-     "products/supima-cotton-sheet-set-238898.jpg",
-     "products/supima-cotton-sheet-set-287868.jpg"
-    ],
-    "sizes": [
-     "Queen",
-     "King",
-     "Twin XL"
-    ],
-    "prices": {
-     "Queen": 149.0,
-     "King": 460.0,
-     "Twin XL": 99.99
-    },
-    "details": [
-     "Supima® long-staple American cotton",
-     "Crisp, breathable and easy care",
-     "Classic colors"
-    ]
-   },
-   {
-    "h": "dr-weil-garment-washed-percale-sheet-set",
-    "name": "Dr. Weil Garment Washed Percale Sheet Set",
-    "group": "natural",
-    "from": 279.99,
-    "line": "Washed percale in earth tones, from the Dr. Weil line. Pairs with the Naturals top.",
-    "colors": [
-     [
-      "Pink Sandstone",
-      "#D9A59A"
-     ],
-     [
-      "Desert Sand",
-      "#D4BC9C"
-     ],
-     [
-      "Ecru",
-      "#EEE4D2"
-     ],
-     [
-      "Ochre",
-      "#C9973F"
-     ]
-    ],
-    "img": [
-     "files/Img_Collection_Sheets_GarmentWashedPercale_DrWeil_Purecare3.jpg",
-     "files/Img_Collection_Sheets_GarmentWashedPercale_DrWeil_Purecare11.jpg",
-     "files/Img_Collection_Sheets_GarmentWashedPercale_DrWeil_Purecare13_d4eca6eb-ebf9-4506-b0da-2b20da422780.jpg"
-    ],
-    "sizes": [
-     "Queen",
-     "King",
-     "Twin XL"
-    ],
-    "prices": {
-     "Queen": 334.99,
-     "King": 374.99,
-     "Twin XL": 279.99
-    },
-    "details": [
-     "Garment-washed percale, soft and relaxed",
-     "Earth tones from the Dr. Weil line",
-     "Pairs with the together bed Naturals top"
-    ]
-   }
-  ]
- },
- "pillows": {
-  "title": "Pillows by PureCare | together bed",
-  "description": "A pillow for each side of the together bed, from our partner PureCare: cooling, down, kapok and wool pillows in Queen and King.",
-  "eyebrow": "Pillows by PureCare",
-  "headline": "A pillow *for each side.*",
-  "lede": "Two sides, two pillows. How you sleep decides the loft, so pick one for you and one for them. Sleep Fit suggests a starting point.",
-  "groups": [
-   [
-    "cool",
-    "Cooling"
-   ],
-   [
-    "classic",
-    "Classic feel"
-   ],
-   [
-    "natural",
-    "Natural"
-   ]
-  ],
-  "bySleep": {
-   "headline": "Start with how you sleep.",
-   "rows": [
-    [
-     "side",
-     "On your side",
-     "A fuller, firmer pillow fills the gap to your shoulder.",
-     "cooling-snowflake-pillow"
-    ],
-    [
-     "back",
-     "On your back",
-     "A medium pillow that cradles your neck.",
-     "cooling-replenish-pillow"
-    ],
-    [
-     "stomach",
-     "On your stomach",
-     "A soft, low pillow keeps your neck in line.",
-     "cooling-down-pillow"
-    ]
-   ],
-   "note": "A starting point only. Lie on them in a store, or let Sleep Fit choose for each side."
   },
-  "products": [
-   {
-    "h": "cooling-snowflake-pillow",
-    "name": "Cooling Snowflake Pillow",
-    "group": "cool",
-    "from": 79.97,
-    "line": "Cool to the touch, with four fills to choose from, so each side can pick its own.",
-    "img": [
-     "files/Img_WebCollection_Snowflake_Fiber_Purecare1.jpg",
-     "files/Img_WebCollection_Snowflake_Fiber_Purecare3.jpg",
-     "files/Img_WebCollection_Snowflake_Fiber_Purecare4.jpg"
+  "pillows": {
+    "title": "Pillows by PureCare | together bed",
+    "description": "A pillow for each side of the together bed, from our partner PureCare: cooling, down, kapok and wool pillows in Queen and King.",
+    "eyebrow": "Pillows by PureCare",
+    "headline": "A pillow *for each side.*",
+    "lede": "Two sides, two pillows. How you sleep decides the loft, so pick one for you and one for them. Sleep Fit suggests a starting point.",
+    "groups": [
+      [
+        "cool",
+        "Cooling"
+      ],
+      [
+        "classic",
+        "Classic feel"
+      ],
+      [
+        "natural",
+        "Natural"
+      ]
     ],
-    "prices": {
-     "Queen|Fiber": 79.97,
-     "Queen|Foam & Fiber": 89.97,
-     "Queen|Foam": 99.97,
-     "Queen|Latex & Fiber": 129.97,
-     "King|Fiber": 99.97,
-     "King|Foam & Fiber": 109.97,
-     "King|Foam": 119.97,
-     "King|Latex & Fiber": 149.97
+    "bySleep": {
+      "headline": "Start with how you sleep.",
+      "rows": [
+        [
+          "side",
+          "On your side",
+          "A fuller, firmer pillow fills the gap to your shoulder.",
+          "cooling-snowflake-pillow"
+        ],
+        [
+          "back",
+          "On your back",
+          "A medium pillow that cradles your neck.",
+          "cooling-replenish-pillow"
+        ],
+        [
+          "stomach",
+          "On your stomach",
+          "A soft, low pillow keeps your neck in line.",
+          "cooling-down-pillow"
+        ]
+      ],
+      "note": "A starting point only. Lie on them in a store, or let Sleep Fit choose for each side."
     },
-    "sizes": [
-     "Queen",
-     "King"
-    ],
-    "fills": [
-     "Fiber",
-     "Foam & Fiber",
-     "Foam",
-     "Latex & Fiber"
-    ],
-    "details": [
-     "Cool-to-the-touch cover",
-     "Four fills: Fiber, Foam & Fiber, Foam, Latex & Fiber",
-     "Each side can pick its own fill"
+    "products": [
+      {
+        "h": "cooling-snowflake-pillow",
+        "name": "Cooling Snowflake Pillow",
+        "group": "cool",
+        "from": 79.97,
+        "line": "Cool to the touch, with four fills to choose from, so each side can pick its own.",
+        "img": [
+          "files/Img_WebCollection_Snowflake_Fiber_Purecare1.jpg",
+          "files/Img_WebCollection_Snowflake_Fiber_Purecare3.jpg",
+          "files/Img_WebCollection_Snowflake_Fiber_Purecare4.jpg"
+        ],
+        "prices": {
+          "Queen|Fiber": 79.97,
+          "Queen|Foam & Fiber": 89.97,
+          "Queen|Foam": 99.97,
+          "Queen|Latex & Fiber": 129.97,
+          "King|Fiber": 99.97,
+          "King|Foam & Fiber": 109.97,
+          "King|Foam": 119.97,
+          "King|Latex & Fiber": 149.97
+        },
+        "sizes": [
+          "Queen",
+          "King"
+        ],
+        "fills": [
+          "Fiber",
+          "Foam & Fiber",
+          "Foam",
+          "Latex & Fiber"
+        ],
+        "details": [
+          "Cool-to-the-touch cover",
+          "Four fills: Fiber, Foam & Fiber, Foam, Latex & Fiber",
+          "Each side can pick its own fill"
+        ]
+      },
+      {
+        "h": "cooling-softcell-chill-pillow",
+        "name": "Cooling SoftCell Chill Pillow",
+        "group": "cool",
+        "from": 189.99,
+        "line": "FRíO® chill fibers and a soft down alternative. PureCare's best-selling cool pillow.",
+        "img": [
+          "files/Img_Pillows_Cooling_SCChill_Purecare.jpg",
+          "files/Img_Pillows_Cooling_SCChill_Purecare3.jpg",
+          "files/Img_Pillows_Cooling_SCChill_Purecare5.jpg"
+        ],
+        "prices": {
+          "Standard": 189.99,
+          "Queen": 219.99,
+          "King": 239.99
+        },
+        "sizes": [
+          "Standard",
+          "Queen",
+          "King"
+        ],
+        "details": [
+          "FRíO® rapid chill cooling fibers",
+          "Soft down-alternative fill",
+          "PureCare's best-selling cooling pillow"
+        ]
+      },
+      {
+        "h": "cooling-replenish-pillow",
+        "name": "Cooling Replenish Pillow",
+        "group": "cool",
+        "from": 160.0,
+        "line": "TENCEL™ and FRíO® fibers that cradle your head and neck and stay cool.",
+        "img": [
+          "files/Img_Pillows_Cooling_Replenish_Purecare.jpg",
+          "files/Img_Pillows_Cooling_Replenish_Purecare3.jpg",
+          "files/Img_Pillows_Cooling_Replenish_Purecare4.jpg"
+        ],
+        "prices": {
+          "Standard": 160.0,
+          "Queen": 174.99,
+          "King": 204.99
+        },
+        "sizes": [
+          "Standard",
+          "Queen",
+          "King"
+        ],
+        "details": [
+          "A blend of TENCEL™ Lyocell and FRíO® fibers",
+          "Cradles the head and neck",
+          "Stays cool through the night"
+        ]
+      },
+      {
+        "h": "cooling-down-pillow",
+        "name": "Cooling Down Pillow",
+        "group": "classic",
+        "from": 129.97,
+        "line": "Chambered white down and feathers. The soft, classic feel.",
+        "img": [
+          "files/Img_Pillows_Cooling_DownComplete_Purecare.jpg",
+          "files/Img_Pillows_Cooling_DownComplete_Purecare2.jpg",
+          "files/Img_Pillows_Cooling_DownComplete_Purecare3.jpg"
+        ],
+        "prices": {
+          "Queen": 129.97,
+          "King": 149.97
+        },
+        "sizes": [
+          "Queen",
+          "King"
+        ],
+        "details": [
+          "Chambered white down and feathers",
+          "The classic soft feel",
+          "Keeps the fill evenly spread"
+        ]
+      },
+      {
+        "h": "dr-weil-perfect-kapok-pillow",
+        "name": "Dr. Weil Perfect Kapok Pillow",
+        "group": "natural",
+        "from": 159.99,
+        "line": "Kapok fiber from tree seed pods. Light, airy and plant-based.",
+        "img": [
+          "files/Img_Collection_Pillow_PerfectKapok_DrWeil_Purecare.jpg",
+          "files/Img_Collection_Pillow_PerfectKapok_DrWeil_Purecare3.jpg",
+          "files/Img_Collection_Pillow_PerfectKapok_DrWeil_Purecare4.jpg"
+        ],
+        "prices": {
+          "Queen": 159.99,
+          "King": 179.99
+        },
+        "sizes": [
+          "Queen",
+          "King"
+        ],
+        "details": [
+          "Natural kapok fiber from tree seed pods",
+          "Light and airy",
+          "Plant-based fill"
+        ]
+      },
+      {
+        "h": "dr-weil-all-seasons-wool-pillo",
+        "name": "Dr. Weil All Seasons Wool Pillow",
+        "group": "natural",
+        "from": 134.99,
+        "line": "Wool wrapped in cotton. Warm in winter, cool in summer.",
+        "img": [
+          "files/Img_Collection_Pillow_AllSeasonsWool_DrWeil_Purecare.jpg",
+          "files/Img_Collection_Pillow_AllSeasonsWool_DrWeil_Purecare2.jpg",
+          "files/Img_Collection_Pillow_AllSeasonsWool_DrWeil_Purecare3.jpg"
+        ],
+        "prices": {
+          "Queen": 134.99,
+          "King": 154.99
+        },
+        "sizes": [
+          "Queen",
+          "King"
+        ],
+        "details": [
+          "Natural wool wrapped in cotton",
+          "Warm in winter, cool in summer",
+          "A natural, hypoallergenic insulator"
+        ]
+      }
     ]
-   },
-   {
-    "h": "cooling-softcell-chill-pillow",
-    "name": "Cooling SoftCell Chill Pillow",
-    "group": "cool",
-    "from": 189.99,
-    "line": "FRíO® chill fibers and a soft down alternative. PureCare's best-selling cool pillow.",
-    "img": [
-     "files/Img_Pillows_Cooling_SCChill_Purecare.jpg",
-     "files/Img_Pillows_Cooling_SCChill_Purecare3.jpg",
-     "files/Img_Pillows_Cooling_SCChill_Purecare5.jpg"
-    ],
-    "prices": {
-     "Standard": 189.99,
-     "Queen": 219.99,
-     "King": 239.99
-    },
-    "sizes": [
-     "Standard",
-     "Queen",
-     "King"
-    ],
-    "details": [
-     "FRíO® rapid chill cooling fibers",
-     "Soft down-alternative fill",
-     "PureCare's best-selling cooling pillow"
-    ]
-   },
-   {
-    "h": "cooling-replenish-pillow",
-    "name": "Cooling Replenish Pillow",
-    "group": "cool",
-    "from": 160.0,
-    "line": "TENCEL™ and FRíO® fibers that cradle your head and neck and stay cool.",
-    "img": [
-     "files/Img_Pillows_Cooling_Replenish_Purecare.jpg",
-     "files/Img_Pillows_Cooling_Replenish_Purecare3.jpg",
-     "files/Img_Pillows_Cooling_Replenish_Purecare4.jpg"
-    ],
-    "prices": {
-     "Standard": 160.0,
-     "Queen": 174.99,
-     "King": 204.99
-    },
-    "sizes": [
-     "Standard",
-     "Queen",
-     "King"
-    ],
-    "details": [
-     "A blend of TENCEL™ Lyocell and FRíO® fibers",
-     "Cradles the head and neck",
-     "Stays cool through the night"
-    ]
-   },
-   {
-    "h": "cooling-down-pillow",
-    "name": "Cooling Down Pillow",
-    "group": "classic",
-    "from": 129.97,
-    "line": "Chambered white down and feathers. The soft, classic feel.",
-    "img": [
-     "files/Img_Pillows_Cooling_DownComplete_Purecare.jpg",
-     "files/Img_Pillows_Cooling_DownComplete_Purecare2.jpg",
-     "files/Img_Pillows_Cooling_DownComplete_Purecare3.jpg"
-    ],
-    "prices": {
-     "Queen": 129.97,
-     "King": 149.97
-    },
-    "sizes": [
-     "Queen",
-     "King"
-    ],
-    "details": [
-     "Chambered white down and feathers",
-     "The classic soft feel",
-     "Keeps the fill evenly spread"
-    ]
-   },
-   {
-    "h": "dr-weil-perfect-kapok-pillow",
-    "name": "Dr. Weil Perfect Kapok Pillow",
-    "group": "natural",
-    "from": 159.99,
-    "line": "Kapok fiber from tree seed pods. Light, airy and plant-based.",
-    "img": [
-     "files/Img_Collection_Pillow_PerfectKapok_DrWeil_Purecare.jpg",
-     "files/Img_Collection_Pillow_PerfectKapok_DrWeil_Purecare3.jpg",
-     "files/Img_Collection_Pillow_PerfectKapok_DrWeil_Purecare4.jpg"
-    ],
-    "prices": {
-     "Queen": 159.99,
-     "King": 179.99
-    },
-    "sizes": [
-     "Queen",
-     "King"
-    ],
-    "details": [
-     "Natural kapok fiber from tree seed pods",
-     "Light and airy",
-     "Plant-based fill"
-    ]
-   },
-   {
-    "h": "dr-weil-all-seasons-wool-pillo",
-    "name": "Dr. Weil All Seasons Wool Pillow",
-    "group": "natural",
-    "from": 134.99,
-    "line": "Wool wrapped in cotton. Warm in winter, cool in summer.",
-    "img": [
-     "files/Img_Collection_Pillow_AllSeasonsWool_DrWeil_Purecare.jpg",
-     "files/Img_Collection_Pillow_AllSeasonsWool_DrWeil_Purecare2.jpg",
-     "files/Img_Collection_Pillow_AllSeasonsWool_DrWeil_Purecare3.jpg"
-    ],
-    "prices": {
-     "Queen": 134.99,
-     "King": 154.99
-    },
-    "sizes": [
-     "Queen",
-     "King"
-    ],
-    "details": [
-     "Natural wool wrapped in cotton",
-     "Warm in winter, cool in summer",
-     "A natural, hypoallergenic insulator"
-    ]
-   }
-  ]
- },
- "ui": {
-  "crumbHome": "Home",
-  "from": "From",
-  "at": "See it at PureCare",
-  "colors": "Colors",
-  "fills": "Choose from",
-  "sizes": "Sizes",
-  "partner": "Made by our partner PureCare",
-  "storeCta": "Feel them in a store",
-  "fitCta": "Build your bed",
-  "priceNote": "Prices are PureCare's on purecare.com and may change.",
-  "closeHeadline": "Feel them *before you choose.*",
-  "closeBody": "Every together bed store has PureCare sheets and pillows on the beds.",
-  "other": {
-   "sheets": [
-    "Pillows",
-    "A pillow for each side."
-   ],
-   "pillows": [
-    "Sheets",
-    "Sheets that suit both of you."
-   ]
   },
-  "add": "Add to cart",
-  "added": "Added to your cart.",
-  "size": "Size",
-  "color": "Color",
-  "fill": "Fill",
-  "filterFeel": "Feel",
-  "filterAll": "All",
-  "filterSize": "Size",
-  "anySize": "Any size",
-  "sort": "Sort",
-  "sortFeatured": "Featured",
-  "sortLow": "Price, low to high",
-  "sortHigh": "Price, high to low",
-  "count": "Showing {n} of {total}",
-  "none": "Nothing matches. Try another size or feel.",
-  "details": "What it is",
-  "qty": "Quantity",
-  "more": "You may also like",
-  "fitsTogether": "Sized for the together bed",
-  "pairNote": "One bed, two sides: add one for each side if you like different ones.",
-  "cart": "Cart",
-  "view": "See details"
- }
+  "ui": {
+    "crumbHome": "Home",
+    "from": "From",
+    "at": "See it at PureCare",
+    "colors": "Colors",
+    "fills": "Choose from",
+    "sizes": "Sizes",
+    "partner": "Made by our partner PureCare",
+    "storeCta": "Feel them in a store",
+    "fitCta": "Build your bed",
+    "priceNote": "Prices are PureCare's on purecare.com and may change.",
+    "closeHeadline": "Feel them *before you choose.*",
+    "closeBody": "Every together bed store has PureCare sheets and pillows on the beds.",
+    "other": {
+      "sheets": [
+        "Pillows",
+        "A pillow for each side."
+      ],
+      "pillows": [
+        "Sheets",
+        "Sheets that suit both of you."
+      ]
+    },
+    "add": "Add to cart",
+    "added": "Added to your cart.",
+    "size": "Size",
+    "color": "Color",
+    "fill": "Fill",
+    "filterFeel": "Feel",
+    "filterAll": "All",
+    "filterSize": "Size",
+    "anySize": "Any size",
+    "sort": "Sort",
+    "sortFeatured": "Featured",
+    "sortLow": "Price, low to high",
+    "sortHigh": "Price, high to low",
+    "count": "Showing {n} of {total}",
+    "none": "Nothing matches. Try another size or feel.",
+    "details": "What it is",
+    "qty": "Quantity",
+    "more": "You may also like",
+    "fitsTogether": "Sized for the together bed",
+    "pairNote": "One bed, two sides: add one for each side if you like different ones.",
+    "cart": "Cart",
+    "view": "See details",
+    "with": "Sheets and pillows with",
+    "partnerLine": "Our sleep partner"
+  },
+  "logo": {
+    "src": "https://www.purecare.com/cdn/shop/files/Logo_Gray_Horizontal_Purecare-01_430x.png?v=1658427883",
+    "local": "img/partners/purecare-logo.png",
+    "alt": "PureCare",
+    "w": 640,
+    "h": 162
+  },
+  "local": "img/purecare/"
 }

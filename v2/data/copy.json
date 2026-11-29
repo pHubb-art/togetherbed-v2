@@ -369,7 +369,18 @@
     },
     "sheets": "Sheets",
     "pillows": "Pillows",
-    "cart": "Cart"
+    "cart": "Cart",
+    "beds": "Beds",
+    "search": "Search",
+    "searchLabel": "Search the site",
+    "searchPlaceholder": "Search beds, sheets, pillows, stores",
+    "searchEmpty": "Nothing found. Try a bed name, a fabric or a feel.",
+    "searchPopular": "Popular",
+    "allSheets": "Shop all sheets",
+    "allPillows": "Shop all pillows",
+    "featured": "Featured",
+    "shopBy": "Shop by feel",
+    "learn": "Get to know the bed"
   },
   "_headlines": "In a headline, put *asterisks* around the key word or words. They are set heavy, the rest light, like the logo.",
   "footer": {

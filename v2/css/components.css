@@ -26,7 +26,6 @@
 .logo { display: inline-flex; color: var(--text); }
 .logo svg { width: 132px; height: auto; aspect-ratio: 492.3 / 120.56; }
 .header-actions { display: flex; align-items: center; gap: var(--space-4); }
-.header-link { display: none; min-height: 44px; align-items: center; font-size: var(--step--1); font-weight: var(--weight-bold); text-decoration: none; }
 .menu-button {
   --sq-r: 13px;
   min-width: 76px;
@@ -86,7 +85,6 @@
 .menu-link strong { font-size: var(--step-1); font-weight: var(--weight-regular); }
 .menu-open { overflow: hidden; }
 @media (min-width: 60rem) { .menu-open { overflow: auto; } }
-@media (min-width: 30rem) { .header-link { display: inline-flex; } }
 @media (min-width: 60rem) {
   :root { --header-h: 76px; }
   .logo svg { width: 160px; }
@@ -571,7 +569,7 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 /* ---------- Support layers: thicker glass etched with butterfly coils ----------
    Patrick (2026-11-29): the support must read as a support system. Its glass is thicker, and its face
    is etched with the coils, drawn as ellipses that all point in toward the middle (butterfly coils). */
-:root { --etch-coil: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-opacity%3D%220.75%22%20stroke-width%3D%221.6%22%3E%3Cellipse%20cx%3D%2212.5%22%20cy%3D%2212.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%2845%2012.5%2012.5%29%22/%3E%3Cellipse%20cx%3D%2212.5%22%20cy%3D%2237.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%2818%2012.5%2037.5%29%22/%3E%3Cellipse%20cx%3D%2212.5%22%20cy%3D%2262.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-18%2012.5%2062.5%29%22/%3E%3Cellipse%20cx%3D%2212.5%22%20cy%3D%2287.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-45%2012.5%2087.5%29%22/%3E%3Cellipse%20cx%3D%2237.5%22%20cy%3D%2212.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%2872%2037.5%2012.5%29%22/%3E%3Cellipse%20cx%3D%2237.5%22%20cy%3D%2237.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%2845%2037.5%2037.5%29%22/%3E%3Cellipse%20cx%3D%2237.5%22%20cy%3D%2262.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-45%2037.5%2062.5%29%22/%3E%3Cellipse%20cx%3D%2237.5%22%20cy%3D%2287.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-72%2037.5%2087.5%29%22/%3E%3Cellipse%20cx%3D%2262.5%22%20cy%3D%2212.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%28108%2062.5%2012.5%29%22/%3E%3Cellipse%20cx%3D%2262.5%22%20cy%3D%2237.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%28135%2062.5%2037.5%29%22/%3E%3Cellipse%20cx%3D%2262.5%22%20cy%3D%2262.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-135%2062.5%2062.5%29%22/%3E%3Cellipse%20cx%3D%2262.5%22%20cy%3D%2287.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-108%2062.5%2087.5%29%22/%3E%3Cellipse%20cx%3D%2287.5%22%20cy%3D%2212.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%28135%2087.5%2012.5%29%22/%3E%3Cellipse%20cx%3D%2287.5%22%20cy%3D%2237.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%28162%2087.5%2037.5%29%22/%3E%3Cellipse%20cx%3D%2287.5%22%20cy%3D%2262.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-162%2087.5%2062.5%29%22/%3E%3Cellipse%20cx%3D%2287.5%22%20cy%3D%2287.5%22%20rx%3D%228.6%22%20ry%3D%224.6%22%20transform%3D%22rotate%28-135%2087.5%2087.5%29%22/%3E%3C/svg%3E"); }
+:root { --etch-coil: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%20fill='none'%3E%3Cg%20stroke='%233a1f2c'%20stroke-opacity='0.16'%20stroke-width='0.9'%20transform='translate%280.35%200.45%29'%3E%3Cellipse%20cx='8.33'%20cy='8.33'%20rx='7'%20ry='3'%20transform='rotate%2845.0%208.33%208.33%29'/%3E%3Cellipse%20cx='8.33'%20cy='25.00'%20rx='7'%20ry='3'%20transform='rotate%2831.0%208.33%2025.00%29'/%3E%3Cellipse%20cx='8.33'%20cy='41.67'%20rx='7'%20ry='3'%20transform='rotate%2811.3%208.33%2041.67%29'/%3E%3Cellipse%20cx='8.33'%20cy='58.33'%20rx='7'%20ry='3'%20transform='rotate%28-11.3%208.33%2058.33%29'/%3E%3Cellipse%20cx='8.33'%20cy='75.00'%20rx='7'%20ry='3'%20transform='rotate%28-31.0%208.33%2075.00%29'/%3E%3Cellipse%20cx='8.33'%20cy='91.67'%20rx='7'%20ry='3'%20transform='rotate%28-45.0%208.33%2091.67%29'/%3E%3Cellipse%20cx='25.00'%20cy='8.33'%20rx='7'%20ry='3'%20transform='rotate%2859.0%2025.00%208.33%29'/%3E%3Cellipse%20cx='25.00'%20cy='25.00'%20rx='7'%20ry='3'%20transform='rotate%2845.0%2025.00%2025.00%29'/%3E%3Cellipse%20cx='25.00'%20cy='41.67'%20rx='7'%20ry='3'%20transform='rotate%2818.4%2025.00%2041.67%29'/%3E%3Cellipse%20cx='25.00'%20cy='58.33'%20rx='7'%20ry='3'%20transform='rotate%28-18.4%2025.00%2058.33%29'/%3E%3Cellipse%20cx='25.00'%20cy='75.00'%20rx='7'%20ry='3'%20transform='rotate%28-45.0%2025.00%2075.00%29'/%3E%3Cellipse%20cx='25.00'%20cy='91.67'%20rx='7'%20ry='3'%20transform='rotate%28-59.0%2025.00%2091.67%29'/%3E%3Cellipse%20cx='41.67'%20cy='8.33'%20rx='7'%20ry='3'%20transform='rotate%2878.7%2041.67%208.33%29'/%3E%3Cellipse%20cx='41.67'%20cy='25.00'%20rx='7'%20ry='3'%20transform='rotate%2871.6%2041.67%2025.00%29'/%3E%3Cellipse%20cx='41.67'%20cy='41.67'%20rx='7'%20ry='3'%20transform='rotate%2845.0%2041.67%2041.67%29'/%3E%3Cellipse%20cx='41.67'%20cy='58.33'%20rx='7'%20ry='3'%20transform='rotate%28-45.0%2041.67%2058.33%29'/%3E%3Cellipse%20cx='41.67'%20cy='75.00'%20rx='7'%20ry='3'%20transform='rotate%28-71.6%2041.67%2075.00%29'/%3E%3Cellipse%20cx='41.67'%20cy='91.67'%20rx='7'%20ry='3'%20transform='rotate%28-78.7%2041.67%2091.67%29'/%3E%3Cellipse%20cx='58.33'%20cy='8.33'%20rx='7'%20ry='3'%20transform='rotate%28101.3%2058.33%208.33%29'/%3E%3Cellipse%20cx='58.33'%20cy='25.00'%20rx='7'%20ry='3'%20transform='rotate%28108.4%2058.33%2025.00%29'/%3E%3Cellipse%20cx='58.33'%20cy='41.67'%20rx='7'%20ry='3'%20transform='rotate%28135.0%2058.33%2041.67%29'/%3E%3Cellipse%20cx='58.33'%20cy='58.33'%20rx='7'%20ry='3'%20transform='rotate%28-135.0%2058.33%2058.33%29'/%3E%3Cellipse%20cx='58.33'%20cy='75.00'%20rx='7'%20ry='3'%20transform='rotate%28-108.4%2058.33%2075.00%29'/%3E%3Cellipse%20cx='58.33'%20cy='91.67'%20rx='7'%20ry='3'%20transform='rotate%28-101.3%2058.33%2091.67%29'/%3E%3Cellipse%20cx='75.00'%20cy='8.33'%20rx='7'%20ry='3'%20transform='rotate%28121.0%2075.00%208.33%29'/%3E%3Cellipse%20cx='75.00'%20cy='25.00'%20rx='7'%20ry='3'%20transform='rotate%28135.0%2075.00%2025.00%29'/%3E%3Cellipse%20cx='75.00'%20cy='41.67'%20rx='7'%20ry='3'%20transform='rotate%28161.6%2075.00%2041.67%29'/%3E%3Cellipse%20cx='75.00'%20cy='58.33'%20rx='7'%20ry='3'%20transform='rotate%28-161.6%2075.00%2058.33%29'/%3E%3Cellipse%20cx='75.00'%20cy='75.00'%20rx='7'%20ry='3'%20transform='rotate%28-135.0%2075.00%2075.00%29'/%3E%3Cellipse%20cx='75.00'%20cy='91.67'%20rx='7'%20ry='3'%20transform='rotate%28-121.0%2075.00%2091.67%29'/%3E%3Cellipse%20cx='91.67'%20cy='8.33'%20rx='7'%20ry='3'%20transform='rotate%28135.0%2091.67%208.33%29'/%3E%3Cellipse%20cx='91.67'%20cy='25.00'%20rx='7'%20ry='3'%20transform='rotate%28149.0%2091.67%2025.00%29'/%3E%3Cellipse%20cx='91.67'%20cy='41.67'%20rx='7'%20ry='3'%20transform='rotate%28168.7%2091.67%2041.67%29'/%3E%3Cellipse%20cx='91.67'%20cy='58.33'%20rx='7'%20ry='3'%20transform='rotate%28-168.7%2091.67%2058.33%29'/%3E%3Cellipse%20cx='91.67'%20cy='75.00'%20rx='7'%20ry='3'%20transform='rotate%28-149.0%2091.67%2075.00%29'/%3E%3Cellipse%20cx='91.67'%20cy='91.67'%20rx='7'%20ry='3'%20transform='rotate%28-135.0%2091.67%2091.67%29'/%3E%3C/g%3E%3Cg%20stroke='white'%20stroke-opacity='0.42'%20stroke-width='0.6'%20transform='translate%280%200%29'%3E%3Cellipse%20cx='8.33'%20cy='8.33'%20rx='7'%20ry='3'%20transform='rotate%2845.0%208.33%208.33%29'/%3E%3Cellipse%20cx='8.33'%20cy='25.00'%20rx='7'%20ry='3'%20transform='rotate%2831.0%208.33%2025.00%29'/%3E%3Cellipse%20cx='8.33'%20cy='41.67'%20rx='7'%20ry='3'%20transform='rotate%2811.3%208.33%2041.67%29'/%3E%3Cellipse%20cx='8.33'%20cy='58.33'%20rx='7'%20ry='3'%20transform='rotate%28-11.3%208.33%2058.33%29'/%3E%3Cellipse%20cx='8.33'%20cy='75.00'%20rx='7'%20ry='3'%20transform='rotate%28-31.0%208.33%2075.00%29'/%3E%3Cellipse%20cx='8.33'%20cy='91.67'%20rx='7'%20ry='3'%20transform='rotate%28-45.0%208.33%2091.67%29'/%3E%3Cellipse%20cx='25.00'%20cy='8.33'%20rx='7'%20ry='3'%20transform='rotate%2859.0%2025.00%208.33%29'/%3E%3Cellipse%20cx='25.00'%20cy='25.00'%20rx='7'%20ry='3'%20transform='rotate%2845.0%2025.00%2025.00%29'/%3E%3Cellipse%20cx='25.00'%20cy='41.67'%20rx='7'%20ry='3'%20transform='rotate%2818.4%2025.00%2041.67%29'/%3E%3Cellipse%20cx='25.00'%20cy='58.33'%20rx='7'%20ry='3'%20transform='rotate%28-18.4%2025.00%2058.33%29'/%3E%3Cellipse%20cx='25.00'%20cy='75.00'%20rx='7'%20ry='3'%20transform='rotate%28-45.0%2025.00%2075.00%29'/%3E%3Cellipse%20cx='25.00'%20cy='91.67'%20rx='7'%20ry='3'%20transform='rotate%28-59.0%2025.00%2091.67%29'/%3E%3Cellipse%20cx='41.67'%20cy='8.33'%20rx='7'%20ry='3'%20transform='rotate%2878.7%2041.67%208.33%29'/%3E%3Cellipse%20cx='41.67'%20cy='25.00'%20rx='7'%20ry='3'%20transform='rotate%2871.6%2041.67%2025.00%29'/%3E%3Cellipse%20cx='41.67'%20cy='41.67'%20rx='7'%20ry='3'%20transform='rotate%2845.0%2041.67%2041.67%29'/%3E%3Cellipse%20cx='41.67'%20cy='58.33'%20rx='7'%20ry='3'%20transform='rotate%28-45.0%2041.67%2058.33%29'/%3E%3Cellipse%20cx='41.67'%20cy='75.00'%20rx='7'%20ry='3'%20transform='rotate%28-71.6%2041.67%2075.00%29'/%3E%3Cellipse%20cx='41.67'%20cy='91.67'%20rx='7'%20ry='3'%20transform='rotate%28-78.7%2041.67%2091.67%29'/%3E%3Cellipse%20cx='58.33'%20cy='8.33'%20rx='7'%20ry='3'%20transform='rotate%28101.3%2058.33%208.33%29'/%3E%3Cellipse%20cx='58.33'%20cy='25.00'%20rx='7'%20ry='3'%20transform='rotate%28108.4%2058.33%2025.00%29'/%3E%3Cellipse%20cx='58.33'%20cy='41.67'%20rx='7'%20ry='3'%20transform='rotate%28135.0%2058.33%2041.67%29'/%3E%3Cellipse%20cx='58.33'%20cy='58.33'%20rx='7'%20ry='3'%20transform='rotate%28-135.0%2058.33%2058.33%29'/%3E%3Cellipse%20cx='58.33'%20cy='75.00'%20rx='7'%20ry='3'%20transform='rotate%28-108.4%2058.33%2075.00%29'/%3E%3Cellipse%20cx='58.33'%20cy='91.67'%20rx='7'%20ry='3'%20transform='rotate%28-101.3%2058.33%2091.67%29'/%3E%3Cellipse%20cx='75.00'%20cy='8.33'%20rx='7'%20ry='3'%20transform='rotate%28121.0%2075.00%208.33%29'/%3E%3Cellipse%20cx='75.00'%20cy='25.00'%20rx='7'%20ry='3'%20transform='rotate%28135.0%2075.00%2025.00%29'/%3E%3Cellipse%20cx='75.00'%20cy='41.67'%20rx='7'%20ry='3'%20transform='rotate%28161.6%2075.00%2041.67%29'/%3E%3Cellipse%20cx='75.00'%20cy='58.33'%20rx='7'%20ry='3'%20transform='rotate%28-161.6%2075.00%2058.33%29'/%3E%3Cellipse%20cx='75.00'%20cy='75.00'%20rx='7'%20ry='3'%20transform='rotate%28-135.0%2075.00%2075.00%29'/%3E%3Cellipse%20cx='75.00'%20cy='91.67'%20rx='7'%20ry='3'%20transform='rotate%28-121.0%2075.00%2091.67%29'/%3E%3Cellipse%20cx='91.67'%20cy='8.33'%20rx='7'%20ry='3'%20transform='rotate%28135.0%2091.67%208.33%29'/%3E%3Cellipse%20cx='91.67'%20cy='25.00'%20rx='7'%20ry='3'%20transform='rotate%28149.0%2091.67%2025.00%29'/%3E%3Cellipse%20cx='91.67'%20cy='41.67'%20rx='7'%20ry='3'%20transform='rotate%28168.7%2091.67%2041.67%29'/%3E%3Cellipse%20cx='91.67'%20cy='58.33'%20rx='7'%20ry='3'%20transform='rotate%28-168.7%2091.67%2058.33%29'/%3E%3Cellipse%20cx='91.67'%20cy='75.00'%20rx='7'%20ry='3'%20transform='rotate%28-149.0%2091.67%2075.00%29'/%3E%3Cellipse%20cx='91.67'%20cy='91.67'%20rx='7'%20ry='3'%20transform='rotate%28-135.0%2091.67%2091.67%29'/%3E%3C/g%3E%3C/svg%3E"); }
 .pane.is-coil {
   background:
     var(--etch-coil) center / 84% 84% no-repeat,
@@ -596,3 +594,104 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 }
 .cart-count[hidden] { display: none; }
 .toast { z-index: 60; }
+
+/* Footer: our sleep partner, with their own logo. */
+.footer-partner { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--text-muted); text-decoration: none; min-height: 44px; }
+.footer-partner .partner-logo { width: 104px; height: auto; }
+
+/* ---------- Header, store style: departments, search, cart, Build your bed ----------
+   Phones: logo, search, cart, Menu. Wide screens: the departments sit in the bar and open mega menus
+   on hover; the Menu button goes away. */
+.header-actions { gap: var(--space-2); }
+.header-icon { display: inline-grid; place-items: center; position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; }
+.header-icon .icon { width: 26px; height: 26px; }
+.header-build { display: none; }
+.depts { display: none; }
+@media (min-width: 40rem) { .header-build { display: inline-flex; } .header-actions { gap: var(--space-3); } }
+@media (min-width: 60rem) {
+  .site-header > .header-bar { position: static; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--space-6); }
+  .site-header .menu-button, .site-header .site-menu { display: none; }
+  .depts { display: block; height: 100%; }
+  .depts > ul { display: flex; height: 100%; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+  .dept { display: flex; align-items: center; }
+  .dept-link { position: relative; display: inline-flex; align-items: center; height: 100%; padding: 0 var(--space-3); font-size: var(--step--1); font-weight: var(--weight-medium, 500); text-decoration: none; white-space: nowrap; }
+  .dept-link::after { content: ""; position: absolute; left: var(--space-3); right: var(--space-3); bottom: 18px; height: 2px; background: var(--text); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
+  .dept.is-open .dept-link::after, .dept-link:hover::after, .dept.is-here .dept-link::after, .dept-link[aria-current="page"]::after { transform: scaleX(1); }
+  .dept.is-here .dept-link, .dept-link[aria-current="page"] { font-weight: var(--weight-bold); }
+}
+
+/* The mega menu: links on the left, photo cards with a see-through caption on the right.
+   It drops from under the bar and the page behind it dims. */
+.mega { display: none; }
+@media (min-width: 60rem) {
+  .mega {
+    display: block; position: absolute; top: 100%; left: 0; right: 0; z-index: 1;
+    padding: var(--space-6) 0 var(--space-7);
+    background: var(--bg);
+    border-radius: 0 0 44px 44px;
+    box-shadow: 0 24px 40px -18px var(--soft-lo);
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0 round 0 0 44px 44px);
+    transition: clip-path 0.4s var(--ease), visibility 0s linear 0.4s;
+  }
+  .dept.is-open > .mega { visibility: visible; clip-path: inset(0 -100vmax -100vmax -100vmax); transition: clip-path 0.4s var(--ease), visibility 0s; }
+  .site-header.mega-open::after { content: ""; position: fixed; inset: var(--header-h) 0 0; z-index: 0; background: rgb(58 34 40 / 0.22); pointer-events: none; animation: dim-in 0.3s linear; }
+  .mega > .wrap { opacity: 0; translate: 0 -8px; transition: opacity 0.25s linear, translate 0.4s var(--ease); }
+  .dept.is-open > .mega > .wrap { opacity: 1; translate: 0 0; transition-delay: 0.08s; }
+  .mega-grid { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+  .mega-links ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .mega-links a { display: inline-flex; align-items: center; min-height: 40px; font-size: var(--step-0); text-decoration: none; }
+  .mega-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .mega-links a.is-all { margin-top: var(--space-3); font-weight: var(--weight-bold); text-decoration: underline; text-underline-offset: 4px; }
+  .mega-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
+  .mega-cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@keyframes dim-in { from { opacity: 0; } }
+.mega-card { display: block; text-decoration: none; color: var(--text); }
+.mega-photo { --sq-r: 26px; --pad: 7px; position: relative; display: block; padding: var(--pad); transition: translate 0.4s var(--ease); }
+.mega-photo > img { --sq-r: calc(26px - 7px); display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #fff; }
+.mega-cards-3 .mega-photo > img { aspect-ratio: 5 / 4.4; }
+.mega-cards-4 .glass-caption > span:not(.glass-meta) { display: none; }
+.mega-cards-4 .glass-caption strong { font-size: var(--step--1); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mega-cards-4 .glass-caption { padding: 0.55rem 0.75rem 0.6rem; }
+.mega-card:hover .mega-photo { translate: 0 -3px; }
+
+/* The see-through card: white glass laid across the foot of a photo, holding a name, a line, a price.
+   Its bottom corners follow the photo's corners exactly. */
+.glass-caption {
+  position: absolute; left: var(--pad, 0px); right: var(--pad, 0px); bottom: var(--pad, 0px);
+  display: grid; gap: 2px;
+  padding: 0.7rem 0.9rem 0.8rem;
+  border-radius: 0 0 var(--cap-r, 19px) var(--cap-r, 19px);
+  corner-shape: squircle;
+  background: rgb(255 255 255 / 0.62);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  font-size: var(--step--1); line-height: 1.3;
+}
+.glass-caption strong { font-size: var(--step-0); font-weight: var(--weight-bold); line-height: 1.2; }
+.glass-caption strong .num { font-weight: var(--weight-regular); margin-left: 0.2em; }
+.glass-caption > span { color: var(--text-muted); }
+.glass-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: 4px; color: var(--text) !important; font-weight: var(--weight-bold); }
+.glass-meta .pill { background: rgb(255 255 255 / 0.7); border-radius: 9px; corner-shape: squircle; font-weight: var(--weight-regular); }
+
+/* Search drops down under the bar, the same way the menus do. */
+.site-search { position: absolute; top: 100%; left: 0; right: 0; z-index: 1; padding: var(--space-5) 0 var(--space-6); background: var(--bg); border-radius: 0 0 36px 36px; box-shadow: 0 24px 40px -18px var(--soft-lo), 0 0 0 100vmax rgb(58 34 40 / 0.22); clip-path: inset(0 0 100% 0); transition: clip-path 0.35s var(--ease); }
+.site-search.is-open { clip-path: inset(0 0 -100vmax 0); }
+.site-search[hidden] { display: none; }
+.site-search > .wrap { display: grid; gap: var(--space-4); max-width: 52rem; }
+.search-field { --sq-r: 18px; display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-4); min-height: 56px; }
+.search-field .icon { width: 24px; height: 24px; flex: none; }
+.search-field input { flex: 1; min-width: 0; height: 52px; border: 0; background: none; font: inherit; font-size: var(--step-0); color: var(--text); outline: none; }
+.search-field input::-webkit-search-cancel-button { display: none; }
+.search-field:focus-within { --mold: var(--mold-pressed); }
+.search-results { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 40rem) { .search-results { grid-template-columns: 1fr 1fr; column-gap: var(--space-5); } }
+.search-hit { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-3); align-items: center; padding: var(--space-2); text-decoration: none; color: var(--text); border-radius: 16px; corner-shape: squircle; }
+.search-hit:hover, .search-hit:focus-visible { background: rgb(255 255 255 / 0.5); }
+.search-hit img, .search-hit-mark { --sq-r: 12px; width: 56px; height: 56px; object-fit: cover; background: #fff; }
+.search-hit-mark { display: block; background: linear-gradient(135deg, color-mix(in srgb, var(--color-apricot) 55%, transparent), color-mix(in srgb, var(--color-rose) 45%, transparent)); }
+.search-hit > span { display: grid; font-size: var(--step--1); color: var(--text-muted); }
+.search-hit strong { color: var(--text); font-size: var(--step-0); }
+.search-empty { margin: 0; color: var(--text-muted); }

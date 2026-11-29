@@ -94,6 +94,18 @@ export function carouselHtml(carousel, toRoot, { name = "" } = {}) {
     </section>`;
 }
 
+/** PureCare's own logo, as our partner for sheets and pillows. Local copy once downloaded, their file until then. */
+export function partnerLogo(toRoot, className = "partner-logo") {
+  const pc = readData("purecare"), logo = pc.logo;
+  const src = fs.existsSync(new URL(logo.local, root)) ? `${toRoot}${logo.local}` : logo.src;
+  return `<img class="${className}" src="${src}" alt="${escapeHtml(logo.alt)}" width="${logo.w}" height="${logo.h}" loading="lazy" decoding="async">`;
+}
+
+function partnerHtml(toRoot) {
+  const ui = readData("purecare").ui;
+  return `<a class="footer-partner" href="${toRoot}sheets/"><span>${escapeHtml(ui.with)}</span>${partnerLogo(toRoot)}</a>`;
+}
+
 function footerHtml(copy, toRoot) {
   const links = [["Sleep Fit", "fit/"], ["Inside the bed", "inside/"], ["Stores", "stores/"], ["Sheets", "sheets/"], ["Pillows", "pillows/"]]
     .map(([label, path]) => `<li><a href="${toRoot}${path}">${label}</a></li>`).join("");
@@ -101,6 +113,7 @@ function footerHtml(copy, toRoot) {
     <div class="wrap">
       <svg class="footer-mark" viewBox="0 0 163.52 120.56" width="54" height="40" role="img" aria-label="together bed"><use href="${toRoot}img/logo.svg#bed-mark"></use></svg>
       <ul class="footer-links">${links}</ul>
+      ${partnerHtml(toRoot)}
       <p>${escapeHtml(copy.footer.note)}</p>
     </div>
   </footer>`;
