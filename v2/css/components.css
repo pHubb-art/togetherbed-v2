@@ -618,6 +618,19 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
   .dept-link::after { content: ""; position: absolute; left: var(--space-3); right: var(--space-3); bottom: 18px; height: 2px; background: var(--text); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
   .dept.is-open .dept-link::after, .dept-link:hover::after, .dept.is-here .dept-link::after, .dept-link[aria-current="page"]::after { transform: scaleX(1); }
   .dept.is-here .dept-link, .dept-link[aria-current="page"] { font-weight: var(--weight-bold); }
+  .dept-link .icon { width: 22px; height: 22px; margin-right: 7px; flex: none; }
+  .dept-link::after { left: calc(var(--space-3) + 29px); }
+  .has-mega .dept-link { padding-right: 2px; }
+  .dept-caret { display: inline-grid; place-items: center; width: 28px; height: 32px; margin-right: var(--space-2); padding: 0; border: 0; border-radius: 9px; background: none; color: var(--text); cursor: pointer; }
+  .dept-caret svg { transition: rotate 0.3s var(--ease); }
+  .dept-caret:hover, .dept-caret:focus-visible { background: var(--surface-pressed, rgb(35 31 32 / 0.06)); }
+  .dept.is-open .dept-caret svg { rotate: 180deg; }
+}
+/* Laptops between the phone menu and a wide screen: names only, so the row fits */
+@media (min-width: 60rem) and (max-width: 74.99rem) {
+  .dept-link .icon { display: none; }
+  .dept-link::after { left: var(--space-3); }
+  .dept-link { padding: 0 var(--space-2); }
 }
 
 /* The mega menu: links on the left, photo cards with a see-through caption on the right.
@@ -640,9 +653,11 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
   .dept.is-open > .mega > .wrap { opacity: 1; translate: 0 0; transition-delay: 0.08s; }
   .mega-grid { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: var(--space-7); align-items: start; }
   .mega-links ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
-  .mega-links a { display: inline-flex; align-items: center; min-height: 40px; font-size: var(--step-0); text-decoration: none; }
-  .mega-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .mega-links a.is-all { margin-top: var(--space-3); font-weight: var(--weight-bold); text-decoration: underline; text-underline-offset: 4px; }
+  .mega-links a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--step-0); text-decoration: none; }
+  .mega-links a .icon { width: 26px; height: 26px; flex: none; }
+  .mega-links a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+  .mega-links a.is-all { margin-top: var(--space-3); font-weight: var(--weight-bold); }
+  .mega-links a.is-all span { text-decoration: underline; text-underline-offset: 4px; }
   .mega-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); }
   .mega-cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

@@ -1,28 +1,35 @@
 /**
  * The header: department mega menus (wide screens), the Menu drop-down (phones), search and the cart count.
  * Everything is plain links in the page, so it still works as lists if this file fails to load.
- *   Mega menus open on hover after a short pause, on focus, or on a tap of the department name
- *   (a second tap follows the link). They close on Escape, when the pointer leaves, or on a click outside.
+ *   Mega menus open on hover after a short pause, or on a click of the caret beside the department name
+ *   (the name itself always goes to its page). They close on Escape, when the pointer leaves, or on a click outside.
  *   Search fetches js/shared/search-index.json the first time it opens and filters it as you type.
  */
+/* ---------- Every page opens at its top ----------
+   A link to another page always lands at the top, and so does coming back to one with the browser's
+   back button, rather than wherever it was left. A link to a place on a page (#...) still goes there. */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+const toTop = () => { if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" }); };
+toTop();
+addEventListener("pageshow", event => { if (event.persisted) toTop(); });
+
 const header = document.querySelector(".site-header");
 const root = header?.dataset.root || "./";
 const wide = matchMedia("(min-width: 60rem)");
-const hoverable = matchMedia("(hover: hover)");
 
 /* ---------- Mega menus ---------- */
 const depts = [...document.querySelectorAll(".dept.has-mega")];
-let openDept = null, openTimer = 0, closeTimer = 0;
+let openDept = null, openTimer = 0, closeTimer = 0, openedByClick = false;
 
 function setDept(dept) {
   if (openDept === dept) return;
   openDept?.classList.remove("is-open");
-  openDept?.querySelector(".dept-link").setAttribute("aria-expanded", "false");
+  openDept?.querySelector(".dept-caret")?.setAttribute("aria-expanded", "false");
   openDept = dept;
   if (dept) {
     closeSearch();
     dept.classList.add("is-open");
-    dept.querySelector(".dept-link").setAttribute("aria-expanded", "true");
+    dept.querySelector(".dept-caret")?.setAttribute("aria-expanded", "true");
   }
   header.classList.toggle("mega-open", Boolean(dept));
 }
@@ -32,21 +39,25 @@ for (const dept of depts) {
   dept.addEventListener("pointerenter", event => {
     if (event.pointerType !== "mouse" || !wide.matches) return;
     clearTimeout(closeTimer); clearTimeout(openTimer);
-    openTimer = setTimeout(() => setDept(dept), openDept ? 0 : 140);   // a pause, so passing over the bar doesn't flash menus open
+    openTimer = setTimeout(() => { openedByClick = false; setDept(dept); }, openDept ? 0 : 140);   // a pause, so passing over the bar doesn't flash menus open
   });
   dept.addEventListener("pointerleave", event => {
     if (event.pointerType !== "mouse") return;
     clearTimeout(openTimer);
     closeTimer = setTimeout(() => { if (openDept === dept) setDept(null); }, 220);
   });
-  link.addEventListener("click", event => {
-    if (!wide.matches) return;
-    if (openDept !== dept && !(hoverable.matches && event.detail > 0)) { event.preventDefault(); setDept(dept); }   // touch or keyboard: first tap opens
+  const caret = dept.querySelector(".dept-caret");
+  // A click on the caret opens the menu; a second click closes it (a menu opened by hovering stays open on the first click).
+  caret?.addEventListener("click", () => {
+    clearTimeout(openTimer); clearTimeout(closeTimer);
+    const close = openDept === dept && openedByClick;
+    openedByClick = !close;
+    setDept(close ? null : dept);
   });
   dept.addEventListener("focusout", event => { if (!dept.contains(event.relatedTarget) && openDept === dept) setDept(null); });
-  link.addEventListener("keydown", event => {
+  [link, caret].forEach(control => control?.addEventListener("keydown", event => {
     if (event.key === "ArrowDown") { event.preventDefault(); setDept(dept); dept.querySelector(".mega a")?.focus(); }
-  });
+  }));
 }
 
 /* ---------- Phones: the Menu drop-down ---------- */

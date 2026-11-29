@@ -86,8 +86,6 @@
 .film-on .scene.is-live .scene-copy > * { opacity: 1; translate: 0 0; transition: opacity 0.6s var(--ease), translate 0.8s var(--ease); }
 .film-on .scene.is-live .scene-copy > :nth-child(2) { transition-delay: 0.35s; }
 .film-on .scene.is-live .scene-copy > :nth-child(3) { transition-delay: 0.7s; }
-.scroll-hint { position: absolute; z-index: 6; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); text-align: center; font-size: var(--step--1); font-weight: var(--weight-bold); opacity: calc(1 - var(--p) * 5); }
-.scroll-hint::after { content: ""; display: block; width: 2px; height: 22px; margin: 6px auto 0; background: var(--text); animation: hint 1.6s var(--ease) infinite; transform-origin: top; }
 @keyframes hint { 0% { scale: 1 0; } 60% { scale: 1 1; } 100% { scale: 1 1; opacity: 0; } }
 
 /* ---------- Loose glass that drifts as you scroll ---------- */
@@ -168,10 +166,23 @@
 #scene-gap:not(.is-met) .callouts li { opacity: 0; }
 
 /* ---------- The player: back, play or pause, next ---------- */
-.story-controls { position: absolute; z-index: 31; top: calc(var(--header-h) + 2px); right: max(var(--gutter), env(safe-area-inset-right, 0px)); display: flex; gap: 8px; }
-.story-controls .menu-button { --sq-r: 11px; min-width: 36px; min-height: 32px; padding: 0 10px; font-size: 0.8rem; }
-.story-play { min-width: 4.6em !important; }
-.story-progress { padding-right: calc(max(var(--gutter), env(safe-area-inset-right, 0px)) + 150px) !important; }
+/* At the foot of the screen, centered, with a line that says how to move on. */
+.story-controls {
+  --sq-r: 18px;
+  position: absolute; z-index: 31;
+  left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); translate: -50% 0;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 8px;
+  background: rgb(255 247 241 / 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 10px 26px -14px var(--soft-lo);
+  transition: opacity 0.3s linear, translate 0.4s var(--ease);
+}
+.story-controls .menu-button { --sq-r: 12px; min-width: 42px; min-height: 38px; padding: 0 12px; font-size: 0.85rem; }
+.story-play { min-width: 5.2em !important; }
+.story-hint { margin: 0 6px 0 4px; font-size: 0.78rem; font-weight: var(--weight-bold); white-space: nowrap; }
+.story-stage.is-ending .story-controls { opacity: 0; translate: -50% 24px; pointer-events: none; }
+@media (max-width: 30rem) { .story-hint { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 0; margin: 0; padding: 3px 10px; border-radius: 9px; background: rgb(255 247 241 / 0.72); } }
 .story-play[aria-pressed="true"] { --mold: var(--mold-pressed); }
 
 /* ---------- 7. The gap, then the overlap ----------
@@ -321,6 +332,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-text { animation: none; }
-  .scroll-hint::after { animation: none; }
   .glass { transform: none !important; }
 }

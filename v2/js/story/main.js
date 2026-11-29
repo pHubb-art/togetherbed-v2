@@ -74,11 +74,11 @@ for (const { scene, start, length } of timeline) {
 addSnapPoint(totalScreens);
 
 /* ---------- The player ----------
-   Scrolling is never taken over: the page scrolls as it always does (a trackpad's glide included),
-   the words travel with it, and each part's clip plays when its part reaches the screen.
-   For people who would rather watch, "Play the story" moves from part to part by itself: it waits for
-   the clip to finish plus a moment to read, then glides on. Any wheel, swipe or key press pauses it.
-   Back and next jump one part. The resting points are the ones laid out above. */
+   The story plays by itself: once it is on screen it moves from part to part, waiting for each clip
+   to finish plus a moment to read, then glides on. Pause stops it; back and next jump one part.
+   Scrolling down inside the story locks in: one wheel turn, swipe or key press moves exactly one part.
+   Scrolling up is never held: the page scrolls freely, so anyone can leave the story the way they came,
+   and the story pauses. The resting points are the ones laid out above. */
 function restingPoints() {
   const top = story.offsetTop;
   return [...new Set([...story.querySelectorAll(".snap")].map(mark => Math.round(top + mark.offsetTop)))].sort((a, b) => a - b);
@@ -94,7 +94,7 @@ function goTo(direction) {
   scrollTo({ top: target, behavior: calm ? "auto" : "smooth" });
   return true;
 }
-function setPlaying(on) {
+function setPlaying(on, { stay = false } = {}) {
   playing = on;
   clearTimeout(playTimer);
   if (playButton) {
@@ -103,12 +103,13 @@ function setPlaying(on) {
   }
   if (on) {
     const points = restingPoints();
-    if (scrollY < points[0] - 8 || scrollY > points[points.length - 1] - 8) scrollTo({ top: points[0], behavior: calm ? "auto" : "smooth" });
+    if (!stay && (scrollY < points[0] - 8 || scrollY > points[points.length - 1] - 8)) scrollTo({ top: points[0], behavior: calm ? "auto" : "smooth" });
     playTimer = setTimeout(advance, 900);
   }
 }
 function advance() {
   if (!playing) return;
+  if (scrollY < restingPoints()[0] - 8) { playTimer = setTimeout(advance, 800); return; }   // the story isn't on screen yet: wait for it
   const entry = timeline.find(each => each.live);
   const video = entry && entry.video;
   const left = video && video.duration && !video.paused ? (video.duration - video.currentTime) * 1000 : 0;
@@ -128,9 +129,59 @@ stage.querySelector(".story-controls")?.addEventListener("click", event => {
   goTo(action === "next" ? 1 : -1);
 });
 const stopPlaying = () => { if (playing) setPlaying(false); };
-addEventListener("wheel", stopPlaying, { passive: true });
-addEventListener("touchstart", event => { if (!event.target.closest(".story-controls")) stopPlaying(); }, { passive: true });
-addEventListener("keydown", event => { if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].includes(event.key)) stopPlaying(); });
+
+/* Down locks in, up passes. The lock holds from where the story comes into view to its last part. */
+function inLock() {
+  const points = restingPoints();
+  return scrollY >= story.offsetTop - innerHeight - 8 && scrollY < points[points.length - 1] - 8;
+}
+const leftAlone = target => target instanceof Element && Boolean(target.closest(".site-header, input, select, textarea, [contenteditable]"));
+let lastStep = -1e4, lastWheel = -1e4;
+function stepDown() {
+  lastStep = performance.now();
+  if (!goTo(1)) return;
+  if (playing) { clearTimeout(playTimer); playTimer = setTimeout(advance, 1100); }   // the player carries on from the new part
+}
+addEventListener("wheel", event => {
+  if (event.ctrlKey || leftAlone(event.target) || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  const now = performance.now(), gap = now - lastWheel;
+  lastWheel = now;
+  if (event.deltaY < 0) { stopPlaying(); return; }                 // up: the page scrolls as usual
+  if (event.deltaY === 0 || !inLock()) return;
+  event.preventDefault();
+  // One part per turn of the wheel: a trackpad's glide sends a stream of small events, so a new step
+  // waits for a pause in the stream (or a long glide), and never comes sooner than the last one landed.
+  if ((gap > 220 && now - lastStep > 650) || now - lastStep > 1400) stepDown();
+}, { passive: false });
+
+let touchStartY = null, touchStepped = false;
+addEventListener("touchstart", event => {
+  touchStartY = event.target instanceof Element && event.target.closest(".story-controls") || leftAlone(event.target) ? null : event.touches[0].clientY;
+  touchStepped = false;
+}, { passive: true });
+addEventListener("touchmove", event => {
+  if (touchStartY === null || event.touches.length > 1) return;
+  const pulled = touchStartY - event.touches[0].clientY;             // more than 0: the finger moves up, the page would go down
+  if (pulled < -6) { stopPlaying(); touchStartY = null; return; }   // up: let the page go
+  if (pulled <= 0 || !inLock()) return;
+  event.preventDefault();
+  if (!touchStepped && pulled > 28 && performance.now() - lastStep > 500) { touchStepped = true; stepDown(); }
+}, { passive: false });
+addEventListener("touchend", () => { touchStartY = null; }, { passive: true });
+
+addEventListener("keydown", event => {
+  if (leftAlone(event.target) || event.altKey || event.ctrlKey || event.metaKey) return;
+  const down = ["ArrowDown", "PageDown"].includes(event.key) || (event.key === " " && !event.shiftKey && !(event.target instanceof Element && event.target.closest("button, a")));
+  if (down && inLock()) { event.preventDefault(); if (performance.now() - lastStep > 400) stepDown(); return; }
+  if (["ArrowUp", "PageUp", "Home"].includes(event.key) || (event.key === " " && event.shiftKey)) stopPlaying();
+});
+
+/* The hint under the controls speaks to the hand in use. */
+const hint = stage.querySelector(".story-hint");
+if (hint && matchMedia("(pointer: coarse)").matches) hint.textContent = hint.dataset.swipe;
+
+/* Playing is the default (people who asked their device for less motion start paused). */
+if (!calm) setPlaying(true, { stay: true });
 
 /* ---------- The progress bar: one segment per scene ---------- */
 const segments = timeline.map(({ length }) => {
@@ -314,11 +365,13 @@ function update(time) {
     if (scene.id === "scene-real") {
       scene.style.setProperty("--a2", ramp(p, 0.15, 0.48).toFixed(4));
       scene.style.setProperty("--a3", ease(ramp(p, 0.7, 0.98)).toFixed(4));
+      stage.classList.toggle("is-ending", p > 0.62);   // the closing tray rises where the controls sit: they step aside
     }
     if (scene.id === "scene-build") { showBuildStep(p); loadBed(); }
     if (next && next.scene.id === "scene-build" && p > 0.3) loadBed();
   });
   timeline.forEach(entry => setLive(entry, entry === current && inView, time));
+  if (current.scene.id !== "scene-real") stage.classList.remove("is-ending");
   const label = actNames[current.scene.dataset.act] || "";
   if (actLabel.textContent !== label) actLabel.textContent = label;
 }

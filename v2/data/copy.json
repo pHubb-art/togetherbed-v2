@@ -516,7 +516,8 @@
     "allPillows": "Shop all pillows",
     "featured": "Featured",
     "shopBy": "Shop by feel",
-    "learn": "Get to know the bed"
+    "learn": "Get to know the bed",
+    "showMenu": "Show the {name} menu"
   },
   "_headlines": "In a headline, put *asterisks* around the key word or words. They are set heavy, the rest light, like the logo.",
   "footer": {

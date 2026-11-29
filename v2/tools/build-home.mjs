@@ -115,8 +115,7 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
     <div class="story-stage">
       ${scene("question", "her", 1, story.question, `${clipHtml(story.question, { first: true })}
         ${accents("rose", "honey")}
-        ${words(story.question)}
-        <p class="scroll-hint" aria-hidden="true">${escapeHtml(story.question.hint)}</p>`)}
+        ${words(story.question)}`)}
       ${scene("her-close", "her", 1, story.herClose, `${clipHtml(story.herClose)}
         ${accents("rose", "lilac")}
         ${words(story.herClose)}`)}
@@ -161,10 +160,11 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
           </div>
         </div>`)}
       <div class="story-progress" id="story-progress" aria-hidden="true"><span id="story-act"></span><ol></ol></div>
-      <div class="story-controls" role="group" aria-label="${escapeHtml(story.controls.label)}">
+      <div class="story-controls sq" role="group" aria-label="${escapeHtml(story.controls.label)}">
         <button class="menu-button" type="button" data-story="back" aria-label="${escapeHtml(story.controls.back)}">&larr;</button>
         <button class="menu-button story-play" type="button" data-story="play" aria-pressed="false" data-play="${escapeHtml(story.controls.play)}" data-pause="${escapeHtml(story.controls.pause)}">${escapeHtml(story.controls.play)}</button>
         <button class="menu-button" type="button" data-story="next" aria-label="${escapeHtml(story.controls.next)}">&rarr;</button>
+        <p class="story-hint" data-scroll="${escapeHtml(story.controls.hintScroll)}" data-swipe="${escapeHtml(story.controls.hintSwipe)}">${escapeHtml(story.controls.hintScroll)}</p>
       </div>
     </div>
   </div>`;

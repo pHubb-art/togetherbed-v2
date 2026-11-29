@@ -12,7 +12,6 @@
       },
       "question": {
         "headline": "How do I get a bed for *both* of us?",
-        "hint": "Scroll, or press play",
         "clip": "elena-walking",
         "ground": "#f0dacd",
         "alt": "Elena walking, wondering"
@@ -246,7 +245,9 @@
         "play": "Play",
         "pause": "Pause",
         "back": "Previous part",
-        "next": "Next part"
+        "next": "Next part",
+        "hintScroll": "Scroll down for the next part",
+        "hintSwipe": "Swipe up for the next part"
       }
     },
     "beds": {

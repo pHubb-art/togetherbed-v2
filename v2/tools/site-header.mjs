@@ -23,6 +23,9 @@ const EXPLORE = [
   { id: "home", path: "", icon: "play" }
 ];
 
+const DEPT_ICONS = { beds: "sides", sheets: "sheets", pillows: "pillow", inside: "layers", stores: "store" };
+const FEEL_ICONS = { cool: "cover_performance", soft: "plush", classic: "medium", natural: "cover_naturals" };
+
 const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 const money = dollars => "$" + Number(dollars).toLocaleString("en-US", { maximumFractionDigits: 2 });
 const icon = name => fs.readFileSync(new URL(`img/icons/icon_${name}.svg`, root), "utf8").replace("<svg ", '<svg class="icon" aria-hidden="true" focusable="false" ');
@@ -71,7 +74,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
 
   const side = (label, links) => `<div class="mega-links">
             <p class="menu-label">${escapeHtml(label)}</p>
-            <ul>${links.map(([text, href, strong]) => `<li><a href="${href}"${strong ? ' class="is-all"' : ""}>${escapeHtml(text)}</a></li>`).join("")}</ul>
+            <ul>${links.map(([text, href, strong, iconName]) => `<li><a href="${href}"${strong ? ' class="is-all"' : ""}>${iconName ? icon(iconName) : ""}<span>${escapeHtml(text)}</span></a></li>`).join("")}</ul>
           </div>`;
 
   const panel = (id, sideHtml, cards, extra = "") => `<div class="mega" id="mega-${id}" data-mega>
@@ -83,15 +86,17 @@ export function siteHeaderHtml(nav, current, toRoot) {
       </div>`;
 
   const bedsPanel = panel("beds", side(nav.learn, [
-    [nav.compare, `${toRoot}compare/`], [nav.fitTitle, `${toRoot}fit/`], [nav.inside, `${toRoot}inside/`], [nav.stores, `${toRoot}stores/`]
+    [nav.compare, `${toRoot}compare/`, false, "compare"], [nav.fitTitle, `${toRoot}fit/`, false, "tune"], [nav.inside, `${toRoot}inside/`, false, "layers"], [nav.stores, `${toRoot}stores/`, false, "store"]
   ]), bedCards);
   const purePanel = kind => panel(kind, side(nav.shopBy, [
-    ...pure[kind].groups.map(([id, label]) => [label, `${toRoot}${kind}/?feel=${id}`]),
-    [kind === "sheets" ? nav.allSheets : nav.allPillows, `${toRoot}${kind}/`, true]
+    ...pure[kind].groups.map(([id, label]) => [label, `${toRoot}${kind}/?feel=${id}`, false, FEEL_ICONS[id]]),
+    [kind === "sheets" ? nav.allSheets : nav.allPillows, `${toRoot}${kind}/`, true, kind === "sheets" ? "sheets" : "pillow"]
   ]), pureCards(kind));
 
+  /* Each department: its icon and name (a link to its page), then, for the ones with a mega menu,
+     a caret that opens it, so it is plain there is more to see. Hover opens it too. */
   const dept = (id, label, href, panelHtml = "", ids = [id]) => `<li class="dept${panelHtml ? " has-mega" : ""}${inDept(ids)}">
-          <a class="dept-link" href="${href}"${panelHtml ? ` aria-haspopup="true" aria-expanded="false" aria-controls="mega-${id}"` : ""}${here(id)}>${escapeHtml(label)}</a>
+          <a class="dept-link" href="${href}"${here(id)}>${icon(DEPT_ICONS[id])}<span>${escapeHtml(label)}</span></a>${panelHtml ? `<button class="dept-caret" type="button" aria-expanded="false" aria-controls="mega-${id}" aria-label="${escapeHtml(nav.showMenu.replace("{name}", label))}"><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true" focusable="false"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : ""}
           ${panelHtml}
         </li>`;
 
