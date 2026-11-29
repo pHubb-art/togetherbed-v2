@@ -184,8 +184,6 @@
 .zones { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 1.5%; aspect-ratio: 30 / 80; }
 .scene-side .clip-box { --h: 56svh; }
 #scene-her-side .bed3d { --turn3: 44deg; --lift: 32px; left: 37%; bottom: 9%; width: 14%; }
-#scene-his-side .clip-box { --at: calc(100vw - var(--w) * 0.84); }
-#scene-his-side .bed3d { --turn3: -44deg; --lift: 32px; left: 47%; bottom: 9%; width: 14%; }
 
 /* The bed in perspective (.bed3d) lives in components.css: the story and Sleep Fit share it. */
 .bed3d { position: absolute; z-index: 2; }
@@ -334,8 +332,6 @@
   /* Wide screens: the side stands on the floor beside its sleeper, as tall as the person (80 inches, about head height) */
   #scene-her-side .bed3d { --turn3: 44deg; --lift: 50px; left: 47%; bottom: 5%; width: 21%; }
   #scene-her-side .scene-copy { left: 62vw; top: 22svh; width: 32vw; }
-  #scene-his-side .clip-box { --at: calc(98vw - var(--w)); }
-  #scene-his-side .bed3d { --turn3: -44deg; --lift: 50px; left: 32%; bottom: 10%; width: 21%; }
   #scene-his-side .scene-copy { left: 7vw; top: 22svh; width: 30vw; }
   .scene-side .scene-copy h2 { max-width: none; }
   .scene-side .scene-copy p { max-width: 30ch; font-size: var(--step-0); }
@@ -443,3 +439,10 @@
 @media (prefers-reduced-motion: reduce) { .film-on .scene .block3d .slab { transition: none; translate: none; opacity: 1; } }
 /* Wide screens: Elena stands in the left third of the screen */
 @media (min-width: 60rem) { #scene-her-side .clip-box { --at: calc(16.7vw - var(--w) * 0.33); } }
+/* His side mirrors hers (Patrick's green take, 2026-11-29): Nico in the right third, palms on the block to his right of the frame's middle,
+   the block turned the other way */
+#scene-his-side .clip-box { --at: calc(100vw - var(--w) * 0.76); }
+/* The glass stands where the green block stood in his take, so it covers the cut where the block hid his leg; a lower support so his palms rest on top */
+#scene-his-side .block3d { left: 32%; bottom: -3%; width: 44%; }
+#scene-his-side .block-rig { --support-h: 30cqi; transform: rotateX(-17deg) rotateY(33deg); }
+@media (min-width: 60rem) { #scene-his-side .clip-box { --at: calc(83.3vw - var(--w) * 0.6); } }

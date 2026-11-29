@@ -147,7 +147,7 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
       ${scene("him-close", "him", 1, story.himClose, `${clipHtml(story.himClose)}
         ${accents("apricot", "lilac")}
         ${words(story.himClose)}`, " is-flipped")}
-      ${scene("his-side", "him", 1, story.hisSide, `${clipHtml(story.hisSide, { inside: bedHtml([["him", "apricot"]]) })}
+      ${scene("his-side", "him", 1, story.hisSide, `${clipHtml(story.hisSide, { inside: blockHtml("him", ["honey", "apricot", "lilac"], "0.5:0,1.2:1,3.4:1,5.0:0.7") })}
         ${words2(story.hisSide, calloutsHtml(story.hisSide.callouts, ["lilac", "apricot", "honey"]))}`, " scene-side is-flipped")}
       ${scene("gap", "both", 2, story.gap, `${clipHtml(story.gap, { inside: `<div class="rig" aria-hidden="true">${bedHtml([["her", "rose"], ["him", "apricot"]])}</div>` })}
         ${words(story.gap, { to: 0.42 })}
