@@ -235,13 +235,18 @@
    right, and they meet in the middle, touching, never overlapping. Then each zone says what it does. */
 /* Her side and his side, the same cubes and the same size as when they were built, slide in from each side
    (--m) and line up edge to edge in the middle: one bed. They arrive already solid, blurring into focus. */
-.queen3d { position: absolute; z-index: 3; left: 6vw; width: 88vw; bottom: 19svh; --in: 0.85cqi; opacity: min(1, calc(var(--m, 0) * 2.5)); }
-.queen3d .block-rig { --gap2: 0.25cqi; transform: rotateX(-26deg) rotateY(-30deg); }
-.queen-half { position: absolute; inset: 0; transform-style: preserve-3d; transition: none; }
-.queen-her { transform: translateX(calc(var(--w) / -2 - var(--gap2) - (1 - var(--m, 0)) * 70cqi)); }
-.queen-him { transform: translateX(calc(var(--w) / 2 + var(--gap2) + (1 - var(--m, 0)) * 70cqi)); }
-.queen-names { position: absolute; left: 0; right: 0; top: 100%; margin: 1cqi 0 0 !important; display: flex; justify-content: center; gap: 18cqi; white-space: nowrap; font-weight: 650; font-size: var(--step-1); opacity: 0; transition: opacity 0.6s var(--ease); }
-#scene-gap.is-met .queen-names { opacity: 1; }
+.queen3d { position: absolute; z-index: 3; left: 10vw; width: 80vw; bottom: 20svh; --in: 0.85cqi; --apart: calc((1 - var(--m, 0)) * 9cqi); }
+.queen3d .block-rig { --gap2: 0.25cqi; bottom: 18cqi; transform: rotateX(-38deg) rotateY(-24deg); }
+.queen-half { position: absolute; inset: 0; transform-style: preserve-3d; }
+.queen-her { transform: translateX(calc(var(--w) / -2 - var(--gap2) - var(--apart))); }
+.queen-him { transform: translateX(calc(var(--w) / 2 + var(--gap2) + var(--apart))); }
+/* Each name in a small glass tag above its own side, moving with it */
+.queen-names { position: absolute; left: 0; right: 0; top: 2cqi; margin: 0; height: 0; }
+.queen-name { position: absolute; top: 0; translate: -50% 0; white-space: nowrap; font-weight: 650; font-size: clamp(0.9rem, 3.2cqi, 1.6rem);
+  padding: 0.9cqi 2.6cqi; border-radius: 2.2cqi; corner-shape: squircle; background: rgb(255 255 255 / 0.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border: 1.5px solid rgb(255 255 255 / 0.95); box-shadow: 0 0 0 1px rgb(120 80 60 / 0.12), 0 1.2cqi 3cqi rgb(120 80 60 / 0.14); }
+.queen-name-her { left: calc(50% - 15 * var(--in) - var(--apart) - 4cqi); box-shadow: inset 0 -0.5cqi 0 color-mix(in srgb, var(--color-rose) 70%, transparent), 0 0 0 1px rgb(120 80 60 / 0.12), 0 1.2cqi 3cqi rgb(120 80 60 / 0.14); }
+.queen-name-him { left: calc(50% + 15 * var(--in) + var(--apart) + 4cqi); box-shadow: inset 0 -0.5cqi 0 color-mix(in srgb, var(--color-apricot) 80%, transparent), 0 0 0 1px rgb(120 80 60 / 0.12), 0 1.2cqi 3cqi rgb(120 80 60 / 0.14); }
 .zone-note {
   position: absolute; z-index: 2; left: 10%; right: 10%; bottom: 12%;
   font-size: clamp(0.62rem, 1.15svh, 0.8rem); font-weight: var(--weight-bold); line-height: 1.15;
@@ -253,7 +258,7 @@
 /* ---------- 8. The bed builds, one layer for each step of scrolling ---------- */
 #scene-build .g1 { width: 74vw; height: 54svh; left: -12vw; right: auto; top: 14svh; transform: translateX(calc(var(--p) * 10vw)) rotate(-2deg); }
 #scene-build .g2 { width: 74vw; height: 54svh; left: 38vw; right: auto; top: 14svh; transform: translateX(calc(var(--p) * -10vw)) rotate(2deg); }
-.build-bed { position: absolute; z-index: 4; inset: calc(var(--header-h) + 1svh) -4vw auto -4vw; height: 60svh; }
+.build-bed { position: absolute; z-index: 7; pointer-events: none; inset: calc(var(--header-h) + 1svh) -4vw auto -4vw; height: 60svh; }
 .build-bed img, .build-bed canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .build-bed canvas { opacity: 0; transition: opacity 0.6s var(--ease); }
 .build-bed.is-3d canvas { opacity: 1; }
@@ -448,7 +453,7 @@
   transition: left 1.1s var(--ease), bottom 1.1s var(--ease), width 1.1s var(--ease);
 }
 .side3d-him { left: 4vw; }
-.scene-orbit.is-settled .side3d { left: 4vw; width: 92vw; bottom: 12svh; }
+.scene-orbit.is-settled .side3d { left: 4vw; width: 92vw; bottom: 19svh; }
 /* Its own small frame while it builds, so it never sits loose on the film; it falls away at the wide shot */
 /* A frosted pane with a clear rim, so the blur reads as a real sheet of glass the bed sits on (Patrick, 2026-11-30).
    It stays when the bed rises beside them, a little clearer. */
@@ -462,10 +467,17 @@
 }
 .scene-orbit.is-settled .side-frame { background: linear-gradient(160deg, rgb(255 255 255 / 0.32), rgb(255 250 246 / 0.14)); }
 /* Their build, named up where they look once the camera is wide */
-.side-tag { position: absolute; z-index: 4; left: var(--gutter, 16px); right: var(--gutter, 16px); top: calc(var(--header-h) + 38svh + 6px); margin: 0; display: grid; gap: 0.3em; opacity: 0; translate: 0 0.6em; transition: opacity 0.6s var(--ease) 0.9s, translate 0.8s var(--ease) 0.9s; }
-.side-tag b { font-size: var(--step-2); font-weight: 650; letter-spacing: -0.02em; line-height: 1.05; }
-.side-tag span { font-size: var(--step-0); color: var(--text-muted); }
-.scene-orbit.is-settled .side-tag { opacity: 1; translate: 0 0; }
+/* Their build, named in a glass tag centred over their framed side once the camera is wide (Patrick, 2026-11-30) */
+.side-tag { position: absolute; z-index: 2; left: 50%; top: 4cqi; translate: -50% 0.6em; margin: 0; display: grid; justify-items: center; gap: 0.25em; text-align: center; white-space: nowrap;
+  padding: 1.6cqi 3.6cqi; border-radius: 3cqi; corner-shape: squircle; background: rgb(255 255 255 / 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1.5px solid rgb(255 255 255 / 0.95); box-shadow: 0 0 0 1px rgb(120 80 60 / 0.12), 0 1.6cqi 4cqi rgb(120 80 60 / 0.14);
+  opacity: 0; transition: opacity 0.6s var(--ease) 0.9s, translate 0.8s var(--ease) 0.9s; }
+.side-tag b { font-size: clamp(1.25rem, 5.4cqi, 3.4rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.05; }
+.side-tag span { font-size: clamp(0.8rem, 2.3cqi, 1.3rem); color: var(--text-muted); }
+.scene-orbit.is-settled .side-tag { opacity: 1; translate: -50% 0; }
+.scene-orbit .side3d .block-rig { transition: bottom 1.1s var(--ease); }
+.scene-orbit.is-settled .side3d .block-rig { bottom: 17cqi; }
+/* The mirrored rig must not mirror the words: the tag sits outside the rig, so it reads the same on both sides */
 .scene-orbit .scene-copy { transition: opacity 0.6s var(--ease); }
 /* Firmer = fuller, darker glass: her soft top reads light, his firm build reads deep (Patrick, 2026-11-30) */
 .film-on .scene-orbit.is-settled .scene-copy { opacity: 0; }
@@ -481,10 +493,6 @@
   /* The wide shot: it rises big into the empty space beside them, up where they look */
   .scene-orbit.is-settled .side3d { left: 38vw; width: 56vw; bottom: 11svh; }
   #scene-his-side.is-settled .side3d { left: 6vw; }
-  .side-tag b { font-size: var(--step-3); }
-  .queen3d { left: 25vw; width: 50vw; bottom: 17svh; }
-  .side-tag { right: auto; top: calc(var(--header-h) + 7svh); left: 34vw; max-width: 44vw; }
-  .side-tag-him { left: auto; right: 30vw; text-align: right; justify-items: end; }
-  .side-tag span { font-size: var(--step-1); }
+  .queen3d { left: 28vw; width: 44vw; bottom: 14svh; }
   #scene-his-side .clip-box, #scene-his-side.is-settled .clip-box { --at: calc((100vw - var(--w)) / 2); }
 }
