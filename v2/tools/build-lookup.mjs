@@ -1,10 +1,10 @@
 /**
- * Writes build/index.html: "Enter your code, see your bed". Type a six-character bed code
- * (js/shared/bed-code.js) and the page shows the bed it describes: both sides in glass, zone by
- * zone, which of the three beds it is, its top and size, and a way to put it in the cart.
- * No sign-in and nothing stored: the code itself carries the bed. ?code=1G3-V1B opens one directly,
- * which is the link Sleep Fit, its email and Explore our presets hand out.
- * Later (owed once the parts list is final): box numbers and guest pattern numbers open here too.
+ * Writes build/index.html: "Enter your pattern, see your bed". Type a nine-character pattern
+ * (js/shared/bed-code.js; older six-character codes still work) and the page shows the bed it
+ * describes: both sides in glass, zone by zone, which of the three beds it is with its layer icon,
+ * its top and size, a QR code that opens the same bed, and a way to put it in the cart.
+ * No sign-in and nothing stored: the pattern itself carries the bed. ?code=Q2A-8G1-2TD opens one
+ * directly, which is the link Sleep Fit, its email and Explore our presets hand out.
  * Copy: data/pages.json "lookupPage".
  *   npm run build
  */
@@ -17,6 +17,7 @@ const data = {
   lines: beds.lines.map(({ id, name, fromPrice, where }) => ({ id, name, fromPrice, where, slug: pages.beds.find(bed => bed.line === id)?.slug })),
   sizes: beds.sizes,
   codes: copy.fit.model.codes, covers: copy.fit.model.covers,
+  modelWords: Object.fromEntries(pages.beds.map(bed => [bed.line, bed.code])),
   cart: { name: copy.fit.model.cartName, option: copy.fit.model.cartOption },
   text
 };
@@ -35,7 +36,7 @@ writePage("build/index.html", pageHtml({
       <form class="lookup-card mold" data-lookup novalidate>
         <div class="field">
           <label for="code">${escapeHtml(text.label)}</label>
-          <input class="well num" id="code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="${escapeHtml(text.placeholder)}" aria-describedby="code-hint code-status">
+          <input class="well num" id="code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="13" placeholder="${escapeHtml(text.placeholder)}" aria-describedby="code-hint code-status">
           <span class="field-hint" id="code-hint">${escapeHtml(text.hint)}</span>
         </div>
         <button class="btn" type="submit">${iconHtml("code", { line: true })}${escapeHtml(text.button)}</button>

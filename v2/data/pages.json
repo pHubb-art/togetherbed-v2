@@ -365,11 +365,11 @@
         "5w",
         "7m"
       ],
-      "codeHeadline": "Already have a *bed code*?",
-      "codeBody": "Six characters from Sleep Fit, your email or a store. Type it in and see the bed again.",
+      "codeHeadline": "Already have a *pattern*?",
+      "codeBody": "Nine characters from Sleep Fit, your email or a store, in three groups of three. Type it in and see the bed again.",
       "codeCta": "See my bed",
-      "codeSample": "K7M-4Q2",
-      "codeLabel": "Bed code character"
+      "codeSample": "Q2A-8G1-2TD",
+      "codeLabel": "Pattern, part"
     }
   },
   "beds": [
@@ -413,7 +413,7 @@
           "l39-n"
         ]
       },
-      "code": "1.6.1",
+      "code": "Zoned comfort",
       "layers": [
         1,
         6,
@@ -440,7 +440,7 @@
         "cards": [
           {
             "kind": "stack",
-            "title": "1.6.1",
+            "title": "Zoned comfort",
             "text": "One support layer, six comfort zones, one comfort layer on top.",
             "code": [
               1,
@@ -505,7 +505,7 @@
               1
             ]
           },
-          "title": "1.6.1",
+          "title": "Zoned comfort",
           "text": "One support layer, six comfort zones, one comfort layer on top."
         },
         {
@@ -614,7 +614,7 @@
           "l37-n"
         ]
       },
-      "code": "6.1.1",
+      "code": "Zoned support",
       "layers": [
         6,
         1,
@@ -642,7 +642,7 @@
         "cards": [
           {
             "kind": "stack",
-            "title": "6.1.1",
+            "title": "Zoned support",
             "text": "Six support zones, then two shared comfort layers.",
             "code": [
               6,
@@ -700,7 +700,7 @@
               1
             ]
           },
-          "title": "6.1.1",
+          "title": "Zoned support",
           "text": "Six support zones, then two shared comfort layers.",
           "focus": "50% 20%"
         },
@@ -811,7 +811,7 @@
           "l37-n"
         ]
       },
-      "code": "6.6.6",
+      "code": "Fully zoned",
       "layers": [
         6,
         6,
@@ -838,7 +838,7 @@
         "cards": [
           {
             "kind": "stack",
-            "title": "6.6.6",
+            "title": "Fully zoned",
             "text": "Every layer zoned on both sides. Eighteen pieces, each picked for one of you.",
             "code": [
               6,
@@ -911,7 +911,7 @@
               6
             ]
           },
-          "title": "6.6.6",
+          "title": "Fully zoned",
           "text": "Every layer zoned on both sides. Eighteen pieces, each picked for one of you.",
           "focus": "50% 50%"
         },
@@ -1497,31 +1497,31 @@
   "cartPage": {
     "_cms": "Cart page (tools/build-cart.mjs, js/cart/main.js).",
     "title": "Your cart | together bed",
-    "description": "Your together bed cart: your bed with its build code, and PureCare sheets and pillows.",
+    "description": "Your together bed cart: your bed with its pattern, and PureCare sheets and pillows.",
     "headline": "Your cart",
     "ui": {
       "empty": "Your cart is empty.",
-      "emptyBody": "Build your bed first. Once Sleep Fit gives you a bed code, you can add the bed here. Sheets, pillows and protectors can go in any time.",
+      "emptyBody": "Build your bed first. Once Sleep Fit gives you a pattern, you can add the bed here. Sheets, pillows and protectors can go in any time.",
       "build": "Build your bed",
       "sheets": "Shop sheets",
       "pillows": "Shop pillows",
-      "code": "Bed code",
+      "code": "Pattern",
       "remove": "Remove",
       "qty": "Quantity",
       "subtotal": "Subtotal",
       "shipping": "Delivery and tax are worked out at checkout.",
       "checkout": "Check out",
       "checkoutNote": "This is a concept site, so checkout is not open yet. Nothing has been charged or saved.",
-      "inStore": "In store only: we send your build code to the store you choose, and you finish your order there.",
+      "inStore": "In store only: we send your pattern to the store you choose, and you finish your order there.",
       "pickStore": "Choose a store",
-      "bedNote": "Your bed is made to your build code.",
+      "bedNote": "Your bed is made to your pattern.",
       "edit": "Change the build",
       "noscript": "The cart needs JavaScript."
     }
   },
   "accountPage": {
     "title": "Sign in | together bed",
-    "description": "Sign in to keep your Sleep Fit, your build codes and your cart. Store staff sign in to run a fitting with you.",
+    "description": "Sign in to keep your Sleep Fit, your patterns and your cart. Store staff sign in to run a fitting with you.",
     "crumb": "Sign in",
     "headline": "Sign in. *No password.*",
     "lede": "We email you a link that signs you in. You don't need an account to use Sleep Fit or to shop. Signing in only keeps your answers and your builds for next time.",
@@ -1549,7 +1549,7 @@
           ],
           [
             "code",
-            "Every build code you make"
+            "Every pattern you make"
           ],
           [
             "cart",
@@ -1664,7 +1664,7 @@
       "ctaBed": "See the {line}",
       "ctaCompare": "Compare the three beds",
       "other": "Pick someone else",
-      "codeLabel": "Their bed code:"
+      "codeLabel": "Their pattern:"
     },
     "rosterLabel": "Pick a body type",
     "prev": "Previous sleeper",
@@ -1688,7 +1688,7 @@
     },
     "lineLabel": "Their bed",
     "from": "From {price}, queen",
-    "codeLabel": "Their bed code",
+    "codeLabel": "Their pattern",
     "bedLabel": "Their bed on each model",
     "best": "Best match",
     "shape": {
@@ -1715,23 +1715,23 @@
     "sideOf": "{name}'s side, head to foot. Darker glass is firmer."
   },
   "lookupPage": {
-    "title": "Enter your code: see your bed | together bed",
-    "description": "Type the six-character code from Sleep Fit, your email or your receipt and see the bed it describes, side by side and zone by zone. No sign-in.",
-    "crumb": "Enter your code",
-    "headline": "Enter your code, *see your bed*.",
-    "lede": "Every bed we build has a six-character code. It describes the bed, never you, so you can share it, bring it to a store or come back to it any time. No sign-in.",
-    "label": "Your bed code",
-    "placeholder": "1G3-V1B",
-    "hint": "On your Sleep Fit result, in your email or on your receipt. Six letters and numbers.",
+    "title": "Enter your pattern: see your bed | together bed",
+    "description": "Type the nine-character pattern from Sleep Fit, your email or your receipt and see the bed it describes, side by side and zone by zone. No sign-in.",
+    "crumb": "Enter your pattern",
+    "headline": "Enter your pattern, *see your bed*.",
+    "lede": "Every bed we build has a nine-character pattern. It describes the bed, never you, so you can share it, bring it to a store or come back to it any time. No sign-in.",
+    "label": "Your pattern",
+    "placeholder": "Q2A-8G1-2TD",
+    "hint": "On your Sleep Fit result, in your email or on your receipt. Nine letters and numbers in three groups. Older six-character codes still work.",
     "button": "See the bed",
-    "bad": "That code doesn't match a bed. Check for a swapped letter or number and try again.",
-    "emptyInput": "Type the six characters of your code first.",
-    "noCode": "No code yet?",
+    "bad": "That pattern doesn't match a bed. Check for a swapped letter or number and try again.",
+    "emptyInput": "Type the nine characters of your pattern first.",
+    "noCode": "No pattern yet?",
     "noCodeBody": "Sleep Fit asks a few questions about each of you and gives you one at the end.",
     "noCodeCta": "Start Sleep Fit",
     "presetsCta": "Or explore our presets",
     "result": {
-      "eyebrow": "Bed {code}",
+      "eyebrow": "Pattern {code}",
       "headline": "A *{line}*, {size}.",
       "sides": [
         "Left side",
@@ -1749,17 +1749,20 @@
       "top": "{cover} top",
       "price": "From {price}",
       "why": {
-        "1": "One feel along each side, so this bed is ready to order online.",
-        "2": "The comfort changes from zone to zone, so it's built with you in store.",
-        "3": "The support changes from zone to zone too, so every block is picked in store."
+        "1": "Comfort is tuned zone by zone over one support piece on each side, so this bed is ready to order online.",
+        "2": "The support changes from zone to zone under one comfort piece, so it's built with you in store.",
+        "3": "Comfort and support both change from zone to zone, so every block is picked in store."
       },
       "add": "Add this bed to cart",
       "added": "The bed is in your cart with its code.",
       "seeCart": "See cart",
       "store": "Try it in a store",
       "see": "About the {line}",
-      "staff": "Store staff: the same code opens this bed on the store's screen.",
-      "another": "Look up another code"
+      "staff": "Store staff: scan the QR code or type the pattern to open this bed on the store's screen.",
+      "qr": "Scan to open this bed",
+      "older": "This is an older six-character code. The same bed's pattern is now {code}.",
+      "layers": "How it's built",
+      "another": "Look up another pattern"
     }
   },
   "shopAllPage": {
@@ -1807,7 +1810,7 @@
       "contact": {
         "h": "Your *contact*",
         "email": "Email",
-        "emailHint": "For your receipt and your bed code. Nothing else unless you say so below.",
+        "emailHint": "For your receipt and your pattern. Nothing else unless you say so below.",
         "news": "Send me sleep tips and offers now and then."
       },
       "delivery": {
@@ -1840,7 +1843,7 @@
         "h": "Your *store*",
         "body": "Your {line} is built with you in store. Pick the store that will build it. You pay for the bed there, after you lie on it.",
         "label": "Store",
-        "shares": "The store sees your name, your email and your bed code. Never your answers or your body details.",
+        "shares": "The store sees your name, your email and your pattern. Never your answers or your body details.",
         "phoneOk": "The store may call me to set up a time (shares your phone number)."
       },
       "payment": {
@@ -1871,7 +1874,7 @@
       "taxLater": "Worked out from your address",
       "total": "Total today",
       "inStore": "Paid in store",
-      "bedCode": "Bed code {code}",
+      "bedCode": "Pattern {code}",
       "edit": "Change the cart"
     },
     "place": "Place order",

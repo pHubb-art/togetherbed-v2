@@ -70,8 +70,9 @@
 /* ---------- What is inside: the three layers in glass ----------
    Top of the bed at the top of the picture. A layer is one wide pane, or six: two sides by three zones. */
 .inside-head { display: grid; gap: var(--space-3); }
-.inside-code { display: flex; align-items: baseline; font-size: clamp(4.5rem, 24vw, 11rem); font-weight: var(--weight-display); line-height: 0.9; letter-spacing: -0.04em; }
-.inside-code span { font-weight: var(--weight-light); }
+.inside-code { display: flex; align-items: center; font-size: clamp(2.2rem, 9vw, 4.5rem); font-weight: var(--weight-display); line-height: 1; letter-spacing: -0.02em; }
+.inside-code .model-tag { gap: 0.3em; white-space: normal; }
+.inside-code .model-icon { width: 1.2em; }
 .inside-head .lede { font-size: var(--step-0); font-weight: var(--weight-regular); max-width: 36ch; }
 .tiers { display: grid; gap: 0; margin: var(--space-6) 0 0; padding: 0; list-style: none; }
 .tier { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-4); align-items: center; transition-delay: calc(var(--order) * 0.14s); }
@@ -147,7 +148,7 @@
   .choose-list { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-6); }
   .inside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--space-8); align-items: start; }
   .inside-head { position: sticky; top: calc(var(--header-h) + var(--space-6)); gap: var(--space-4); }
-  .inside-code { font-size: clamp(8rem, 13vw, 13rem); }
+  .inside-code { font-size: clamp(3.5rem, 5.5vw, 5.5rem); }
   .inside-head .lede { font-size: var(--step-1); }
   .tiers { margin-top: 0; }
   .tier { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-6); }

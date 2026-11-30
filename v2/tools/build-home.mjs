@@ -229,7 +229,7 @@ const bedsSection = `<section class="beds-row wrap" id="beds">
       </ul>
     </section>`;
 
-/* Explore our presets and Enter your code: six of the twenty-four, then the code box */
+/* Explore our presets and Enter your pattern: six of the twenty-four, then the pattern boxes (three groups of three) */
 const presetPeople = readData("fit-presets").bodies.flatMap(body => ["w", "m"].map(figure => ({ id: `${body.id}${figure}`, body, ...body.people[figure] })));
 const presetsSection = (() => {
   const block = home.presets;
@@ -250,7 +250,7 @@ const presetsSection = (() => {
         ${iconHtml("code")}
         <span><strong>${headlineHtml(block.codeHeadline)}</strong><span>${escapeHtml(block.codeBody)}</span></span>
         <span class="code-boxes" role="group" aria-label="${escapeHtml(block.codeLabel)}">
-          ${[...block.codeSample.replace("-", "")].map((char, index) => `${index === 3 ? '<i class="code-dash" aria-hidden="true">-</i>' : ""}<input class="code-box well" type="text" inputmode="text" maxlength="1" autocomplete="${index ? "off" : "one-time-code"}" autocapitalize="characters" spellcheck="false" placeholder="${escapeHtml(char)}" aria-label="${escapeHtml(block.codeLabel)} ${index + 1} / 6">`).join("")}
+          ${block.codeSample.split("-").map((group, index) => `${index ? '<i class="code-dash" aria-hidden="true">-</i>' : ""}<input class="code-box well" type="text" inputmode="text" maxlength="3" autocomplete="${index ? "off" : "one-time-code"}" autocapitalize="characters" spellcheck="false" placeholder="${escapeHtml(group)}" aria-label="${escapeHtml(block.codeLabel)} ${index + 1} / 3">`).join("")}
         </span>
         <input type="hidden" name="code">
         <button class="btn btn-small" type="submit">${escapeHtml(block.codeCta)}</button>

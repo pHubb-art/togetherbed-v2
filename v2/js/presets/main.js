@@ -15,6 +15,7 @@ import { typicalLevel } from "../fit/bed-lines.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { cubeSideHtml, dropBlocks } from "../shared/cube-bed.js";
 import { encodeBed } from "../shared/bed-code.js";
+import { modelTagHtml } from "../shared/model-tag.js";
 import { drawCutout } from "../story/cutout.js";
 
 const data = JSON.parse(document.getElementById("presets-data").textContent);
@@ -39,8 +40,8 @@ const clip = (who, kind) => data.clips?.[who.id]?.[kind] || `${toRoot}img/charac
 
 /* ---------- One side of the bed, as levels ---------- */
 const sideFor = (body, pose) => ({ comfort: body.levels[pose].map(([top]) => top), support: body.levels[pose].map(([, support]) => support) });
-/* The three models (Patrick 2026-11-29): Fit 1.6.1 = one support under the side, comfort by zone;
-   Tailored 6.1.1 = support by zone, one comfort layer; Bespoke 6.6.6 = every block by zone.
+/* The three models (Patrick 2026-11-29): Fit (zoned comfort) = one support under the side, comfort by zone;
+   Tailored (zoned support) = support by zone, one comfort layer; Bespoke (fully zoned) = every block by zone.
    The best match is the simplest model that holds what this body needs. */
 const varies = levels => levels.some(level => level !== levels[0]);
 const bestLine = side => varies(side.support) ? (varies(side.comfort) ? 3 : 2) : 1;
@@ -134,16 +135,16 @@ function cubeFor(who, side, lineId, options = {}) {
 }
 function renderBuild({ fresh = true } = {}) {
   const { who, pose } = state, body = bodyOf(who), { side, line, best } = onModel(body, pose, state.line);
-  const code = encodeBed({ sides: [side, side] });
+  const code = encodeBed({ sides: [side, side], line: line.id });
   build.innerHTML = `${cubeFor(who, side, line.id)}
     <p class="select-cube-name">${escape(fill(text.sideOf, { name: who.name }))}</p>
     <fieldset class="seg-group select-model">
       <legend>${escape(text.bedLabel)}</legend>
       <div class="seg-row well" style="--seg-count:3">${data.lines.map(each =>
-        `<label class="seg"><input type="radio" name="line" value="${each.id}"${each.id === line.id ? " checked" : ""}><span>${escape(each.name)}<small class="num">${escape(each.code)}</small>${each.id === best ? `<em class="seg-best">${escape(text.best)}</em>` : ""}</span></label>`).join("")}</div>
+        `<label class="seg"><input type="radio" name="line" value="${each.id}"${each.id === line.id ? " checked" : ""}><span>${escape(each.name)}<small>${modelTagHtml(each.code, each.id)}</small>${each.id === best ? `<em class="seg-best">${escape(text.best)}</em>` : ""}</span></label>`).join("")}</div>
     </fieldset>
     <div class="select-line">
-      <p class="select-line-name"><a href="${toRoot}beds/${line.slug}/">${escape(line.name)} <span class="num is-code">${escape(line.code)}</span></a> <span class="num">${escape(fill(text.from, { price: money(line.fromPrice) }))}</span></p>
+      <p class="select-line-name"><a href="${toRoot}beds/${line.slug}/">${escape(line.name)} ${modelTagHtml(line.code, line.id)}</a> <span class="num">${escape(fill(text.from, { price: money(line.fromPrice) }))}</span></p>
       <p class="select-line-shape">${escape(fill(text.shape[line.id], { support: side.support[0].toLowerCase(), comfort: side.comfort[0].toLowerCase() }))}</p>
       <p class="select-line-code">${escape(text.codeLabel)} <a class="num" href="${toRoot}build/?code=${code}">${code}</a></p>
     </div>`;
@@ -293,7 +294,7 @@ function stepWords() {
   const { who, body, pose, step } = current, { side, line } = onModel(body, pose, state.line);
   const values = { name: who.name, line: line.name, list: step === 1 ? levelsInWords(side.support) : levelsInWords(side.comfort), why: tourText.why[line.id] };
   const words = tourText.steps[step];
-  return { h: fill(words.h, values), p: fill(words.p, values), line, code: encodeBed({ sides: [side, side] }) };
+  return { h: fill(words.h, values), p: fill(words.p, values), line, code: encodeBed({ sides: [side, side], line: line.id }) };
 }
 
 function renderTour({ focus = false, still: quiet = false } = {}) {

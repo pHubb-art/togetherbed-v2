@@ -10,6 +10,7 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { readData, escapeHtml, headlineHtml, artHtml } from "./page.mjs";
+import { modelTagHtml } from "../js/shared/model-tag.js";
 
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
@@ -99,7 +100,7 @@ const fullPage = (bed, line, card, index, total, photoId) => `<!doctype html><ht
 <div class="c is-top${card.split ? " is-split" : ""}" style="--focus:${card.focus || "50% 50%"};--ground:${GROUNDS[index % GROUNDS.length]}">
   ${card.split ? `<div class="c-split">${card.split.map(half => `<figure style="--focus:${half.focus || "50% 50%"}"><img src="${photoSrc(half.photo)}" alt=""><figcaption>${escapeHtml(half.label)}</figcaption></figure>`).join("")}</div>`
                : `<img src="${photoSrc(photoId)}" alt="">`}
-  <div class="c-top"><span>The ${escapeHtml(line.name)} <span class="num">${escapeHtml(bed.code)}</span></span><span class="num">${index + 1} / ${total}</span></div>
+  <div class="c-top"><span>The ${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.layers)}</span><span class="num">${index + 1} / ${total}</span></div>
   <div class="c-panel frost">
     <i class="pane sq" style="--c:var(--color-${["rose", "honey", "lilac"][index % 3]});--a:.55"></i><i class="pane sq" style="--c:var(--color-${["apricot", "rose", "honey"][index % 3]});--a:.45"></i>
     <div class="c-row"><div><h2>${headlineHtml(card.title.replace(/^(\S+)/, "*$1*"))}</h2><p>${escapeHtml(card.text)}</p></div>${card.art ? `<div class="c-inart"><div>${artHtml(card.art)}</div></div>` : ""}</div>
@@ -146,7 +147,7 @@ const cardPage = (bed, line, card, index, total) => `<!doctype html><html><head>
   .c-person img { position: absolute; left: 40px; bottom: 0; height: 720px; width: auto; }
 </style></head><body>
 <div class="c">
-  <div class="c-top"><span>The ${escapeHtml(line.name)} <span class="num">${escapeHtml(bed.code)}</span></span><span class="num">${index + 1} / ${total}</span></div>
+  <div class="c-top"><span>The ${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.layers)}</span><span class="num">${index + 1} / ${total}</span></div>
   <div class="c-stage">${art(card, bed.slug)}</div>
   <div class="c-words"><h2>${headlineHtml(card.title.replace(/^(\S+)/, "*$1*"))}</h2><p>${escapeHtml(card.text)}</p>${card.cta ? `<span class="c-cta">${escapeHtml(card.cta)} →</span>` : ""}</div>
   <div class="c-foot"><svg viewBox="0 0 492.3 120.56" role="img" aria-label="together bed"><use href="img/logo.svg#wordmark"></use></svg><span>Build yours at togetherbed.com</span></div>

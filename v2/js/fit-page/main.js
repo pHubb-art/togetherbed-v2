@@ -17,6 +17,7 @@ import { coverOf, foamsFor, withFoam, foamColor } from "./foams.js";
 import { showRealBed, configureRealBed } from "./real-bed.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { addLine } from "../shared/cart-store.js";
+import { patternQrSvg } from "../shared/pattern-qr.js";
 import { introView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange, bedCodeFor } from "./views.js";
 
 const app = document.getElementById("fit-app");
@@ -43,6 +44,7 @@ function render({ moveFocus = true } = {}) {
   else if (flow.screen === "tune") app.innerHTML = tuneView(text, flow, bed, bedData);
   else if (finished) app.innerHTML = resultView(text, flow, bed, bedData, color, fitsFor(flow));
   else app.innerHTML = questionView(text, flow, bedData, bed);
+  for (const holder of app.querySelectorAll("[data-qr]")) patternQrSvg(holder.dataset.qr, { label: holder.dataset.qrLabel }).then(svg => { if (holder.isConnected) holder.innerHTML = svg; }).catch(() => holder.remove());
 
   // Questions: the glass bed lays layers down with every answer. Result: the real bed, built from the answers.
   if (finished) showBuiltBed(bed);
@@ -123,7 +125,7 @@ const ACTIONS = {
 
 /**
  * The bed goes in the cart only from here, after the fitting: the line the answers point to,
- * in the size and top the visitor started from, with its build code. One bed per code.
+ * in the size and top the visitor started from, with its pattern. One bed per pattern.
  */
 function addBedToCart() {
   const text = copy.fit.model, bed = buildBed(flow, bedData), line = bed.line;

@@ -392,7 +392,7 @@
 .home-code .btn { grid-column: 2; justify-self: start; }
 /* Six boxes like a one-time code: a faint sample in each until you click in (Patrick, 2026-11-30) */
 .code-boxes { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; }
-.code-box { --sq-r: 12px; width: 0; flex: 1 1 0; max-width: 52px; aspect-ratio: 5 / 6; padding: 0; border: 0; border-radius: var(--sq-r); corner-shape: squircle; text-align: center; font: 600 var(--step-2) / 1 var(--font-body, inherit); text-transform: uppercase; color: var(--text); caret-color: var(--text); }
+.code-box { --sq-r: 14px; width: 0; flex: 1 1 0; max-width: 104px; height: 56px; padding: 0; letter-spacing: 0.12em; text-indent: 0.12em; border: 0; border-radius: var(--sq-r); corner-shape: squircle; text-align: center; font: 600 var(--step-2) / 1 var(--font-body, inherit); text-transform: uppercase; color: var(--text); caret-color: var(--text); }
 .code-box::placeholder { color: var(--text); opacity: 0.2; transition: opacity 0.2s; }
 .code-box:focus::placeholder { opacity: 0; }
 .code-box:focus { outline: none; box-shadow: inset 0 0 0 2px var(--text); }
@@ -405,7 +405,7 @@
   .home-code { grid-column: 1 / -1; grid-template-columns: 44px minmax(0, 1fr) auto auto; padding: var(--space-4) var(--space-5); }
   .home-code .btn { grid-column: auto; }
   .code-boxes { grid-column: auto; }
-  .code-box { width: 48px; flex: none; }
+  .code-box { width: 96px; flex: none; }
 }
 
 /* ---------- 3 and 6. Her side, his side: built while they slide the controls (Patrick, 2026-11-30) ----------

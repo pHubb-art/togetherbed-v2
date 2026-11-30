@@ -9,6 +9,7 @@
  *   npm run build
  */
 import { pageHtml, writePage, readData, headlineHtml, escapeHtml, iconHtml, partnerLogo, galleryHtml, photoHtml, photoFile } from "./page.mjs";
+import { modelTagHtml } from "../js/shared/model-tag.js";
 
 const data = readData("purecare");
 const ui = data.ui;
@@ -205,7 +206,7 @@ function bedTile(bed, toRoot, index) {
             <span class="pc-photos">${photoHtml(bed.tile, toRoot, { sizes: "(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw", first: index === 0, className: "pc-main" })}</span>
             <span class="pc-text">
               <span class="pc-brand">${escapeHtml(text.bedBrand)}</span>
-              <strong class="pc-name">${escapeHtml(line.name)} <span class="num">${escapeHtml(bed.code)}</span></strong>
+              <strong class="pc-name">${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.layers)}</strong>
               <span class="pc-price"><span>${escapeHtml(ui.from)}</span> <b class="num">${price(line.fromPrice)}</b></span>
               <span class="pc-line">${escapeHtml(bed.tagline)}</span>
               <span class="pc-sizes">${escapeHtml(text.bedNote)}</span>

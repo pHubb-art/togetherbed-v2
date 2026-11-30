@@ -6,6 +6,7 @@
  *   npm run build
  */
 import { pageHtml, writePage, readData, photoHtml, photoFile, headlineHtml, escapeHtml, money } from "./page.mjs";
+import { modelTagHtml } from "../js/shared/model-tag.js";
 
 const pages = readData("pages"), beds = readData("beds");
 const text = pages.comparePage, where = pages.bedPage.where, toRoot = "../";
@@ -25,7 +26,7 @@ const card = bed => {
   return `<li class="cmp-card mold">
         <a class="frame mold" href="${toRoot}beds/${bed.slug}/">${photoHtml(bed.tile, toRoot, { sizes: "(min-width: 60rem) 30vw, 100vw", className: "sq" })}</a>
         <div class="cmp-head">
-          <h2><strong>${escapeHtml(line.name)}</strong> <span class="num">${escapeHtml(bed.code)}</span></h2>
+          <h2><strong>${escapeHtml(line.name)}</strong> ${modelTagHtml(bed.code, bed.layers)}</h2>
           <p class="pill${line.where === "online" ? " pill-honey" : ""}">${escapeHtml(where[line.where])}</p>
         </div>
         <p class="cmp-price num">${money(line.fromPrice)}</p>
@@ -48,7 +49,7 @@ const table = `<section class="cmp-table wrap" id="table">
       <h2>${headlineHtml(text.tableHeadline)}</h2>
       <div class="compare-scroll">
         <table class="compare-table">
-          <thead><tr><td></td>${pages.beds.map(bed => `<th scope="col"><strong>${escapeHtml(lineOf(bed).name)}</strong> <span class="num">${escapeHtml(bed.code)}</span></th>`).join("")}</tr></thead>
+          <thead><tr><td></td>${pages.beds.map(bed => `<th scope="col"><strong>${escapeHtml(lineOf(bed).name)}</strong> ${modelTagHtml(bed.code, bed.layers)}</th>`).join("")}</tr></thead>
           <tbody>
             ${text.rows.map(([label, key]) => `<tr><th scope="row">${escapeHtml(label)}</th>${pages.beds.map(bed => `<td>${escapeHtml(cell(bed, key))}</td>`).join("")}</tr>`).join("\n            ")}
           </tbody>

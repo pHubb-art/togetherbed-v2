@@ -23,7 +23,7 @@
           { "icon": "help", "title": "Questions", "body": "Short answers to what people ask most.", "href": "help/faq/" },
           { "icon": "store", "title": "Talk to a store", "body": "Lie on it, change a side, or ask anything in person.", "href": "stores/" }
         ] },
-        { "type": "cta", "headline": "Have your *bed code?*", "body": "Every bed has a six-character code. Enter it to see exactly what's inside yours.", "buttons": [["Enter your code", "build/"], ["About together bed", "about/", "quiet"]] }
+        { "type": "cta", "headline": "Have your *pattern?*", "body": "Every bed has a nine-character pattern. Enter it to see exactly what's inside yours.", "buttons": [["Enter your pattern", "build/"], ["About together bed", "about/", "quiet"]] }
       ]
     },
     {
@@ -76,7 +76,7 @@
           "Softening you can feel but can't measure. That's comfort settling in, and a swap is the fix.",
           "Damage from a bed frame that doesn't support the base."
         ] },
-        { "type": "cta", "headline": "Need a *claim?*", "body": "Have your bed code ready. It tells us every piece in your bed, so you never have to describe it.", "buttons": [["Find a store", "stores/"], ["Enter your code", "build/", "quiet"]] }
+        { "type": "cta", "headline": "Need a *claim?*", "body": "Have your pattern ready. It tells us every piece in your bed, so you never have to describe it.", "buttons": [["Find a store", "stores/"], ["Enter your pattern", "build/", "quiet"]] }
       ]
     },
     {
@@ -128,13 +128,13 @@
         ] },
         { "type": "faq", "headline": "Buying *it.*", "items": [
           ["Why is there no Add to cart on the bed pages?", "Every bed is built for the two people sleeping on it. Sleep Fit asks a few questions about each of you first, then shows your bed and its price."],
-          ["Do I have to sign in?", "No. Your answers stay in your browser. You can email your results to yourself, or bring your bed code to a store."],
-          ["What is a bed code?", "Six characters that describe a bed, never a person. Anyone with the code sees the bed, never your answers."],
+          ["Do I have to sign in?", "No. Your answers stay in your browser. You can email your results to yourself, or bring your pattern to a store."],
+          ["What is a pattern?", "Nine characters that describe a bed, never a person. Anyone with the code sees the bed, never your answers."],
           ["Can I buy the upper models online?", "Tailored and Bespoke are built with you in store. You pay there, after you lie on it."]
         ] },
         { "type": "faq", "headline": "Your *privacy.*", "items": [
           ["Do you keep my photo?", "No. The photo step runs on your phone and is never uploaded."],
-          ["What does a store see?", "Your name, your email and your bed code, and only if you say yes. Never your answers or your body details."],
+          ["What does a store see?", "Your name, your email and your pattern, and only if you say yes. Never your answers or your body details."],
           ["How long do you keep an account?", "An account you don't use for six months is deleted."]
         ] }
       ]
@@ -169,7 +169,7 @@
     "eyebrow": "How to build your bed",
     "headline": "Twenty minutes. *No tools.*",
     "lede": "Every piece is labelled with its layer, zone and side, and an arrow to the head end. Follow the boxes in order.",
-    "codeHint": "Scanned the QR on your box? Your bed code is printed under it. Enter it to see your exact build.",
+    "codeHint": "Scanned the QR on your box? Your pattern is printed under it. Enter it to see your exact build.",
     "video": { "title": "Watch it go together", "length": "1 minute", "note": "Video coming soon" },
     "steps": [
       { "icon": "base", "box": "Box 3", "title": "Set the base", "body": "Open box 3. Unfold the base where the bed will stand, with the head end against the wall. Stand the zip-around wall up on all four sides." },
@@ -183,7 +183,7 @@
       "body": "Every piece carries one. Read it in your language.",
       "rows": [["Layer", "Comfort one"], ["Zone", "Hips"], ["Side", "Left"], ["Head end", "→"]],
       "languages": [["EN", "Comfort one · Hips · Left side"], ["ES", "Confort uno · Caderas · Lado izquierdo"], ["FR", "Confort un · Hanches · Côté gauche"]],
-      "code": "Bed code K7M-4Q2"
+      "code": "Pattern Q2A-8G1-2TD"
     },
     "help": { "headline": "Rather we *build it?*", "body": "White glove delivery brings it in, builds it and takes the boxes away.", "buttons": [["Delivery options", "help/delivery/"], ["Ask a store", "stores/", "quiet"]] }
   },
@@ -205,11 +205,11 @@
       { "icon": "account", "title": "Sign in once", "body": "With your store email. The tablet stays in associate mode for your shift." },
       { "icon": "full", "title": "Go full screen", "body": "Sleep Fit fills the screen, with no menu or browser to distract." },
       { "icon": "sides", "title": "Fit both sides", "body": "Each of them answers for themselves. Let them lie on the floor bed as the layers change." },
-      { "icon": "email", "title": "Send their results", "body": "They type their own email. Results and the bed code go to them." }
+      { "icon": "email", "title": "Send their results", "body": "They type their own email. Results and the pattern go to them." }
     ],
     "privacy": {
       "headline": "What the store *keeps.*",
-      "keeps": ["Their name and email, only if they tick yes", "Their phone number, only on a separate yes", "The bed code and which bed it points to"],
+      "keeps": ["Their name and email, only if they tick yes", "Their phone number, only on a separate yes", "The pattern and which bed it points to"],
       "never": ["Their answers to the questions", "Height, weight or any body detail", "Any photo"],
       "keepsLabel": "The store sees",
       "neverLabel": "The store never sees"

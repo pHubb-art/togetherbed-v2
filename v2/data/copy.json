@@ -194,21 +194,21 @@
       "caption": "The top is off so you can see your comfort blocks, each in its own color."
     },
     "model": {
-      "from": "Starting from {name} {code}, {cover}, {size}.",
+      "from": "Starting from {name} ({code}), {cover}, {size}.",
       "change": "Change bed",
       "eyebrow": "Your bed",
-      "match": "{name} {code} fits what you told us.",
-      "more": "You started on {chosen}. Your answers ask for zones tuned to each of you, which {name} {code} does.",
-      "less": "You started on {chosen}. {name} {code} already covers what you told us, for less.",
+      "match": "{name} ({code}) fits what you told us.",
+      "more": "You started on {chosen}. Your answers ask for zones tuned to each of you, which {name} ({code}) does.",
+      "less": "You started on {chosen}. {name} ({code}) already covers what you told us, for less.",
       "see": "See {name}",
       "email": "Email me my build",
       "emailSubject": "My together bed build",
-      "emailBody": "My together bed: {name} {code}, bed code {bedCode}.\n{sides}\nSee it again, or show it in a store: {link}",
+      "emailBody": "My together bed: {name} ({code}), pattern {bedCode}.\n{sides}\nSee it again, or show it in a store: {link}",
       "emailNote": "Opens your own email, addressed to you. Nothing is saved on our side.",
       "codes": {
-        "1": "1.6.1",
-        "2": "6.1.1",
-        "3": "6.6.6"
+        "1": "zoned comfort",
+        "2": "zoned support",
+        "3": "fully zoned"
       },
       "covers": {
         "performance": "Performance",
@@ -216,17 +216,17 @@
       },
       "add": "Add this bed to cart",
       "customize": "Customize",
-      "added": "Your bed is in the cart with its build code.",
+      "added": "Your bed is in the cart with its pattern.",
       "seeCart": "See cart",
-      "codeLabel": "Your bed code",
-      "cartName": "together bed {name} {code}",
+      "codeLabel": "Your pattern",
+      "cartName": "together bed {name} ({code})",
       "cartOption": "{size}, {cover} top",
       "sizes": {
         "Q": "Queen",
         "K": "King",
         "X": "Twin XL"
       },
-      "codeNote": "Six characters that describe the bed, never you. Type it on Enter your code, or show it in a store, to see this bed again."
+      "codeNote": "Nine characters that describe the bed, never you. Type it on Enter your pattern, or show it in a store, to see this bed again."
     },
     "v2": {
       "body": {
@@ -385,7 +385,7 @@
     "elsewhere": {
       "presets": "Rather look around first?",
       "presetsLink": "Explore our presets",
-      "code": "Have a bed code?",
+      "code": "Have a pattern?",
       "codeLink": "Enter it here"
     },
     "name": "Sleep Fit",
@@ -556,7 +556,7 @@
       "pillows": "A pillow for each side.",
       "protectors": "A washable layer that keeps your bed fresh.",
       "presets": "Twenty-four sleepers and the beds we'd build them.",
-      "lookup": "See any bed from its six-character code.",
+      "lookup": "See any bed from its nine-character pattern.",
       "manual": "Skip the questions and start from our standard bed.",
       "account": "Your Sleep Fit and builds. Store staff sign in here too.",
       "help": "Trial, warranty, delivery and how to build it"
@@ -584,7 +584,7 @@
     "allProtectors": "Shop all protectors",
     "account": "Sign in",
     "presets": "Explore our presets",
-    "lookup": "Enter your code",
+    "lookup": "Enter your pattern",
     "manual": "Build it yourself",
     "mattresses": "Mattresses",
     "bedding": "Bedding",

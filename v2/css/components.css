@@ -919,3 +919,7 @@ html.viewer-open { overflow: hidden; }
 .cube3d .blk { opacity: 0; translate: 0 -14cqi; transition: opacity 0.3s linear, translate 0.6s cubic-bezier(0.3, 1.4, 0.5, 1); }
 .cube3d .blk.is-in { opacity: 1; translate: 0 0; }
 @media (prefers-reduced-motion: reduce) { .cube3d .blk { transition: none; } }
+
+/* Model name: plain words with a three-bar layer icon (js/shared/model-tag.js). A solid bar is one piece, a split bar is zoned. */
+.model-tag { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; vertical-align: middle; }
+.model-icon { width: 1.15em; height: auto; flex: none; }

@@ -4,9 +4,10 @@
  * support feel for a whole side. These helpers connect the two and decide
  * which product line a bed belongs to.
  *
- * Line 1: one feel per side (a pre-build). Ordered online.
- * Line 2: comfort differs by zone, support is the same along the side. Built in store.
- * Line 3: support differs by zone too. Built in store.
+ * The three models (Patrick 2026-11-29, labels 2026-11-30):
+ * Line 1 Fit, "zoned comfort": comfort by zone over one support piece per side. Ordered online.
+ * Line 2 Tailored, "zoned support": support by zone under one comfort piece. Built in store.
+ * Line 3 Bespoke, "fully zoned": comfort and support both by zone. Built in store.
  */
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "./constants.js";
 
@@ -14,8 +15,8 @@ const allSame = values => values.every(value => value === values[0]);
 
 /** Product line (1, 2 or 3) for one side of the bed. */
 export function lineForSide(side) {
-  if (!allSame(side.support)) return 3;
-  return allSame(side.comfort) ? 1 : 2;
+  if (allSame(side.support)) return 1;
+  return allSame(side.comfort) ? 2 : 3;
 }
 
 /** A bed needs the highest line that either of its sides needs. */

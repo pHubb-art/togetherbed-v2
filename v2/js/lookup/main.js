@@ -1,12 +1,14 @@
 /**
- * Enter your code (build/index.html, written by tools/build-lookup.mjs).
- * Reads a bed code, turns it back into the bed (js/shared/bed-code.js) and shows it:
- * both sides in glass, a zone-by-zone table, the bed line, top, size and price, and Add to cart.
+ * Enter your pattern (build/index.html, written by tools/build-lookup.mjs).
+ * Reads a pattern (or an older six-character code), turns it back into the bed (js/shared/bed-code.js)
+ * and shows it: both sides in glass, a zone-by-zone table, the model with its layer icon, top, size
+ * and price, a QR code that opens the same bed, and Add to cart.
  * The address follows the code (?code=…), so a shared link or Back lands on the same bed.
  */
-import { decodeBed } from "../shared/bed-code.js";
+import { decodeBed, encodeBed } from "../shared/bed-code.js";
+import { modelTagHtml } from "../shared/model-tag.js";
+import { patternQrSvg } from "../shared/pattern-qr.js";
 import { bedArtHtml } from "../shared/bed-art.js";
-import { lineForBed } from "../fit/bed-lines.js";
 import { addLine } from "../shared/cart-store.js";
 
 const data = JSON.parse(document.getElementById("lookup-data").textContent);
@@ -31,7 +33,8 @@ function say(message, bad = false) {
 function render(bed, { animate = true } = {}) {
   const solo = bed.size === "X";
   const sides = solo ? [bed.sides[0]] : bed.sides;
-  const line = data.lines.find(each => each.id === lineForBed(sides));
+  const line = data.lines.find(each => each.id === bed.line);
+  const pattern = bed.version === 1 ? encodeBed({ sides, cover: bed.cover, size: bed.size, line: bed.line }) : bed.code;
   const size = data.sizes.find(each => each.id === bed.size) || data.sizes[0];
   const price = line.fromPrice + (size.priceAdd || 0);
   const twin = !solo && same(bed.sides[0], bed.sides[1]);
@@ -40,13 +43,15 @@ function render(bed, { animate = true } = {}) {
           <thead><tr><td></td><th scope="col">${escape(words.comfort)}</th><th scope="col">${escape(words.support)}</th></tr></thead>
           <tbody>${words.zones.map((zone, index) => `<tr><th scope="row">${escape(zone)}</th><td>${escape(side.comfort[index])}</td><td>${escape(side.support[index])}</td></tr>`).join("")}</tbody>
         </table>`;
-  shownBed = { bed, line, size, price };
+  shownBed = { bed, line, size, price, pattern };
   result.innerHTML = `<div class="lookup-stage mold">
         <div class="bed-art">${bedArtHtml({ sides, layers: 3, fresh: animate ? 0 : 3, baseNew: animate, names })}</div>
       </div>
       <div class="lookup-words">
-        <p class="eyebrow num">${escape(fill(words.eyebrow, { code: bed.code }))}</p>
-        <h2 tabindex="-1">${headline(fill(words.headline, { line: `${line.name} ${data.codes[line.id]}`, size: size.label }))}</h2>
+        <p class="eyebrow num">${escape(fill(words.eyebrow, { code: pattern }))}</p>
+        <h2 tabindex="-1">${headline(fill(words.headline, { line: line.name, size: size.label }))}</h2>
+        <p class="lookup-model">${modelTagHtml(data.modelWords[line.id], line.id)}</p>
+        ${bed.version === 1 ? `<p class="field-hint">${escape(fill(words.older, { code: pattern }))}</p>` : ""}
         <p>${escape(words.why[line.id])}</p>
         <p class="lookup-facts"><span class="pill">${escape(fill(words.top, { cover: data.covers[bed.cover] || bed.cover }))}</span> <span class="pill">${escape(size.label)}</span> <strong class="num">${escape(fill(words.price, { price: money(price) }))}</strong></p>
         <div class="lookup-sides${twin || solo ? " is-one" : ""}">
@@ -57,10 +62,13 @@ function render(bed, { animate = true } = {}) {
           <a class="btn btn-quiet" href="${toRoot}stores/">${escape(words.store)}</a>
           <a class="btn btn-quiet" href="${toRoot}beds/${line.slug}/">${escape(fill(words.see, { line: line.name }))}</a>
         </div>
+        <figure class="lookup-qr"><span class="lookup-qr-art" data-qr></span><figcaption><strong class="num">${escape(pattern)}</strong><span>${escape(words.qr)}</span></figcaption></figure>
         <p class="field-hint">${escape(words.staff)}</p>
         <button class="btn btn-quiet lookup-again" type="button" data-again>${escape(words.another)}</button>
       </div>`;
   result.hidden = false;
+  const holder = result.querySelector("[data-qr]");
+  patternQrSvg(pattern, { toRoot, label: `${words.qr}: ${pattern}` }).then(svg => { if (holder.isConnected) holder.innerHTML = svg; }).catch(() => holder.closest("figure")?.remove());
 }
 
 function look(typed, { push = true, animate = true } = {}) {
@@ -86,9 +94,9 @@ result.addEventListener("click", event => {
     return;
   }
   if (!event.target.closest("[data-add]") || !shownBed) return;
-  const { bed, line, size, price } = shownBed;
+  const { bed, line, size, price, pattern } = shownBed;
   addLine({
-    key: `bed|${bed.code}`, kind: "bed", code: bed.code, where: line.where,
+    key: `bed|${pattern}`, kind: "bed", code: pattern, where: line.where,
     name: fill(data.cart.name, { name: line.name, code: data.codes[line.id] }),
     option: fill(data.cart.option, { size: size.label, cover: data.covers[bed.cover] || bed.cover }),
     price, url: `beds/${line.slug}/`

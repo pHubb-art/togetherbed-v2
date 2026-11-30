@@ -46,3 +46,13 @@
   .lookup-stage { position: sticky; top: calc(var(--header-h) + var(--space-4)); min-height: 30rem; }
   .lookup-stage .bed3d { width: min(20vw, 19rem); --lift: 30px; }
 }
+
+/* The model under the headline, and the QR that opens the same bed (js/shared/pattern-qr.js) */
+.lookup-model { font-size: var(--step-1); }
+.lookup-qr { display: flex; align-items: center; gap: var(--space-3); margin: 0; }
+.lookup-qr-art { width: 112px; aspect-ratio: 1; flex: none; border-radius: 12px; overflow: hidden; background: #fff; }
+.lookup-qr-art:empty { background: var(--surface-2, rgba(0, 0, 0, 0.04)); }
+.pattern-qr { display: block; width: 100%; height: auto; }
+.lookup-qr figcaption { display: grid; gap: 2px; }
+.lookup-qr figcaption strong { font-size: var(--step-1); letter-spacing: 0.08em; }
+.lookup-qr figcaption span { font-size: var(--step--1); color: var(--text-muted); }

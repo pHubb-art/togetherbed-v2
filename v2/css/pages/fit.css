@@ -114,7 +114,10 @@
   #fit-app h1 { font-size: clamp(2.25rem, 3vw, 3.25rem); }
   .fit-hero h1 { font-size: clamp(2.75rem, 4vw, 4rem) !important; }
 }
-.fit-code { margin: 0; font-size: var(--step--1); } .fit-code span { color: var(--text-muted); } .fit-code strong { font-size: var(--step-0); }
+.fit-code { margin: 0; font-size: var(--step--1); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.fit-qr { width: 72px; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #fff; flex: none; }
+.fit-qr:empty { display: none; }
+.fit-qr .pattern-qr { display: block; width: 100%; height: auto; } .fit-code span { color: var(--text-muted); } .fit-code strong { font-size: var(--step-0); }
 
 /* ---------- Body-type questions ---------- */
 .fit-question h1 { margin-bottom: var(--space-5); }

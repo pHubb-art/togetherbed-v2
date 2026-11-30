@@ -10,6 +10,7 @@
  */
 import { existsSync } from "node:fs";
 import { pageHtml, writePage, readData, photoHtml, photoFile, carouselHtml, headlineHtml, escapeHtml, money, iconHtml, galleryHtml } from "./page.mjs";
+import { modelTagHtml } from "../js/shared/model-tag.js";
 
 const copy = readData("copy"), pages = readData("pages"), beds = readData("beds");
 const text = pages.bedPage, toRoot = "../../";
@@ -44,7 +45,7 @@ function insideHtml(bed) {
   return `<section class="inside wrap" id="inside">
       <div class="inside-head">
         <h2>${headlineHtml(inside.headline)}</h2>
-        <p class="inside-code num" aria-label="${escapeHtml(bed.code)}">${bed.layers.map(count => `<b>${count}</b>`).join("<span>.</span>")}</p>
+        <p class="inside-code">${modelTagHtml(bed.code, bed.layers)}</p>
         <p class="lede">${escapeHtml(inside.body)}</p>
       </div>
       <ol class="tiers" reversed>
@@ -86,7 +87,7 @@ function compareHtml(current) {
   const column = bed => {
     const line = beds.lines.find(each => each.id === bed.line), here = bed.slug === current.slug;
     return { here, cells: [
-      `<th scope="col"${here ? ' class="is-here"' : ""}>${here ? `<span class="pill pill-honey">${escapeHtml(compare.here)}</span>` : ""}<strong>${escapeHtml(line.name)}</strong> <span class="num">${escapeHtml(bed.code)}</span></th>`,
+      `<th scope="col"${here ? ' class="is-here"' : ""}>${here ? `<span class="pill pill-honey">${escapeHtml(compare.here)}</span>` : ""}<strong>${escapeHtml(line.name)}</strong> ${modelTagHtml(bed.code, bed.layers)}</th>`,
       ...bed.layers.map(value => count(value)), text.where[line.where], money(line.fromPrice),
       here ? "" : `<a href="../${bed.slug}/">${escapeHtml(compare.see)} ${escapeHtml(line.name)}</a>` ] };
   };
@@ -131,7 +132,7 @@ for (const bed of pages.beds) {
   const TRUST_ICONS = ["in_store", "swap", "layers"];
   const buyBox = `<section class="buy" aria-label="${escapeHtml(line.name)}">
         <p class="pill pill-honey">${iconHtml(line.where === "online" ? "online" : "in_store", { line: true })}${escapeHtml(text.where[line.where])}</p>
-        <p class="buy-overline">${escapeHtml(text.overline)} <span class="num">${escapeHtml(bed.code)}</span></p>
+        <p class="buy-overline">${escapeHtml(text.overline)} ${modelTagHtml(bed.code, bed.layers)}</p>
         <h1>${headlineHtml(bed.headline)}</h1>
         <p class="buy-promise">${escapeHtml(bed.promise)}</p>
         <p class="buy-price num"><strong id="bed-price" data-base="${line.fromPrice}">${money(line.fromPrice)}</strong> <span id="bed-size-name">${escapeHtml(beds.sizes[0].label)}</span><small>${escapeHtml(text.placeholder)}</small></p>
@@ -169,7 +170,7 @@ for (const bed of pages.beds) {
 
   writePage(`beds/${bed.slug}/index.html`, pageHtml({
     madeBy: "build-beds.mjs", toRoot, current: `bed-${bed.slug}`, styles: ["product"], bodyClass: "product-page", ogType: "product",
-    title: `${line.name} ${bed.code} | together bed`, description: bed.blurb,
+    title: `${line.name}, ${bed.code.toLowerCase()} | together bed`, description: bed.blurb,
     firstImage: photoFile(first, toRoot, "800"),
     schema: { "@context": "https://schema.org", "@type": "Product", name: `together bed ${line.name}`, description: bed.blurb, brand: { "@type": "Brand", name: "together bed" },
       offers: { "@type": "Offer", price: line.fromPrice, priceCurrency: "USD", availability: line.where === "online" ? "https://schema.org/OnlineOnly" : "https://schema.org/InStoreOnly" } },

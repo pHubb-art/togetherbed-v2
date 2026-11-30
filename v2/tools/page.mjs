@@ -85,7 +85,7 @@ export function artHtml(card) {
     const tiers = card.code.map((count, index) => `<span class="art-tier" style="--n:${index}"><span class="art-row">${
       count === 1 ? `<span class="art-cell is-wide">${glassPane(LAYER_COLORS[index], 0.6)}</span>`
                   : [0, 1, 2].map(zone => `<span class="art-cell">${glassPane(LAYER_COLORS[index], zone === 1 ? 0.8 : 0.55)}</span>`).join("")
-    }</span><b class="num">${count}</b></span>`).reverse().join("");
+    }</span><b>${count === 1 ? "one piece" : "zoned"}</b></span>`).reverse().join("");
     return `<span class="art art-stack" aria-hidden="true">${tiers}</span>`;
   }
   if (card.kind === "one") return `<span class="art art-bed" aria-hidden="true"><span class="art-cell is-whole">${glassPane(color, 0.6)}</span></span>`;
@@ -143,7 +143,7 @@ function partnerHtml(toRoot) {
    what people come for, then PureCare and the small print. Phones: two columns; wide screens: five. */
 const FOOTER_COLUMNS = [
   ["Shop", [["Shop all", "shop/"], ["The Fit", "beds/fit/"], ["The Tailored", "beds/tailored/"], ["The Bespoke", "beds/bespoke/"], ["Sheets", "sheets/"], ["Pillows", "pillows/"], ["Mattress protectors", "protectors/"]]],
-  ["Find your bed", [["Sleep Fit", "fit/"], ["Build it yourself", "configure/"], ["Explore our presets", "presets/"], ["Enter your code", "build/"], ["Compare the beds", "compare/"], ["Inside the bed", "inside/"]]],
+  ["Find your bed", [["Sleep Fit", "fit/"], ["Build it yourself", "configure/"], ["Explore our presets", "presets/"], ["Enter your pattern", "build/"], ["Compare the beds", "compare/"], ["Inside the bed", "inside/"]]],
   ["Our promise", [["Your trial", "help/trial/"], ["Warranty", "help/warranty/"], ["Delivery and white glove", "help/delivery/"], ["Questions", "help/faq/"]]],
   ["How to", [["How to build your bed", "how-to-build/"], ["Help", "help/"], ["Find a store", "stores/"]]],
   ["together bed", [["About us", "about/"], ["Sign in", "account/"], ["Store associates", "associate/"], ["Cart", "cart/"]]]
