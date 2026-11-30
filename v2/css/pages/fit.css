@@ -181,7 +181,7 @@
 .mini-zone .pane.is-coil { height: 12px; }
 
 .flag-chip { justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 0.75rem; font-weight: var(--weight-bold); }
-.flag-chip::before, .config-flag::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #6BA77A; }
+.flag-chip::before, .config-flag::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 28%; background: #6BA77A; }
 [data-level="taste"]::before { background: var(--color-honey); }
 [data-level="caution"]::before { background: #E08A3C; }
 [data-level="danger"]::before { background: #C8323C; box-shadow: 0 0 0 3px rgb(200 50 60 / 0.18); }

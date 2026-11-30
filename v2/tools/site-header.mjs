@@ -34,7 +34,15 @@ const FEEL_ICONS = { cool: "cover_performance", soft: "plush", classic: "medium"
 
 const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 const money = dollars => "$" + Number(dollars).toLocaleString("en-US", { maximumFractionDigits: 2 });
-const icon = name => fs.readFileSync(new URL(`img/icons/icon_${name}.svg`, root), "utf8").replace("<svg ", '<svg class="icon" aria-hidden="true" focusable="false" ');
+/* Each copy of an icon gets its own gradient ids (h0, h1, ...): the bar and the phone menu stamp the same icons,
+   and Safari can drop a gradient whose first copy sits in a hidden menu. Counted afresh for every header. */
+let iconCopies = 0;
+const icon = name => {
+  const copy = `h${(iconCopies++).toString(36)}`;
+  return fs.readFileSync(new URL(`img/icons/icon_${name}.svg`, root), "utf8")
+    .replace(/\b(id="|url\(#|href="#)(tb\w+)/g, (_, lead, id) => `${lead}${id}-${copy}`)
+    .replace("<svg ", '<svg class="icon" aria-hidden="true" focusable="false" ');
+};
 const pureImg = (path, width) => `${pure.local}${path.split("/").pop().replace(/\.\w+$/, "")}-${width}.webp`;
 const lineOf = bed => beds.lines.find(each => each.id === bed.line);
 
@@ -78,6 +86,7 @@ const photoCard = ({ href, img, alt = "", title, line, meta = "", current = "" }
  * @param toRoot   path from that page back to the site root: "./", "../" or "../../"
  */
 export function siteHeaderHtml(nav, current, toRoot) {
+  iconCopies = 0;
   const here = id => (id === current ? ' aria-current="page"' : "");
   const inDept = ids => ids.some(id => id === current || current.startsWith(`${id}-`)) ? " is-here" : "";
 

@@ -225,7 +225,14 @@ export function writePage(path, html) {
 
 /** One icon from img/icons, inline, so its line follows the text color. `line: true` drops the
  *  glass behind it (the rule for icons drawn smaller than 20px). */
+/* The same icon is often stamped twice on a page (the bar and the phone menu). Each copy gets its own gradient
+   ids, because Safari can drop a gradient whose first copy sits in a hidden menu. The tag names the build script,
+   so a header written by one script never clashes with a page body written by another. */
+let iconCopies = 0;
+const iconTag = (process.argv[1] || "").replace(/^.*[\\/]/, "").replace(/^build-|\.mjs$/g, "").slice(0, 3) || "x";
 export function iconHtml(name, { line = false } = {}) {
-  const svg = fs.readFileSync(new URL(`img/icons/icon_${name}.svg`, root), "utf8");
+  const copy = `${iconTag}${(iconCopies++).toString(36)}`;
+  const svg = fs.readFileSync(new URL(`img/icons/icon_${name}.svg`, root), "utf8")
+    .replace(/\b(id="|url\(#|href="#)(tb\w+)/g, (_, lead, id) => `${lead}${id}-${copy}`);
   return svg.replace("<svg ", `<svg class="icon${line ? " icon-line" : ""}" aria-hidden="true" focusable="false" `);
 }

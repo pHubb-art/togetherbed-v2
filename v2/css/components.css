@@ -518,6 +518,14 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 @media (min-width: 48rem) {
   .bed-tiles { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 }
+/* Phones: photo beside the words, so all three beds show on one screen */
+@media (max-width: 47.99rem) {
+  .beds-row { padding-top: var(--space-7); }
+  .bed-tiles { gap: var(--space-3); margin-top: var(--space-4); }
+  .bed-tile { grid-template-columns: 42% minmax(0, 1fr); align-items: center; gap: var(--space-3); padding: 8px; }
+  .bed-tile img { aspect-ratio: 1; }
+  .bed-tile-text { padding-inline: 0 var(--space-2); font-size: var(--step--1); }
+}
 @media (min-width: 60rem) { .beds-row > h2 { font-size: var(--step-3); } }
 
 /* ---------- Feature: one photo beside one short thought ---------- */
@@ -881,11 +889,11 @@ html.viewer-open { overflow: hidden; }
   .mega-bed-layers { font-size: 0.78rem; font-weight: var(--weight-bold); color: var(--color-mulberry, #8e2f5e); }
   .mega-bed-tag { font-size: var(--step--1); color: var(--text-muted); line-height: 1.4; }
   .mega-bed-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: 4px; font-size: var(--step--1); font-weight: var(--weight-bold); }
-  .mega-bed-meta .pill { padding: 2px 8px; border-radius: 999px; background: var(--bg); font-weight: var(--weight-regular); }
+  .mega-bed-meta .pill { padding: 2px 8px; border-radius: 8px; corner-shape: squircle; background: var(--bg); font-weight: var(--weight-regular); }
   .mega-learn { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--line); }
   .mega-learn .menu-label { margin: 0; }
   .mega-learn ul { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-  .mega-learn a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 12px 4px 8px; border-radius: 999px; background: rgb(255 255 255 / 0.55); color: var(--text); font-size: var(--step--1); text-decoration: none; transition: background 0.2s; }
+  .mega-learn a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 12px 4px 8px; border-radius: 13px; corner-shape: squircle; background: rgb(255 255 255 / 0.55); color: var(--text); font-size: var(--step--1); text-decoration: none; transition: background 0.2s; }
   .mega-learn a:hover { background: #fff; }
   .mega-learn .icon { width: 22px; height: 22px; }
 }
