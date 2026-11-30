@@ -235,3 +235,24 @@
 .foam-chip[data-foam="latex"] { background: #F7D774; }
 .foam-chip[data-foam="memory"] { background: #F7A980; }
 .foam-chip[data-foam="hybrid"] { background: #F09BB8; }
+
+/* ---------- Phones: one question, one screen (2026-11-30) ----------
+   While questions are being asked the bed art is shorter, and Back / Next ride the bottom edge of the
+   screen, so nobody scrolls to find the button. */
+@media (max-width: 59.99rem) {
+  .fit-page:has(.fit-question) .fit-art { height: 24svh; }
+  .fit-page:has(.fit-question) .glass-bed .bed3d { width: min(34vw, 10rem); --lift: 14px; margin-top: 0; }
+  .fit-page:has(.fit-question) .glass-bed.is-solo .bed3d { width: min(18vw, 6rem); }
+  .fit-page:has(.fit-question) .glass-bed-names { display: none; }
+  .fit-page:has(.fit-question) .fit-shell { margin-top: 22svh; min-height: 0; padding-block: var(--space-3) 0; }
+  .fit-page:has(.fit-question) #fit-app > * + * { margin-top: var(--space-3); }
+  .fit-question h1 { font-size: 1.6rem !important; }
+  .fit-question legend, .fit-question h1 { margin-bottom: var(--space-3); }
+  .fit-question + .btn-row {
+    position: sticky; bottom: 0; z-index: 3; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-3);
+    margin-inline: calc(var(--gutter) * -1); padding: var(--space-3) var(--gutter) max(var(--space-3), env(safe-area-inset-bottom));
+    background: linear-gradient(to bottom, rgb(243 232 223 / 0), var(--linen) 30%);
+  }
+  .fit-question + .btn-row > .btn-quiet { min-width: 5rem; }
+  .fit-measures select { padding-inline: var(--space-2); font-size: 0.95rem; text-overflow: ellipsis; }
+}

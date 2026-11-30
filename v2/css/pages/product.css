@@ -118,6 +118,20 @@
 .compare-table th[scope="row"] { font-weight: var(--weight-regular); color: var(--text-muted); width: 8.5em; }
 .compare-table td.is-here { font-weight: var(--weight-bold); }
 .compare-table tr:last-child td, .compare-table tr:last-child th { border-bottom: 0; }
+/* Phones: no sideways scroll. Each row's name sits on its own line with the three beds side by side under it. */
+@media (max-width: 39.99rem) {
+  .compare-scroll { margin-inline: 0; padding-inline: 0; overflow: visible; }
+  .compare-table, .cmp-table .compare-table { display: block; min-width: 0; width: 100%; }
+  .compare-table thead, .compare-table tbody, .compare-table tfoot { display: block; }
+  .compare-table tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-3); padding-block: var(--space-3); border-bottom: 1px solid var(--line); }
+  .compare-table tr:last-child { border-bottom: 0; }
+  .compare-table th, .compare-table td, .cmp-table .compare-table td { display: block; padding: 0; border: 0; font-size: var(--step--1); line-height: 1.35; overflow-wrap: anywhere; }
+  .compare-table thead td:empty { display: none; }
+  .compare-table thead tr { position: sticky; top: var(--header-h); z-index: 2; align-items: end; background: var(--bg); border-bottom: 1px solid var(--text); }
+  .compare-table thead th .model-tag { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 0.72rem; font-weight: var(--weight-regular); line-height: 1.2; }
+  .compare-table thead th .model-icon { width: 16px; height: 15px; }
+  .compare-table th[scope="row"], .cmp-table .compare-table th[scope="row"] { position: static; grid-column: 1 / -1; width: auto; margin-bottom: 4px; padding: 0; background: none; font-size: 0.72rem; letter-spacing: 0.02em; }
+}
 
 /* ---------- Questions ---------- */
 .faq-list { margin-top: var(--space-5); border-top: 1px solid var(--text); }

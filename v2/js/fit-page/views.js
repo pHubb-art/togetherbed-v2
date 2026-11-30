@@ -337,8 +337,10 @@ function configurator(copy, flow, bed, fits) {
         <p class="config-flag" data-level="${flag.level}">${flag.level === "danger" ? `<strong>${escapeHtml(text.status.danger)}</strong> ` : ""}${escapeHtml(text.flags[flag.reason])}</p>
       </li>`;
   }).join("");
+  // both sleepers matched to the same character: "Dana's side" twice says nothing, so name the sleepers instead
+  const sameMatch = bed.sides.length > 1 && bed.sides.every(each => each.profile?.character.name === bed.sides[0].profile?.character.name);
   const tabs = flow.solo ? "" : `<div class="seg-row sq config-tabs" role="tablist">${bed.sides.map((each, index) =>
-    `<button class="seg-tab${index === sideIndex ? " is-on" : ""}" type="button" role="tab" aria-selected="${index === sideIndex}" data-action="focus" data-side="${index}">${escapeHtml(each.profile ? fill(text.sideTab, { name: each.profile.character.name }) : sleeperLabel(copy, index))}</button>`).join("")}</div>`;
+    `<button class="seg-tab${index === sideIndex ? " is-on" : ""}" type="button" role="tab" aria-selected="${index === sideIndex}" data-action="focus" data-side="${index}">${escapeHtml(each.profile && !sameMatch ? fill(text.sideTab, { name: each.profile.character.name }) : sleeperLabel(copy, index))}</button>`).join("")}</div>`;
   return `
     <section class="fit-config" id="fit-config" aria-labelledby="config-heading">
       <h2 id="config-heading" class="visually-hidden">${escapeHtml(text.eyebrow)}</h2>
@@ -365,8 +367,8 @@ export function resultView(copy, flow, bed, bedData, color, fits) {
       <p class="lede">${escapeHtml(text.body)}</p>
     </div>
     <div class="fit-people" data-count="${sides.length}">${sides.map((side, index) => personCard(copy, flow, side, index, codes[index] || codes[0], fits[index])).join("")}</div>
-    ${configurator(copy, flow, bed, fits)}
     ${modelCard(copy, flow, bed, bedData, color)}
+    ${configurator(copy, flow, bed, fits)}
     <details class="fit-why">
       <summary>${escapeHtml(text.why)}</summary>
       <div class="fit-sides" data-count="${sides.length}">${sides.map((side, index) => sideExplained(copy, flow, bed, side, index, bedData.zones)).join("")}</div>

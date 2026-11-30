@@ -87,6 +87,20 @@
 .pc-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 .pc-note { font-size: var(--step--1); color: var(--text-muted); }
 
+/* Phones: two products per row, so a listing is half as long. The describing line waits for the product page. */
+@media (max-width: 39.99rem) {
+  .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .pc-card { --sq-r: 20px; padding: 6px 6px var(--space-3); }
+  .pc-photos { --sq-r: 15px; }
+  .pc-tile { gap: var(--space-2); }
+  .pc-text { gap: 3px; padding-inline: 6px; }
+  .pc-brand { font-size: 0.62rem; }
+  .pc-name { font-size: 0.95rem; overflow-wrap: anywhere; }
+  .pc-price { font-size: var(--step--1); }
+  .pc-line { display: none; }
+  .pc-dots i { width: 14px; height: 14px; border-radius: 5px; }
+  .pc-sizes { font-size: 0.72rem; font-weight: 500; color: var(--text-muted); }
+}
 @media (min-width: 40rem) { .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pc-filters { grid-template-columns: 1fr auto; align-items: end; } .pc-count { grid-column: 1 / -1; } }
 @media (min-width: 60rem) {
   .pc-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-8); padding-block: var(--space-7); }
