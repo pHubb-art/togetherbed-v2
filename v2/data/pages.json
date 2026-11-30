@@ -33,10 +33,10 @@
           "Hips",
           "Legs"
         ],
-        "clip": "elena-beside-her-side",
-        "cutout": true,
-        "ground": "#ebd4c0",
-        "alt": "Elena showing her side of the bed",
+        "clip": "elena-sets-her-side",
+        "cutout": false,
+        "ground": "#f0e9eb",
+        "alt": "Elena sliding the controls on a pane of glass while her side of the bed builds beside her",
         "callouts": [
           [
             "Comfort two",
@@ -50,7 +50,8 @@
             "Support",
             "Keeps her spine straight."
           ]
-        ]
+        ],
+        "label": "That's the one."
       },
       "him": {
         "headline": "Then there is *Nico.*",
@@ -70,10 +71,10 @@
       "hisSide": {
         "headline": "*His* side.",
         "body": "The same three zones, built firmer.",
-        "clip": "nico-beside-his-side",
-        "cutout": true,
-        "ground": "#ecd0b8",
-        "alt": "Nico showing his side of the bed",
+        "clip": "nico-sets-his-side",
+        "cutout": false,
+        "ground": "#f0e9eb",
+        "alt": "Nico sliding the controls on a pane of glass while his side of the bed builds beside him",
         "callouts": [
           [
             "Comfort two",
@@ -87,7 +88,8 @@
             "Support",
             "Firm under his back."
           ]
-        ]
+        ],
+        "label": "That's the one."
       },
       "gap": {
         "headline": "Two people. *Two* kinds of comfort.",
@@ -245,7 +247,8 @@
         "body": "Her side stays soft. His stays firm.",
         "clip": "elena-and-nico-together",
         "ground": "#dcc2b0",
-        "alt": "Elena and Nico sitting close on the edge of their bed"
+        "alt": "Elena and Nico sitting close, laughing together",
+        "cutout": true
       },
       "controls": {
         "label": "Story controls",

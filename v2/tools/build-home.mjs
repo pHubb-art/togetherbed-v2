@@ -15,7 +15,7 @@ const home = pages.home, toRoot = "./";
 
 const story = home.story, media = name => `${toRoot}media/story/together_bed_story_clip_${name}`;
 const h = (level, text) => `<h${level}>${headlineHtml(text)}</h${level}>`;
-const CLIP_SIZES = { "elena-walking": [540, 960], "nico-noticing": [720, 960], "elena-and-nico-in-bed": [720, 960], "elena-and-nico-across-the-gap": [1600, 686], "elena-and-nico-together": [1280, 720] };
+const CLIP_SIZES = { "elena-walking": [540, 960], "nico-noticing": [720, 960], "elena-and-nico-in-bed": [720, 960], "elena-and-nico-across-the-gap": [1600, 686], "elena-and-nico-together": [1120, 806], "elena-sets-her-side": [1280, 720], "nico-sets-his-side": [1280, 720] };
 
 /**
  * One clip of the story. The clip is never shown as a video box: js/story/main.js paints its
@@ -80,20 +80,22 @@ function bedHtml(sides) {
   return `<div class="bed3d" style="--cols:${sides.length}" aria-hidden="true"><div class="bed-plane">${rows}</div></div>`;
 }
 /**
- * One zone of a side as a solid glass block (Patrick, 2026-11-29): the size of the green block in the
- * her-side clip, turned three-quarter, a little from above, her palm on its top. Each layer is a clear
- * glass box with all six faces, so you see through it to its back edges and the layers under it.
- * Bottom up: a tall support layer etched with coils, then the two thin comfort layers.
- * data-press says when her hand presses down in the clip (seconds:how far, 0 to 1); js/story/main.js
- * reads the clip's time and the comfort layers squash under her palm and spring back.
+ * One side of the bed (30 by 80, three zones long) built in the page beside its sleeper (Patrick, 2026-11-30):
+ * as they slide the four controls on the glass in their clip, the four layers land one by one, bottom up:
+ * base, support (etched with coils), comfort, top. data-build holds the clip seconds each layer lands and,
+ * last, when the camera pulls back to the wide shot: then the side glides into the empty space beside them
+ * and the line they look up at appears (js/story/main.js buildFrom).
  */
-function blockHtml(who, colors, press) {
-  const fullness = story.layers[who];
+const SIDE_TIMES = "0.8,2.6,4.4,6.6,9.0", FRONT_AT = 4.6;   // FRONT_AT: the camera has come round to the front
+function sideBedHtml(who, comfortColor) {
+  const fullness = story.layers[who], mean = row => row.reduce((sum, each) => sum + each, 0) / row.length;
+  const layers = [["base", "#bdb4ae", 0.7, 0, 9], ["support", "var(--color-honey)", 0.42 + mean(fullness[0]) * 0.55, 10, 14], ["comfort", `var(--color-${comfortColor})`, 0.42 + mean(fullness[1]) * 0.55, 25, 6], ["top", "var(--color-lilac)", 0.42 + mean(fullness[2]) * 0.55, 32, 5]];
   const faces = coil => ["front", "back", "left", "right", "top", "bottom"].map(face =>
     `<i class="face face-${face}${coil && (face === "front" || face === "right") ? " is-coil" : ""}"></i>`).join("");
-  return `<div class="block3d" aria-hidden="true" data-press="${press}"><div class="block-rig">${["support", "comfort-one", "comfort-two"].map((name, layer) =>
-    `<div class="slab slab-${name}" style="--c:var(--color-${colors[layer]});--a:${(0.42 + fullness[layer][1] * 0.55).toFixed(2)};--z:${layer}">${faces(layer === 0)}</div>`).join("")}</div></div>`;
+  return `<div class="side3d side3d-${who}" aria-hidden="true" data-build="${SIDE_TIMES}" data-front="${FRONT_AT}"><div class="block-rig">${layers.map(([name, color, alpha, y, height], index) =>
+    `<div class="slab slab-${name}" style="--c:${color};--a:${alpha.toFixed(2)};--y:${y}cqi;--sh:${height}cqi;--z:${index}">${faces(name === "support")}</div>`).join("")}</div></div>`;
 }
+const sideWords = block => words(block).replace(/\n        <\/div>$/, `\n          <p class="side-label">${escapeHtml(block.label)}</p>\n        </div>`);
 /** Callouts: a colored dot for each layer (or side) and what it does. They drop in under the words. */
 const calloutsHtml = (items, colors) => `<ol class="callouts">${items.map(([name, text], index) =>
   `<li style="--i:${index}"><i class="dot" style="--c:var(--color-${colors[index]})"></i><span><b>${escapeHtml(name)}</b> ${escapeHtml(text)}</span></li>`).join("")}</ol>`;
@@ -139,16 +141,18 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
       ${scene("her-close", "her", 1, story.herClose, `${clipHtml(story.herClose)}
         ${accents("rose", "lilac")}
         ${words(story.herClose)}`)}
-      ${scene("her-side", "her", 1, story.herSide, `${clipHtml(story.herSide, { inside: blockHtml("her", ["honey", "rose", "lilac"], "0.6:0,2.0:1,3.05:1,4.0:0") })}
-        ${words2(story.herSide, calloutsHtml(story.herSide.callouts, ["lilac", "rose", "honey"]))}`, " scene-side")}
+      ${scene("her-side", "her", 1, story.herSide, `${clipHtml(story.herSide)}
+        ${sideBedHtml("her", "rose")}
+        ${sideWords(story.herSide)}`, " scene-side scene-orbit")}
       ${scene("him", "him", 1, story.him, `${clipHtml(story.him)}
         ${accents("apricot", "honey")}
         ${words(story.him)}`, "", "sheet")}
       ${scene("him-close", "him", 1, story.himClose, `${clipHtml(story.himClose)}
         ${accents("apricot", "lilac")}
         ${words(story.himClose)}`, " is-flipped")}
-      ${scene("his-side", "him", 1, story.hisSide, `${clipHtml(story.hisSide, { inside: blockHtml("him", ["honey", "apricot", "lilac"], "0.5:0,1.2:1,3.4:1,5.0:0.7") })}
-        ${words2(story.hisSide, calloutsHtml(story.hisSide.callouts, ["lilac", "apricot", "honey"]))}`, " scene-side is-flipped")}
+      ${scene("his-side", "him", 1, story.hisSide, `${clipHtml(story.hisSide)}
+        ${sideBedHtml("him", "apricot")}
+        ${sideWords(story.hisSide)}`, " scene-side scene-orbit is-flipped")}
       ${scene("gap", "both", 2, story.gap, `${clipHtml(story.gap, { inside: `<div class="rig" aria-hidden="true">${bedHtml([["her", "rose"], ["him", "apricot"]])}</div>` })}
         ${words(story.gap, { to: 0.42 })}
         ${words2(story.overlap, calloutsHtml(story.overlap.callouts, ["rose", "apricot"]), { from: 0.56 })}`, "", "sheet")}

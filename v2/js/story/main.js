@@ -51,6 +51,7 @@ const timeline = scenes.map((scene, index) => {
     box: scene.querySelector(".clip-box"), cutout: scene.querySelector("canvas.cutout"),
     context: canvas ? canvas.getContext("2d") : null,
     press: scene.querySelector("[data-press]")?.dataset.press.split(",").map(point => point.split(":").map(Number)) || null,
+    build: scene.querySelector("[data-build]") ? { times: scene.querySelector("[data-build]").dataset.build.split(",").map(Number), front: Number(scene.querySelector("[data-build]").dataset.front || 0), slabs: [...scene.querySelectorAll("[data-build] .slab")], step: -1 } : null,
     poster: null, once: video ? "once" in video.dataset : false, live: false, liveSince: 0,
     copies: [...scene.querySelectorAll(".scene-copy")].map(copy => ({ copy, from: Number(copy.dataset.from || 0), to: Number(copy.dataset.to || 1), drifts: !copy.classList.contains("build-copy") })) };
   at += length;
@@ -442,6 +443,7 @@ function frame(time) {
       entry.scene.style.setProperty("--pan", (calm ? 0.5 : pan).toFixed(4));
     }
     if (entry.press) pressFrom(entry);
+    if (entry.build) buildFrom(entry);
     if (entry.cutout) drawCutout(entry);
     else paint(entry);
   }
@@ -458,6 +460,17 @@ function pressFrom(entry) {
   }
   if (calm) value = 0;
   if (entry.pressed !== value) { entry.pressed = value; entry.scene.style.setProperty("--press", value.toFixed(3)); }
+}
+/* A side of the bed builds while its sleeper slides the controls in the clip: data-build lists the clip seconds
+   each layer lands, then when the wide shot arrives (the side glides beside them and their line appears). */
+function buildFrom(entry) {
+  const { times, slabs } = entry.build, t = entry.video.currentTime || 0;
+  const step = calm ? times.length : times.filter(time => t >= time).length;
+  entry.scene.classList.toggle("is-front", calm || t >= entry.build.front);
+  if (step === entry.build.step) return;
+  entry.build.step = step;
+  slabs.forEach((slab, index) => slab.classList.toggle("is-in", step > index));
+  entry.scene.classList.toggle("is-settled", step >= times.length);
 }
 new IntersectionObserver(([seen]) => {
   inView = seen.isIntersecting;
