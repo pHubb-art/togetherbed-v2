@@ -256,6 +256,9 @@ function loadPoster(entry) {
  * nothing until a clip is told to play, so the clip is started (silently, it is muted) and marked
  * ready once frames are flowing. A clip whose scene is not showing yet waits on its first frame.
  */
+/* Big screens get the sharp version (upscaled, about 1440 tall); phones and small windows the light one. */
+const bigScreen = matchMedia("(min-width: 60rem)").matches;
+const clipAddress = video => (bigScreen && video.dataset.hd) || video.querySelector("source").src;
 function loadClip(entry) {
   if (!entry || !entry.video || entry.asked || calm) return;
   entry.asked = true;
@@ -265,8 +268,9 @@ function loadClip(entry) {
     entry.ready = true;
     if (!entry.live) { video.pause(); video.currentTime = 0; }       // not its turn yet: wait on the first frame
   });
-  const loaded = entry.loaded || (entry.loaded = fetch(video.querySelector("source").src)
-    .then(answer => (answer.ok ? answer.blob() : Promise.reject(new Error("clip not found"))))
+  const get = address => fetch(address).then(answer => (answer.ok ? answer.blob() : Promise.reject(new Error("clip not found"))));
+  const light = video.querySelector("source").src;
+  const loaded = entry.loaded || (entry.loaded = (clipAddress(video) === light ? get(light) : get(clipAddress(video)).catch(() => get(light)))
     .then(blob => { video.src = URL.createObjectURL(blob); }));
   loaded.then(start).catch(() => {                 // refused (for example in low power mode): the first frame stays
     if (entry.tries < 4) entry.asked = false;      // try again the next time the film wants to play
@@ -277,7 +281,7 @@ function sizeCanvas(entry) {
   if (!canvas) return;
   entry.paintedFor = "";
   if (!entry.on) { canvas.width = canvas.height = 0; return; }           // a scene off screen holds no picture memory
-  const scale = Math.min(devicePixelRatio || 1, 2, 2200 / stage.clientWidth);
+  const scale = Math.min(devicePixelRatio || 1, 2, (bigScreen ? 3200 : 2200) / stage.clientWidth);
   canvas.width = Math.round(stage.clientWidth * scale);
   canvas.height = Math.round(stage.clientHeight * scale);
 }

@@ -21,7 +21,8 @@ const CLIP_SIZES = { "elena-walking": [540, 960], "nico-noticing": [720, 960], "
 /**
  * One clip of the story. The clip is never shown as a video box: js/story/main.js paints its
  * frames onto the scene's own canvas (the "film"), edge to edge. It plays once at normal speed
- * when its section arrives and holds its last frame.
+ * when its section arrives and holds its last frame. Each clip comes twice: a light one for phones and
+ * a sharp one (-hd, upscaled in Topaz, about 1440 tall) for big screens; js/story/main.js picks.
  * The clip-box only says where the picture sits on the screen and how big it is (css/pages/home.css).
  */
 function clipHtml(block, { first = false, inside = "" } = {}) {
@@ -29,11 +30,11 @@ function clipHtml(block, { first = false, inside = "" } = {}) {
   // A cut-out clip: the person alone, drawn with real transparency onto the scene's ground (js/story/cutout.js)
   if (block.cutout) return `<div class="clip-box is-cutout" style="--ar:${(width / height).toFixed(4)};background-image:url('${media(block.clip)}.webp')" role="img" aria-label="${escapeHtml(block.alt)}">
           <canvas class="cutout" aria-hidden="true"></canvas>
-          <video muted playsinline preload="none" data-once data-poster="${media(block.clip)}.webp" aria-hidden="true" tabindex="-1"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
+          <video muted playsinline preload="none" data-once data-poster="${media(block.clip)}.webp" data-hd="${media(block.clip)}-hd.mp4" aria-hidden="true" tabindex="-1"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
         </div>`;
   return `<canvas class="film" aria-hidden="true"></canvas>
         <div class="clip-box" style="--ar:${(width / height).toFixed(4)};background-image:url('${media(block.clip)}.webp')" role="img" aria-label="${escapeHtml(block.alt)}">
-          <video muted playsinline preload="none" data-once poster="${media(block.clip)}.webp" data-poster="${media(block.clip)}.webp" aria-hidden="true" tabindex="-1"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
+          <video muted playsinline preload="none" data-once poster="${media(block.clip)}.webp" data-poster="${media(block.clip)}.webp" data-hd="${media(block.clip)}-hd.mp4" aria-hidden="true" tabindex="-1"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
         </div>`;
 }
 
