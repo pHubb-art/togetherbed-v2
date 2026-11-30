@@ -153,6 +153,8 @@ function advance() {
     playTimer = setTimeout(advance, 800);
     return;
   }
+  // Still gliding to the part (a sheet takes longer than a cut): measure only once it has landed
+  if (!restingPoints().some(point => Math.abs(point - scrollY) < 8)) { playTimer = setTimeout(advance, 250); return; }
   const entry = timeline.find(each => each.live);
   const video = entry && entry.video;
   // A clip that hasn't started yet (still loading, or the glide just landed) is waited for, never skipped,
