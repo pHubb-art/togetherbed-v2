@@ -80,20 +80,31 @@ function bedHtml(sides) {
   return `<div class="bed3d" style="--cols:${sides.length}" aria-hidden="true"><div class="bed-plane">${rows}</div></div>`;
 }
 /**
- * One side of the bed (30 by 80, three zones long) built in the page beside its sleeper (Patrick, 2026-11-30):
- * as they slide the four controls on the glass in their clip, the four layers land one by one, bottom up:
- * base, support (etched with coils), comfort, top. data-build holds the clip seconds each layer lands and,
- * last, when the camera pulls back to the wide shot: then the side glides into the empty space beside them
- * and the line they look up at appears (js/story/main.js buildFrom).
+ * One side of the bed built in the page beside its sleeper (Patrick, 2026-11-30): as they slide the four
+ * controls on the glass in their clip, the four layers land one by one, bottom up. True to size: a side is
+ * 30 inches wide and 80 long, three zones of 30 by 27, each zone its own near-square block. Bottom up: base
+ * foam 1 inch, coil support 8, comfort 3, top 3 (about 13 in all). 1 inch = 0.85cqi (cqi: the box width).
+ * While the camera is close it builds on its own small frame, clear of the film; data-build holds the clip
+ * seconds each layer lands and, last, when the wide shot arrives: then the frame falls away and the side
+ * grows to fill the empty space beside them, and the line they look up at appears (js/story/main.js buildFrom).
  */
 const SIDE_TIMES = "0.8,2.6,4.4,6.6,9.0", FRONT_AT = 4.6;   // FRONT_AT: the camera has come round to the front
+const INCH = 0.85, LAYER_GAP = 0.7;
 function sideBedHtml(who, comfortColor) {
-  const fullness = story.layers[who], mean = row => row.reduce((sum, each) => sum + each, 0) / row.length;
-  const layers = [["base", "#bdb4ae", 0.7, 0, 9], ["support", "var(--color-honey)", 0.42 + mean(fullness[0]) * 0.55, 10, 14], ["comfort", `var(--color-${comfortColor})`, 0.42 + mean(fullness[1]) * 0.55, 25, 6], ["top", "var(--color-lilac)", 0.42 + mean(fullness[2]) * 0.55, 32, 5]];
+  const fullness = story.layers[who];
+  // [name, color, alpha per zone, thickness in inches]
+  const layers = [["base", "#bdb4ae", [0.7, 0.7, 0.7], 1], ["support", "var(--color-honey)", fullness[0].map(each => 0.42 + each * 0.55), 8],
+    ["comfort", `var(--color-${comfortColor})`, fullness[1].map(each => 0.42 + each * 0.55), 3], ["top", "var(--color-lilac)", fullness[2].map(each => 0.42 + each * 0.55), 3]];
   const faces = coil => ["front", "back", "left", "right", "top", "bottom"].map(face =>
-    `<i class="face face-${face}${coil && (face === "front" || face === "right") ? " is-coil" : ""}"></i>`).join("");
-  return `<div class="side3d side3d-${who}" aria-hidden="true" data-build="${SIDE_TIMES}" data-front="${FRONT_AT}"><div class="block-rig">${layers.map(([name, color, alpha, y, height], index) =>
-    `<div class="slab slab-${name}" style="--c:${color};--a:${alpha.toFixed(2)};--y:${y}cqi;--sh:${height}cqi;--z:${index}">${faces(name === "support")}</div>`).join("")}</div></div>`;
+    `<i class="face face-${face}${coil && face !== "top" && face !== "bottom" ? " is-coil" : ""}"></i>`).join("");
+  let y = 0;
+  const slabs = layers.map(([name, color, alphas, inches], index) => {
+    const height = Math.max(1.3, inches * INCH), html = `<div class="slab slab-${name}" style="--c:${color};--y:${y.toFixed(2)}cqi;--sh:${height.toFixed(2)}cqi;--z:${index}">${[0, 1, 2].map(zone =>
+      `<div class="zone" style="--i:${zone - 1};--a:${alphas[zone].toFixed(2)}">${faces(name === "support")}</div>`).join("")}</div>`;
+    y += height + LAYER_GAP;
+    return html;
+  }).join("");
+  return `<div class="side3d side3d-${who}" aria-hidden="true" data-build="${SIDE_TIMES}" data-front="${FRONT_AT}" style="--in:${INCH}cqi"><i class="side-frame mold"></i><div class="block-rig">${slabs}</div></div>`;
 }
 const sideWords = block => words(block).replace(/\n        <\/div>$/, `\n          <p class="side-label">${escapeHtml(block.label)}</p>\n        </div>`);
 /** Callouts: a colored dot for each layer (or side) and what it does. They drop in under the words. */
