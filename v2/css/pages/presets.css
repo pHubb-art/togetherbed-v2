@@ -13,11 +13,14 @@
 /* ---------- The stage: clip, bed, stats ---------- */
 .select-stage { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-4) var(--space-3); scroll-margin-top: calc(var(--header-h) + var(--space-2)); }
 .select-hero { --sq-r: 30px; position: relative; aspect-ratio: 9 / 16; overflow: hidden; isolation: isolate; background: radial-gradient(120% 80% at 50% 100%, #EAD6C6 0%, #E2CCBA 60%, #DCC5B3 100%); }
-.select-track { position: absolute; inset: 0; }
+.select-track { position: absolute; inset: 0; container-type: size; }
+.select-hero { touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; }   /* swipe or drag sideways for the next sleeper */
 .select-figure-clip { position: absolute; inset: 0; margin: 0; background: 50% 100% / cover no-repeat; }
 /* Cut out (AI matting): the sleeper stands on the stage itself, no box. To scale (Patrick 2026-11-29 9:30 PM):
    the tallest body (75 in) fills the frame, shorter ones are drawn shorter from the feet. */
-.select-figure-clip { inset: auto 0; top: calc(96% - var(--foot, 96%)); height: 100%; scale: var(--k, 1); transform-origin: 50% var(--foot, 96%); }
+/* The clip is 9 by 16 and keeps that shape whatever shape the stage is (a tall thin stage on phones crops
+   its empty sides, it never squeezes the person). */
+.select-figure-clip { inset: auto; left: calc(50% - 100cqh * 9 / 32); width: calc(100cqh * 9 / 16); top: calc(96% - var(--foot, 96%)); height: 100%; scale: var(--k, 1); transform-origin: 50% var(--foot, 96%); }
 .select-figure-clip.is-drawn { background-image: none !important; }
 .select-figure-clip video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
 .select-figure-clip canvas.cutout { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -31,13 +34,16 @@
 .select-name { margin: 0; font-size: clamp(1.6rem, 1.2rem + 2vw, 2.6rem); font-weight: var(--weight-bold); line-height: 1; animation: plate-in 0.45s var(--ease) both; }
 .select-type { margin: 4px 0 0; font-size: var(--step--1); line-height: 1.3; animation: plate-in 0.45s 0.06s var(--ease) both; }
 @keyframes plate-in { from { opacity: 0; translate: 0 8px; } }
+/* Next and previous sleeper: two small carets at the sides, no button box. Swiping the stage does the same. */
 .select-step {
-  --sq-r: 14px; position: absolute; top: 42%; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; padding: 0 0 3px;
-  border: 0; border-radius: var(--sq-r); corner-shape: squircle; background: rgb(255 250 246 / 0.78); color: var(--text);
-  font-size: 1.7rem; line-height: 1; cursor: pointer; box-shadow: 3px 3px 8px var(--soft-lo), -2px -2px 6px var(--soft-hi);
+  position: absolute; top: 50%; translate: 0 -50%; z-index: 2; display: grid; place-items: center; width: 34px; height: 64px; padding: 0;
+  border: 0; border-radius: 12px; background: none; color: var(--text); font-size: 0; cursor: pointer; opacity: 0.55; transition: opacity 0.2s var(--ease);
 }
-.select-step.is-prev { left: 8px; }
-.select-step.is-next { right: 8px; }
+.select-step::before { content: ""; width: 11px; height: 11px; border: solid currentColor; border-width: 0 0 2.5px 2.5px; border-radius: 1px; rotate: 45deg; translate: 3px 0; }
+.select-step.is-next::before { rotate: -135deg; translate: -3px 0; }
+.select-step:hover, .select-step:focus-visible { opacity: 1; }
+.select-step.is-prev { left: 2px; }
+.select-step.is-next { right: 2px; }
 .select-step:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
 
 .select-build { display: grid; align-content: center; justify-items: center; gap: var(--space-4); min-width: 0; }
@@ -171,7 +177,6 @@
   .select-hero { height: min(42rem, calc(100svh - var(--header-h) - 9rem)); min-height: 30rem; aspect-ratio: 9 / 16; }
   .select-build .bed3d { width: min(13vw, 14rem); --lift: 30px; }
   .select-panel { grid-column: auto; align-content: center; padding: var(--space-6) var(--space-5); }
-  .select-step { width: 46px; height: 46px; }
   .select-plate { inset: auto 20px 20px; }
   .tour-body { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-7); align-items: center; min-height: calc(100svh - var(--header-h) - 8rem); }
   .tour-stage { min-height: 34rem; padding: var(--space-6); grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr); }
@@ -219,9 +224,9 @@
   .select-intro .lede, .lineup-head, .select-match, .select-cube-name, .select-line-shape { display: none; }
 
   .select-hero { --sq-r: 22px; grid-area: 2 / 1 / 4 / 5; aspect-ratio: auto; min-height: 13rem; }
-  .select-step { top: auto; bottom: 3.6rem; width: 36px; height: 36px; font-size: 1.4rem; }
-  .select-step.is-prev { left: 6px; }
-  .select-step.is-next { right: 6px; }
+  .select-step { width: 26px; }
+  .select-step.is-prev { left: 0; }
+  .select-step.is-next { right: 0; }
   .select-plate { inset: auto 8px 8px; }
   .select-name { font-size: 1.3rem; }
   .select-type { margin-top: 2px; font-size: 0.72rem; line-height: 1.2; }

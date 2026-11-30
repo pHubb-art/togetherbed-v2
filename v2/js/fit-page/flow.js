@@ -3,7 +3,10 @@
  * Pure logic with no page code, so it can be tested on its own.
  *
  * Screens, in order:
- *   intro -> (body, shape, match, sleep, feel, allergy) for sleeper 1 -> partner -> the same for sleeper 2 -> result
+ *   intro -> who -> (how, body, shape, match, sleep, feel, allergy) for sleeper 1 -> partner -> the same for sleeper 2 -> result
+ *   who: your first name, and whether the fitting is for you alone or for you and a partner (then their name too).
+ *        "Just me" there means no partner screen later: the questions end on the result, both sides matching.
+ *   how: a photo (best results, never uploaded) or typing your details in.
  *   body: figure, height, weight. shape: where the weight sits (or a photo). match: the closest body type, shown
  *   as its character. sleep: usual position and any others. feel: softer, in between or firmer. allergy: latex, wool.
  * "Skip" on the intro and "Just me" on the partner screen jump ahead.
@@ -12,11 +15,13 @@
  * changed by hand. It is reached from the result, or straight after the
  * questions when the visitor chose "Fine-tune it" on the intro.
  */
-export const QUESTION_ORDER = ["body", "shape", "match", "sleep", "feel", "allergy"];
+export const QUESTION_ORDER = ["how", "body", "shape", "match", "sleep", "feel", "allergy"];
 
 export function newFlow() {
   return {
     screen: "intro", sleeper: 0, answers: [emptyAnswers(), emptyAnswers()], solo: false, skipped: false,
+    names: ["", ""],          // first names from the "who" screen, only ever used as labels on this page
+    together: null,           // true: you and a partner, false: just you, null: not asked yet
     engineer: false,          // true when the visitor asked to fine-tune from the start
     body: [null, null],       // optional { height, weight } per sleeper, in inches and pounds
     tuned: [null, null]       // hand-picked { comfort: [3], support: [3] } per side, or null for the suggestion
@@ -24,16 +29,20 @@ export function newFlow() {
 }
 
 function emptyAnswers() {
-  return { figure: null, height: null, weight: null, sits: null, usual: null, also: [], feel: null, allergies: [] };
+  return { how: null, figure: null, height: null, weight: null, sits: null, usual: null, also: [], feel: null, allergies: [] };
 }
 
 /** The screen after the current one. */
 export function nextScreen(flow) {
   const position = QUESTION_ORDER.indexOf(flow.screen);
-  if (flow.screen === "intro") return { ...flow, screen: QUESTION_ORDER[0], sleeper: 0 };
+  if (flow.screen === "intro") return { ...flow, screen: "who", sleeper: 0 };
+  if (flow.screen === "who") return { ...flow, screen: QUESTION_ORDER[0], sleeper: 0 };
   if (flow.screen === "partner") return { ...flow, screen: QUESTION_ORDER[0], sleeper: 1 };
   if (position >= 0 && position < QUESTION_ORDER.length - 1) return { ...flow, screen: QUESTION_ORDER[position + 1] };
-  if (flow.screen === QUESTION_ORDER.at(-1)) return flow.sleeper === 0 ? { ...flow, screen: "partner" } : { ...flow, screen: lastScreen(flow) };
+  if (flow.screen === QUESTION_ORDER.at(-1)) {
+    if (flow.sleeper === 0 && flow.together === false) return { ...flow, screen: lastScreen(flow), solo: true };   // "Just me" was said up front
+    return flow.sleeper === 0 ? { ...flow, screen: "partner" } : { ...flow, screen: lastScreen(flow) };
+  }
   if (flow.screen === "tune") return { ...flow, screen: "result" };
   return flow;
 }
@@ -47,12 +56,14 @@ function lastScreen(flow) {
 export function previousScreen(flow) {
   const position = QUESTION_ORDER.indexOf(flow.screen);
   if (position > 0) return { ...flow, screen: QUESTION_ORDER[position - 1] };
-  if (flow.screen === QUESTION_ORDER[0]) return flow.sleeper === 0 ? { ...flow, screen: "intro" } : { ...flow, screen: "partner", sleeper: 0 };
+  if (flow.screen === QUESTION_ORDER[0]) return flow.sleeper === 0 ? { ...flow, screen: "who" } : { ...flow, screen: "partner", sleeper: 0 };
+  if (flow.screen === "who") return { ...flow, screen: "intro" };
   if (flow.screen === "partner") return { ...flow, screen: QUESTION_ORDER.at(-1), sleeper: 0 };
   if (flow.screen === "tune") return { ...flow, screen: "result" };
   if (flow.screen === "result") {
     if (flow.skipped) return newFlow();
-    return flow.solo ? { ...flow, screen: "partner", solo: false } : { ...flow, screen: QUESTION_ORDER.at(-1), sleeper: 1 };
+    if (flow.solo) return flow.together === false ? { ...flow, screen: QUESTION_ORDER.at(-1), sleeper: 0, solo: false } : { ...flow, screen: "partner", solo: false };
+    return { ...flow, screen: QUESTION_ORDER.at(-1), sleeper: 1 };
   }
   return flow;
 }
@@ -78,9 +89,11 @@ export function progress(flow) {
   const perSleeper = QUESTION_ORDER.length;
   const position = QUESTION_ORDER.indexOf(flow.screen);
   if (flow.screen === "intro") return 0;
+  if (flow.screen === "who") return 0.03;
   if (flow.screen === "result" || flow.screen === "tune") return 1;
-  if (flow.screen === "partner") return 0.5;
-  return (flow.sleeper * perSleeper + position + 1) / (perSleeper * 2 + 1);
+  const total = flow.together === false ? perSleeper + 1 : perSleeper * 2 + 2;   // just me: one round of questions fills the bar
+  if (flow.screen === "partner") return (perSleeper + 1) / total;
+  return (flow.sleeper * (perSleeper + 1) + position + 1) / total;
 }
 
 /* ---------- Engineer path ---------- */
@@ -113,6 +126,11 @@ export function withZoneLevel(flow, side, layer, zone, value, current) {
 /** Go back to the suggested build for one side. */
 export function resetTuning(flow, side) {
   return { ...flow, tuned: replaceAt(flow.tuned, side, null) };
+}
+
+/** The "who" screen: first names (labels only) and whether a partner is being fitted too. */
+export function withWho(flow, { names, together }) {
+  return { ...flow, names: (names || flow.names || ["", ""]).map(name => String(name || "").trim().slice(0, 24)), together: together ?? flow.together ?? null };
 }
 
 /** Record height and weight for one sleeper. Either can be null when left empty. */

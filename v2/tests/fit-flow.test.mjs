@@ -10,8 +10,8 @@ test("the full two-person path visits every screen in order", () => {
   let flow = newFlow();
   const seen = [];
   for (let step = 0; step < 20 && flow.screen !== "result"; step++) { seen.push(`${flow.screen}${flow.sleeper}`); flow = nextScreen(flow); }
-  const each = ["body", "shape", "match", "sleep", "feel", "allergy"];
-  assert.deepEqual(seen, ["intro0", ...each.map(screen => screen + 0), "partner0", ...each.map(screen => screen + 1)]);
+  const each = ["how", "body", "shape", "match", "sleep", "feel", "allergy"];
+  assert.deepEqual(seen, ["intro0", "who0", ...each.map(screen => screen + 0), "partner0", ...each.map(screen => screen + 1)]);
   assert.equal(flow.screen, "result");
 });
 
@@ -55,7 +55,7 @@ test("skip and solo give a mirrored bed", () => {
 test("engineer path: questions end on the tuning screen, then the result", async () => {
   const { startEngineer } = await import("../js/fit-page/flow.js");
   let flow = startEngineer(newFlow());
-  assert.equal(flow.screen, "body");
+  assert.equal(flow.screen, "who");
   for (let step = 0; step < 20 && flow.screen !== "tune"; step++) flow = nextScreen(flow);
   assert.equal(flow.screen, "tune");
   assert.equal(nextScreen(flow).screen, "result");
@@ -132,4 +132,24 @@ test("body-type answers pick the closest body type and its builds, blend positio
   assert.equal(bed.sides[1].profile.character.name, "Andre");
   assert.deepEqual(bed.sides[1].profile.allergies, ["latex"]);
   assert.equal(bed.sameBothSides, false);
+});
+
+test("'Just me' on the first card skips the partner screen and mirrors the bed", async () => {
+  const { withWho } = await import("../js/fit-page/flow.js");
+  let flow = withWho(nextScreen(newFlow()), { names: ["  Sam  ", ""], together: false });
+  assert.equal(flow.names[0], "Sam");
+  const seen = [];
+  let last = -1;
+  for (let step = 0; step < 20 && flow.screen !== "result"; step++) {
+    seen.push(flow.screen);
+    assert.ok(progress(flow) > last); last = progress(flow);
+    const next = nextScreen(flow);
+    if (next.screen !== "result") assert.equal(previousScreen(next).screen, flow.screen);
+    flow = next;
+  }
+  assert.ok(!seen.includes("partner"));
+  assert.equal(flow.solo, true);
+  assert.equal(previousScreen(flow).screen, "allergy");
+  assert.equal(previousScreen(flow).solo, false);
+  assert.equal(buildBed(flow, beds).sameBothSides, true);
 });

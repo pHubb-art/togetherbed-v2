@@ -245,6 +245,21 @@
 .queen-name { position: absolute; top: 0; translate: -50% 0; white-space: nowrap; font-weight: 650; font-size: clamp(0.9rem, 3.2cqi, 1.6rem);
   padding: 0.9cqi 2.6cqi; border-radius: 2.2cqi; corner-shape: squircle; background: rgb(255 255 255 / 0.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   border: 1.5px solid rgb(255 255 255 / 0.95); box-shadow: 0 0 0 1px rgb(120 80 60 / 0.12), 0 1.2cqi 3cqi rgb(120 80 60 / 0.14); }
+/* Phones: Elena and Nico, head to waist, each right above their own side. They are cut from the one
+   wide clip by the script (copyGapParts in js/story/main.js); until the clip plays, the same crop of its
+   first frame shows. Bigger screens hide them and show the whole wide clip behind the bed instead. */
+.queen-people { display: none; }
+@media (max-width: 59.99rem) {
+  #scene-gap .clip-box { --h: 40svh; visibility: hidden; }   /* still drawn, never seen: the two cut-outs copy from it */
+  .queen-people { display: block; position: absolute; left: 0; right: 0; top: 0; height: 0; margin: 0; opacity: calc(1 - var(--m, 0) * 2.2); }
+  .gap-part { position: absolute; bottom: 1cqi; width: 36cqi; aspect-ratio: 1.06; max-height: 19svh; translate: -50% 0;
+    background: var(--still) no-repeat; background-size: 400% 181.8%;
+    -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+  .gap-part.is-drawn { background-image: none; }
+  .gap-part canvas { display: block; width: 100%; height: 100%; }
+  .gap-part-her { left: calc(50% - 15 * var(--in) - var(--apart) - 4cqi); background-position: 5.33% 6.67%; }
+  .gap-part-him { left: calc(50% + 15 * var(--in) + var(--apart) + 4cqi); background-position: 94.67% 6.67%; }
+}
 .queen-name-her { left: calc(50% - 15 * var(--in) - var(--apart) - 4cqi); box-shadow: inset 0 -0.5cqi 0 color-mix(in srgb, var(--color-rose) 70%, transparent), 0 0 0 1px rgb(120 80 60 / 0.12), 0 1.2cqi 3cqi rgb(120 80 60 / 0.14); }
 .queen-name-him { left: calc(50% + 15 * var(--in) + var(--apart) + 4cqi); box-shadow: inset 0 -0.5cqi 0 color-mix(in srgb, var(--color-apricot) 80%, transparent), 0 0 0 1px rgb(120 80 60 / 0.12), 0 1.2cqi 3cqi rgb(120 80 60 / 0.14); }
 .zone-note {
@@ -264,6 +279,10 @@
 .build-bed.is-3d canvas { opacity: 1; }
 .build-bed.is-3d img { opacity: 0; transition: opacity 0.6s var(--ease); }
 .build-copy { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 4svh); min-height: 31svh; align-content: start; }
+@media (max-width: 59.99rem) {   /* phones: the whole bed on top, the caption clear of the story buttons below it */
+  .build-bed { inset: calc(var(--header-h) + 3svh) 0 auto 0; height: 44svh; }
+  .build-copy { bottom: calc(env(safe-area-inset-bottom, 0px) + 19svh); min-height: 22svh; }
+}
 .build-lead { font-size: var(--step-0) !important; font-weight: var(--weight-bold) !important; max-width: none !important; }
 .build-steps { position: relative; margin: 0; padding: 0; list-style: none; }
 .build-steps li { position: absolute; inset: 0 0 auto; display: grid; gap: var(--space-2); opacity: 0; translate: 0 14px; transition: opacity 0.35s var(--ease), translate 0.5s var(--ease); }
@@ -367,7 +386,7 @@
 
   #scene-build .g1 { width: 34vw; height: 74svh; left: 44vw; top: 16svh; }
   #scene-build .g2 { width: 34vw; height: 74svh; left: 62vw; top: 16svh; }
-  .build-bed { inset: calc(var(--header-h) + 1svh) -2vw 0 30vw; height: auto; }
+  .build-bed { inset: calc(var(--header-h) + 1svh) 1vw 9svh 32vw; height: auto; }   /* clear of the story buttons, nothing cut off */
   .build-copy { left: 7vw; right: 58vw; width: auto; top: 26svh; bottom: auto; }
   .build-steps h3 { font-size: clamp(2.75rem, 4.2vw, 4.75rem); }
   .build-steps p { font-size: var(--step-1); max-width: 24ch; }
@@ -481,7 +500,21 @@
 .scene-orbit .scene-copy { transition: opacity 0.6s var(--ease); }
 /* Firmer = fuller, darker glass: her soft top reads light, his firm build reads deep (Patrick, 2026-11-30) */
 .film-on .scene-orbit.is-settled .scene-copy { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .side3d, .side3d .blk, .side-tag { transition: none; } }
+/* Phones: when the camera pulls back, the sleeper stands in one corner and looks across the screen.
+   What they look at is their own build, named in words, at eye level. (On bigger screens the bed
+   itself is there, with the same words on its glass tag.) */
+.look-tag { display: none; }
+@media (max-width: 59.99rem) {
+  .scene-orbit .side-tag { display: none; }
+  .scene-orbit.is-settled .scene-copy { opacity: 0; }
+  .look-tag { position: absolute; z-index: 6; top: calc(var(--header-h) + 9svh); left: 37vw; right: 5vw; margin: 0; display: grid; gap: 0.4em;
+    opacity: 0; translate: 0 0.6em; transition: opacity 0.7s var(--ease) 0.5s, translate 0.7s var(--ease) 0.5s; }
+  .look-tag b { font-size: var(--step-3); font-weight: 650; letter-spacing: -0.02em; line-height: 1.05; }
+  .look-tag span { font-size: var(--step-0); line-height: 1.35; color: var(--text-muted); max-width: 22ch; }
+  .look-tag-him { left: 5vw; right: 37vw; text-align: right; justify-items: end; }
+  .scene-orbit.is-settled .look-tag { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .side3d, .side3d .blk, .side-tag, .look-tag { transition: none; } }
 @media (min-width: 60rem) {
   .scene-orbit .clip-box { --h: calc(100svh - var(--header-h)); --at: calc((100vw - var(--w)) / 2); top: auto; bottom: 0; }
   /* While the camera is close the side builds off to the far side, clear of their face */

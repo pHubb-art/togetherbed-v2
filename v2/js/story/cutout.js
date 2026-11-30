@@ -35,7 +35,8 @@ function setUp(canvas) {
   return { gl, seam: gl.getUniformLocation(program, "seam") };
 }
 
-/** Draw the clip's current frame if it changed (or the box changed size). Called once per animation frame. */
+/** Draw the clip's current frame if it changed (or the box changed size). Called once per animation frame.
+ *  Returns true when a new picture was drawn, so anything that copies the canvas knows to copy again. */
 export function drawCutout(entry) {
   const video = entry.video, canvas = entry.cutout;
   if (!canvas || !video || video.readyState < 2 || !video.videoHeight) return;
@@ -56,4 +57,5 @@ export function drawCutout(entry) {
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   if (!entry.drawn) { entry.drawn = true; entry.box.classList.add("is-drawn"); }
+  return true;
 }

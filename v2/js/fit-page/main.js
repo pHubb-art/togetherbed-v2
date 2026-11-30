@@ -9,7 +9,7 @@
  */
 import { loadJson } from "../shared/load-json.js";
 import { saveState, readState, clearState } from "../shared/storage.js";
-import { newFlow, nextScreen, previousScreen, withAnswer, skipToResult, continueSolo, progress, QUESTION_ORDER, startEngineer, openTuning, withZoneLevel, resetTuning, withBody } from "./flow.js";
+import { newFlow, nextScreen, previousScreen, withAnswer, skipToResult, continueSolo, progress, QUESTION_ORDER, startEngineer, openTuning, withZoneLevel, resetTuning, withBody, withWho } from "./flow.js";
 import { buildBed } from "./build-bed.js";
 import { buildColor, zoneColors } from "./build-panes.js";
 import { glassBedHtml, resetGlassBed } from "./glass-bed.js";
@@ -18,7 +18,7 @@ import { showRealBed, configureRealBed } from "./real-bed.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { addLine } from "../shared/cart-store.js";
 import { patternQrSvg } from "../shared/pattern-qr.js";
-import { introView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange, bedCodeFor } from "./views.js";
+import { introView, whoView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange, bedCodeFor } from "./views.js";
 
 const app = document.getElementById("fit-app");
 const bar = document.getElementById("fit-progress");
@@ -30,7 +30,13 @@ const STANDARD = () => ({ comfort: ["Medium", "Medium", "Medium"], support: ["Fi
 /** Building by hand: no answers, both sides on the standard build, straight to the configurator. */
 const manualFlow = model => ({ ...newFlow(), model, manual: true, skipped: true, screen: "result", tuned: [STANDARD(), STANDARD()] });
 /** The words for this page: building by hand swaps the configurator's "your fit" wording for "standard". */
-const words = () => MANUAL ? { ...copy, fit: { ...copy.fit, config: { ...copy.fit.config, ...copy.fit.manual.config, flags: { ...copy.fit.config.flags, ...copy.fit.manual.config.flags }, status: { ...copy.fit.config.status, ...copy.fit.manual.config.status } } } } : copy;
+const manualWords = () => MANUAL ? { ...copy, fit: { ...copy.fit, config: { ...copy.fit.config, ...copy.fit.manual.config, flags: { ...copy.fit.config.flags, ...copy.fit.manual.config.flags }, status: { ...copy.fit.config.status, ...copy.fit.manual.config.status } } } } : copy;
+
+/** The first names from the "who" card label the two sides everywhere ("You" and "Your partner" when left empty). */
+const words = () => {
+  const text = manualWords(), names = flow?.names || [];
+  return names.some(Boolean) ? { ...text, ui: { ...text.ui, sleepers: text.ui.sleepers.map((label, index) => names[index] || label) } } : text;
+};
 
 function render({ moveFocus = true } = {}) {
   const bed = buildBed(flow, bedData);
@@ -40,6 +46,7 @@ function render({ moveFocus = true } = {}) {
   const text = words();
 
   if (flow.screen === "intro") app.innerHTML = introView(text, flow, bedData);
+  else if (flow.screen === "who") app.innerHTML = whoView(text, flow);
   else if (flow.screen === "partner") app.innerHTML = partnerView(text, bedData);
   else if (flow.screen === "tune") app.innerHTML = tuneView(text, flow, bed, bedData);
   else if (finished) app.innerHTML = resultView(text, flow, bed, bedData, color, fitsFor(flow));
@@ -48,7 +55,7 @@ function render({ moveFocus = true } = {}) {
 
   // Questions: the glass bed lays layers down with every answer. Result: the real bed, built from the answers.
   if (finished) showBuiltBed(bed);
-  else { art.innerHTML = glassBedHtml(flow, bed, coverOf(flow), copy.ui.sleepers); delete art.dataset.real; }
+  else { art.innerHTML = glassBedHtml(flow, bed, coverOf(flow), words().ui.sleepers); delete art.dataset.real; }
 
   app.dataset.screen = flow.screen;
   document.body.dataset.fitScreen = flow.screen;
@@ -78,13 +85,13 @@ let popZone = null, noReal = false;
 async function showBuiltBed(bed) {
   const view = { focus: flow.solo ? null : (flow.focus ?? 0), zone: flow.zone ?? null, pop: popZone };
   popZone = null;
-  if (noReal) { art.innerHTML = glassBedHtml(flow, bed, coverOf(flow), copy.ui.sleepers); return; }   // no 3D here: the glass bed follows every change
+  if (noReal) { art.innerHTML = glassBedHtml(flow, bed, coverOf(flow), words().ui.sleepers); return; }   // no 3D here: the glass bed follows every change
   if (art.dataset.real) { configureRealBed(view, realColors(bed)); return; }
   art.dataset.real = "1";
   art.innerHTML = `<div class="real-bed-stage" id="real-bed"><p class="muted" role="status">${copy.fit.realBed.loading}</p></div>`;
   configureRealBed(view);
   const worked = await showRealBed(document.getElementById("real-bed"), realColors(bed));
-  if (!worked) { noReal = true; delete art.dataset.real; art.innerHTML = glassBedHtml(flow, buildBed(flow, bedData), coverOf(flow), copy.ui.sleepers); }
+  if (!worked) { noReal = true; delete art.dataset.real; art.innerHTML = glassBedHtml(flow, buildBed(flow, bedData), coverOf(flow), words().ui.sleepers); }
 }
 
 let wentAt = -1e4;   // when the screen last changed, so a double click cannot run through two screens
@@ -169,9 +176,9 @@ app.addEventListener("click", event => {
   if (MOVES.includes(button.dataset.action) && performance.now() - wentAt < 400) return;   // the second half of a double click
   ACTIONS[button.dataset.action](button);
 });
-/* Enter in the weight field moves on, like the Next button (when the screen is ready). */
+/* Enter in the weight field or a name field moves on, like the Next button (when the screen is ready). */
 app.addEventListener("keydown", event => {
-  if (event.key !== "Enter" || event.target.name !== "a-weight") return;
+  if (event.key !== "Enter" || !/^(a-weight|w-name\d)$/.test(event.target.name || "")) return;
   event.preventDefault();
   app.querySelector(".btn-row [data-action='next']:not([disabled])")?.click();
 });
@@ -231,32 +238,52 @@ function onAnswer(event) {
   }
   saveState(STORE, flow);
   if (flow.screen === "sleep" && event.type === "change") redrawInPlace(event.target);   // the "also" row follows the usual position
-  else art.innerHTML = glassBedHtml(flow, buildBed(flow, bedData), coverOf(flow), copy.ui.sleepers);   // the glass bed follows every answer
+  else art.innerHTML = glassBedHtml(flow, buildBed(flow, bedData), coverOf(flow), words().ui.sleepers);   // the glass bed follows every answer
   const next = app.querySelector("[data-action=next]");
   if (next) next.disabled = !screenReady(flow.screen, flow.answers[flow.sleeper]);
   const weightNote = app.querySelector("[data-weight-note]");
   if (weightNote) weightNote.hidden = !weightOutOfRange(flow.answers[flow.sleeper].weight);
 }
 
+/** The "who" card: names and "just me / me and my partner". Picking one redraws, so the partner's name field comes and goes. */
+function onWho(event) {
+  const read = name => app.querySelector(`[name="${name}"]`)?.value;
+  const picked = app.querySelector("[name='w-together']:checked")?.value;
+  flow = withWho(flow, { names: [read("w-name0") ?? flow.names?.[0], read("w-name1") ?? flow.names?.[1]], together: picked ? picked === "both" : null });
+  saveState(STORE, flow);
+  if (event.target.name !== "w-together" || event.type !== "change") return;
+  render({ moveFocus: false });
+  (flow.together ? app.querySelector("[name='w-name1']") : app.querySelector("[name='w-together']:checked"))?.focus({ preventScroll: true });
+}
+
 /** The photo option: shown on this screen only, never uploaded or kept. */
 function onPhoto(input) {
   const file = input.files?.[0], box = app.querySelector("[data-photo]");
   if (!file || !box) return;
-  const url = URL.createObjectURL(file), text = copy.fit.v2.shape;
+  const url = URL.createObjectURL(file), text = copy.fit.v2.how;
+  flow = withAnswer(flow, "how", "photo");
+  saveState(STORE, flow);
+  const details = app.querySelector("[name='a-how']"), next = app.querySelector("[data-action=next]");
+  if (details) details.checked = false;
+  if (next) next.disabled = false;
   box.innerHTML = `<figure class="fit-photo-preview mold"><img src="${url}" alt=""><span class="scan-line" aria-hidden="true"></span><figcaption class="glass-caption"><strong>${text.photoScanning}</strong></figcaption></figure>
     <p class="field-hint">${text.photoDone}</p><button class="btn btn-quiet" type="button" data-action="photo-remove">${text.photoRemove}</button>`;
   setTimeout(() => box.querySelector("figure")?.classList.add("is-read"), 1800);
-  ACTIONS["photo-remove"] = () => { URL.revokeObjectURL(url); render({ moveFocus: false }); };
+  ACTIONS["photo-remove"] = () => { URL.revokeObjectURL(url); flow = withAnswer(flow, "how", null); render({ moveFocus: false }); };
 }
 
 app.addEventListener("change", event => {
   if (flow.screen === "tune") return onTuneChange(event.target);
   if (event.target.matches("[data-photo-input]")) return onPhoto(event.target);
+  if (event.target.name?.startsWith("w-")) return onWho(event);
   onAnswer(event);
 });
-app.addEventListener("input", event => { if (event.target.name === "a-weight") onAnswer(event); });
+app.addEventListener("input", event => {
+  if (event.target.name === "a-weight") onAnswer(event);
+  if (event.target.name?.startsWith("w-name")) onWho(event);
+});
 
-const SCREENS = ["intro", ...QUESTION_ORDER, "partner", "tune", "result"];
+const SCREENS = ["intro", "who", ...QUESTION_ORDER, "partner", "tune", "result"];
 /** The bed a visitor started from, kept only if it names a real bed. An unknown cover or size falls back to Performance, Queen. */
 function knownModel(model) {
   if (!model || !bedData.lines.some(line => line.name.toLowerCase() === model.bed)) return undefined;

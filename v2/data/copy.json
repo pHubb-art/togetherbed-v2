@@ -66,11 +66,11 @@
   },
   "fit": {
     "headline": "Find the bed that fits you *both.*",
-    "intro": "Six quick questions for each of you: your build, how you sleep and how you like a bed to feel. We match you to one of twelve body types, then build your side zone by zone. Then hand the phone to your partner.",
+    "intro": "A few quick questions for each of you: your build, how you sleep and how you like a bed to feel. We match you to one of twelve body types, then build your side zone by zone.",
     "paths": {
       "quick": {
         "label": "Start the fitting",
-        "blurb": "Six questions each, about two minutes. Nothing is saved or sent."
+        "blurb": "About two minutes each. Nothing is saved or sent."
       },
       "engineer": {
         "label": "Fine-tune it",
@@ -229,6 +229,36 @@
       "codeNote": "Nine characters that describe the bed, never you. Type it on Enter your pattern, or show it in a store, to see this bed again."
     },
     "v2": {
+      "who": {
+        "prompt": "First, who is this bed *for?*",
+        "name": "Your first name",
+        "forWho": "Who are we fitting?",
+        "solo": [
+          "Just me",
+          "One fitting. Both sides of the bed match."
+        ],
+        "both": [
+          "Me and my partner",
+          "Each of you gets a fitting, and a side of your own."
+        ],
+        "partnerName": "Your partner's first name",
+        "note": "Names only label the two sides on this page. Nothing is sent anywhere."
+      },
+      "how": {
+        "prompt": "How should we *size you up?*",
+        "promptNamed": "{name}, how should we *size you up?*",
+        "photo": "Use a photo",
+        "photoUsed": "Use a different photo",
+        "best": "Best results",
+        "photoBlurb": "One full-length photo shows where you carry your weight.",
+        "or": "or",
+        "details": "Enter my details",
+        "detailsBlurb": "Height, weight and where you carry it.",
+        "note": "A photo stays on this screen. It is never uploaded, and it is gone when you leave.",
+        "photoScanning": "Reading your outline",
+        "photoDone": "Photo read. Next, a few details to go with it.",
+        "photoRemove": "Remove photo"
+      },
       "body": {
         "prompt": "Let's start with *you.*",
         "figure": "Which figure should stand in for you?",
@@ -274,11 +304,7 @@
           "Hips": "hips",
           "All over": "full"
         },
-        "photo": "Or use a photo",
-        "photoBlurb": "Take or pick a full-length photo. It stays on this screen, is never uploaded, and is gone when you leave.",
-        "photoScanning": "Reading your outline",
-        "photoDone": "In the app, the photo picks this for you. For now, choose the one closest to the photo.",
-        "photoRemove": "Remove photo"
+        "photoDone": "In the app, your photo picks this for you. For now, choose the one closest to your photo."
       },
       "match": {
         "eyebrow": "Your body type",
@@ -300,7 +326,7 @@
         "combo": "Combination sleeper: your bed sits between those positions."
       },
       "feel": {
-        "prompt": "How do you like a bed to *feel?*",
+        "prompt": "Softer or *firmer?*",
         "options": {
           "softer": [
             "Softer",
@@ -315,7 +341,7 @@
             "I like to lie on top"
           ]
         },
-        "note": "This only changes the top layer. The support underneath stays matched to your body."
+        "note": "Your support is set by your body type. This is about comfort: how the top layers feel. You will still see what we recommend."
       },
       "allergy": {
         "prompt": "Anything we should keep *off* your side?",

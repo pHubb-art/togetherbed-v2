@@ -112,11 +112,12 @@ const BLOCK_TIMES = Array.from({ length: 10 }, (_, index) => (0.8 + index * 0.82
 const sideSlabs = (who, comfortColor, blocks = true) => cubeSlabsHtml(sleeperSide(who), { comfortColor, blocks });
 function sideBedHtml(who, comfortColor) {
   const tag = story.layers.tags[who];
-  return `<div class="side3d cube3d side3d-${who}${who === "him" ? " is-mirrored" : ""}" aria-hidden="true" data-build="${BLOCK_TIMES}" data-front="${FRONT_AT}" style="--in:${INCH}cqi"><i class="side-frame mold"></i><div class="block-rig">${sideSlabs(who, comfortColor)}</div><p class="side-tag"><b>${escapeHtml(tag.title)}</b><span>${escapeHtml(tag.body)}</span></p></div>`;
+  return `<div class="side3d cube3d side3d-${who}${who === "him" ? " is-mirrored" : ""}" aria-hidden="true" data-build="${BLOCK_TIMES}" data-front="${FRONT_AT}" style="--in:${INCH}cqi"><i class="side-frame mold"></i><div class="block-rig">${sideSlabs(who, comfortColor)}</div><p class="side-tag"><b>${escapeHtml(tag.title)}</b><span>${escapeHtml(tag.body)}</span></p></div>
+        <p class="look-tag look-tag-${who}" aria-hidden="true"><b>${escapeHtml(tag.title)}</b><span>${escapeHtml(tag.body)}</span></p>`;
 }
 /** Two people, two kinds of comfort (the gap scene): their two cube sides are there from the start, a little apart, each
     named in a glass tag above it; with "One bed, built for both" they slide together and line up. */
-const queenHtml = () => `<div class="cube3d queen3d" aria-hidden="true"><div class="block-rig"><div class="queen-half queen-her">${sideSlabs("her", "rose", false)}</div><div class="queen-half queen-him">${sideSlabs("him", "apricot", false)}</div></div><p class="queen-names"><span class="queen-name queen-name-her">${escapeHtml(story.layers.tags.her.name)}</span><span class="queen-name queen-name-him">${escapeHtml(story.layers.tags.him.name)}</span></p></div>`;
+const queenHtml = () => `<div class="cube3d queen3d" aria-hidden="true"><div class="block-rig"><div class="queen-half queen-her">${sideSlabs("her", "rose", false)}</div><div class="queen-half queen-him">${sideSlabs("him", "apricot", false)}</div></div><p class="queen-names"><span class="queen-name queen-name-her">${escapeHtml(story.layers.tags.her.name)}</span><span class="queen-name queen-name-him">${escapeHtml(story.layers.tags.him.name)}</span></p><p class="queen-people" style="--still:url('${media(story.gap.clip)}.webp')"><span class="gap-part gap-part-her"><canvas></canvas></span><span class="gap-part gap-part-him"><canvas></canvas></span></p></div>`;
 /** Callouts: a colored dot for each layer (or side) and what it does. They drop in under the words. */
 const calloutsHtml = (items, colors) => `<ol class="callouts">${items.map(([name, text], index) =>
   `<li style="--i:${index}"><i class="dot" style="--c:var(--color-${colors[index]})"></i><span><b>${escapeHtml(name)}</b> ${escapeHtml(text)}</span></li>`).join("")}</ol>`;

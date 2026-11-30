@@ -101,8 +101,8 @@ function standUp(who, direction) {
   video.play?.().catch(() => {});
   if (!direction || still.matches || !old.length) { old.forEach(each => each.remove()); return; }
   const ease = "cubic-bezier(.2,.8,.2,1)", time = 520;
-  figure.animate([{ translate: `${direction * 100}% 0` }, { translate: "0 0" }], { duration: time, easing: ease });
-  old.forEach(each => each.animate([{ translate: "0 0" }, { translate: `${-direction * 100}% 0` }], { duration: time, easing: ease, fill: "forwards" })
+  figure.animate([{ translate: `calc(${direction} * max(100%, 100cqw)) 0` }, { translate: "0 0" }], { duration: time, easing: ease });
+  old.forEach(each => each.animate([{ translate: "0 0" }, { translate: `calc(${-direction} * max(100%, 100cqw)) 0` }], { duration: time, easing: ease, fill: "forwards" })
     .finished.then(() => each.remove(), () => each.remove()));
 }
 
@@ -271,7 +271,22 @@ function move(by) {
   const index = list.findIndex(each => each.id === state.who.id);
   choose(list[(index + by + list.length) % list.length].id, { direction: by, push: true });
 }
+/* Swipe (or drag with a mouse) sideways on the stage: left for the next sleeper, right for the one before.
+   Up and down still scrolls the page (touch-action: pan-y in the css). */
+const hero = select.querySelector(".select-hero");
+let swipeFrom = null, swiped = false;
+hero.addEventListener("pointerdown", event => { swipeFrom = event.isPrimary ? { x: event.clientX, y: event.clientY } : null; swiped = false; });
+hero.addEventListener("pointerup", event => {
+  if (!swipeFrom) return;
+  const dx = event.clientX - swipeFrom.x, dy = event.clientY - swipeFrom.y;
+  swipeFrom = null;
+  if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+  swiped = true;               // the click that follows a drag must not also press a caret
+  move(dx < 0 ? 1 : -1);
+});
+hero.addEventListener("pointercancel", () => { swipeFrom = null; });
 select.addEventListener("click", event => {
+  if (swiped) { swiped = false; return event.preventDefault(); }
   const step = event.target.closest("[data-move]");
   if (step) return move(Number(step.dataset.move));
   if (event.target.closest("[data-tour]")) return showTour(state.who.id, { push: true });

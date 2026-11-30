@@ -54,6 +54,18 @@ const feetAndInchesShort = inches => `${Math.floor(inches / 12)} ft ${inches % 1
 
 /** The question screens. Each draws its own controls; main.js reads them back by their names (a-figure, a-height ...). */
 const QUESTION_BODIES = {
+  how(text, answers) {
+    const used = answers.how === "photo";
+    return `
+      <div class="choices fit-how">
+        <div class="fit-photo fit-how-photo" data-photo>
+          <label class="choice sq choice-photo${used ? " is-used" : ""}">${icon("scan")}<strong>${escapeHtml(used ? text.photoUsed : text.photo)}</strong><span>${escapeHtml(text.photoBlurb)}</span><em class="pill">${escapeHtml(text.best)}</em><input type="file" accept="image/*" data-photo-input hidden></label>
+        </div>
+        <p class="fit-how-or" aria-hidden="true">${escapeHtml(text.or)}</p>
+        <label class="choice sq"><input type="radio" name="a-how" value="details"${answers.how === "details" ? " checked" : ""}>${icon("height")}<strong>${escapeHtml(text.details)}</strong><span>${escapeHtml(text.detailsBlurb)}</span></label>
+      </div>
+      <p class="field-hint">${escapeHtml(text.note)}</p>`;
+  },
   body(text, answers) {
     const figures = Object.entries(text.figures).map(([id, label]) =>
       `<label class="choice choice-figure sq"><input type="radio" name="a-figure" value="${id}"${answers.figure === id ? " checked" : ""}><img src="../img/characters/${id === "w" ? "03w" : "08m"}.webp" alt="" width="120" height="240" loading="lazy"><strong>${escapeHtml(label)}</strong></label>`).join("");
@@ -73,11 +85,8 @@ const QUESTION_BODIES = {
     const options = Object.entries(text.options).map(([id, [label, hint]]) =>
       `<label class="choice sq"><input type="radio" name="a-sits" value="${escapeHtml(id)}"${answers.sits === id ? " checked" : ""}>${icon(text.icons[id])}<strong>${escapeHtml(label)}</strong><span>${escapeHtml(hint)}</span></label>`).join("");
     return `
-      <div class="choices choices-icons">${options}</div>
-      <div class="fit-photo" data-photo>
-        <label class="btn btn-quiet fit-photo-pick">${icon("scan")}<span>${escapeHtml(text.photo)}</span><input type="file" accept="image/*" data-photo-input hidden></label>
-        <p class="field-hint">${escapeHtml(text.photoBlurb)}</p>
-      </div>`;
+      ${answers.how === "photo" ? `<p class="field-hint fit-photo-note">${escapeHtml(text.photoDone)}</p>` : ""}
+      <div class="choices choices-icons">${options}</div>`;
   },
   match(text, answers, side) {
     const profile = side?.profile;
@@ -112,11 +121,32 @@ const QUESTION_BODIES = {
   }
 };
 
+/** The first card: your first name, and whether this is for you alone or for you and a partner. */
+export function whoView(copy, flow) {
+  const text = copy.fit.v2.who, [mine = "", theirs = ""] = flow.names || [];
+  const choice = (value, [label, hint], on) => `<label class="choice sq"><input type="radio" name="w-together" value="${value}"${on ? " checked" : ""}><strong>${escapeHtml(label)}</strong><span>${escapeHtml(hint)}</span></label>`;
+  return `
+    <p class="eyebrow fit-name">${escapeHtml(copy.fit.name)}</p>
+    <div class="fit-question fit-q-who">
+      <h1 tabindex="-1">${headline(text.prompt)}</h1>
+      <label class="field fit-name-field"><span>${escapeHtml(text.name)}</span><input type="text" name="w-name0" value="${escapeHtml(mine)}" autocomplete="given-name" autocapitalize="words" maxlength="24" enterkeyhint="next"></label>
+      <fieldset class="fit-sub"><legend>${escapeHtml(text.forWho)}</legend><div class="choices">
+        ${choice("solo", text.solo, flow.together === false)}${choice("both", text.both, flow.together === true)}</div></fieldset>
+      ${flow.together === true ? `<label class="field fit-name-field"><span>${escapeHtml(text.partnerName)}</span><input type="text" name="w-name1" value="${escapeHtml(theirs)}" autocomplete="off" autocapitalize="words" maxlength="24" enterkeyhint="next"></label>` : ""}
+      <p class="field-hint">${escapeHtml(text.note)}</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-quiet" type="button" data-action="back">${escapeHtml(copy.ui.back)}</button>
+      <button class="btn sq" type="button" data-action="next"${flow.together === null || flow.together === undefined ? " disabled" : ""}>${escapeHtml(copy.ui.next)}</button>
+    </div>`;
+}
+
 /** A weight was typed, and it is outside what the body types cover. */
 export const weightOutOfRange = weight => weight !== null && weight !== undefined && weight !== "" && !(weight >= 80 && weight <= 450);
 
 /** Can this screen move on yet? */
 export function screenReady(screen, answers) {
+  if (screen === "how") return Boolean(answers.how);
   if (screen === "body") return Boolean(answers.figure && answers.height && answers.weight >= 80 && answers.weight <= 450);
   if (screen === "shape") return Boolean(answers.sits);
   if (screen === "sleep") return Boolean(answers.usual);
@@ -127,7 +157,9 @@ export function screenReady(screen, answers) {
 export function questionView(copy, flow, bedData, bed) {
   const text = copy.fit.v2[flow.screen], answers = flow.answers[flow.sleeper];
   const side = bed?.sides?.[flow.sleeper];
-  const prompt = flow.screen === "match" && side?.profile ? fill(text.prompt, { name: side.profile.character.name }) : text.prompt;
+  const name = flow.names?.[flow.sleeper];
+  const prompt = flow.screen === "match" && side?.profile ? fill(text.prompt, { name: side.profile.character.name })
+    : flow.screen === "how" && name ? fill(text.promptNamed, { name }) : text.prompt;
   return `
     <p class="fit-who" data-sleeper="${flow.sleeper}">${escapeHtml(sleeperLabel(copy, flow.sleeper))}${flow.screen === "match" ? ` · <span class="muted">${escapeHtml(text.eyebrow)}</span>` : ""}</p>
     <div class="fit-question fit-q-${flow.screen}">

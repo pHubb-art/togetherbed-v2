@@ -430,7 +430,9 @@ async function loadBed() {
     const scene = createBedScene(document.getElementById("bed-canvas"), BUILD_STEPS);
     await scene.ready;
     bed = scene;
-    bed.setCamera({ distance: 3.9, height: 0.5 });   // close in: the bed being built is the hero of this screen
+    // The bed being built is the hero of this screen, and all of it has to be in the picture: the camera
+    // stands far enough back that no edge is cut off, on wide screens and on narrow phones alike.
+    bed.setCamera(bigScreen ? { distance: 4.4, height: 0.52 } : { distance: 5, height: 0.56 });
     bed.setProgress(buildProgress);
     document.getElementById("bed-stage").classList.add("is-3d");
     addEventListener("resize", () => bed.resize());
@@ -502,8 +504,26 @@ function frame(time) {
     }
     if (entry.press) pressFrom(entry);
     if (entry.build) buildFrom(entry);
-    if (entry.cutout) drawCutout(entry);
+    if (entry.cutout) { if (drawCutout(entry) && entry.scene.id === "scene-gap" && !bigScreen) copyGapParts(entry); }
     else paint(entry);
+  }
+}
+/* Phones: the wide two-person clip does not fit beside the bed, so each person is shown on their own,
+   head to waist, right above their side. Both are cut from the one clip the moment it is drawn
+   (the wide picture itself stays hidden on phones, see css/pages/home.css). The numbers are the part
+   of the clip each person stands in: left edge, top edge, width, height, as fractions of the picture. */
+const GAP_PARTS = [[".gap-part-her canvas", 0.04, 0.03, 0.25, 0.55], [".gap-part-him canvas", 0.71, 0.03, 0.25, 0.55]];
+function copyGapParts(entry) {
+  const from = entry.cutout;
+  entry.parts ||= GAP_PARTS.map(([selector, ...crop]) => { const canvas = entry.scene.querySelector(selector); return canvas && { canvas, crop, pen: canvas.getContext("2d") }; }).filter(Boolean);
+  for (const { canvas, crop: [x, y, w, h], pen } of entry.parts) {
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    const width = Math.round(canvas.clientWidth * scale), height = Math.round(canvas.clientHeight * scale);
+    if (!width || !height) continue;
+    if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
+    pen.clearRect(0, 0, width, height);
+    pen.drawImage(from, x * from.width, y * from.height, w * from.width, h * from.height, 0, 0, width, height);
+    canvas.parentElement.classList.add("is-drawn");
   }
 }
 /* A hand pressing glass: the her-side block's data-press is a list of "seconds:how far" points.
