@@ -51,7 +51,7 @@ const timeline = scenes.map((scene, index) => {
     box: scene.querySelector(".clip-box"), cutout: scene.querySelector("canvas.cutout"),
     context: canvas ? canvas.getContext("2d") : null,
     press: scene.querySelector("[data-press]")?.dataset.press.split(",").map(point => point.split(":").map(Number)) || null,
-    build: scene.querySelector("[data-build]") ? { times: scene.querySelector("[data-build]").dataset.build.split(",").map(Number), front: Number(scene.querySelector("[data-build]").dataset.front || 0), slabs: [...scene.querySelectorAll("[data-build] .slab")], step: -1 } : null,
+    build: scene.querySelector("[data-build]") ? { times: scene.querySelector("[data-build]").dataset.build.split(",").map(Number), front: Number(scene.querySelector("[data-build]").dataset.front || 0), slabs: [...scene.querySelectorAll("[data-build] .blk")], step: -1 } : null,
     poster: null, once: video ? "once" in video.dataset : false, live: false, liveSince: 0,
     copies: [...scene.querySelectorAll(".scene-copy")].map(copy => ({ copy, from: Number(copy.dataset.from || 0), to: Number(copy.dataset.to || 1), drifts: !copy.classList.contains("build-copy") })) };
   at += length;

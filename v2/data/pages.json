@@ -35,7 +35,7 @@
         ],
         "clip": "elena-sets-her-side",
         "cutout": false,
-        "ground": "#f0e9eb",
+        "ground": "#fcf1ea",
         "alt": "Elena sliding the controls on a pane of glass while her side of the bed builds beside her",
         "callouts": [
           [
@@ -50,8 +50,7 @@
             "Support",
             "Keeps her spine straight."
           ]
-        ],
-        "label": "That's the one."
+        ]
       },
       "him": {
         "headline": "Then there is *Nico.*",
@@ -73,7 +72,7 @@
         "body": "The same three zones, built firmer.",
         "clip": "nico-sets-his-side",
         "cutout": false,
-        "ground": "#f0e9eb",
+        "ground": "#fcf1ea",
         "alt": "Nico sliding the controls on a pane of glass while his side of the bed builds beside him",
         "callouts": [
           [
@@ -88,8 +87,7 @@
             "Support",
             "Firm under his back."
           ]
-        ],
-        "label": "That's the one."
+        ]
       },
       "gap": {
         "headline": "Two people. *Two* kinds of comfort.",
@@ -240,6 +238,19 @@
               "lilac"
             ]
           ]
+        },
+        "tags": {
+          "_note": "The line beside each finished side, up where the sleeper looks. Builds come from data/fit-presets.json (Elena body 03 side, Nico body 08 back).",
+          "her": {
+            "title": "Elena's build.",
+            "body": "Side sleeper. Firm under her hips, soft on top.",
+            "name": "Elena's side"
+          },
+          "him": {
+            "title": "Nico's build.",
+            "body": "Back sleeper. Extra firm under his hips, firm on top.",
+            "name": "Nico's side"
+          }
         }
       },
       "together": {
@@ -356,7 +367,9 @@
       ],
       "codeHeadline": "Already have a *bed code*?",
       "codeBody": "Six characters from Sleep Fit, your email or a store. Type it in and see the bed again.",
-      "codeCta": "Enter your code"
+      "codeCta": "See my bed",
+      "codeSample": "K7M-4Q2",
+      "codeLabel": "Bed code character"
     }
   },
   "beds": [
@@ -1698,7 +1711,8 @@
         "Men"
       ]
     ],
-    "lineupShowLabel": "Show"
+    "lineupShowLabel": "Show",
+    "sideOf": "{name}'s side, head to foot. Darker glass is firmer."
   },
   "lookupPage": {
     "title": "Enter your code: see your bed | together bed",

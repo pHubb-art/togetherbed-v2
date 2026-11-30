@@ -194,3 +194,24 @@
   .select-model .seg > span { padding-inline: 2px; font-size: 0.72rem; }
   .select-model .seg small, .select-model .seg-best { font-size: 0.64rem; }
 }
+
+/* The cube bed: their side, true to size, firmer = darker (Patrick, 2026-11-30). It gets room of its own. */
+.select-cube { width: min(100%, 30rem); --in: 0.95cqi; }
+.select-cube .block-rig { bottom: 20cqi; }
+.select-cube-name { margin: 0; font-size: var(--step--1); color: var(--text-muted); text-align: center; }
+.tour-cube { width: min(100%, 34rem); --in: 0.95cqi; }
+.tour-bed { display: grid; justify-items: center; gap: var(--space-2); }
+@media (max-width: 39.99rem) {
+  .select-stage { grid-template-columns: minmax(0, 1fr); }
+  .select-hero { aspect-ratio: 4 / 5; }
+}
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  .select-build { grid-column: 1 / -1; }
+}
+@media (min-width: 60rem) {
+  /* wider than the page column, so the bed in the middle gets real room */
+  .select-stage { width: min(calc(100vw - 2 * var(--gutter)), 86rem); position: relative; left: 50%; translate: -50% 0; grid-template-columns: auto minmax(0, 1fr) minmax(0, 21rem); }
+  .select-hero { height: min(38rem, calc(100svh - var(--header-h) - 9rem)); }
+  .select-cube { width: 100%; }
+}
+@media (min-width: 60rem) { .select { overflow-x: visible; } }

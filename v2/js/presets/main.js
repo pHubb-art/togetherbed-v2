@@ -13,7 +13,7 @@
  */
 import { typicalLevel } from "../fit/bed-lines.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
-import { bedArtHtml } from "../shared/bed-art.js";
+import { cubeSideHtml, dropBlocks } from "../shared/cube-bed.js";
 import { encodeBed } from "../shared/bed-code.js";
 import { drawCutout } from "../story/cutout.js";
 
@@ -125,11 +125,18 @@ function renderStats() {
   ].join("");
 }
 
+/* Their side as the cube bed (Patrick, 2026-11-30): true-size glass blocks, firmer = darker, so every body type
+   and every model shows its own build. A layer that is one piece on this model is one long block. */
+const WHOLE = { 1: { support: true, top: true }, 2: { comfort: true, top: true }, 3: {} };
+function cubeFor(who, side, lineId, options = {}) {
+  const top = WHOLE[lineId].top ? side.comfort.map(() => typicalLevel(side.comfort, COMFORT_LEVELS)) : side.comfort;
+  return cubeSideHtml({ support: side.support, comfort: side.comfort, top }, { comfortColor: who.id.endsWith("w") ? "rose" : "apricot", blocks: true, whole: WHOLE[lineId], extra: "select-cube", ...options });
+}
 function renderBuild({ fresh = true } = {}) {
   const { who, pose } = state, body = bodyOf(who), { side, line, best } = onModel(body, pose, state.line);
   const code = encodeBed({ sides: [side, side] });
-  build.innerHTML = `<div class="bed-art">${bedArtHtml({ sides: [side, null], layers: 3, fresh: fresh ? 0 : 3, baseNew: false,
-      names: [who.name, { text: tourText.partner, muted: true }] })}</div>
+  build.innerHTML = `${cubeFor(who, side, line.id)}
+    <p class="select-cube-name">${escape(fill(text.sideOf, { name: who.name }))}</p>
     <fieldset class="seg-group select-model">
       <legend>${escape(text.bedLabel)}</legend>
       <div class="seg-row well" style="--seg-count:3">${data.lines.map(each =>
@@ -140,6 +147,7 @@ function renderBuild({ fresh = true } = {}) {
       <p class="select-line-shape">${escape(fill(text.shape[line.id], { support: side.support[0].toLowerCase(), comfort: side.comfort[0].toLowerCase() }))}</p>
       <p class="select-line-code">${escape(text.codeLabel)} <a class="num" href="${toRoot}build/?code=${code}">${code}</a></p>
     </div>`;
+  dropBlocks(build, { quiet: !fresh || still.matches, gap: 70 });
 }
 
 function renderPlate() {
@@ -277,11 +285,8 @@ function levelsInWords(levels) {
 
 /** Their side (left) and the empty side for their partner (right), three zones head to foot. */
 function bedHtml() {
-  const { who, body, pose, step } = current, layers = Math.min(step, 3);
-  const html = bedArtHtml({ sides: [onModel(body, pose, state.line).side, null], layers, fresh: current.shown, baseNew: step === 0,
-    names: [who.name, { text: tourText.partner, muted: true }] });
-  current.shown = layers;
-  return html;
+  const { who, body, pose, step } = current, { side, line } = onModel(body, pose, state.line);
+  return cubeFor(who, side, line.id, { upTo: Math.min(step, 3) + 1, extra: "tour-cube" });
 }
 
 function stepWords() {
@@ -301,7 +306,7 @@ function renderTour({ focus = false, still: quiet = false } = {}) {
     <div class="tour-body wrap">
       <div class="tour-stage mold">
         <img class="tour-figure" src="${toRoot}${who.img}" alt="${escape(who.name)}" width="344" height="900">
-        <div class="tour-bed bed-art">${bedHtml()}</div>
+        <div class="tour-bed">${bedHtml()}<p class="select-cube-name">${escape(fill(text.sideOf, { name: who.name }))}</p></div>
       </div>
       <div class="tour-panel${quiet ? " is-still" : ""}">
         <fieldset class="seg-group tour-pose">
@@ -327,6 +332,10 @@ function renderTour({ focus = false, still: quiet = false } = {}) {
         </div>
       </div>
     </div>`;
+  // layers already standing stay put; the new one drops in block by block (going back: nothing drops)
+  const from = step === 0 && current.shown === 0 ? 0 : current.shown + 1;
+  dropBlocks(tour.querySelector(".tour-bed"), { from, quiet: still.matches, gap: 110 });
+  current.shown = Math.min(step, 3);
   if (focus) tour.querySelector(".tour-title").focus({ preventScroll: true });
 }
 

@@ -8,6 +8,7 @@
  * Movement lives in css/pages/home.css and js/story/main.js; the words in data/pages.json.
  *   npm run build
  */
+import { cubeSlabsHtml } from "../js/shared/cube-bed.js";
 import { pageHtml, writePage, readData, photoHtml, photoFile, carouselHtml, headlineHtml, escapeHtml, money, iconHtml } from "./page.mjs";
 
 const copy = readData("copy"), pages = readData("pages"), beds = readData("beds");
@@ -83,30 +84,33 @@ function bedHtml(sides) {
  * One side of the bed built in the page beside its sleeper (Patrick, 2026-11-30): as they slide the four
  * controls on the glass in their clip, the four layers land one by one, bottom up. True to size: a side is
  * 30 inches wide and 80 long, three zones of 30 by 27, each zone its own near-square block. Bottom up: base
- * foam 1 inch, coil support 8, comfort 3, top 3 (about 13 in all). 1 inch = 0.85cqi (cqi: the box width).
- * While the camera is close it builds on its own small frame, clear of the film; data-build holds the clip
- * seconds each layer lands and, last, when the wide shot arrives: then the frame falls away and the side
- * grows to fill the empty space beside them, and the line they look up at appears (js/story/main.js buildFrom).
+ * foam 1 inch, coil support 8, comfort 3, top 3 (js/shared/cube-bed.js). 1 inch = 0.85cqi (the box width).
+ * While the camera is close it builds block by block on its own small frame, clear of the film; data-build
+ * holds the clip second each block lands and, last, when the wide shot arrives: then the frame falls away,
+ * the side rises big into the space where they look, and their build is named (js/story/main.js buildFrom).
  */
-const SIDE_TIMES = "0.8,2.6,4.4,6.6,9.0", FRONT_AT = 4.6;   // FRONT_AT: the camera has come round to the front
-const INCH = 0.85, LAYER_GAP = 0.7;
-function sideBedHtml(who, comfortColor) {
-  const fullness = story.layers[who];
-  // [name, color, alpha per zone, thickness in inches]
-  const layers = [["base", "#bdb4ae", [0.7, 0.7, 0.7], 1], ["support", "var(--color-honey)", fullness[0].map(each => 0.42 + each * 0.55), 8],
-    ["comfort", `var(--color-${comfortColor})`, fullness[1].map(each => 0.42 + each * 0.55), 3], ["top", "var(--color-lilac)", fullness[2].map(each => 0.42 + each * 0.55), 3]];
-  const faces = coil => ["front", "back", "left", "right", "top", "bottom"].map(face =>
-    `<i class="face face-${face}${coil && face !== "top" && face !== "bottom" ? " is-coil" : ""}"></i>`).join("");
-  let y = 0;
-  const slabs = layers.map(([name, color, alphas, inches], index) => {
-    const height = Math.max(1.3, inches * INCH), html = `<div class="slab slab-${name}" style="--c:${color};--y:${y.toFixed(2)}cqi;--sh:${height.toFixed(2)}cqi;--z:${index}">${[0, 1, 2].map(zone =>
-      `<div class="zone" style="--i:${zone - 1};--a:${alphas[zone].toFixed(2)}">${faces(name === "support")}</div>`).join("")}</div>`;
-    y += height + LAYER_GAP;
-    return html;
-  }).join("");
-  return `<div class="side3d side3d-${who}" aria-hidden="true" data-build="${SIDE_TIMES}" data-front="${FRONT_AT}" style="--in:${INCH}cqi"><i class="side-frame mold"></i><div class="block-rig">${slabs}</div></div>`;
+const FRONT_AT = 4.6;   // the camera has come round to the front
+const INCH = 0.85;   // cqi per inch
+/* Their builds come from the Sleep Fit body types (data/fit-presets.json): Elena is body 03 sleeping on her side,
+   Nico is body 08 sleeping on his back. Each zone is [top, support]; both comfort layers take the top level.
+   Firmer = fuller, darker glass, so his side reads as a different construction from hers at a glance. */
+const fitBodies = readData("fit-presets").bodies;
+const SLEEPERS = { her: { body: 3, position: "side" }, him: { body: 8, position: "back" } };
+function sleeperSide(who) {
+  const levels = fitBodies.find(body => body.id === SLEEPERS[who].body).levels[SLEEPERS[who].position];
+  const tops = levels.map(zone => zone[0]);
+  return { support: levels.map(zone => zone[1]), comfort: tops, top: tops };
 }
-const sideWords = block => words(block).replace(/\n        <\/div>$/, `\n          <p class="side-label">${escapeHtml(block.label)}</p>\n        </div>`);
+// One block lands at a time, bottom up: the base, then support, comfort and top, head to foot.
+const BLOCK_TIMES = Array.from({ length: 10 }, (_, index) => (0.8 + index * 0.82).toFixed(2)).concat("9.0").join(",");
+const sideSlabs = (who, comfortColor, blocks = true) => cubeSlabsHtml(sleeperSide(who), { comfortColor, blocks });
+function sideBedHtml(who, comfortColor) {
+  const tag = story.layers.tags[who];
+  return `<div class="side3d cube3d side3d-${who}${who === "him" ? " is-mirrored" : ""}" aria-hidden="true" data-build="${BLOCK_TIMES}" data-front="${FRONT_AT}" style="--in:${INCH}cqi"><i class="side-frame mold"></i><div class="block-rig">${sideSlabs(who, comfortColor)}</div></div>
+        <p class="side-tag side-tag-${who}"><b>${escapeHtml(tag.title)}</b><span>${escapeHtml(tag.body)}</span></p>`;
+}
+/** The together scene: both finished sides side by side, the same glass, there the moment they are. */
+const queenHtml = () => `<div class="cube3d queen3d" aria-hidden="true" style="--in:0.86cqi"><div class="block-rig"><div class="queen-half queen-her">${sideSlabs("her", "rose", false)}</div><div class="queen-half queen-him">${sideSlabs("him", "apricot", false)}</div></div><p class="queen-names"><span>${escapeHtml(story.layers.tags.her.name)}</span><span>${escapeHtml(story.layers.tags.him.name)}</span></p></div>`;
 /** Callouts: a colored dot for each layer (or side) and what it does. They drop in under the words. */
 const calloutsHtml = (items, colors) => `<ol class="callouts">${items.map(([name, text], index) =>
   `<li style="--i:${index}"><i class="dot" style="--c:var(--color-${colors[index]})"></i><span><b>${escapeHtml(name)}</b> ${escapeHtml(text)}</span></li>`).join("")}</ol>`;
@@ -154,7 +158,7 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
         ${words(story.herClose)}`)}
       ${scene("her-side", "her", 1, story.herSide, `${clipHtml(story.herSide)}
         ${sideBedHtml("her", "rose")}
-        ${sideWords(story.herSide)}`, " scene-side scene-orbit")}
+        ${words(story.herSide)}`, " scene-side scene-orbit")}
       ${scene("him", "him", 1, story.him, `${clipHtml(story.him)}
         ${accents("apricot", "honey")}
         ${words(story.him)}`, "", "sheet")}
@@ -163,7 +167,7 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
         ${words(story.himClose)}`, " is-flipped")}
       ${scene("his-side", "him", 1, story.hisSide, `${clipHtml(story.hisSide)}
         ${sideBedHtml("him", "apricot")}
-        ${sideWords(story.hisSide)}`, " scene-side scene-orbit is-flipped")}
+        ${words(story.hisSide)}`, " scene-side scene-orbit is-flipped")}
       ${scene("gap", "both", 2, story.gap, `${clipHtml(story.gap, { inside: `<div class="rig" aria-hidden="true">${bedHtml([["her", "rose"], ["him", "apricot"]])}</div>` })}
         ${words(story.gap, { to: 0.42 })}
         ${words2(story.overlap, calloutsHtml(story.overlap.callouts, ["rose", "apricot"]), { from: 0.56 })}`, "", "sheet")}
@@ -178,6 +182,7 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
           </ol>
         </div>`, "", "sheet")}
       ${scene("together", "both", 1, story.together, `${clipHtml(story.together)}
+        ${queenHtml()}
         ${words(story.together)}`, "", "sheet")}
       ${scene("real", "real", 2, story.real, `${clipHtml(story.real)}
         ${words(story.real, { to: 0.2 })}
@@ -241,11 +246,15 @@ const presetsSection = (() => {
           <strong>${escapeHtml(person.name)}</strong><span>${escapeHtml(person.body.type)}</span>
         </a></li>`).join("\n        ")}
       </ul>
-      <a class="home-code well" href="${toRoot}build/">
+      <form class="home-code well" action="${toRoot}build/" method="get" data-code-boxes>
         ${iconHtml("code")}
         <span><strong>${headlineHtml(block.codeHeadline)}</strong><span>${escapeHtml(block.codeBody)}</span></span>
-        <span class="btn btn-small btn-quiet">${escapeHtml(block.codeCta)}</span>
-      </a>
+        <span class="code-boxes" role="group" aria-label="${escapeHtml(block.codeLabel)}">
+          ${[...block.codeSample.replace("-", "")].map((char, index) => `${index === 3 ? '<i class="code-dash" aria-hidden="true">-</i>' : ""}<input class="code-box well" type="text" inputmode="text" maxlength="1" autocomplete="${index ? "off" : "one-time-code"}" autocapitalize="characters" spellcheck="false" placeholder="${escapeHtml(char)}" aria-label="${escapeHtml(block.codeLabel)} ${index + 1} / 6">`).join("")}
+        </span>
+        <input type="hidden" name="code">
+        <button class="btn btn-small" type="submit">${escapeHtml(block.codeCta)}</button>
+      </form>
     </section>`;
 })();
 
@@ -263,7 +272,7 @@ writePage("index.html", pageHtml({
   title: copy.seo.home.title, description: copy.seo.home.description,
   firstImage: photoFile(hero.photoPhone, toRoot, "800"),
   schema: { "@context": "https://schema.org", "@type": "Organization", name: "together bed", description: copy.seo.home.description },
-  scripts: ["js/story/main.js", "js/shared/clips.js", "js/shared/carousel.js"],
+  scripts: ["js/story/main.js", "js/shared/clips.js", "js/shared/carousel.js", "js/home/code-boxes.js"],
   main: `<main id="main">
     ${heroHtml}
     ${storyHtml}
