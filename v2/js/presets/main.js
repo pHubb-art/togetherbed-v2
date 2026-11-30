@@ -174,6 +174,12 @@ function paintSlider(name) {
 }
 
 function markRoster() {
+  // the lineup shows one person per body type: if the picked one is not standing in it, show their group
+  if (!roster.querySelector(`[data-who="${state.who.id}"]`)?.offsetParent) {
+    roster.dataset.show = state.who.figure;
+    const filter = select.querySelector(`input[name="show"][value="${state.who.figure}"]`);
+    if (filter) filter.checked = true;
+  }
   for (const link of roster.querySelectorAll("[data-who]")) {
     const on = link.dataset.who === state.who.id;
     link.classList.toggle("is-on", on);
@@ -257,6 +263,9 @@ build.addEventListener("change", event => {
   build.querySelector(`input[name="line"][value="${state.line}"]`).focus();
 });
 
+/* On phones the stage dissolves into the page grid (display: contents), so it has no box of its own */
+const stage = select.querySelector("[data-stage]");
+const stageBox = () => stage.getClientRects().length ? stage : select;
 function move(by) {
   const list = data.people.filter(each => each.figure === state.who.figure);
   const index = list.findIndex(each => each.id === state.who.id);
@@ -270,7 +279,7 @@ select.addEventListener("click", event => {
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
   event.preventDefault();
   choose(link.dataset.who, { push: true });
-  select.querySelector("[data-stage]").scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
+  stageBox().scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" });
 });
 
 /* ---------- The tour ---------- */
@@ -392,7 +401,7 @@ document.addEventListener("keydown", event => {
   const by = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
   if (!by) return;
   if (current) goTo(current.step + by);
-  else if (select.querySelector("[data-stage]").getBoundingClientRect().bottom > 0) move(by);
+  else if (stageBox().getBoundingClientRect().bottom > 0) move(by);
 });
 
 /* ---------- The address ---------- */

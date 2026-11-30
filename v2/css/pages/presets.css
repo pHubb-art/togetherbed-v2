@@ -201,9 +201,79 @@
 .select-cube-name { margin: 0; font-size: var(--step--1); color: var(--text-muted); text-align: center; }
 .tour-cube { width: min(100%, 34rem); --in: 0.95cqi; }
 .tour-bed { display: grid; justify-items: center; gap: var(--space-2); }
+/* ---------- Phones: the whole character select on one screen (Patrick, 2026-11-30) ----------
+   Like a game's player select: the sleeper on the left, their bed and what it is made of on the right,
+   all twelve bodies in one row under them, then the controls and the button. Nothing to scroll for.
+   The stage and the panel dissolve (display: contents) so every part sits on one grid. */
 @media (max-width: 39.99rem) {
-  .select-stage { grid-template-columns: minmax(0, 1fr); }
-  .select-hero { aspect-ratio: 4 / 5; }
+  .presets-page .crumbs { display: none; }
+  .select {
+    display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) repeat(5, auto);
+    gap: 8px 10px; min-height: calc(100svh - var(--header-h)); padding-block: 8px 12px; overflow-x: visible;
+  }
+  .select[hidden] { display: none; }
+  .select-stage, .select-panel { display: contents; }
+  .select > *, .select-stage > *, .select-panel > * { grid-column: 1 / -1; min-width: 0; }
+  .select-intro { padding: 0; }
+  .select-intro h1 { font-size: 1.35rem; line-height: 1.1; letter-spacing: -0.01em; }
+  .select-intro .lede, .lineup-head, .select-match, .select-cube-name, .select-line-shape { display: none; }
+
+  .select-hero { --sq-r: 22px; grid-area: 2 / 1 / 4 / 5; aspect-ratio: auto; min-height: 13rem; }
+  .select-step { top: auto; bottom: 3.6rem; width: 36px; height: 36px; font-size: 1.4rem; }
+  .select-step.is-prev { left: 6px; }
+  .select-step.is-next { right: 6px; }
+  .select-plate { inset: auto 8px 8px; }
+  .select-name { font-size: 1.3rem; }
+  .select-type { margin-top: 2px; font-size: 0.72rem; line-height: 1.2; }
+
+  .select-build { grid-area: 2 / 5 / 3 / -1; align-content: start; gap: 6px; padding: 0; }
+  .select-cube { width: 100%; margin-block: -14px -4px; }
+  .select-model legend, .select-panel .seg-group legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .select-model .seg-row { gap: 2px; padding: 3px; }
+  .select-model .seg > span { min-height: 40px; padding-block: 4px; }
+  .select-model .seg small { display: none; }
+  .select-line-name { font-size: 0.95rem; }
+  .select-line-name .num, .select-line-code { font-size: 0.75rem; }
+
+  .select-stats { grid-area: 3 / 5 / 4 / -1; align-self: end; gap: 6px; }
+  .select-stats .stat { grid-template-columns: 5.2rem minmax(0, 1fr); gap: 4px; }
+  .select-stats .stat:nth-child(-n + 2), .select-stats .stat.is-words { display: none; }   /* the sliders and the name plate already say these */
+  .select-stats .stat dt, .select-stats .stat dd { font-size: 0.66rem; line-height: 1.2; white-space: nowrap; }
+  .select-stats .stat dd { gap: 3px; }
+  .select-stats .stat-bar { height: 7px; }
+
+  /* All twelve bodies in one row, no sideways scroll: tap one to pick them */
+  .select > .lineup {
+    --tall: 4.3rem; grid-row: 4; height: calc(var(--tall) + 0.9rem); margin: 0; padding: 0; overflow: visible; scroll-snap-type: none;
+  }
+  .lineup li, .lineup li:hover, .lineup li:focus-within { flex: 1 1 0; min-width: 0; }
+  .lineup img { bottom: 0.7rem; }
+  .lineup .roster-card::before { bottom: 0.5rem; width: 1.6rem; height: 0.35rem; }
+  .lineup .roster-name { display: none; }
+  .lineup li:hover img, .lineup li:focus-within img { scale: 1; filter: saturate(0.8) brightness(0.97); }
+  .lineup .is-on img { scale: 1.16; filter: none; }
+  .lineup .is-on::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 14px; height: 4px; translate: -50% 0; border-radius: 2px; background: var(--text); }
+
+  .select-panel .seg-group { border: 0; margin: 0; padding: 0; }
+  .select-slider label { font-size: 0.72rem; }
+  .select-panel .seg-row { gap: 2px; padding: 3px; }
+  .select-panel .seg span { min-height: 38px; font-size: 0.8rem; }
+  .select-panel .seg input:checked + span::before { display: none; }
+  .select-stage .select-figure { grid-area: 5 / 1 / 6 / 5; }
+  .select-stage .select-pose { grid-area: 5 / 5 / 6 / -1; }
+  .select-slider { gap: 0; }
+  .select-slider:nth-of-type(1) { grid-area: 6 / 1 / 7 / 6; }
+  .select-slider:nth-of-type(2) { grid-area: 6 / 6 / 7 / -1; }
+  .select-slider input { height: 30px; }
+  .select-actions { grid-row: 7; flex-wrap: nowrap; align-items: center; gap: 8px; }
+  .select-actions .btn { flex: 1 1 0; min-width: 0; padding-inline: 10px; white-space: nowrap; }
+}
+/* Taller phones have room to say a little more beside the sleeper */
+@media (max-width: 39.99rem) and (min-height: 46rem) {
+  .select-line-shape { display: block; font-size: 0.75rem; }
+  .select-stats { align-self: start; }
+  .select-stats .stat.is-words { display: grid; }
+  .select-stats .stat.is-words dd { white-space: normal; }
 }
 @media (min-width: 40rem) and (max-width: 59.99rem) {
   .select-build { grid-column: 1 / -1; }
