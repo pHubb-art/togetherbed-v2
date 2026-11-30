@@ -229,6 +229,21 @@ addEventListener("keydown", event => {
   if (["ArrowUp", "PageUp", "Home"].includes(event.key) || (event.key === " " && event.shiftKey)) stopPlaying();
 });
 
+/* A hand scroll (a flick on a phone, a dragged scroll bar) can come to rest between two parts, with the words
+   half under the progress row. Once the page has been still for a moment inside the story, it settles on the
+   nearest part. */
+let settleTimer = 0;
+addEventListener("scroll", () => {
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(() => {
+    if (touchStartY !== null || resizeTimer) return;                  // a finger is still on the glass, or the page is re-laying
+    const points = restingPoints(), y = scrollY;
+    if (y < points[0] - 8 || y > points[points.length - 1] + 8) return;   // outside the story: leave it alone
+    const nearest = points.reduce((best, point) => (Math.abs(point - y) < Math.abs(best - y) ? point : best), points[0]);
+    if (Math.abs(nearest - y) >= 8) scrollTo({ top: nearest, behavior: calm ? "auto" : "smooth" });
+  }, 260);
+}, { passive: true });
+
 /* A new window size (or a phone turned on its side) moves every resting point. The story stays on the
    part it was on, instead of being left between two. */
 let partAtRest = -1, resizeTimer = 0;
