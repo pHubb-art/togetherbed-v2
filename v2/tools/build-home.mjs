@@ -132,14 +132,16 @@ const scene = (id, act, length, block, inner, extra = "", enter = "cut") => `<se
 
 const buildSteps = story.build.steps.map((step, index) => `<li data-step="${index}"><h3>${headlineHtml(step.title)}</h3><p>${escapeHtml(step.body)}</p></li>`).join("\n            ");
 
-/* ---------- The landing: a photo, the promise and the way in, like any store. The story starts right under it. ---------- */
+/* ---------- The landing (Patrick, 2026-11-30, option B): the promise straight on the linen, the photo in a big raised
+   squircle, two see-through panes overlapping behind it. The story starts right under it. ---------- */
 const hero = home.hero;
 const heroHtml = `<section class="hero">
-    <picture>
+    <i class="hero-glass hero-glass-1" aria-hidden="true"></i><i class="hero-glass hero-glass-2" aria-hidden="true"></i>
+    <picture class="hero-frame">
       <source media="(min-width: 60rem)" srcset="${photoFile(hero.photoWide, toRoot, "1600")}">
       ${photoHtml(hero.photoPhone, toRoot, { sizes: "100vw", first: true, className: "hero-photo" })}
     </picture>
-    <div class="hero-text tray">
+    <div class="hero-text">
       <div class="wrap">
         <h1>${headlineHtml(hero.headline)}</h1>
         <p class="lede">${escapeHtml(hero.body)}</p>
