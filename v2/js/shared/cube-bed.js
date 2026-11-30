@@ -6,6 +6,10 @@
    Runs in the browser and in the build tools (no DOM). */
 export const FIRMNESS = { Plush: 0.2, Medium: 0.45, Firm: 0.72, "Extra Firm": 0.92 };
 const GAP = 0.8, MIN = 1.5;   // inches between layers; thinnest a layer is drawn
+/* Where each block flies in from (cqi, in the bed's own space) and how far it is turned: like a brick
+   dropped into place from somewhere around the bed, never twice from the same side in a row. */
+const FLIGHTS = [[-34, -30, 18, -40], [30, -38, -22, 35], [-8, -46, -36, 25], [38, -20, 26, -30], [-28, -42, -28, 45], [12, -34, 38, -25], [-40, -18, -10, 30], [24, -48, 8, -45]];
+const flight = n => { const [x, y, z, turn] = FLIGHTS[n % FLIGHTS.length]; return `--fx:${x}cqi;--fy:${y}cqi;--fz:${z}cqi;--fr:${turn}deg`; };
 
 const faces = coil => ["front", "back", "left", "right", "top", "bottom"].map(face =>
   `<i class="face face-${face}${coil && face !== "top" && face !== "bottom" ? " is-coil" : ""}"></i>`).join("");
@@ -27,7 +31,7 @@ export function cubeSlabsHtml(side, { comfortColor = "rose", blocks = false, who
   return layers.slice(0, upTo).map(([name, color, alphas, inches, isWhole], index) => {
     const height = Math.max(MIN, inches), zones = isWhole ? [1] : [0, 1, 2];
     const html = `<div class="slab slab-${name}${isWhole ? " is-whole" : ""}" style="--c:${color};--y:calc(${y.toFixed(2)} * var(--in));--sh:calc(${height.toFixed(2)} * var(--in));--z:${index}">${zones.map(zone =>
-      `<div class="zone${blocks ? " blk" : ""}" style="--i:${zone - 1};--a:${alphas[zone].toFixed(2)}">${faces(name === "support")}</div>`).join("")}</div>`;
+      `<div class="zone${blocks ? " blk" : ""}" style="--i:${zone - 1};--a:${alphas[zone].toFixed(2)}${blocks ? `;${flight(index * 3 + zone)}` : ""}">${faces(name === "support")}</div>`).join("")}</div>`;
     y += height + GAP;
     return html;
   }).join("");

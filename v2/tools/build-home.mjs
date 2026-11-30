@@ -30,13 +30,18 @@ function clipHtml(block, { first = false, inside = "" } = {}) {
   // A cut-out clip: the person alone, drawn with real transparency onto the scene's ground (js/story/cutout.js)
   if (block.cutout) return `<div class="clip-box is-cutout" style="--ar:${(width / height).toFixed(4)};background-image:url('${media(block.clip)}.webp')" role="img" aria-label="${escapeHtml(block.alt)}">
           <canvas class="cutout" aria-hidden="true"></canvas>
-          <video muted playsinline preload="none" data-once data-poster="${media(block.clip)}.webp" data-hd="${media(block.clip)}-hd.mp4" aria-hidden="true" tabindex="-1"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
+          <video muted playsinline preload="none" data-once${block.rate ? ` data-rate="${block.rate}"` : ""} data-poster="${media(block.clip)}.webp" data-hd="${media(block.clip)}-hd.mp4" aria-hidden="true" tabindex="-1"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
         </div>`;
   return `<canvas class="film" aria-hidden="true"></canvas>
         <div class="clip-box" style="--ar:${(width / height).toFixed(4)};background-image:url('${media(block.clip)}.webp')" role="img" aria-label="${escapeHtml(block.alt)}">
-          <video muted playsinline preload="none" data-once poster="${media(block.clip)}.webp" data-poster="${media(block.clip)}.webp" data-hd="${media(block.clip)}-hd.mp4" aria-hidden="true" tabindex="-1"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
+          <video muted playsinline preload="none" data-once${block.rate ? ` data-rate="${block.rate}"` : ""} poster="${media(block.clip)}.webp" data-poster="${media(block.clip)}.webp" data-hd="${media(block.clip)}-hd.mp4" aria-hidden="true" tabindex="-1"><source src="${media(block.clip)}.mp4" type="video/mp4"></video>${inside}
         </div>`;
 }
+
+/** The ending: the clay couple's last frame turns into real people, then the real bed, in exactly the same
+    framing (Patrick, 2026-11-30). Two stills laid over the clip, faded in by js/story/main.js once it ends. */
+const realStages = () => story.real.stages.map((still, index) =>
+  `<img class="real-stage real-stage-${index + 1}" src="${toRoot}media/story/${still.file}" width="1080" height="1440" alt="${escapeHtml(still.alt)}" loading="lazy" decoding="async">`).join("");
 
 /** A block of words. "from" and "to" (0 to 1) say during which part of the scene it shows. */
 const words = (block, { level = 2, from = 0, to = 1, name = "" } = {}) => `<div class="scene-copy${name ? ` ${name}` : ""}" data-from="${from}" data-to="${to}">
@@ -110,8 +115,8 @@ function sideBedHtml(who, comfortColor) {
   return `<div class="side3d cube3d side3d-${who}${who === "him" ? " is-mirrored" : ""}" aria-hidden="true" data-build="${BLOCK_TIMES}" data-front="${FRONT_AT}" style="--in:${INCH}cqi"><i class="side-frame mold"></i><div class="block-rig">${sideSlabs(who, comfortColor)}</div></div>
         <p class="side-tag side-tag-${who}"><b>${escapeHtml(tag.title)}</b><span>${escapeHtml(tag.body)}</span></p>`;
 }
-/** The together scene: both finished sides side by side, the same glass, there the moment they are. */
-const queenHtml = () => `<div class="cube3d queen3d" aria-hidden="true" style="--in:0.86cqi"><div class="block-rig"><div class="queen-half queen-her">${sideSlabs("her", "rose", false)}</div><div class="queen-half queen-him">${sideSlabs("him", "apricot", false)}</div></div><p class="queen-names"><span>${escapeHtml(story.layers.tags.her.name)}</span><span>${escapeHtml(story.layers.tags.him.name)}</span></p></div>`;
+/** One bed, built for both (the gap scene): the same two cube sides, same size, slide in from each side and meet. */
+const queenHtml = () => `<div class="cube3d queen3d" aria-hidden="true"><div class="block-rig"><div class="queen-half queen-her">${sideSlabs("her", "rose", false)}</div><div class="queen-half queen-him">${sideSlabs("him", "apricot", false)}</div></div><p class="queen-names"><span>${escapeHtml(story.layers.tags.her.name)}</span><span>${escapeHtml(story.layers.tags.him.name)}</span></p></div>`;
 /** Callouts: a colored dot for each layer (or side) and what it does. They drop in under the words. */
 const calloutsHtml = (items, colors) => `<ol class="callouts">${items.map(([name, text], index) =>
   `<li style="--i:${index}"><i class="dot" style="--c:var(--color-${colors[index]})"></i><span><b>${escapeHtml(name)}</b> ${escapeHtml(text)}</span></li>`).join("")}</ol>`;
@@ -169,7 +174,8 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
       ${scene("his-side", "him", 1, story.hisSide, `${clipHtml(story.hisSide)}
         ${sideBedHtml("him", "apricot")}
         ${words(story.hisSide)}`, " scene-side scene-orbit is-flipped")}
-      ${scene("gap", "both", 2, story.gap, `${clipHtml(story.gap, { inside: `<div class="rig" aria-hidden="true">${bedHtml([["her", "rose"], ["him", "apricot"]])}</div>` })}
+      ${scene("gap", "both", 2, story.gap, `${clipHtml(story.gap)}
+        ${queenHtml()}
         ${words(story.gap, { to: 0.42 })}
         ${words2(story.overlap, calloutsHtml(story.overlap.callouts, ["rose", "apricot"]), { from: 0.56 })}`, "", "sheet")}
       ${scene("build", "bed", story.build.steps.length - 0.5, {}, `<div class="build-bed" id="bed-stage">
@@ -183,11 +189,9 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
           </ol>
         </div>`, "", "sheet")}
       ${scene("together", "both", 1, story.together, `${clipHtml(story.together)}
-        ${queenHtml()}
         ${words(story.together)}`, "", "sheet")}
-      ${scene("real", "real", 2, story.real, `${clipHtml(story.real)}
+      ${scene("real", "real", 2, story.real, `${clipHtml(story.real, { inside: realStages() })}
         ${words(story.real, { to: 0.2 })}
-        ${photoHtml(story.real.photo, toRoot, { sizes: "100vw", className: "real-photo" })}
         <div class="end-tray tray">
           <div class="wrap">
             ${h(2, story.real.endHeadline)}

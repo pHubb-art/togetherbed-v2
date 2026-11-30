@@ -99,7 +99,7 @@ function addSnapPoint(screens) {
   mark.style.top = `calc(${screens.toFixed(3)} * 100svh)`;
   story.append(mark);
 }
-const STEPS = { "scene-gap": [0.01, 0.9], "scene-real": [0.01, 0.5, 1], "scene-build": BUILD_STEPS.map((_, step) => step / (BUILD_STEPS.length - 1)) };
+const STEPS = { "scene-gap": [0.01, 0.9], "scene-real": [0.01, 1], "scene-build": BUILD_STEPS.map((_, step) => step / (BUILD_STEPS.length - 1)) };
 for (const { scene, start, length } of timeline) {
   for (const p of STEPS[scene.id] || [0.01]) addSnapPoint(start + length * Math.max(p, 0.01));
 }
@@ -115,8 +115,10 @@ function restingPoints() {
   const top = story.offsetTop;
   return [...new Set([...story.querySelectorAll(".snap")].map(mark => Math.round(top + mark.offsetTop)))].sort((a, b) => a - b);
 }
+const REAL_STAGES = 4600;                   // ms for the ending's last frame to become real people, then the real bed
 const READ = 2600;                          // ms to read the words after a clip ends
-const HOLD = 4200;                          // ms on a part without a clip
+const HOLD = 3800;                          // ms on a part without a clip
+const rateOf = video => Number(video.dataset.rate || 1);   // the orbit clips play a little faster than they were filmed
 const playButton = stage.querySelector("[data-story='play']");
 let playing = false, playTimer = 0;
 function goTo(direction) {
@@ -143,11 +145,24 @@ function setPlaying(on, { stay = false } = {}) {
 const headerInUse = () => Boolean(document.querySelector(".site-header.mega-open, .site-search:not([hidden]), .site-menu:not([hidden])"));
 function advance() {
   if (!playing) return;
-  if (scrollY < restingPoints()[0] - 8 || headerInUse()) { playTimer = setTimeout(advance, 800); return; }   // the story isn't on screen yet, or the header is open: wait
+  if (headerInUse()) { playTimer = setTimeout(advance, 800); return; }   // the header is open: wait
+  const first = restingPoints()[0];
+  if (scrollY < first - 8) {
+    // Most of the story is on screen but short of its first part: settle onto it and start. Further up, wait.
+    if (scrollY > story.offsetTop - innerHeight * 0.4) scrollTo({ top: first, behavior: calm ? "auto" : "smooth" });
+    playTimer = setTimeout(advance, 800);
+    return;
+  }
   const entry = timeline.find(each => each.live);
   const video = entry && entry.video;
-  const left = video && video.duration && !video.paused ? (video.duration - video.currentTime) * 1000 : 0;
-  const wait = video ? left + READ : HOLD;
+  // A clip that hasn't started yet (still loading, or the glide just landed) is waited for, never skipped,
+  // but never for more than a few seconds: a clip that won't play leaves its first frame and the words.
+  if (video && !calm && !video.ended && (!entry.ready || video.paused) && performance.now() - (entry.liveSince || 0) < 5000) {
+    playTimer = setTimeout(advance, 300);
+    return;
+  }
+  const left = video && video.duration && !video.paused ? (video.duration - video.currentTime) * 1000 / rateOf(video) : 0;
+  const wait = video ? left + READ + (entry.scene.id === "scene-real" ? REAL_STAGES : 0) : HOLD;
   playTimer = setTimeout(() => {
     if (!playing) return;
     if (headerInUse()) { playTimer = setTimeout(advance, 800); return; }
@@ -160,8 +175,9 @@ stage.querySelector(".story-controls")?.addEventListener("click", event => {
   if (!button) return;
   const action = button.dataset.story;
   if (action === "play") { setPlaying(!playing); return; }
-  setPlaying(false);
+  // The arrows jump one part and the story keeps playing from there (it starts playing if it was paused)
   goTo(action === "next" ? 1 : -1);
+  setPlaying(true, { stay: true });
 });
 const stopPlaying = () => { if (playing) setPlaying(false); };
 
@@ -264,7 +280,8 @@ function loadClip(entry) {
   entry.asked = true;
   entry.tries = (entry.tries || 0) + 1;
   const video = entry.video;
-  const start = () => video.play().then(() => {
+  const start = () => { video.playbackRate = rateOf(video); return video.play(); };
+  const begin = () => start().then(() => {
     entry.ready = true;
     if (!entry.live) { video.pause(); video.currentTime = 0; }       // not its turn yet: wait on the first frame
   });
@@ -272,7 +289,7 @@ function loadClip(entry) {
   const light = video.querySelector("source").src;
   const loaded = entry.loaded || (entry.loaded = (clipAddress(video) === light ? get(light) : get(clipAddress(video)).catch(() => get(light)))
     .then(blob => { video.src = URL.createObjectURL(blob); }));
-  loaded.then(start).catch(() => {                 // refused (for example in low power mode): the first frame stays
+  loaded.then(begin).catch(() => {                 // refused (for example in low power mode): the first frame stays
     if (entry.tries < 4) entry.asked = false;      // try again the next time the film wants to play
   });
 }
@@ -348,12 +365,32 @@ function setLive(entry, live, time) {
   entry.liveSince = time;
   entry.scene.classList.toggle("is-live", live);
   const video = entry.video;
+  if (entry.scene.id === "scene-real") realEnding(entry, live);
   if (!video || calm) return;
   if (!live) { video.pause(); return; }
   if (!entry.ready) { loadClip(entry); return; }
-  video.playbackRate = 1;
+  video.playbackRate = rateOf(video);
   video.currentTime = 0;                                 // the clip starts over each time you arrive
   video.play().catch(() => {});                          // a refused play just leaves the frame showing
+}
+
+/* The ending: when the clay clip ends, its last frame turns into real people, then the real bed. */
+let realTimers = [];
+function realEnding(entry, live) {
+  realTimers.forEach(clearTimeout);
+  realTimers = [];
+  const scene = entry.scene, video = entry.video;
+  if (!live) { scene.classList.remove("is-real-1", "is-real-2"); if (video) video.onended = null; return; }
+  let turned = false;
+  const turn = () => {
+    if (turned) return;
+    turned = true;
+    realTimers.push(setTimeout(() => scene.classList.add("is-real-1"), 500));
+    realTimers.push(setTimeout(() => scene.classList.add("is-real-2"), 2900));
+  };
+  if (calm || !video) { scene.classList.add("is-real-2"); return; }
+  video.onended = turn;                                    // the clip starts over on arrival, so wait for this play's end
+  realTimers.push(setTimeout(turn, 11000));                // a clip that never plays still turns real
 }
 
 /* ---------- The build scene: caption per step, and the 3D bed ---------- */

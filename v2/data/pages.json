@@ -34,6 +34,7 @@
           "Legs"
         ],
         "clip": "elena-sets-her-side",
+        "rate": 1.35,
         "cutout": false,
         "ground": "#fcf1ea",
         "alt": "Elena sliding the controls on a pane of glass while her side of the bed builds beside her",
@@ -71,6 +72,7 @@
         "headline": "*His* side.",
         "body": "The same three zones, built firmer.",
         "clip": "nico-sets-his-side",
+        "rate": 1.35,
         "cutout": false,
         "ground": "#fcf1ea",
         "alt": "Nico sliding the controls on a pane of glass while his side of the bed builds beside him",
@@ -151,8 +153,12 @@
         ]
       },
       "real": {
-        "headline": "Both sleep *through.*",
-        "photo": "l03-p",
+        "headline": "Both get exactly *what they want.*",
+        "_stagesNote": "After the clip ends its last frame becomes real people, then the real bed: same framing, laid exactly over the clip.",
+        "stages": [
+          { "file": "together_bed_story_real_stage1.webp", "alt": "Elena and Nico as real people, asleep on their own sides" },
+          { "file": "together_bed_story_real_stage2.webp", "alt": "Elena and Nico asleep on the real together bed" }
+        ],
         "endHeadline": "A bed built for *both of you.*",
         "endBody": "Answer a few questions about each of you and watch your bed come together.",
         "cta": "Build your bed",

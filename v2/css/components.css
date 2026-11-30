@@ -903,7 +903,7 @@ html.viewer-open { overflow: hidden; }
 .cube3d .face {
   position: absolute; top: 0; left: calc(var(--w) / -2); width: var(--w); height: 100%; border-radius: 1.2cqi; backface-visibility: visible;
   background-color: color-mix(in srgb, color-mix(in srgb, var(--c), #5a2340 calc(var(--a, 0.5) * 30%)) calc((var(--a, 0.5) * 0.95 - 0.1) * 100%), transparent);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6), inset 0 0 2cqi rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6), inset 0 0 2cqi rgb(255 255 255 / 0.16), 0 0 0 0.7px color-mix(in srgb, var(--c), #3a1a2a 45%);
 }
 .cube3d .face-front { transform: translateZ(calc(var(--d) / 2)); background-image: linear-gradient(160deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0) 45%); }
 .cube3d .face-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
@@ -916,9 +916,13 @@ html.viewer-open { overflow: hidden; }
 .cube3d .face.is-coil { background-image: var(--etch-coil), linear-gradient(160deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 45%); background-size: 4.6cqi auto, 100% 100%; background-position: center; }
 .cube3d .slab-base .face { border-radius: 0.5cqi; background-color: rgb(189 180 174 / 0.6); }
 /* One block at a time, like building blocks */
-.cube3d .blk { opacity: 0; translate: 0 -14cqi; transition: opacity 0.3s linear, translate 0.6s cubic-bezier(0.3, 1.4, 0.5, 1); }
-.cube3d .blk.is-in { opacity: 1; translate: 0 0; }
-@media (prefers-reduced-motion: reduce) { .cube3d .blk { transition: none; } }
+/* A block arrives already solid: it flies in from its own side of the bed (--fx --fy --fz, turned --fr),
+   blurred and faint, and sharpens as it lands in place like a brick snapping on. */
+.cube3d .blk { opacity: 0; translate: var(--fx, 0) var(--fy, -14cqi) var(--fz, 0); rotate: y var(--fr, 0deg); transition: opacity 0.45s linear, translate 0.85s cubic-bezier(0.22, 1.12, 0.36, 1), rotate 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+.cube3d .blk .face { filter: blur(1.4cqi); transition: filter 0.7s var(--ease, ease); }
+.cube3d .blk.is-in { opacity: 1; translate: 0 0 0; rotate: y 0deg; }
+.cube3d .blk.is-in .face { filter: none; }
+@media (prefers-reduced-motion: reduce) { .cube3d .blk, .cube3d .blk .face { transition: none; } }
 
 /* Model name: plain words with a three-bar layer icon (js/shared/model-tag.js). A solid bar is one piece, a split bar is zoned. */
 .model-tag { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; vertical-align: middle; }
