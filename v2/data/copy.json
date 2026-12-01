@@ -40,7 +40,7 @@
         "id": "partner",
         "eyebrow": "And then there's Sam",
         "headline": "*Two* people, *one* bed.",
-        "body": "Maya sleeps on her side. Sam sleeps on his back. With a together bed, each side is built for the person sleeping on it, so neither of you has to meet in the middle."
+        "body": "Maya sleeps on her side. Sam sleeps on his back. With a together bed, each side is built for the person sleeping on it. Same bed, each side fitted."
       },
       {
         "id": "swap",
@@ -56,7 +56,7 @@
         "id": "start",
         "eyebrow": "Your turn",
         "headline": "Find your fit, *together.*",
-        "body": "Sleep Fit asks a few simple questions about how you sleep, then suggests a build for each side. It takes a few minutes, and you can do it side by side.",
+        "body": "Sleep Fit asks about you: your body, how you sleep and how you like a bed to feel. We recommend your support, you choose your comfort. It takes a few minutes, and you can do it side by side.",
         "cta": {
           "label": "Start Sleep Fit",
           "href": "/fit"

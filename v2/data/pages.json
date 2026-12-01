@@ -361,7 +361,7 @@
     },
     "presets": {
       "headline": "Find someone *built like you*.",
-      "body": "Twenty-four sleepers, twelve body types. Pick the one closest to you and watch their bed go together, layer by layer.",
+      "body": "Twenty-four sleepers across the twelve most common body types. Pick the one closest to you and watch their bed go together, layer by layer.",
       "cta": "Explore all 24",
       "who": [
         "3w",
@@ -1213,7 +1213,7 @@
       "items": [
         [
           "Why is there no Add to cart?",
-          "Because every together bed is built for the two people sleeping on it. A few questions about each of you come first, then you see your bed and its price."
+          "Because every together bed is built for the two people sleeping on it. A few questions about each of you come first, never about coils or foam. We recommend your support, you choose your comfort, then you see your bed and its price."
         ],
         [
           "Can I change it later?",
@@ -1294,7 +1294,7 @@
     "one": "1 shared",
     "six": "6 zones",
     "guideHeadline": "Not sure which *one?*",
-    "guideBody": "Answer a few questions about each of you. Sleep Fit suggests the bed and builds it in front of you.",
+    "guideBody": "Answer a few questions about each of you. We recommend your support, you choose your comfort, and Sleep Fit builds the bed in front of you.",
     "guideCta": "Start Sleep Fit",
     "storeCta": "Lie on all three in a store",
     "note": "Prices are samples until launch.",
@@ -1641,11 +1641,11 @@
         },
         {
           "h": "Support, *zone by zone*.",
-          "p": "Support carries the weight, so it follows the body. For {name}: {list}."
+          "p": "Support is what the body needs, so we recommend it from body type. For {name}: {list}."
         },
         {
           "h": "Comfort *on top*.",
-          "p": "The comfort layer is how the bed feels when you lie down. For {name}: {list}."
+          "p": "Comfort is what you feel when you lie down, so it is yours to choose. For {name}: {list}."
         },
         {
           "h": "Zip the *cover* on.",
