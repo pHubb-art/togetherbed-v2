@@ -19,7 +19,7 @@ import { coverOf, foamsFor, withFoam, withSuggestedFoams, suggestedEdition } fro
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { addLine } from "../shared/cart-store.js";
 import { patternQrSvg } from "../shared/pattern-qr.js";
-import { bedView, introView, whoView, materialsView, comfortView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange, bedCodeFor } from "./views.js";
+import { bedView, introView, whoView, materialsView, comfortView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange, bedCodeFor, sheetBuild } from "./views.js";
 
 const app = document.getElementById("fit-app");
 const bar = document.getElementById("fit-progress");
@@ -139,7 +139,15 @@ const ACTIONS = {
     retune({ ...(sheet ? [0, 1].reduce((both, each) => [0, 1, 2].reduce((next, at) => withFoam(next, each, at, button.dataset.foam), both), flow) : withFoam(flow, side, zone, button.dataset.foam)), focus: side, zone });
     refocus(`[data-action="foam"][data-side="${side}"][data-zone="${zone}"][data-foam="${button.dataset.foam}"]`);
   },
-  "save-pdf": () => window.print(),   // the browser's own "Save as PDF": nothing leaves the device
+  // The build sheet (two Letter pages), then the browser's own "Save as PDF": it is made on this device and nothing is sent.
+  "save-pdf": async button => {
+    button.disabled = true;
+    try {
+      const [{ printSheet }, { patternQrSvg }] = await Promise.all([import("../shared/fit-sheet.js"), import("../shared/pattern-qr.js")]);
+      await printSheet(sheetBuild(copy, flow, buildBed(flow, bedData)), { toRoot: "../", words: copy.fit.sheet, qr: code => patternQrSvg(code, { toRoot: "../" }) });
+    } catch (error) { window.print(); }   // the sheet could not be made: print the page as it is
+    button.disabled = false;
+  },
   "copy-link": button => navigator.clipboard?.writeText(button.dataset.link).then(() => { button.textContent = button.dataset.done; }, () => {}),
   "add-bed": () => addBedToCart(),
   reset: button => {

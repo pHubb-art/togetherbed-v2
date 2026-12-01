@@ -384,6 +384,23 @@ export function bedCodeFor(flow, bed) {
   return encodeBed({ sides: bed.sides, cover: coverOf(flow), size: flow.model?.size || "Q", line: bed.line?.id, foams: [oneFoam || foamsFor(flow, 0), oneFoam || foamsFor(flow, isSolo(flow) ? 0 : 1)] });
 }
 
+/**
+ * The finished bed as the build sheet draws it (js/shared/fit-sheet.js): names as typed, how each one sleeps,
+ * the model, and each side's levels and foams, already fitted to the model. Nothing about a body goes in.
+ */
+export function sheetBuild(copy, flow, bed) {
+  const solo = isSolo(flow), sheet = layersOf(bed.line?.id).comfort === "sheet";
+  const foams = index => (sheet ? [0, 1, 2].map(() => foamsFor(flow, 0)[0]) : foamsFor(flow, solo ? 0 : index));
+  const sleeps = flow.answers.slice(0, solo ? 1 : 2).map(answers => (answers.usual ? ((answers.also || []).length ? "combo" : answers.usual) : null));
+  return {
+    names: (solo ? [0] : [0, 1]).map(index => flow.names?.[index] || sleeperLabel(copy, index)), solo,
+    sleeps: sleeps.every(Boolean) ? sleeps : [],
+    model: bed.line?.id || 3, cover: coverOf(flow), size: flow.model?.size || "Q",
+    sides: [0, 1].map(index => { const side = bed.sides[solo ? 0 : index]; return { support: [...side.support], comfort: [...side.comfort], foams: foams(index) }; }),
+    code: bedCodeFor(flow, bed), store: null
+  };
+}
+
 /** A person's card: who they sleep like, their side's glass, and the side's code. */
 function personCard(copy, flow, side, index, code, fit) {
   const v2 = copy.fit.v2, text = copy.fit.config, profile = side.profile;

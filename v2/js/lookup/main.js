@@ -60,6 +60,7 @@ function render(bed, { animate = true } = {}) {
         <div class="btn-row">
           <button class="btn" type="button" data-add>${escape(words.add)}</button>
           <a class="btn btn-quiet" href="${toRoot}stores/">${escape(words.store)}</a>
+          <button class="btn btn-quiet" type="button" data-save-pdf>${escape(words.save)}</button>
           <a class="btn btn-quiet" href="${toRoot}beds/${line.slug}/">${escape(fill(words.see, { line: line.name }))}</a>
         </div>
         <figure class="lookup-qr"><span class="lookup-qr-art" data-qr></span><figcaption><strong class="num">${escape(pattern)}</strong><span>${escape(words.qr)}</span></figcaption></figure>
@@ -69,6 +70,24 @@ function render(bed, { animate = true } = {}) {
   result.hidden = false;
   const holder = result.querySelector("[data-qr]");
   patternQrSvg(pattern, { toRoot, label: `${words.qr}: ${pattern}` }).then(svg => { if (holder.isConnected) holder.innerHTML = svg; }).catch(() => holder.closest("figure")?.remove());
+}
+
+/**
+ * The same build sheet Sleep Fit saves, from the pattern alone: no names, the sides are "Left side" and "Right side".
+ * Made on this device with the browser's own "Save as PDF". Nothing is sent.
+ */
+async function savePdf(button) {
+  if (!shownBed) return;
+  const { bed, pattern } = shownBed, solo = bed.size === "X", sides = solo ? [bed.sides[0], bed.sides[0]] : bed.sides;
+  const foams = index => bed.foams?.[solo ? 0 : index] || [0, 1, 2].map(() => (bed.cover === "naturals" ? "latex" : index ? "hybrid" : "memory"));
+  button.disabled = true;
+  try {
+    const [{ printSheet }, copy] = await Promise.all([import("../shared/fit-sheet.js"), fetch(new URL(`${toRoot}data/copy.json`, location.href)).then(reply => reply.json())]);
+    await printSheet({ names: solo ? [words.one] : words.sides, anonymous: true, solo, model: bed.line, cover: bed.cover, size: bed.size, code: pattern, store: null,
+      sides: sides.map((side, index) => ({ support: side.support, comfort: side.comfort, foams: foams(index) })) },
+      { toRoot, words: copy.fit.sheet, qr: code => patternQrSvg(code, { toRoot }) });
+  } catch (error) { window.print(); }
+  button.disabled = false;
 }
 
 function look(typed, { push = true, animate = true } = {}) {
@@ -87,6 +106,8 @@ form.addEventListener("submit", event => { event.preventDefault(); look(input.va
 input.addEventListener("input", () => { if (status.classList.contains("is-bad")) say(""); });
 
 result.addEventListener("click", event => {
+  const save = event.target.closest("[data-save-pdf]");
+  if (save) return void savePdf(save);
   if (event.target.closest("[data-again]")) {
     result.hidden = true; input.value = ""; say("");
     history.pushState({}, "", location.pathname);

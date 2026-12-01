@@ -156,8 +156,14 @@
         "headline": "Both get exactly *what they want.*",
         "_stagesNote": "After the clip ends its last frame becomes real people, then the real bed: same framing, laid exactly over the clip.",
         "stages": [
-          { "file": "together_bed_story_real_stage1.webp", "alt": "Elena and Nico as real people, asleep on their own sides" },
-          { "file": "together_bed_story_real_stage2.webp", "alt": "Elena and Nico asleep on the real together bed" }
+          {
+            "file": "together_bed_story_real_stage1.webp",
+            "alt": "Elena and Nico as real people, asleep on their own sides"
+          },
+          {
+            "file": "together_bed_story_real_stage2.webp",
+            "alt": "Elena and Nico asleep on the real together bed"
+          }
         ],
         "endHeadline": "A bed built for *both of you.*",
         "endBody": "Answer a few questions about each of you and watch your bed come together.",
@@ -1768,7 +1774,8 @@
       "qr": "Scan to open this bed",
       "older": "This is an older six-character code. The same bed's pattern is now {code}.",
       "layers": "How it's built",
-      "another": "Look up another pattern"
+      "another": "Look up another pattern",
+      "save": "Save as PDF"
     }
   },
   "shopAllPage": {

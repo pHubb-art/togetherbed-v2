@@ -588,6 +588,120 @@
       "setSolo": "Set by your body.",
       "model": "Bed",
       "blocks": "Your own blocks"
+    },
+    "sheet": {
+      "title": "Your bed build",
+      "kicker": "Sleep Fit",
+      "madeFor": {
+        "one": "Made for {a}",
+        "two": "Made for {a} and {b}"
+      },
+      "models": {
+        "1": [
+          "Fit",
+          "Zoned comfort"
+        ],
+        "2": [
+          "Tailored",
+          "Zoned support"
+        ],
+        "3": [
+          "Bespoke",
+          "Fully zoned"
+        ]
+      },
+      "editions": {
+        "performance": "Performance",
+        "naturals": "Naturals"
+      },
+      "sizes": {
+        "Q": "Queen",
+        "K": "King",
+        "X": "Twin XL"
+      },
+      "sleeps": {
+        "side": "Side sleeper",
+        "back": "Back sleeper",
+        "stomach": "Stomach sleeper",
+        "combo": "Moves around"
+      },
+      "sidesLine": {
+        "one": "The whole bed is yours, both sides built for you",
+        "two": "Two sides, each built for one of you"
+      },
+      "head": "Head end",
+      "pattern": "Your pattern",
+      "patternNote": "Nine characters that describe the bed, never you. Type it on Enter your pattern, or show it in a store, to see this bed again.",
+      "scan": "Scan to open this bed",
+      "splitTitle": "We recommend your support. You choose your comfort.",
+      "support": {
+        "title": "Support is what you need",
+        "body": "The coils underneath hold your spine in line. How firm they need to be follows your body, mostly your weight and where you carry it, so we set them for you, zone by zone."
+      },
+      "comfort": {
+        "title": "Comfort is what you feel",
+        "body": "The layer closest to you is about how you like a bed to feel: sinking in, or lying on top. That one is yours to choose, and yours to change, in store or on Sleep Fit."
+      },
+      "suit": "Think of a good suit: it is cut to your body, and the lining is your pick.",
+      "layersTitle": "Your build, layer by layer",
+      "layersIntro": "Seen from above, head end at the top. The fuller the color, the firmer the piece.",
+      "layerNames": {
+        "top": "Top",
+        "comfort": "Comfort",
+        "support": "Support"
+      },
+      "layerHow": {
+        "sheet": "One piece across the bed",
+        "shared": "One piece, shared by both of you",
+        "zones": "Three blocks per side"
+      },
+      "zones": [
+        "Shoulders",
+        "Hips",
+        "Legs"
+      ],
+      "materials": {
+        "coil": "Butterfly coils",
+        "memory": "Hemp memory foam",
+        "hybrid": "Hemp hybrid foam",
+        "latex": "Hemp latex",
+        "performance": "Smooth, cool stretch cover",
+        "naturals": "Quilted cotton and Tencel top"
+      },
+      "means": {
+        "coil": "Pocketed springs that hold your spine straight. Set by your body type.",
+        "memory": "A slow, close hug. It shapes around you and takes pressure off shoulders and hips.",
+        "hybrid": "Contours like memory foam, with a quicker bounce, so it is easier to turn over.",
+        "latex": "Springy and lifted. You lie on it more than in it, and it bounces back fast.",
+        "performance": "Performance top: smooth and cool to the touch, over memory or hybrid foam.",
+        "naturals": "Naturals top: quilted cotton and Tencel over hemp latex."
+      },
+      "materialsTitle": "What each piece is",
+      "nextTitle": "What happens next",
+      "steps": [
+        [
+          "store",
+          "Lie on it in a store",
+          "Bring this page or your pattern. The team sets up your sides so you can feel your build before you buy."
+        ],
+        [
+          "tune",
+          "Change what you feel",
+          "Your comfort is yours to change. Swap a block in store, or go back to Sleep Fit and adjust it."
+        ],
+        [
+          "box",
+          "Built for you, in pieces",
+          "Your bed arrives in labelled boxes, every piece marked by layer, zone and side. Zip it together in minutes."
+        ]
+      ],
+      "storeTitle": "Your nearest store",
+      "walkIn": "Walk in any time. No booking needed. A quick call ahead lets them set up your build before you arrive.",
+      "noStore": "Find your nearest store with the store finder on our site. Walk in any time, no booking needed.",
+      "privacyTitle": "Nothing about you was stored",
+      "privacy": "This page was made on your own device. Your answers stayed in your browser, and we kept nothing. Your pattern describes a bed, never a person: no names, no body details. The names on this page are here only because you typed them.",
+      "privacyAnonymous": "This page was made on your own device from your pattern alone. A pattern describes a bed, never a person: no names, no body details.",
+      "bedLabel": "Your bed, layer by layer"
     }
   },
   "swap": {
