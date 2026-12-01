@@ -12,6 +12,10 @@
 .account-keeps .icon { width: 32px; height: 32px; }
 .account-status { margin: 0; min-height: 1.5em; font-size: var(--step--1); font-weight: var(--weight-bold); }
 .account-status.is-bad { color: #9b2c3d; }
+.account-sent { display: grid; gap: var(--space-3); justify-items: start; padding-top: var(--space-4); border-top: 1px solid var(--line); }
+.account-sent p { margin: 0; line-height: 1.45; }
+.account-sent .btn { display: inline-flex; align-items: center; gap: 10px; }
+.account-sent .btn .icon { width: 22px; height: 22px; }
 .account-privacy { padding-bottom: var(--space-8); }
 .account-privacy h2 { font-size: var(--step-2); font-weight: var(--weight-light); }
 .account-privacy ul { display: grid; gap: var(--space-3); margin: var(--space-4) 0 0; padding: 0; list-style: none; max-width: 60ch; }

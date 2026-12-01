@@ -1,9 +1,9 @@
 /**
  * Writes the help pages (help/, help/trial/, help/warranty/, help/delivery/, help/faq/), about/,
- * how-to-build/ (the page the QR code on every box opens) and associate/ (store associate mode).
+ * and how-to-build/ (the page the QR code on every box opens). The store desk, associate/, is written by build-associate.mjs.
  * One small set of blocks (cards, steps, faq, list, compare, boxes, cta, partner) builds them all,
  * so a CMS can fill them later. Words: data/support.json. Terms marked "ph" are tagged as placeholders.
- * Blocks reveal as they scroll in (js/shared/clips.js); associate mode runs js/associate/main.js.
+ * Blocks reveal as they scroll in (js/shared/clips.js).
  *   npm run build
  */
 import { pageHtml, writePage, readData, headlineHtml, escapeHtml, iconHtml, partnerLogo } from "./page.mjs";
@@ -118,38 +118,6 @@ for (const page of data.pages) {
       </figure>
     </section>
     ${BLOCKS.cta(page.help, toRoot)}
-  </main>`
-  }));
-}
-
-/* ---------- Store associate mode ---------- */
-{
-  const page = data.associate, toRoot = depth(page.path), privacy = page.privacy;
-  const side = (label, items, name) => `<div class="privacy-side ${name} mold"><h3>${escapeHtml(label)}</h3><ul>${items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul></div>`;
-  writePage(`${page.path}index.html`, pageHtml({
-    madeBy: "build-support.mjs", toRoot, current: "associate", styles: ["info"], bodyClass: "info-page associate-page",
-    title: page.title, description: page.description, scripts: ["js/shared/clips.js", "js/associate/main.js"],
-    main: `<main id="main">
-    ${crumbs(page, toRoot)}
-    ${heroHtml({ ...page, icon: "store" }, `
-        <div class="associate-start" data-associate>
-          <button class="btn" type="button" data-start>${escapeHtml(page.start)}</button>
-          <a class="btn btn-quiet" href="${toRoot}account/">${escapeHtml(page.signIn)}</a>
-          <p class="associate-status" role="status" data-status></p>
-        </div>`)}
-    ${BLOCKS.steps({ headline: "How it *works.*", items: page.steps })}
-    <section class="info-block wrap">
-      <h2 class="reveal">${headlineHtml(privacy.headline)}</h2>
-      <div class="privacy-sides reveal">${side(privacy.keepsLabel, privacy.keeps, "is-keeps")}${side(privacy.neverLabel, privacy.never, "is-never")}</div>
-    </section>
-    <div class="associate-stage" data-stage hidden>
-      <iframe title="Sleep Fit" data-frame></iframe>
-      <div class="associate-bar">
-        <button class="btn" type="button" data-next>${escapeHtml(page.next)}</button>
-        <button class="btn btn-quiet" type="button" data-exit>${escapeHtml(page.exit)}</button>
-      </div>
-    </div>
-    <script type="application/json" id="associate-words">${JSON.stringify({ cleared: page.cleared }).replace(/</g, "\\u003c")}</script>
   </main>`
   }));
 }

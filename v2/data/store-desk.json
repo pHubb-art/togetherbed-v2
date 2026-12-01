@@ -1,0 +1,148 @@
+{
+  "_cms": "Wix collections later: StoreFittings, StoreLeads, KitStock, CustomOrders. Everything here is SAMPLE data for the design: made-up people, example.com emails and fictional 555 numbers. Nothing is sent or stored. Patterns are made from 'builds' when the page is built, so every one opens a real bed.",
+  "store": { "id": "s1", "name": "Sample Sleep Gallery", "place": "Austin, TX" },
+  "associate": "Jordan",
+
+  "builds": {
+    "a": { "line": 1, "cover": "performance", "size": "Q", "sides": [{ "comfort": ["Plush", "Medium", "Medium"], "support": ["Firm", "Firm", "Firm"] }, { "comfort": ["Medium", "Firm", "Medium"], "support": ["Firm", "Firm", "Firm"] }] },
+    "b": { "line": 2, "cover": "naturals", "size": "K", "sides": [{ "comfort": ["Medium", "Medium", "Medium"], "support": ["Medium", "Firm", "Medium"] }, { "comfort": ["Medium", "Medium", "Medium"], "support": ["Firm", "Extra Firm", "Firm"] }] },
+    "c": { "line": 3, "cover": "performance", "size": "K", "sides": [{ "comfort": ["Plush", "Medium", "Plush"], "support": ["Medium", "Firm", "Medium"] }, { "comfort": ["Medium", "Firm", "Medium"], "support": ["Firm", "Extra Firm", "Firm"] }] },
+    "d": { "line": 1, "cover": "naturals", "size": "Q", "sides": [{ "comfort": ["Medium", "Medium", "Plush"], "support": ["Medium", "Medium", "Medium"] }, { "comfort": ["Medium", "Medium", "Plush"], "support": ["Medium", "Medium", "Medium"] }] },
+    "e": { "line": 3, "cover": "naturals", "size": "Q", "sides": [{ "comfort": ["Medium", "Firm", "Medium"], "support": ["Firm", "Extra Firm", "Extra Firm"] }, { "comfort": ["Plush", "Plush", "Medium"], "support": ["Medium", "Firm", "Medium"] }] },
+    "f": { "line": 2, "cover": "performance", "size": "Q", "sides": [{ "comfort": ["Firm", "Firm", "Firm"], "support": ["Firm", "Extra Firm", "Firm"] }, { "comfort": ["Firm", "Firm", "Firm"], "support": ["Medium", "Firm", "Firm"] }] },
+    "g": { "line": 1, "cover": "performance", "size": "K", "sides": [{ "comfort": ["Medium", "Medium", "Medium"], "support": ["Extra Firm", "Extra Firm", "Extra Firm"] }, { "comfort": ["Plush", "Medium", "Medium"], "support": ["Extra Firm", "Extra Firm", "Extra Firm"] }] }
+  },
+
+  "fittings": [
+    { "time": "10:12 AM", "who": "Two sleepers", "build": "a", "emailed": true, "contact": "none", "outcome": "thinking" },
+    { "time": "11:05 AM", "who": "Renee and Marcus A.", "build": "c", "emailed": true, "contact": "phone", "outcome": "custom" },
+    { "time": "11:48 AM", "who": "One sleeper", "build": "d", "emailed": false, "contact": "none", "outcome": "kit" },
+    { "time": "1:30 PM", "who": "Priya S.", "build": "b", "emailed": true, "contact": "email", "outcome": "thinking" },
+    { "time": "2:16 PM", "who": "Two sleepers", "build": "g", "emailed": true, "contact": "none", "outcome": "kit" },
+    { "time": "3:02 PM", "who": "Tom and Luis H.", "build": "e", "emailed": true, "contact": "email", "outcome": "custom" }
+  ],
+
+  "leads": [
+    { "name": "Renee and Marcus A.", "email": "renee.a@example.com", "phone": "(512) 555-0134", "build": "c", "when": "Today, 11:05 AM", "note": "Ordered a custom build. Call when it ships.", "done": false },
+    { "name": "Priya S.", "email": "priya.s@example.com", "phone": null, "build": "b", "when": "Today, 1:30 PM", "note": "Wants to bring her partner back to try it.", "done": false },
+    { "name": "Tom and Luis H.", "email": "tom.h@example.com", "phone": null, "build": "e", "when": "Today, 3:02 PM", "note": "Ordered a custom build.", "done": false },
+    { "name": "Dana W.", "email": "dana.w@example.com", "phone": "(512) 555-0178", "build": "f", "when": "Yesterday", "note": "Comparing with her current mattress.", "done": true }
+  ],
+
+  "kits": [
+    { "id": "Kit 01", "feel": "Plush on Medium", "for": "Lighter builds, side sleepers", "sides": 6 },
+    { "id": "Kit 02", "feel": "Plush on Firm", "for": "Soft on top, steadier under", "sides": 4 },
+    { "id": "Kit 03", "feel": "Medium on Medium", "for": "Balanced, lighter builds", "sides": 8 },
+    { "id": "Kit 04", "feel": "Medium on Firm", "for": "Our most fitted kit", "sides": 2 },
+    { "id": "Kit 05", "feel": "Medium on Extra Firm", "for": "Heavier builds, back sleepers", "sides": 5 },
+    { "id": "Kit 06", "feel": "Firm on Firm", "for": "Stomach and back sleepers", "sides": 3 },
+    { "id": "Kit 07", "feel": "Firm on Extra Firm", "for": "Big and tall", "sides": 0 },
+    { "id": "Kit 08", "feel": "Plush on Extra Firm", "for": "Heavier builds who like it soft", "sides": 4 }
+  ],
+  "kitLow": 2,
+
+  "orders": [
+    { "number": "TB-20418", "name": "Renee and Marcus A.", "build": "c", "placed": "Today", "step": 0, "glove": true, "arrives": "Dec 12 to 16" },
+    { "number": "TB-20419", "name": "Tom and Luis H.", "build": "e", "placed": "Today", "step": 0, "glove": false, "arrives": "Dec 12 to 16" },
+    { "number": "TB-20377", "name": "Guest order", "build": "f", "placed": "Nov 27", "step": 1, "glove": false, "arrives": "Dec 8 to 10" },
+    { "number": "TB-20341", "name": "Alicia M.", "build": "b", "placed": "Nov 22", "step": 2, "glove": true, "arrives": "Dec 3" },
+    { "number": "TB-20302", "name": "Guest order", "build": "g", "placed": "Nov 18", "step": 3, "glove": false, "arrives": "Delivered Nov 29" }
+  ],
+
+  "words": {
+    "title": "Store desk | together bed",
+    "description": "For together bed stores: sign in, run Sleep Fit full screen with a customer, hand over their results, and see the store's fittings, leads, patterns, kit stock and custom orders.",
+    "previewTag": "Preview",
+    "previewNote": "A design with sample data. Nothing here is sent or saved.",
+    "signedInAs": "Signed in as {name}",
+    "signOut": "Sign out",
+    "deskEyebrow": "Store desk",
+    "deskHeadline": "Good to see you, *{name}.*",
+    "start": "Start a fitting, full screen",
+    "startHint": "The screen clears before every customer.",
+    "stats": { "fittings": "Fittings today", "emailed": "Results emailed", "leads": "Said yes to hearing from us", "orders": "Custom orders open" },
+    "tabs": { "today": "Today", "leads": "Leads", "patterns": "Patterns", "kits": "Kits", "orders": "Orders" },
+    "tabsLabel": "Store desk sections",
+
+    "today": {
+      "headline": "Today's *fittings.*",
+      "body": "You see the bed each fitting pointed to and its Pattern. You never see their answers, height, weight or photo.",
+      "cols": { "time": "Time", "who": "Who", "bed": "Bed", "pattern": "Pattern", "status": "What happened" },
+      "emailed": "Results emailed",
+      "notEmailed": "No email asked for",
+      "contact": { "none": "No contact: did not tick yes", "email": "Yes to email", "phone": "Yes to email and phone" },
+      "outcome": { "thinking": "Thinking it over", "kit": "Bought a kit in store", "custom": "Custom build ordered" },
+      "anonymous": { "two": "Two sleepers", "one": "One sleeper" },
+      "justNow": "Just now",
+      "toConfirm": "To confirm",
+      "toConfirmNote": "Showing stores the recommended bed, but no body details, is waiting on a final yes."
+    },
+    "leads": {
+      "headline": "People who *said yes.*",
+      "body": "Only customers who ticked yes are here. Email is one yes. Phone is a second, separate yes.",
+      "noPhone": "No phone: not ticked",
+      "contacted": "Contacted",
+      "mark": "Mark as contacted",
+      "undo": "Undo"
+    },
+    "patterns": {
+      "headline": "Enter a *Pattern.*",
+      "body": "A customer comes back with their nine characters, from an email, a printout or a QR code. Type them here to see the bed.",
+      "label": "Pattern",
+      "hint": "Nine letters and numbers, like {example}. Dashes and capitals do not matter.",
+      "button": "See this bed",
+      "bad": "That is not a Pattern we know. Check the characters and try again.",
+      "open": "Open the full build",
+      "ring": "Ring up this build",
+      "ringNote": "Ringing up a custom build from the store desk is still being decided.",
+      "sides": ["Left side", "Right side"],
+      "zones": ["Shoulders", "Hips", "Legs"],
+      "on": "{comfort} on {support}",
+      "recent": "Made in this store today"
+    },
+    "kits": {
+      "headline": "Kits *on the floor.*",
+      "body": "Kits are sold in sides: a queen or king takes two, and each sleeper can take a different one. A custom build is not on the shelf. It ships from the warehouse.",
+      "cols": { "kit": "Kit", "feel": "Comfort on support", "for": "Good for", "sides": "Sides in stock" },
+      "ok": "In stock",
+      "low": "Low",
+      "out": "Out: order from the warehouse",
+      "boxes": "Every side ships as three labelled boxes: top, comfort and support.",
+      "sample": "Kit names and counts are samples until the kit list is final."
+    },
+    "orders": {
+      "headline": "Custom *orders.*",
+      "body": "Custom builds are made to the Pattern and drop-ship from the central warehouse to the customer.",
+      "steps": ["Ordered", "Being built", "Shipped", "Delivered"],
+      "glove": "White glove",
+      "boxes": "Three boxes per side",
+      "placed": "Placed {date}",
+      "arrives": "Arrives {date}"
+    },
+
+    "bar": { "handOff": "Hand over the results", "next": "Clear for the next customer", "exit": "Back to the store desk" },
+    "handOff": {
+      "headline": "Before you go.",
+      "body": "This part is for the customer. Hand them the tablet.",
+      "pattern": "Your Pattern",
+      "noPattern": "Finish the fitting to get your Pattern. You can still leave your details.",
+      "emailMe": "Email me my results",
+      "email": "Your email",
+      "emailHint": "Your bed, your Pattern and a link to it. We do not keep your answers.",
+      "storeEmail": "This store may email me about my bed",
+      "name": "Your name",
+      "storePhone": "This store may also call or text me",
+      "phone": "Your phone number",
+      "sees": "The store sees your bed and your Pattern. It never sees your answers, your height or weight, or any photo.",
+      "done": "Done",
+      "cancel": "Not now",
+      "sent": "Handed over. In the real thing their results would be on the way. In this preview nothing was sent or saved, and the screen is clear."
+    },
+    "cleared": "Cleared. Nothing from the last fitting is left on this screen.",
+    "signin": {
+      "sent": "Check your inbox for the sign-in link. It works once, for 15 minutes.",
+      "preview": "In this preview no email is sent. Open the store desk to see what staff land on.",
+      "open": "Open the store desk"
+    }
+  }
+}

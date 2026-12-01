@@ -3,6 +3,6 @@
   "private": true,
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "build": "node tools/build-body-icons.mjs && node tools/build-fit-icons.mjs && node tools/build-home.mjs && node tools/build-inside.mjs && node tools/build-beds.mjs && node tools/build-compare.mjs && node tools/build-stores.mjs && node tools/build-purecare.mjs && node tools/build-cart.mjs && node tools/build-account.mjs && node tools/build-presets.mjs && node tools/build-lookup.mjs && node tools/build-checkout.mjs && node tools/build-support.mjs && node tools/build-headers.mjs"
+    "build": "node tools/build-body-icons.mjs && node tools/build-fit-icons.mjs && node tools/build-home.mjs && node tools/build-inside.mjs && node tools/build-beds.mjs && node tools/build-compare.mjs && node tools/build-stores.mjs && node tools/build-purecare.mjs && node tools/build-cart.mjs && node tools/build-account.mjs && node tools/build-presets.mjs && node tools/build-lookup.mjs && node tools/build-checkout.mjs && node tools/build-support.mjs && node tools/build-associate.mjs && node tools/build-headers.mjs"
   }
 }

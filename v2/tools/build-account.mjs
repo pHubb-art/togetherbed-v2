@@ -2,12 +2,14 @@
  * Writes account/index.html: signing in, for shoppers and for store staff.
  * No passwords: you get a sign-in link by email. Shoppers sign in to keep their Sleep Fit and builds;
  * staff sign in to run a fitting with a customer on the store's screen.
- * A design for now: js/account/main.js only says that sign-in is not switched on yet. Nothing is sent or stored.
+ * A design for now: for shoppers js/account/main.js says that sign-in is not switched on yet; for store staff it
+ * shows "check your inbox" and, in this preview, a way straight into the store desk (associate/). Nothing is sent or stored.
  *   npm run build
  */
 import { pageHtml, writePage, readData, headlineHtml, escapeHtml, iconHtml } from "./page.mjs";
 
 const text = readData("pages").accountPage, toRoot = "../";
+const staff = readData("store-desk").words.signin;   // what store staff see after asking for a link (the preview opens the store desk)
 
 const who = text.who.map(([id, label], index) => `<label class="seg"><input type="radio" name="who" value="${id}"${index === 0 ? " checked" : ""}><span>${escapeHtml(label)}</span></label>`).join("");
 const panel = ([id, { lede, emailLabel, emailHint, button, keeps }], index) => `<div class="account-panel" data-who="${id}"${index === 0 ? "" : " hidden"}>
@@ -39,6 +41,11 @@ writePage("account/index.html", pageHtml({
         </fieldset>
         ${Object.entries(text.panels).map(panel).join("\n        ")}
         <p class="account-status" role="status" data-status-ok="${escapeHtml(text.notYet)}" data-status-bad="${escapeHtml(text.badEmail)}"></p>
+        <div class="account-sent" data-staff-sent hidden>
+          <p><strong>${escapeHtml(staff.sent)}</strong></p>
+          <p>${escapeHtml(staff.preview)}</p>
+          <a class="btn" href="${toRoot}associate/?desk=1">${iconHtml("store", { line: true })}${escapeHtml(staff.open)}</a>
+        </div>
       </form>
     </section>
     <section class="account-privacy wrap" aria-labelledby="privacy-heading">
