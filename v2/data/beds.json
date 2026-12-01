@@ -35,8 +35,8 @@
     { "id": "ex-firm",  "name": "Together Ex-Firm",  "score": 6, "contour": "firm",   "support": "XF", "blurb": "Flat, solid and quiet for back and stomach sleepers." }
   ],
   "lines": [
-    { "id": 1, "name": "Fit",      "where": "online",   "rule": "Comfort tuned zone by zone on each side, over one support piece.", "fromPrice": 1499 },
-    { "id": 2, "name": "Tailored", "where": "in store", "rule": "Support tuned zone by zone on each side, under one comfort piece.", "fromPrice": 2499 },
+    { "id": 1, "name": "Fit",      "where": "online",   "rule": "Comfort tuned zone by zone on each side, over one support sheet across the whole bed.", "fromPrice": 1499 },
+    { "id": 2, "name": "Tailored", "where": "in store", "rule": "Support tuned zone by zone on each side, under one comfort sheet across the whole bed.", "fromPrice": 2499 },
     { "id": 3, "name": "Bespoke",  "where": "in store", "rule": "Every comfort and support block chosen, zone by zone.", "fromPrice": 2999 }
   ],
   "sizes": [

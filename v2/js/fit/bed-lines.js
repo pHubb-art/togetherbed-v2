@@ -5,8 +5,8 @@
  * which product line a bed belongs to.
  *
  * The three models (Patrick 2026-11-29, labels 2026-11-30):
- * Line 1 Fit, "zoned comfort": comfort by zone over one support piece per side. Ordered online.
- * Line 2 Tailored, "zoned support": support by zone under one comfort piece. Built in store.
+ * Line 1 Fit, "zoned comfort": comfort by zone over one support sheet across the whole bed. Ordered online.
+ * Line 2 Tailored, "zoned support": support by zone under one comfort sheet across the whole bed. Built in store.
  * Line 3 Bespoke, "fully zoned": comfort and support both by zone. Built in store.
  */
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "./constants.js";
