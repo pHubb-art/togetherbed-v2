@@ -23,8 +23,9 @@ export const BLOCK_COLORS = {
   cover: { naturals: "#EBCB8B", performance: "#B9A6DE" }
 };
 /** How full a piece's color is for each level: firmer is fuller. */
-export const FULLNESS = { Plush: 0.2, Medium: 0.45, Firm: 0.72, "Extra Firm": 0.92 };
-const TOP_FULLNESS = 0.24;
+export const FULLNESS = { Plush: 0.34, Medium: 0.6, Firm: 0.82, "Extra Firm": 0.98 };
+/** The top is thin and clear, so the comfort colors under it still read. */
+const TOP_FULLNESS = 0.12;
 
 const LAYERS = ["support", "comfort", "top"];   // bottom up, above the base
 const FACES = ["top", "front", "back", "left", "right"];
