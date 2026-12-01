@@ -10,7 +10,7 @@ import { zoneColors } from "./build-panes.js";
 import { pairMarkHtml } from "../shared/zone-pairs.js";
 import { blocksDifferent } from "../fit/bed-lines.js";
 import { zoneFlag, sideFlag } from "./guardrails.js";
-import { EDITIONS, EDITION_FOAMS, coverOf, foamsFor, foamColor } from "./foams.js";
+import { EDITIONS, EDITION_FOAMS, coverOf, foamsFor, foamColor, suggestedEdition } from "./foams.js";
 
 const escapeHtml = text => String(text ?? "").replace(/[&<>"']/g, char =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -172,6 +172,39 @@ export function questionView(copy, flow, bedData, bed) {
     </div>`;
 }
 
+/**
+ * Naturals or Performance, asked once before the result: each edition defined (cover, comfort layers, feel),
+ * the one the answers point to marked "We suggest", and in Performance each sleeper's foam to swap.
+ */
+export function materialsView(copy, flow) {
+  const text = copy.fit.v2.materials, config = copy.fit.config, cover = coverOf(flow), suggested = suggestedEdition(flow);
+  const latexOff = suggested.reason === "latex";
+  const cards = EDITIONS.map(each => {
+    const info = text.editions[each];
+    return `
+      <label class="choice sq choice-edition"><input type="radio" name="m-cover" value="${each}"${each === cover ? " checked" : ""}>
+        <img class="icon" src="../img/icons/icon_cover_${each}.svg" alt="" width="36" height="36">
+        <strong>${escapeHtml(config.editions[each])}${each === suggested.edition ? ` <em class="pill pill-honey">${escapeHtml(text.suggest)}</em>` : ""}</strong>
+        <span>${escapeHtml(info.line)}</span>
+        <ul class="edition-facts">${text.facts.map((label, index) => `<li><b>${escapeHtml(label)}</b> ${escapeHtml(info.facts[index])}</li>`).join("")}</ul>
+        ${each === "naturals" && latexOff ? `<p class="adjust-flag" data-level="caution">${escapeHtml(text.latexWarning)}</p>` : ""}
+      </label>`;
+  }).join("");
+  return `
+    <p class="eyebrow fit-name">${escapeHtml(copy.fit.name)}</p>
+    <div class="fit-question fit-q-materials">
+      <h1 tabindex="-1">${headline(text.prompt)}</h1>
+      <p class="fit-adjust-lede">${escapeHtml(text.body)}</p>
+      <div class="choices fit-editions">${cards}</div>
+      <p class="field-hint fit-suggest-why">${escapeHtml(fill(text.why[suggested.reason], { name: config.editions[suggested.edition] }))}</p>
+      <p class="field-hint">${escapeHtml(text.note)}</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-quiet" type="button" data-action="back">${escapeHtml(copy.ui.back)}</button>
+      <button class="btn sq" type="button" data-action="next">${escapeHtml(text.next)}</button>
+    </div>`;
+}
+
 export function partnerView(copy, bedData) {
   const pass = copy.fit.passThePhone;
   return `
@@ -272,7 +305,8 @@ function modelCard(copy, flow, bed, bedData, color) {
     `${copy.ui.sleepers[index]}: ${["shoulders", "hips", "legs"].map((zone, z) => `${zone} ${side.comfort[z]} on ${side.support[z]}`).join(", ")}`).join("\n");
   const bedCode = bedCodeFor(flow, bed);
   const link = new URL(`../build/?code=${bedCode}`, location.href).href;
-  const mail = `mailto:?subject=${encodeURIComponent(text.emailSubject)}&body=${encodeURIComponent(fill(text.emailBody, { name: line.name, code, number: color.number, bedCode, sides, link }))}`;
+  const edition = copy.fit.config.editions[coverOf(flow)];
+  const mail = `mailto:?subject=${encodeURIComponent(text.emailSubject)}&body=${encodeURIComponent(fill(text.emailBody, { name: line.name, code, number: color.number, bedCode, sides, link, edition }))}`;
   return `
     <section class="card fit-model mold">
       <p class="eyebrow">${escapeHtml(text.eyebrow)}</p>
@@ -280,16 +314,22 @@ function modelCard(copy, flow, bed, bedData, color) {
       <p>${escapeHtml(fill(verdict, { name: line.name, code, chosen: chosen ? `${chosen.name} ${text.codes[chosen.id]}` : "" }))}</p>
       <p class="fit-code"><span class="fit-qr" data-qr="${bedCode}" data-qr-label="${escapeHtml(text.codeLabel)}"></span><span>${escapeHtml(text.codeLabel)}</span> <a class="num" href="../build/?code=${bedCode}"><strong>${bedCode}</strong></a></p>
       <p class="field-hint">${escapeHtml(text.codeNote)}</p>
+      <div class="fit-keep">
+        <p class="fit-keep-title"><strong>${escapeHtml(text.keep)}</strong> <span class="muted">${escapeHtml(text.emailNote)}</span></p>
+        <div class="fit-keep-row">
+          <a class="keep-btn mold sq is-main" href="${mail}"><img class="icon" src="../img/icons/icon_email.svg" alt="" width="26" height="26"><span>${escapeHtml(text.email)}</span></a>
+          <button class="keep-btn mold sq" type="button" data-action="save-pdf">${escapeHtml(text.save)}</button>
+          <button class="keep-btn mold sq" type="button" data-action="copy-link" data-link="${escapeHtml(link)}" data-done="${escapeHtml(text.copied)}">${escapeHtml(text.copy)}</button>
+        </div>
+      </div>
       <div class="btn-row">
         <button class="btn" type="button" data-action="add-bed">${escapeHtml(text.add)}</button>
         <button class="btn btn-quiet" type="button" data-action="tune">${escapeHtml(text.customize)}</button>
       </div>
       <div class="btn-row">
         <a class="btn btn-quiet" href="../beds/${slugFor(line)}/index.html">${escapeHtml(fill(text.see, { name: line.name }))}</a>
-        <a class="btn btn-quiet" href="${mail}">${escapeHtml(text.email)}</a>
         <a class="btn btn-quiet" href="../stores/index.html">${escapeHtml(copy.ui.sendToStore)}</a>
       </div>
-      <p class="field-hint">${escapeHtml(text.emailNote)}</p>
     </section>`;
 }
 
@@ -481,5 +521,48 @@ export function tuneView(copy, flow, bed, bedData) {
     <p class="fit-line-now" aria-live="polite"><span class="pill pill-honey">${escapeHtml(bed.line.name)}</span></p>
     <div class="btn-row">
       <button class="btn sq" type="button" data-action="next">${escapeHtml(copy.fit.tune.done)}</button>
+    </div>`;
+}
+
+/**
+ * The comfort step, after the edition is picked and before the result. Support is shown as set (it comes from
+ * the body type). The top layer we recommend is shown zone by zone, with Softer and Firmer, and the foam to swap.
+ * @param fits  each side's fit before any hand changes: [{ comfort, support }]
+ */
+export function comfortView(copy, flow, bed, fits) {
+  const text = copy.fit.v2.comfort, config = copy.fit.config;
+  const sideIndex = flow.solo ? 0 : (flow.focus ?? 0), side = bed.sides[sideIndex], fit = fits[sideIndex];
+  const tabs = flow.solo ? "" : `<div class="seg-row sq config-tabs" role="tablist">${bed.sides.map((each, index) =>
+    `<button class="seg-tab${index === sideIndex ? " is-on" : ""}" type="button" role="tab" aria-selected="${index === sideIndex}" data-action="focus" data-side="${index}">${escapeHtml(sleeperLabel(copy, index))}</button>`).join("")}</div>`;
+  const rows = [0, 1, 2].map(zone => {
+    const now = side.comfort[zone], at = COMFORT_LEVELS.indexOf(now), flag = zoneFlag(side, fit, zone), same = now === fit.comfort[zone];
+    const button = (dir, label) => `<button class="adjust-btn mold sq" type="button" data-action="step" data-side="${sideIndex}" data-layer="comfort" data-zone="${zone}" data-dir="${dir}"${(dir < 0 ? at <= 0 : at >= COMFORT_LEVELS.length - 1) ? " disabled" : ""}>${escapeHtml(label)}</button>`;
+    return `
+      <li class="adjust-zone mold sq${same ? "" : " is-changed"}">
+        <p class="adjust-head"><img class="icon" src="../img/icons/icon_${["shoulders", "hips", "legs"][zone]}.svg" alt="" width="28" height="28"><strong>${escapeHtml(config.zones[zone])}</strong>
+          <span class="adjust-support">${escapeHtml(fill(text.support, { support: side.support[zone] }))}</span></p>
+        <p class="adjust-rec muted">${escapeHtml(fill(text.recommend, { comfort: fit.comfort[zone] }))}</p>
+        <div class="adjust-row" role="group" aria-label="${escapeHtml(`${config.zones[zone]}, ${config.top}`)}">
+          ${button(-1, config.softer)}
+          <strong class="adjust-value" aria-live="polite">${escapeHtml(now)}</strong>
+          ${button(1, config.firmer)}
+        </div>
+        ${foamRow(config, flow, sideIndex, zone)}
+        ${same ? "" : `<p class="adjust-flag" data-level="${flag.level}">${escapeHtml(config.flags[flag.reason] || "")}</p>`}
+      </li>`;
+  }).join("");
+  return `
+    <p class="eyebrow fit-name">${escapeHtml(copy.fit.name)}</p>
+    <div class="fit-question fit-q-comfort">
+      <h1 tabindex="-1">${headline(text.prompt)}</h1>
+      <p class="fit-adjust-lede">${escapeHtml(fill(text.body, { edition: config.editions[coverOf(flow)] }))}</p>
+      ${tabs}
+      <ol class="adjust-zones">${rows}</ol>
+      ${side.isTuned ? `<button class="btn btn-quiet" type="button" data-action="reset" data-side="${sideIndex}">${escapeHtml(text.reset)}</button>` : ""}
+      <p class="field-hint">${escapeHtml(text.note)}</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-quiet" type="button" data-action="back">${escapeHtml(copy.ui.back)}</button>
+      <button class="btn sq" type="button" data-action="next">${escapeHtml(text.next)}</button>
     </div>`;
 }

@@ -11,7 +11,7 @@ test("the full two-person path visits every screen in order", () => {
   const seen = [];
   for (let step = 0; step < 20 && flow.screen !== "result"; step++) { seen.push(`${flow.screen}${flow.sleeper}`); flow = nextScreen(flow); }
   const each = ["how", "body", "shape", "match", "sleep", "feel", "allergy"];
-  assert.deepEqual(seen, ["intro0", "who0", ...each.map(screen => screen + 0), "partner0", ...each.map(screen => screen + 1)]);
+  assert.deepEqual(seen, ["intro0", "who0", ...each.map(screen => screen + 0), "partner0", ...each.map(screen => screen + 1), "materials1", "comfort1"]);
   assert.equal(flow.screen, "result");
 });
 
@@ -149,7 +149,25 @@ test("'Just me' on the first card skips the partner screen and mirrors the bed",
   }
   assert.ok(!seen.includes("partner"));
   assert.equal(flow.solo, true);
-  assert.equal(previousScreen(flow).screen, "allergy");
-  assert.equal(previousScreen(flow).solo, false);
+  assert.deepEqual(seen.slice(-2), ["materials", "comfort"]);
+  assert.equal(previousScreen(flow).screen, "comfort");
+  const beforeMaterials = previousScreen(previousScreen(previousScreen(flow)));
+  assert.equal(beforeMaterials.screen, "allergy");
+  assert.equal(beforeMaterials.solo, false);
   assert.equal(buildBed(flow, beds).sameBothSides, true);
+});
+
+test("the edition we suggest follows the answers", async () => {
+  const { suggestedEdition, withSideFoam, withSuggestedFoams, foamsFor } = await import("../js/fit-page/foams.js");
+  const flow = newFlow();
+  assert.equal(suggestedEdition(flow).edition, "performance");
+  flow.answers[0].feel = "firmer"; flow.answers[1].feel = "firmer";
+  assert.equal(suggestedEdition(flow).edition, "naturals");
+  flow.answers[1].allergies = ["latex"];
+  assert.deepEqual(suggestedEdition(flow), { edition: "performance", reason: "latex" });
+  assert.deepEqual(suggestedEdition({ ...flow, solo: true }), { edition: "naturals", reason: "firmer" });   // just me: the partner's answers do not count
+  const suggested = withSuggestedFoams({ ...flow, cover: "performance" });
+  assert.deepEqual([foamsFor(suggested, 0)[0], foamsFor(suggested, 1)[0]], ["hybrid", "hybrid"]);   // both like it firmer
+  assert.equal(withSuggestedFoams({ ...flow, cover: "naturals" }).foams, null);
+  assert.deepEqual(foamsFor(withSideFoam({ ...flow, cover: "performance" }, 0, "hybrid"), 0), ["hybrid", "hybrid", "hybrid"]);
 });

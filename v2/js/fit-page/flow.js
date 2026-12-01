@@ -3,7 +3,11 @@
  * Pure logic with no page code, so it can be tested on its own.
  *
  * Screens, in order:
- *   intro -> who -> (how, body, shape, match, sleep, feel, allergy) for sleeper 1 -> partner -> the same for sleeper 2 -> result
+ *   intro -> who -> (how, body, shape, match, sleep, feel, allergy) for sleeper 1 -> partner -> the same for sleeper 2 -> materials -> comfort -> result
+ *   materials: Naturals or Performance for the whole bed, both defined, one suggested; asked once, after everyone's questions.
+ *              It sets the cover, the top layer and which foams the next screen suggests.
+ *   comfort:   support is shown as set (it comes from the body type); the top layers we recommend, zone by zone,
+ *              each with "softer" and "firmer" and, in Performance, the foam to swap.
  *   who: your first name, and whether the fitting is for you alone or for you and a partner (then their name too).
  *        "Just me" there means no partner screen later: the questions end on the result, both sides matching.
  *   how: a photo (best results, never uploaded) or typing your details in.
@@ -40,9 +44,11 @@ export function nextScreen(flow) {
   if (flow.screen === "partner") return { ...flow, screen: QUESTION_ORDER[0], sleeper: 1 };
   if (position >= 0 && position < QUESTION_ORDER.length - 1) return { ...flow, screen: QUESTION_ORDER[position + 1] };
   if (flow.screen === QUESTION_ORDER.at(-1)) {
-    if (flow.sleeper === 0 && flow.together === false) return { ...flow, screen: lastScreen(flow), solo: true };   // "Just me" was said up front
-    return flow.sleeper === 0 ? { ...flow, screen: "partner" } : { ...flow, screen: lastScreen(flow) };
+    if (flow.sleeper === 0 && flow.together === false) return { ...flow, screen: "materials", solo: true };   // "Just me" was said up front
+    return flow.sleeper === 0 ? { ...flow, screen: "partner" } : { ...flow, screen: "materials" };
   }
+  if (flow.screen === "materials") return { ...flow, screen: "comfort" };
+  if (flow.screen === "comfort") return { ...flow, screen: lastScreen(flow) };
   if (flow.screen === "tune") return { ...flow, screen: "result" };
   return flow;
 }
@@ -60,11 +66,12 @@ export function previousScreen(flow) {
   if (flow.screen === "who") return { ...flow, screen: "intro" };
   if (flow.screen === "partner") return { ...flow, screen: QUESTION_ORDER.at(-1), sleeper: 0 };
   if (flow.screen === "tune") return { ...flow, screen: "result" };
-  if (flow.screen === "result") {
-    if (flow.skipped) return newFlow();
+  if (flow.screen === "materials") {
     if (flow.solo) return flow.together === false ? { ...flow, screen: QUESTION_ORDER.at(-1), sleeper: 0, solo: false } : { ...flow, screen: "partner", solo: false };
     return { ...flow, screen: QUESTION_ORDER.at(-1), sleeper: 1 };
   }
+  if (flow.screen === "comfort") return { ...flow, screen: "materials" };
+  if (flow.screen === "result") return flow.skipped ? newFlow() : { ...flow, screen: "comfort" };
   return flow;
 }
 
@@ -81,7 +88,7 @@ export function skipToResult(flow) {
 
 /** One sleeper only: the second side mirrors the first. */
 export function continueSolo(flow) {
-  return { ...flow, screen: lastScreen(flow), solo: true };
+  return { ...flow, screen: "materials", solo: true };
 }
 
 /** How far through the questions the visitor is, from 0 to 1. */
@@ -91,7 +98,9 @@ export function progress(flow) {
   if (flow.screen === "intro") return 0;
   if (flow.screen === "who") return 0.03;
   if (flow.screen === "result" || flow.screen === "tune") return 1;
-  const total = flow.together === false ? perSleeper + 1 : perSleeper * 2 + 2;   // just me: one round of questions fills the bar
+  if (flow.screen === "materials") return 0.95;
+  if (flow.screen === "comfort") return 0.98;
+  const total = flow.together === false ? perSleeper + 2 : perSleeper * 2 + 3;   // just me: one round of questions fills the bar
   if (flow.screen === "partner") return (perSleeper + 1) / total;
   return (flow.sleeper * (perSleeper + 1) + position + 1) / total;
 }

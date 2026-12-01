@@ -276,3 +276,56 @@
 .fit-how-photo .fit-photo-preview img { object-fit: contain; background: rgb(255 255 255 / 0.35); }
 .fit-how-photo .field-hint { margin: 0; text-align: center; }
 .fit-how-photo .btn-quiet { justify-self: center; }
+
+/* ---------- Naturals or Performance: two defined cards, one suggested ---------- */
+.fit-adjust-lede { margin: 0 0 var(--space-4); max-width: 46ch; }
+.choice-edition { grid-template-columns: 40px minmax(0, 1fr) auto; align-items: start; row-gap: 4px; padding-block: var(--space-4); }
+.choice-edition .icon { grid-column: 1; grid-row: 1 / span 2; width: 36px; height: 36px; }
+.choice-edition > strong { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--step-1); }
+.choice-edition > strong em { font-style: normal; font-size: 0.72rem; font-weight: var(--weight-bold); }
+.choice-edition > span { grid-column: 2; }
+.choice-edition::after { grid-column: 3; grid-row: 1; }
+.choice-edition .edition-facts, .choice-edition .adjust-flag { grid-column: 1 / -1; }
+.edition-facts { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: 6px; font-size: var(--step--1); line-height: 1.4; }
+.edition-facts li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: var(--space-2); }
+.edition-facts b { font-weight: var(--weight-bold); }
+.fit-suggest-why { margin-top: var(--space-3); }
+
+/* ---------- The comfort step: support set, top layers softer or firmer, zone by zone ---------- */
+.fit-q-comfort .config-tabs { margin-bottom: var(--space-3); }
+.adjust-zones { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: grid; gap: var(--space-3); }
+.adjust-zone { --sq-r: 18px; display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+.adjust-head { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-2); }
+.adjust-head .icon { width: 26px; height: 26px; }
+.adjust-head strong { font-size: var(--step-0); }
+.adjust-support { margin-left: auto; font-size: 0.78rem; color: var(--text-muted); }
+.adjust-rec { margin: 0; font-size: var(--step--1); }
+.adjust-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-2); }
+.adjust-btn { --sq-r: 13px; min-height: 46px; border: 0; background: none; font: inherit; font-weight: 600; color: var(--text); cursor: pointer; }
+.adjust-btn:disabled { opacity: 0.35; cursor: default; }
+.adjust-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.adjust-value { min-width: 5.4em; text-align: center; font-size: var(--step-1); }
+.adjust-zone.is-changed .adjust-value { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.adjust-flag { margin: 0; font-size: var(--step--1); color: var(--text-muted); }
+.adjust-flag[data-level="caution"], .adjust-flag[data-level="danger"] { color: var(--color-mulberry); font-weight: 500; }
+.adjust-zone .config-foam { margin: 0; }
+@media (min-width: 60rem) { .adjust-zones { max-width: 34rem; } .fit-editions { max-width: 36rem; } }
+
+/* ---------- Keep this bed: email it to yourself, save it, copy the link ---------- */
+.fit-keep { display: grid; gap: var(--space-3); }
+.fit-keep-title { margin: 0; display: grid; gap: 2px; }
+.fit-keep-title strong { font-size: var(--step-1); }
+.fit-keep-title span { font-size: var(--step--1); }
+.fit-keep-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.keep-btn { --sq-r: 16px; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 52px; padding: 0 var(--space-4);
+  border: 0; background: none; font: inherit; font-weight: 600; color: var(--text); text-decoration: none; text-align: center; cursor: pointer; }
+.keep-btn.is-main { grid-column: 1 / -1; min-height: 62px; font-size: var(--step-1); font-weight: var(--weight-bold); }
+.keep-btn .icon { width: 26px; height: 26px; }
+.keep-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* Save as PDF = the browser's print: the bed, its pattern and each side, nothing else */
+@media print {
+  .site-header, .site-footer, .fit-progress, #fit-progress, .fit-config, .fit-why, .btn-row, .fit-keep, .toast, .skip-link { display: none !important; }
+  body, .fit-page { background: #fff !important; }
+  .fit-model, .fit-person { box-shadow: none !important; border: 1px solid #ccc; }
+}

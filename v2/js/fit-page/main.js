@@ -13,12 +13,12 @@ import { newFlow, nextScreen, previousScreen, withAnswer, skipToResult, continue
 import { buildBed } from "./build-bed.js";
 import { buildColor, zoneColors } from "./build-panes.js";
 import { glassBedHtml, resetGlassBed } from "./glass-bed.js";
-import { coverOf, foamsFor, withFoam, foamColor } from "./foams.js";
+import { coverOf, foamsFor, withFoam, withSuggestedFoams, suggestedEdition, foamColor } from "./foams.js";
 import { showRealBed, configureRealBed } from "./real-bed.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { addLine } from "../shared/cart-store.js";
 import { patternQrSvg } from "../shared/pattern-qr.js";
-import { introView, whoView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange, bedCodeFor } from "./views.js";
+import { introView, whoView, materialsView, comfortView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange, bedCodeFor } from "./views.js";
 
 const app = document.getElementById("fit-app");
 const bar = document.getElementById("fit-progress");
@@ -47,6 +47,8 @@ function render({ moveFocus = true } = {}) {
 
   if (flow.screen === "intro") app.innerHTML = introView(text, flow, bedData);
   else if (flow.screen === "who") app.innerHTML = whoView(text, flow);
+  else if (flow.screen === "materials") app.innerHTML = materialsView(text, flow);
+  else if (flow.screen === "comfort") app.innerHTML = comfortView(text, flow, bed, fitsFor(flow));
   else if (flow.screen === "partner") app.innerHTML = partnerView(text, bedData);
   else if (flow.screen === "tune") app.innerHTML = tuneView(text, flow, bed, bedData);
   else if (finished) app.innerHTML = resultView(text, flow, bed, bedData, color, fitsFor(flow));
@@ -97,6 +99,10 @@ async function showBuiltBed(bed) {
 let wentAt = -1e4;   // when the screen last changed, so a double click cannot run through two screens
 function go(nextFlow) {
   flow = nextFlow;
+  // Arriving at Naturals or Performance with nothing picked yet: start on the one the answers point to
+  if (flow.screen === "materials" && !flow.cover && !flow.model?.cover) flow = withSuggestedFoams({ ...flow, cover: suggestedEdition(flow).edition });
+  else if (flow.screen === "materials" && !flow.foams) flow = withSuggestedFoams(flow);
+  if (flow.screen === "comfort") flow = { ...flow, focus: flow.solo ? 0 : (flow.focus ?? 0), zone: null };
   wentAt = performance.now();
   render();
   window.scrollTo({ top: 0 });
@@ -120,6 +126,8 @@ const ACTIONS = {
     retune({ ...withFoam(flow, side, zone, button.dataset.foam), focus: side, zone });
     refocus(`[data-action="foam"][data-side="${side}"][data-zone="${zone}"][data-foam="${button.dataset.foam}"]`);
   },
+  "save-pdf": () => window.print(),   // the browser's own "Save as PDF": nothing leaves the device
+  "copy-link": button => navigator.clipboard?.writeText(button.dataset.link).then(() => { button.textContent = button.dataset.done; }, () => {}),
   "add-bed": () => addBedToCart(),
   reset: button => {
     const side = Number(button.dataset.side), reset = resetTuning(flow, side);
@@ -232,6 +240,7 @@ function redrawInPlace(usedControl) {
 function onAnswer(event) {
   if (!event.target.name?.startsWith("a-") || !QUESTION_ORDER.includes(flow.screen)) return;
   flow = readAnswers();
+  if (flow.tuned?.[flow.sleeper]) flow = resetTuning(flow, flow.sleeper);   // a changed answer changes the fit: "softer / firmer" starts again from it
   if (flow.screen === "sleep" && event.target.name === "a-usual") {
     const answers = flow.answers[flow.sleeper];
     flow = withAnswer(flow, "also", (answers.also || []).filter(pose => pose !== answers.usual));
@@ -276,6 +285,7 @@ app.addEventListener("change", event => {
   if (flow.screen === "tune") return onTuneChange(event.target);
   if (event.target.matches("[data-photo-input]")) return onPhoto(event.target);
   if (event.target.name?.startsWith("w-")) return onWho(event);
+  if (event.target.name === "m-cover") { retune(withSuggestedFoams({ ...flow, cover: event.target.value, foams: null })); return refocus(`[name="m-cover"][value="${event.target.value}"]`); }
   onAnswer(event);
 });
 app.addEventListener("input", event => {
@@ -283,7 +293,7 @@ app.addEventListener("input", event => {
   if (event.target.name?.startsWith("w-name")) onWho(event);
 });
 
-const SCREENS = ["intro", "who", ...QUESTION_ORDER, "partner", "tune", "result"];
+const SCREENS = ["intro", "who", "materials", "comfort", ...QUESTION_ORDER, "partner", "tune", "result"];
 /** The bed a visitor started from, kept only if it names a real bed. An unknown cover or size falls back to Performance, Queen. */
 function knownModel(model) {
   if (!model || !bedData.lines.some(line => line.name.toLowerCase() === model.bed)) return undefined;

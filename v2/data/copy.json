@@ -201,10 +201,10 @@
       "more": "You started on {chosen}. Your answers ask for zones tuned to each of you, which {name} ({code}) does.",
       "less": "You started on {chosen}. {name} ({code}) already covers what you told us, for less.",
       "see": "See {name}",
-      "email": "Email me my build",
+      "email": "Email it to myself",
       "emailSubject": "My together bed build",
-      "emailBody": "My together bed: {name} ({code}), pattern {bedCode}.\n{sides}\nSee it again, or show it in a store: {link}",
-      "emailNote": "Opens your own email, addressed to you. Nothing is saved on our side.",
+      "emailBody": "My together bed: {name} ({code}), {edition}, pattern {bedCode}.\n{sides}\nSee it again, or show it in a store: {link}",
+      "emailNote": "Email opens your own mail, addressed to you. Nothing is saved on our side.",
       "codes": {
         "1": "zoned comfort",
         "2": "zoned support",
@@ -226,7 +226,11 @@
         "K": "King",
         "X": "Twin XL"
       },
-      "codeNote": "Nine characters that describe the bed, never you. Type it on Enter your pattern, or show it in a store, to see this bed again."
+      "codeNote": "Nine characters that describe the bed, never you. Type it on Enter your pattern, or show it in a store, to see this bed again.",
+      "keep": "Keep this bed.",
+      "save": "Save as PDF",
+      "copy": "Copy the link",
+      "copied": "Link copied"
     },
     "v2": {
       "who": {
@@ -353,7 +357,54 @@
         "noted": "Kept off this side: {list}."
       },
       "matchChip": "Body type: {type}",
-      "comboChip": "Combination sleeper"
+      "comboChip": "Combination sleeper",
+      "materials": {
+        "prompt": "Naturals or *Performance?*",
+        "body": "Same bed and the same support, made two ways. Your pick sets the cover, the top layer and the foams we suggest next.",
+        "suggest": "We suggest",
+        "facts": [
+          "Cover",
+          "Comfort layers",
+          "Feel"
+        ],
+        "editions": {
+          "naturals": {
+            "line": "Natural materials, with a springy, lifted feel.",
+            "facts": [
+              "Quilted cotton and Tencel top",
+              "Hemp latex in every zone",
+              "Buoyant. You lie on it more than in it, and it springs back fast."
+            ]
+          },
+          "performance": {
+            "line": "Engineered foams, with a closer, contouring feel.",
+            "facts": [
+              "Smooth, cool stretch cover",
+              "Hemp memory foam or hybrid foam, suggested zone by zone",
+              "Contouring. It shapes around you and takes pressure off."
+            ]
+          }
+        },
+        "why": {
+          "latex": "We suggest {name} because you asked us to keep latex off, and Naturals is latex throughout.",
+          "firmer": "We suggest {name} because you like to lie on top of a bed, and latex keeps you there.",
+          "softer": "We suggest {name} because you like to sink in, and memory foam does that best.",
+          "started": "We suggest {name} because it is the one you started with, and your answers fit it.",
+          "between": "We suggest {name} because it suits most sleepers who like a bed in between."
+        },
+        "latexWarning": "Naturals is latex throughout, and you asked us to keep latex off.",
+        "note": "Not sure? Go with our suggestion. You can swap it again later, and trying both in a store is the best test.",
+        "next": "Next"
+      },
+      "comfort": {
+        "prompt": "Your support is set. *Now the comfort.*",
+        "body": "Support comes from your body, so it stays where it is. The top layers are yours. This is what we recommend in {edition}: keep it, or make any zone softer or firmer.",
+        "support": "Support: {support}, set by your body",
+        "recommend": "We recommend {comfort} on top",
+        "reset": "Back to what we recommend",
+        "note": "Only the comfort layers change here. You can still change anything on the next screen.",
+        "next": "See my bed"
+      }
     },
     "config": {
       "eyebrow": "Your bed",
