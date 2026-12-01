@@ -9,13 +9,13 @@
  */
 import { loadJson } from "../shared/load-json.js";
 import { saveState, readState, clearState } from "../shared/storage.js";
-import { newFlow, nextScreen, previousScreen, withAnswer, skipToResult, continueSolo, progress, QUESTION_ORDER, startEngineer, openTuning, withZoneLevel, resetTuning, withBody, withWho, withBedPick } from "./flow.js";
-import { wholeLayer } from "../fit/bed-lines.js";
+import { isSolo, newFlow, nextScreen, previousScreen, withAnswer, skipToResult, continueSolo, progress, QUESTION_ORDER, startEngineer, openTuning, withZoneLevel, resetTuning, withBody, withWho, withBedPick } from "./flow.js";
+import { layersOf } from "../fit/model-fit.js";
 import { buildBed } from "./build-bed.js";
-import { buildColor, zoneColors } from "./build-panes.js";
-import { glassBedHtml, resetGlassBed } from "./glass-bed.js";
-import { coverOf, foamsFor, withFoam, withSuggestedFoams, suggestedEdition, foamColor } from "./foams.js";
-import { showRealBed, configureRealBed } from "./real-bed.js";
+import { buildColor } from "./build-panes.js";
+import { layersEarned } from "./glass-bed.js";
+import { showBlockBed, clearBlockBed } from "../shared/block-bed.js";
+import { coverOf, foamsFor, withFoam, withSuggestedFoams, suggestedEdition } from "./foams.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { addLine } from "../shared/cart-store.js";
 import { patternQrSvg } from "../shared/pattern-qr.js";
@@ -57,9 +57,9 @@ function render({ moveFocus = true } = {}) {
   else app.innerHTML = questionView(text, flow, bedData, bed);
   for (const holder of app.querySelectorAll("[data-qr]")) patternQrSvg(holder.dataset.qr, { label: holder.dataset.qrLabel }).then(svg => { if (holder.isConnected) holder.innerHTML = svg; }).catch(() => holder.remove());
 
-  // Questions: the glass bed lays layers down with every answer. Result: the real bed, built from the answers.
-  if (finished) { showBuiltBed(bed); rememberBuild(bed); }
-  else { art.innerHTML = glassBedHtml(flow, bed, coverOf(flow), words().ui.sleepers); delete art.dataset.real; }
+  // The block bed beside every screen: it lays layers down with each answer and follows every change.
+  drawBed(bed);
+  if (finished) rememberBuild(bed);
 
   app.dataset.screen = flow.screen;
   document.body.dataset.fitScreen = flow.screen;
@@ -70,32 +70,27 @@ function render({ moveFocus = true } = {}) {
 
 /** Each side's fit before any hand changes, for the guardrails. */
 function fitsFor(current) {
-  return buildBed({ ...current, tuned: current.manual ? [STANDARD(), STANDARD()] : [null, null] }, bedData).sides;   // by hand, "the fit" is the standard build
+  return buildBed({ ...current, shared: null, tuned: current.manual ? [STANDARD(), STANDARD()] : [null, null] }, bedData).sides;   // by hand, "the fit" is the standard build
 }
 
-/* The real bed's colors: each comfort block in its sleeper's color, deeper when firmer; each coil deeper when firmer. */
-const mixHex = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
-const COIL_HEX = "#B98AA4";
-function realColors(bed) {
-  const sides = flow.solo ? [bed.sides[0], bed.sides[0]] : bed.sides;
-  // each comfort block in its foam's color (latex butter, memory apricot, hybrid rose), deeper when firmer
-  const cubes = (side, index) => side.comfort.map((level, zone) => mixHex("#FFFFFF", foamColor(foamsFor(flow, flow.solo ? 0 : index)[zone]), [0.45, 0.75, 1][COMFORT_LEVELS.indexOf(level)]));
-  const coils = side => side.support.map(level => mixHex("#FFFFFF", COIL_HEX, [0.3, 0.6, 0.9][SUPPORT_LEVELS.indexOf(level)]));
-  return { left: cubes(sides[0], 0), right: cubes(sides[1], 1), coils: { left: coils(sides[0]), right: coils(sides[1]) } };
-}
-
-let popZone = null, noReal = false;
-/** The result screen's bed: the 3D bed, opened, with the side being changed turned toward the visitor. */
-async function showBuiltBed(bed) {
-  const view = { focus: flow.solo ? null : (flow.focus ?? 0), zone: flow.zone ?? null, pop: popZone };
+/* Screens where the whole bed is on show. On the question screens in between, each layer has to be earned by an answer. */
+const WHOLE_BED = ["intro", "who", "bed", "materials", "comfort", "tune", "result"];
+let popZone = null;
+/**
+ * The block bed in the art panel (js/shared/block-bed.js): the model being built, each layer as one sheet or
+ * six blocks, colored by material and firmness. The side being changed stays full; a changed piece lifts out.
+ */
+function drawBed(bed) {
+  const solo = isSolo(flow), from = index => (solo ? 0 : index);
+  const changing = flow.screen === "comfort" || (flow.screen === "result" && flow.manual);
+  showBlockBed(art, {
+    model: bed.line.id, solo, cover: coverOf(flow),
+    sides: [0, 1].map(index => ({ support: bed.sides[from(index)].support, comfort: bed.sides[from(index)].comfort, foams: foamsFor(flow, from(index)) })),
+    earned: [0, 1].map(index => (WHOLE_BED.includes(flow.screen) ? 3 : layersEarned(flow, from(index)))),
+    focus: changing && !solo ? (flow.focus ?? 0) : null, zone: changing ? flow.zone ?? null : null, pop: popZone,
+    names: words().ui.sleepers, words: copy.fit.blockBed
+  });
   popZone = null;
-  if (noReal) { art.innerHTML = glassBedHtml(flow, bed, coverOf(flow), words().ui.sleepers); return; }   // no 3D here: the glass bed follows every change
-  if (art.dataset.real) { configureRealBed(view, realColors(bed)); return; }
-  art.dataset.real = "1";
-  art.innerHTML = `<div class="real-bed-stage" id="real-bed"><p class="muted" role="status">${copy.fit.realBed.loading}</p></div>`;
-  configureRealBed(view);
-  const worked = await showRealBed(document.getElementById("real-bed"), realColors(bed));
-  if (!worked) { noReal = true; delete art.dataset.real; art.innerHTML = glassBedHtml(flow, buildBed(flow, bedData), coverOf(flow), words().ui.sleepers); }
 }
 
 /**
@@ -134,24 +129,26 @@ const ACTIONS = {
   focus: button => { retune({ ...flow, focus: Number(button.dataset.side), zone: null }); refocus(`.${button.classList[0]}[data-action="focus"][data-side="${button.dataset.side}"]`); },
   zone: button => { const zone = Number(button.dataset.zone); retune({ ...flow, zone: flow.zone === zone ? null : zone }); refocus(`[data-action="zone"][data-zone="${zone}"]`); },
   step: button => stepLevel(button),
+  model: button => { retune({ ...withBedPick(flow, button.dataset.bed), zone: null }); refocus(`[data-action="model"][data-bed="${button.dataset.bed}"]`); },
   edition: button => { retune({ ...flow, cover: button.dataset.cover }); refocus(`[data-action="edition"][data-cover="${button.dataset.cover}"]`); },
   foam: button => {
     const side = Number(button.dataset.side), zone = Number(button.dataset.zone);
-    popZone = { side, zone };
-    const whole = wholeLayer(buildBed(flow, bedData).line.id) === "comfort";
-    retune({ ...(whole ? [0, 1, 2].reduce((next, each) => withFoam(next, side, each, button.dataset.foam), flow) : withFoam(flow, side, zone, button.dataset.foam)), focus: side, zone });
+    popZone = { side, zone, layer: "comfort" };
+    // a one-sheet comfort layer is one foam for the whole bed
+    const sheet = layersOf(buildBed(flow, bedData).line.id).comfort === "sheet";
+    retune({ ...(sheet ? [0, 1].reduce((both, each) => [0, 1, 2].reduce((next, at) => withFoam(next, each, at, button.dataset.foam), both), flow) : withFoam(flow, side, zone, button.dataset.foam)), focus: side, zone });
     refocus(`[data-action="foam"][data-side="${side}"][data-zone="${zone}"][data-foam="${button.dataset.foam}"]`);
   },
   "save-pdf": () => window.print(),   // the browser's own "Save as PDF": nothing leaves the device
   "copy-link": button => navigator.clipboard?.writeText(button.dataset.link).then(() => { button.textContent = button.dataset.done; }, () => {}),
   "add-bed": () => addBedToCart(),
   reset: button => {
-    const side = Number(button.dataset.side), reset = resetTuning(flow, side);
+    const side = Number(button.dataset.side), reset = { ...resetTuning(flow, side), shared: null };
     retune(MANUAL ? { ...reset, tuned: reset.tuned.map((each, index) => index === side ? STANDARD() : each) } : reset);
   },
   resume: () => go({ ...flow, screen: flow.resume || "intro", resume: null }),
-  fresh: () => { clearState(STORE); resetGlassBed(); go(nextScreen({ ...newFlow(), model: flow.model })); },
-  restart: () => { clearState(STORE); resetGlassBed(); go(MANUAL ? manualFlow(flow.model) : { ...newFlow(), model: flow.model }); }
+  fresh: () => { clearState(STORE); clearBlockBed(art); go(nextScreen({ ...newFlow(), model: flow.model })); },
+  restart: () => { clearState(STORE); clearBlockBed(art); go(MANUAL ? manualFlow(flow.model) : { ...newFlow(), model: flow.model }); }
 };
 
 /**
@@ -178,15 +175,26 @@ function addBedToCart() {
   toast.timer = setTimeout(() => { toast.hidden = true; }, 4200);
 }
 
-/** Softer or firmer on one layer of one zone: the bed lifts that block out and sets the new one in. */
+/**
+ * One piece changed by hand. A block belongs to its side; a one-sheet layer belongs to the whole bed, so it is
+ * kept apart (flow.shared) and both sides follow it. A side's own levels (side.own) are what is kept for blocks,
+ * so a shared sheet never leaks into one sleeper's own build.
+ */
+function withPiece(current, side, layer, zone, value) {
+  const bed = buildBed(current, bedData);
+  if (layersOf(bed.line.id)[layer] === "sheet") return { ...current, shared: { ...current.shared, [layer]: value } };
+  return withZoneLevel(current, side, layer, zone, value, bed.sides[side].own);
+}
+
+/** Softer or firmer on one layer of one zone: the bed lifts that piece out and sets the new one in. */
 function stepLevel(button) {
   const side = Number(button.dataset.side), zone = Number(button.dataset.zone), layer = button.dataset.layer, dir = Number(button.dataset.dir);
   const levels = layer === "comfort" ? COMFORT_LEVELS : SUPPORT_LEVELS;
   const current = buildBed(flow, bedData).sides[side];
   const next = levels[Math.max(0, Math.min(levels.length - 1, levels.indexOf(current[layer][zone]) + dir))];
-  popZone = { side, zone };
+  popZone = { side, zone, layer };
   const used = `[data-action="step"][data-side="${side}"][data-layer="${layer}"][data-zone="${zone}"][data-dir="${dir}"]`;
-  retune({ ...withZoneLevel(flow, side, layer, zone, next, current, wholeLayer(buildBed(flow, bedData).line.id) === layer), focus: side, zone });
+  retune({ ...withPiece(flow, side, layer, zone, next), focus: side, zone: button.dataset.shared ? flow.zone ?? null : zone });
   const again = app.querySelector(used);
   (again && !again.disabled ? again : app.querySelector(`[data-action="step"][data-side="${side}"][data-layer="${layer}"][data-zone="${zone}"]:not([disabled])`))?.focus({ preventScroll: true });
 }
@@ -222,8 +230,7 @@ function retune(nextFlow, usedControl) {
 function onTuneChange(control) {
   const [kind, side, field, zone] = control.name.split("-");
   if (kind === "tune") {
-    const current = buildBed(flow, bedData).sides[Number(side)];
-    retune(withZoneLevel(flow, Number(side), field, Number(zone), control.value, current, wholeLayer(buildBed(flow, bedData).line.id) === field), control);
+    retune(withPiece(flow, Number(side), field, Number(zone), control.value), control);
   } else if (kind === "body") {
     const read = name => Number(app.querySelector(`[name="body-${side}-${name}"]`).value) || null;
     retune(withBody(flow, Number(side), { height: read("height"), weight: read("weight") }), control);
@@ -263,7 +270,7 @@ function onAnswer(event) {
   }
   saveState(STORE, flow);
   if (flow.screen === "sleep" && event.type === "change") redrawInPlace(event.target);   // the "also" row follows the usual position
-  else art.innerHTML = glassBedHtml(flow, buildBed(flow, bedData), coverOf(flow), words().ui.sleepers);   // the glass bed follows every answer
+  else drawBed(buildBed(flow, bedData));   // the block bed follows every answer
   const next = app.querySelector("[data-action=next]");
   if (next) next.disabled = !screenReady(flow.screen, flow.answers[flow.sleeper]);
   const weightNote = app.querySelector("[data-weight-note]");

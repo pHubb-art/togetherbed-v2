@@ -12,8 +12,8 @@ import { blocksDifferent } from "../fit/bed-lines.js";
 import { zoneFlag, sideFlag } from "./guardrails.js";
 import { ICONS } from "./icon-data.js";
 import { EDITIONS, EDITION_FOAMS, coverOf, foamsFor, foamColor, suggestedEdition } from "./foams.js";
-import { wholeLayer } from "../fit/bed-lines.js";
 import { isSolo } from "./flow.js";
+import { layersOf } from "../fit/model-fit.js";
 
 const escapeHtml = text => String(text ?? "").replace(/[&<>"']/g, char =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -369,7 +369,11 @@ function modelCard(copy, flow, bed, bedData, color) {
 }
 
 /** The pattern (js/shared/bed-code.js): the whole bed in nine characters: model, sides, foams, top and size. */
-export const bedCodeFor = (flow, bed) => encodeBed({ sides: bed.sides, cover: coverOf(flow), size: flow.model?.size || "Q", line: bed.line?.id, foams: [foamsFor(flow, 0), foamsFor(flow, isSolo(flow) ? 0 : 1)] });   // just me: both sides carry the one build
+export function bedCodeFor(flow, bed) {
+  // a one-sheet comfort layer is one foam for the whole bed; just me: both sides carry the one build
+  const oneFoam = layersOf(bed.line?.id).comfort === "sheet" ? [0, 1, 2].map(() => foamsFor(flow, 0)[0]) : null;
+  return encodeBed({ sides: bed.sides, cover: coverOf(flow), size: flow.model?.size || "Q", line: bed.line?.id, foams: [oneFoam || foamsFor(flow, 0), oneFoam || foamsFor(flow, isSolo(flow) ? 0 : 1)] });
+}
 
 /** A person's card: who they sleep like, their side's glass, and the side's code. */
 function personCard(copy, flow, side, index, code, fit) {
@@ -391,14 +395,15 @@ function personCard(copy, flow, side, index, code, fit) {
 }
 
 /** One layer of one zone: softer, the level now, firmer. */
-function stepper(text, layer, side, sideIndex, zone, levels) {
+function stepper(text, layer, side, sideIndex, zone, levels, shared = false) {
   const now = side[layer][zone], at = levels.indexOf(now);
   const label = layer === "comfort" ? text.top : text.support;
+  const mark = shared ? ' data-shared="1"' : "";
   return `<div class="stepper" role="group" aria-label="${escapeHtml(`${text.zones[zone]}, ${label}`)}">
           <span class="stepper-label">${escapeHtml(label)}</span>
-          <button class="step-btn mold" type="button" data-action="step" data-side="${sideIndex}" data-layer="${layer}" data-zone="${zone}" data-dir="-1" aria-label="${escapeHtml(text.softer)}"${at <= 0 ? " disabled" : ""}><img src="${iconSrc("minus")}" alt="" width="18" height="18"></button>
+          <button class="step-btn mold" type="button" data-action="step" data-side="${sideIndex}" data-layer="${layer}" data-zone="${zone}" data-dir="-1"${mark} aria-label="${escapeHtml(text.softer)}"${at <= 0 ? " disabled" : ""}><img src="${iconSrc("minus")}" alt="" width="18" height="18"></button>
           <strong class="step-value" aria-live="polite">${escapeHtml(now)}</strong>
-          <button class="step-btn mold" type="button" data-action="step" data-side="${sideIndex}" data-layer="${layer}" data-zone="${zone}" data-dir="1" aria-label="${escapeHtml(text.firmer)}"${at >= levels.length - 1 ? " disabled" : ""}><img src="${iconSrc("plus")}" alt="" width="18" height="18"></button>
+          <button class="step-btn mold" type="button" data-action="step" data-side="${sideIndex}" data-layer="${layer}" data-zone="${zone}" data-dir="1"${mark} aria-label="${escapeHtml(text.firmer)}"${at >= levels.length - 1 ? " disabled" : ""}><img src="${iconSrc("plus")}" alt="" width="18" height="18"></button>
         </div>`;
 }
 
@@ -424,9 +429,55 @@ function foamRow(text, flow, sideIndex, zone) {
         </div>`;
 }
 
-/** The configurator for the side in focus: three zones, two layers each, with the guardrail under each zone. */
-function configurator(copy, flow, bed, fits) {
+/**
+ * How a shared sheet came to its level, in a sentence or two: what each sleeper would take alone, the best fit
+ * for both, and why one of them may count for more. By hand (no answers) it only says the sheet is shared.
+ */
+function sharedWhy(copy, flow, bed, layer) {
+  const text = copy.fit.shared, info = bed.shared[layer];
+  if (flow.manual || flow.skipped) return text.manual;
+  const lines = [];
+  if (info.each.length < 2) lines.push(fill(text.solo, { level: info.recommended }));
+  else if (info.each[0] === info.each[1] && info.each[0] === info.recommended) lines.push(fill(text.bothSame, { level: info.recommended }));
+  else lines.push(fill(text.both, { a: sleeperLabel(copy, 0), b: sleeperLabel(copy, 1), levelA: info.each[0], levelB: info.each[1], level: info.recommended }), text.why[layer]);
+  if (info.byHand) lines.push(fill(text.byHand, { level: info.recommended }));
+  return lines.join(" ");
+}
+
+/** The model's three-bar icon with a layer's name: which layers are sheets and which are blocks, at a glance. */
+const sharedHead = (copy, bed, layer) =>
+  `<p class="shared-head"><span class="pill pill-honey">${escapeHtml(copy.fit.shared.eyebrow)}</span> <strong>${escapeHtml(copy.fit.shared[layer])}</strong></p>`;
+
+/** A one-sheet layer in the build-it-yourself configurator: one stepper for the whole bed (and one foam, for comfort). */
+function sharedCard(copy, flow, bed, layer) {
+  const text = copy.fit.config, side = bed.sides[0];
+  return `
+      <div class="config-zone config-shared is-open" data-layer="${layer}">
+        ${sharedHead(copy, bed, layer)}
+        <div class="config-steppers">${stepper(text, layer, side, 0, 0, layer === "comfort" ? COMFORT_LEVELS : SUPPORT_LEVELS, true)}</div>
+        ${layer === "comfort" ? foamRow(text, flow, 0, 0) : ""}
+        <p class="config-flag">${escapeHtml(sharedWhy(copy, flow, bed, layer))}</p>
+      </div>`;
+}
+
+/** Fit, Tailored or Bespoke: switching shows each layer close into one sheet or pull apart into blocks. */
+function modelSwitch(copy, bed, bedData) {
+  const codes = copy.fit.model.codes;
+  return `<div class="config-edition config-model">
+      <p class="stepper-label" id="model-label">${escapeHtml(copy.fit.shared.model)}</p>
+      <div class="seg-row sq config-tabs" style="--seg-count:3" role="group" aria-labelledby="model-label">${bedData.lines.map(line =>
+        `<button class="seg-tab${line.id === bed.line.id ? " is-on" : ""}" type="button" aria-pressed="${line.id === bed.line.id}" data-action="model" data-bed="${slugFor(line)}">${escapeHtml(line.name)}</button>`).join("")}</div>
+      <p class="config-edition-note muted">${modelTagHtml(codes[bed.line.id].replace(/^./, first => first.toUpperCase()), bed.line.id)} ${escapeHtml(copy.fit.v2.bed.lines[bed.line.id])}</p>
+    </div>`;
+}
+
+/**
+ * The configurator: the bed to build, then its shared sheets (one choice for the whole bed), then the side in
+ * focus zone by zone, with only the layers that are in blocks on this model. A guardrail sits under each zone.
+ */
+function configurator(copy, flow, bed, fits, bedData) {
   const text = copy.fit.config, sideIndex = flow.solo ? 0 : (flow.focus ?? 0), side = bed.sides[sideIndex], fit = fits[sideIndex];
+  const model = layersOf(bed.line.id), sheets = ["support", "comfort"].filter(layer => model[layer] === "sheet");
   const zones = [0, 1, 2].map(zone => {
     const flag = zoneFlag(side, fit, zone);
     return `
@@ -437,10 +488,10 @@ function configurator(copy, flow, bed, fits) {
           <span class="muted">${escapeHtml(fill(text.fit, { comfort: fit.comfort[zone], support: fit.support[zone] }))}</span>
         </button>
         <div class="config-steppers">
-          ${stepper(text, "comfort", side, sideIndex, zone, COMFORT_LEVELS)}
-          ${stepper(text, "support", side, sideIndex, zone, SUPPORT_LEVELS)}
+          ${model.comfort === "zones" ? stepper(text, "comfort", side, sideIndex, zone, COMFORT_LEVELS) : ""}
+          ${model.support === "zones" ? stepper(text, "support", side, sideIndex, zone, SUPPORT_LEVELS) : ""}
         </div>
-        ${foamRow(text, flow, sideIndex, zone)}
+        ${model.comfort === "zones" ? foamRow(text, flow, sideIndex, zone) : ""}
         <p class="config-flag" data-level="${flag.level}">${flag.level === "danger" ? `<strong>${escapeHtml(text.status.danger)}</strong> ` : ""}${escapeHtml(text.flags[flag.reason])}</p>
       </li>`;
   }).join("");
@@ -451,7 +502,10 @@ function configurator(copy, flow, bed, fits) {
   return `
     <section class="fit-config" id="fit-config" aria-labelledby="config-heading">
       <h2 id="config-heading" class="visually-hidden">${escapeHtml(text.eyebrow)}</h2>
+      ${modelSwitch(copy, bed, bedData)}
       ${editionSwitch(text, flow)}
+      ${sheets.map(layer => sharedCard(copy, flow, bed, layer)).join("")}
+      <p class="stepper-label config-blocks-label">${escapeHtml(copy.fit.shared.blocks)}</p>
       ${tabs}
       <ol class="config-zones">${zones}</ol>
       ${side.isTuned ? `<button class="btn btn-quiet" type="button" data-action="reset" data-side="${sideIndex}">${escapeHtml(text.reset)}</button>` : ""}
@@ -475,7 +529,7 @@ export function resultView(copy, flow, bed, bedData, color, fits) {
     </div>
     ${modelCard(copy, flow, bed, bedData, color)}
     <div class="fit-people" data-count="${sides.length}">${sides.map((side, index) => personCard(copy, flow, side, index, codes[index] || codes[0], fits[index])).join("")}</div>
-    ${flow.manual ? configurator(copy, flow, bed, fits) : ""}
+    ${flow.manual ? configurator(copy, flow, bed, fits, bedData) : ""}
     <details class="fit-why">
       <summary>${escapeHtml(text.why)}</summary>
       <div class="fit-sides" data-count="${sides.length}">${sides.map((side, index) => sideExplained(copy, flow, bed, side, index, bedData.zones)).join("")}</div>
@@ -569,31 +623,41 @@ export function comfortView(copy, flow, bed, fits) {
   const solo = isSolo(flow), sideIndex = solo ? 0 : (flow.focus ?? 0), side = bed.sides[sideIndex], fit = fits[sideIndex];
   const tabs = solo ? "" : `<div class="seg-row sq config-tabs" role="tablist">${bed.sides.map((each, index) =>
     `<button class="seg-tab${index === sideIndex ? " is-on" : ""}" type="button" role="tab" aria-selected="${index === sideIndex}" data-action="focus" data-side="${index}">${escapeHtml(sleeperLabel(copy, index))}</button>`).join("")}</div>`;
-  const onePiece = wholeLayer(bed.line.id) === "comfort";   // Tailored: one comfort piece per side, so one row for the whole side
+  // Tailored: the comfort layer is one sheet for the whole bed, so one card and no sides. Fit: the support is the shared sheet.
+  const onePiece = Boolean(bed.shared.comfort), sharedSupport = bed.shared.support;
   const rows = (onePiece ? [0] : [0, 1, 2]).map(zone => {
     const now = side.comfort[zone], at = COMFORT_LEVELS.indexOf(now), flag = zoneFlag(side, fit, zone), same = now === fit.comfort[zone];
-    const button = (dir, label) => `<button class="adjust-btn mold sq" type="button" data-action="step" data-side="${sideIndex}" data-layer="comfort" data-zone="${zone}" data-dir="${dir}"${(dir < 0 ? at <= 0 : at >= COMFORT_LEVELS.length - 1) ? " disabled" : ""}>${escapeHtml(label)}</button>`;
+    const button = (dir, label) => `<button class="adjust-btn mold sq" type="button" data-action="step" data-side="${sideIndex}" data-layer="comfort" data-zone="${zone}" data-dir="${dir}"${onePiece ? ' data-shared="1"' : ""}${(dir < 0 ? at <= 0 : at >= COMFORT_LEVELS.length - 1) ? " disabled" : ""}>${escapeHtml(label)}</button>`;
     return `
-      <li class="adjust-zone mold sq${same ? "" : " is-changed"}">
+      <li class="adjust-zone mold sq${same ? "" : " is-changed"}${onePiece ? " is-shared" : ""}">
+        ${onePiece ? sharedHead(copy, bed, "comfort") : ""}
         <p class="adjust-head"><img class="icon" src="${iconSrc(onePiece ? "sits_full" : ["shoulders", "hips", "legs"][zone])}" alt="" width="28" height="28"><strong>${escapeHtml(onePiece ? text.wholeSide : config.zones[zone])}</strong>
-          <span class="adjust-support">${escapeHtml(fill(text.support, { support: onePiece ? [...new Set(side.support)].join(" · ") : side.support[zone] }))}</span></p>
-        <p class="adjust-rec muted">${escapeHtml(fill(text.recommend, { comfort: fit.comfort[zone] }))}</p>
-        <div class="adjust-row" role="group" aria-label="${escapeHtml(`${config.zones[zone]}, ${config.top}`)}">
+          ${sharedSupport ? "" : `<span class="adjust-support">${escapeHtml(fill(text.support, { support: onePiece ? [...new Set(bed.sides.flatMap(each => each.support))].join(" · ") : side.support[zone] }))}</span>`}</p>
+        <p class="adjust-rec muted">${escapeHtml(onePiece ? sharedWhy(copy, flow, bed, "comfort") : fill(text.recommend, { comfort: fit.comfort[zone] }))}</p>
+        <div class="adjust-row" role="group" aria-label="${escapeHtml(`${onePiece ? text.wholeSide : config.zones[zone]}, ${config.top}`)}">
           ${button(-1, config.softer)}
           <strong class="adjust-value" aria-live="polite">${escapeHtml(now)}</strong>
           ${button(1, config.firmer)}
         </div>
         ${foamRow(config, flow, sideIndex, zone)}
         <p class="field-hint foam-def">${escapeHtml(text.foamMeans[foamsFor(flow, sideIndex)[zone]] || "")}</p>
-        ${same ? "" : `<p class="adjust-flag" data-level="${flag.level}">${escapeHtml(config.flags[flag.reason] || "")}</p>`}
+        ${same || onePiece ? "" : `<p class="adjust-flag" data-level="${flag.level}">${escapeHtml(config.flags[flag.reason] || "")}</p>`}
       </li>`;
   }).join("");
+  // Fit: the one support sheet under both of you, shown as set, with how it was worked out
+  const supportCard = sharedSupport ? `
+      <div class="adjust-zone mold sq is-shared is-set">
+        ${sharedHead(copy, bed, "support")}
+        <p class="adjust-head"><strong class="adjust-value">${escapeHtml(sharedSupport.level)}</strong> <span class="adjust-support">${escapeHtml(solo ? copy.fit.shared.setSolo : copy.fit.shared.set)}</span></p>
+        <p class="adjust-rec muted">${escapeHtml(sharedWhy(copy, flow, bed, "support"))}</p>
+      </div>` : "";
   return `
     <p class="eyebrow fit-name">${escapeHtml(copy.fit.name)}</p>
     <div class="fit-question fit-q-comfort">
       <h1 tabindex="-1">${headline(text.prompt)}</h1>
       <p class="fit-adjust-lede">${escapeHtml(fill(text.body, { edition: config.editions[coverOf(flow)] }))}</p>
-      ${tabs}
+      ${supportCard}
+      ${onePiece ? "" : tabs}
       <ol class="adjust-zones">${rows}</ol>
       <details class="fit-words">
         <summary>${escapeHtml(text.wordsTitle)}</summary>

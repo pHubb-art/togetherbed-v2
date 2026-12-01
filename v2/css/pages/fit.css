@@ -352,3 +352,87 @@
 .fit-words dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; font-size: var(--step--1); }
 .fit-words dt { font-weight: var(--weight-bold); }
 .fit-words dd { margin: 0; color: var(--text-muted); }
+
+/* ---------- The block bed (Patrick, 2026-12-01) ----------
+   The whole bed in our cube style, built by js/shared/block-bed.js until the 3D files arrive. True to size:
+   1 inch = var(--in). Two sides of 30 across, three zones of 26.7 head to foot; bottom up a thin base,
+   8 inch coils, a 4 inch comfort layer (half the coils) and a 2 inch top. Every layer holds one sheet AND
+   six blocks; the model shows one or the other (.is-sheet on the layer), so switching models pulls a sheet
+   apart into blocks or closes six blocks into one sheet. Color = material, fullness = firmness. */
+.block-bed { display: grid; justify-items: center; gap: var(--space-2); width: 100%; }
+.bb-stage { position: relative; container-type: inline-size; width: min(88%, 36rem, 62svh); aspect-ratio: 1 / 0.72; perspective: 2000px; --in: 0.82cqi; }
+.bb-rig { position: absolute; left: 50%; bottom: 31cqi; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-30deg) rotateY(-38deg); }
+.bb-layer { position: absolute; left: 0; bottom: calc(var(--y) * var(--in)); width: 0; height: 0; transform-style: preserve-3d; --bh: calc(var(--h) * var(--in)); --spread: 1; }
+.bb-layer.is-sheet { --spread: 0.94; }
+/* A piece waits above the bed, clear, until its layer is laid down (.is-in). The form its layer is not using
+   right now stays in place and clear (.is-away), so the swap between sheet and blocks happens on the spot. */
+.bb-box {
+  position: absolute; left: 0; bottom: 0; width: 0; height: 0; transform-style: preserve-3d; --lift: calc(-22 * var(--in)); --show: 0; --wait: calc(var(--l, 0) * 0.14s + var(--n, 0) * 0.05s);
+  transform: translate3d(var(--px, 0px), var(--lift), var(--pz, 0px));
+  transition: transform 0.85s cubic-bezier(0.22, 1.08, 0.36, 1) var(--wait);
+}
+/* Clear-to-solid is done on the faces, never on the box: opacity on a 3D box would flatten it */
+.bb-box.is-in { --lift: 0px; --show: 1; }
+.bb-box.is-away { --lift: 0px; --wait: 0s; }
+.bb-box.is-in:is(.bb-layer.is-sheet .bb-sheet, .bb-layer:not(.is-sheet) .bb-blk) { --wait: 0.1s; }
+.bb-sheet { --w: calc(60 * var(--in)); --d: calc(80 * var(--in)); --r: 3cqi; }
+.bb-blk { --w: calc(29 * var(--in)); --d: calc(25.7 * var(--in)); --r: 2.4cqi; --px: calc(var(--sx) * 15 * var(--in) * var(--spread)); --pz: calc(var(--zi) * 26.67 * var(--in) * var(--spread)); }
+.bb-face {
+  position: absolute; bottom: 0; left: calc(var(--w) / -2); width: var(--w); height: var(--bh); border-radius: min(0.9cqi, calc(var(--bh) / 2.4));
+  background-color: color-mix(in srgb, color-mix(in srgb, var(--c), #5a2340 calc(var(--a, 0.5) * 26%)) calc((var(--a, 0.5) * 0.9 + 0.06) * 100%), transparent);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55), inset 0 0 1.6cqi rgb(255 255 255 / 0.16);
+  opacity: var(--show); transition: background-color 0.5s var(--ease, ease), opacity 0.45s linear var(--wait, 0s);
+}
+.bb-f-front { transform: translateZ(calc(var(--d) / 2)); background-image: linear-gradient(160deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0) 45%); }
+.bb-f-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.bb-f-left, .bb-f-right { left: calc(var(--d) / -2); width: var(--d); }
+.bb-f-left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.bb-f-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); background-image: linear-gradient(200deg, rgb(255 255 255 / 0.24), rgb(255 255 255 / 0) 50%); }
+.bb-f-top { height: var(--d); bottom: calc(var(--bh) - var(--d) / 2); transform: rotateX(90deg); border-radius: var(--r); corner-shape: squircle; background-image: radial-gradient(80% 90% at 35% 40%, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 70%); }
+.bb-face.is-coil { background-image: var(--etch-coil), linear-gradient(160deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 45%); background-size: 4.2cqi auto, 100% 100%; background-position: center; }
+.bb-base .bb-face { background-color: rgb(189 180 174 / 0.55); background-image: none; }
+.bb-base .bb-sheet { --w: calc(61 * var(--in)); --d: calc(81 * var(--in)); }
+/* The side being changed stays full; the other side's own blocks step back. Shared sheets never dim: they are both sleepers'. */
+.block-bed[data-focus="0"] .bb-blk[data-side="1"].is-in, .block-bed[data-focus="1"] .bb-blk[data-side="0"].is-in { --show: 0.4; }
+/* A piece that was just changed lifts out and settles back, like a part being swapped */
+.bb-box.is-pop { animation: bb-pop 0.6s var(--ease, ease); }
+@keyframes bb-pop { 35% { translate: 0 calc(-7 * var(--in)); } }
+.bb-names { display: flex; gap: var(--space-5); margin: 0; font-size: var(--step--1); font-weight: var(--weight-bold); }
+.bb-name::before { content: ""; display: inline-block; width: 0.75em; height: 0.75em; margin-right: 0.45em; border-radius: 28%; corner-shape: squircle; background: #F7A980; vertical-align: -0.05em; }
+.bb-name[data-sleeper="1"]::before { background: #F09BB8; }
+.bb-name:empty { display: none; }
+/* What each layer is on this model, top first: a solid bar is one sheet, a split bar is blocks by zone */
+.bb-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: var(--step--1); }
+.bb-legend li { display: grid; grid-template-columns: 30px auto 1fr; gap: 10px; align-items: center; }
+.bb-legend li[hidden] { display: none; }
+.bb-legend-name { font-weight: var(--weight-bold); }
+.bb-legend-how { color: var(--text-muted); }
+.bb-key { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 30px; height: 9px; transition: gap 0.4s var(--ease, ease); }
+.bb-key b { background: var(--text); border-radius: 3px; transition: border-radius 0.4s var(--ease, ease); }
+.is-sheet > .bb-key { gap: 0; }
+.is-sheet > .bb-key b:nth-child(1) { border-radius: 3px 0 0 3px; }
+.is-sheet > .bb-key b:nth-child(2) { border-radius: 0; }
+.is-sheet > .bb-key b:nth-child(3) { border-radius: 0 3px 3px 0; }
+@media (min-width: 60rem) { .bb-stage { width: min(84%, 40rem, 78svh); } .block-bed { margin-top: -4vh; } }
+@media (max-width: 59.99rem) {
+  .bb-stage { width: min(92%, 46svh); }
+  .bb-legend, .bb-names { display: none; }
+  .fit-page:has(.fit-question) .bb-stage { width: min(80%, 31svh); }
+}
+@media (prefers-reduced-motion: reduce) { .bb-box, .bb-face, .bb-key, .bb-key b { transition: none; } .bb-box.is-pop { animation: none; } }
+
+/* Shared sheets in the controls: one card for the whole bed, set apart from each sleeper's own blocks */
+.shared-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-2); }
+.adjust-zone.is-set { margin-bottom: var(--space-4); }
+.config-shared { margin-bottom: var(--space-3); }
+.config-blocks-label { margin: var(--space-4) 0 var(--space-2); }
+.config-model { margin-bottom: var(--space-4); }
+.config-model .model-tag { margin-right: 0.4em; }
+.config-model .config-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Phones, while changing the bed (the comfort step and building by hand): the bed stays pinned under the header
+   and the controls scroll beneath it, so every change is seen as it is made. */
+@media (max-width: 59.99rem) {
+  .fit-page:is([data-fit-screen="comfort"], [data-fit-mode="manual"]) .fit-art { z-index: 3; height: 27svh; box-shadow: 0 10px 18px -12px rgb(90 40 50 / 0.35); }
+  .fit-page:is([data-fit-screen="comfort"], [data-fit-mode="manual"]) .bb-stage { width: min(80%, 35svh); }
+  .fit-page:is([data-fit-screen="comfort"], [data-fit-mode="manual"]) .fit-shell { margin-top: 27svh; }
+}

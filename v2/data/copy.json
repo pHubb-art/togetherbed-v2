@@ -252,9 +252,9 @@
         "prompt": "Which bed are we *building?*",
         "body": "Pick one and it builds right beside you as you answer. Not sure? Let your answers choose.",
         "lines": {
-          "1": "Comfort tuned zone by zone, over one support piece on each side.",
-          "2": "Support tuned zone by zone, under one comfort piece on each side.",
-          "3": "Comfort and support both tuned, zone by zone."
+          "1": "Comfort in six blocks, tuned zone by zone on each side, over one support sheet you share.",
+          "2": "Support in six blocks, tuned zone by zone on each side, under one comfort sheet you share.",
+          "3": "Comfort and support both in blocks, tuned zone by zone on each side."
         },
         "from": "From {price}",
         "online": "Order online",
@@ -415,7 +415,7 @@
         "reset": "Back to what we recommend",
         "note": "Next you review your bed. To change it after that, come back to this step.",
         "next": "See my bed",
-        "wholeSide": "Shoulders to feet, one piece",
+        "wholeSide": "The whole bed, one sheet",
         "foamMeans": {
           "latex": "Hemp latex: springy and lifted. You lie on it more than in it, and it bounces back fast.",
           "memory": "Memory foam: a slow, close hug. It shapes around you and takes pressure off shoulders and hips.",
@@ -453,7 +453,11 @@
           ],
           [
             "Zone",
-            "One third of your side: shoulders, hips or legs. Each can be set on its own."
+            "One third of your side: shoulders, hips or legs. A layer in blocks can be set zone by zone."
+          ],
+          [
+            "Sheet",
+            "A layer in one piece across the whole bed. You share it, so it gets one setting: the best fit for both of you."
           ]
         ]
       }
@@ -557,6 +561,33 @@
       "pattern": "Your pattern {code}",
       "review": "Review and add to cart",
       "again": "Or build it again from the start with the button above."
+    },
+    "blockBed": {
+      "layers": {
+        "top": "Top",
+        "comfort": "Comfort",
+        "support": "Support"
+      },
+      "sheet": "one sheet, shared",
+      "zones": "six blocks, three per side"
+    },
+    "shared": {
+      "eyebrow": "Shared layer",
+      "support": "Support, one sheet for the whole bed",
+      "comfort": "Comfort, one sheet for the whole bed",
+      "both": "{a}: {levelA}. {b}: {levelB}. The best fit for you both: {level}.",
+      "bothSame": "You would each take {level} on your own, so that is the sheet.",
+      "solo": "Worked out from your shoulders, hips and legs together: {level}.",
+      "why": {
+        "support": "Support follows weight, so the heavier body counts for more.",
+        "comfort": "Comfort is preference, so you each count the same."
+      },
+      "byHand": "Changed by hand. We would pick {level}.",
+      "manual": "One sheet, so one choice for the whole bed.",
+      "set": "Set by your bodies.",
+      "setSolo": "Set by your body.",
+      "model": "Bed",
+      "blocks": "Your own blocks"
     }
   },
   "swap": {

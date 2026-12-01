@@ -7,8 +7,8 @@ import { recommend } from "../fit/recommend.js";
 import { zoneSinks } from "../fit/pressure.js";
 import { bestPillow } from "../fit/pillow.js";
 import { alignment } from "../fit/alignment.js";
-import { lineForBed, closestPrebuild, wholeLayer, typicalLevel } from "../fit/bed-lines.js";
-import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
+import { lineForBed, closestPrebuild } from "../fit/bed-lines.js";
+import { fitToModel } from "../fit/model-fit.js";
 import { profileSide, engineAnswers, characterFor } from "./fit-profile.js";
 import { isSolo } from "./flow.js";
 
@@ -23,37 +23,32 @@ function sleeperFor(answers, body) {
   return sleeper;
 }
 
-/** A picked model makes one layer in one piece per side: that layer takes the side's typical level in every zone. */
-function asModel(levels, lineId) {
-  const layer = wholeLayer(lineId);
-  if (!layer) return levels;
-  const level = typicalLevel(levels[layer], layer === "comfort" ? COMFORT_LEVELS : SUPPORT_LEVELS);
-  return { ...levels, [layer]: [level, level, level] };
-}
-
 /** The line picked on the "bed" screen (or sent from a bed page), or null to let the answers choose. */
 export const pickedLine = (flow, bedData) => bedData.lines.find(line => line.name.toLowerCase() === flow.model?.bed) || null;
 
 /**
  * One side of the bed.
- * @param tuned  hand-picked { comfort, support }, or null to use the suggestion
+ * @param tuned   hand-picked { comfort, support }, or null to use the suggestion
+ * @param fitted  { comfort, support } after the model's shared sheets are worked out (js/fit/model-fit.js),
+ *                or null for the side as its own fully zoned bed
  */
-function buildSide(answers, body, tuned, prebuilds, bodies, lineId) {
+function buildSide(answers, body, tuned, prebuilds, bodies, fitted) {
   const profile = bodies && bodyTypeAnswers(answers) ? profileSide(bodies, answers) : null;
   const sleeper = profile
     ? sleeperFor({ ...engineAnswers(answers, profile), kind: answers.figure === "m" ? "male" : answers.figure === "w" ? "female" : "neutral" },
         { height: answers.height || profile.body.height, weight: answers.weight || profile.body.weight })
     : sleeperFor(answers, body);
   const suggested = profile ? { comfort: profile.comfort, support: profile.support, pillow: profile.pillow } : recommend(sleeper);
-  const levels = asModel(tuned
-    ? { comfort: tuned.comfort, support: tuned.support, pillow: bestPillow(sleeper, zoneSinks(sleeper, tuned)) }
-    : suggested, lineId);
+  const own = tuned ? { comfort: tuned.comfort, support: tuned.support } : { comfort: suggested.comfort, support: suggested.support };
+  const now = fitted || own;
+  const levels = { ...now, pillow: tuned ? bestPillow(sleeper, zoneSinks(sleeper, now)) : suggested.pillow };
   const fit = alignment(sleeper, zoneSinks(sleeper, levels), null, levels.pillow);
   return {
     ...levels,
     alignment: fit.label,
     alignmentRank: fit.rank,     // 0 is best
     hint: fit.hint,
+    own,                         // this sleeper's own zone-by-zone levels, before any shared sheet
     isTuned: Boolean(tuned),
     sleeper: { height: sleeper.height, weight: sleeper.weight },
     profile: profile && { type: profile.body.type, bodyId: profile.body.id, body: { height: profile.body.height, weight: profile.body.weight }, character: characterFor(profile.body, answers.figure), pose: profile.pose, combination: profile.combination, allergies: profile.allergies },
@@ -64,17 +59,28 @@ function buildSide(answers, body, tuned, prebuilds, bodies, lineId) {
 /**
  * @param flow     the Sleep Fit flow (see flow.js)
  * @param bedData  contents of data/beds.json
- * @returns { sides: [left, right], line, answersLine, picked, sameBothSides }
+ * @returns { sides: [left, right], line, answersLine, picked, sameBothSides, shared }
  *   line is the bed being built: the picked one, or the one the answers point to. answersLine is always the latter.
+ *   shared says what each one-sheet layer of this model came to and how (see fitToModel); empty on Bespoke.
+ *
+ * Every sleeper is first worked out as their own fully zoned bed. A picked model then decides which layers
+ * are one sheet for the whole bed; those take the weighted middle of everyone on it. A sheet chosen by hand
+ * (flow.shared) wins over the worked-out one.
  */
 export function buildBed(flow, bedData) {
   const answers = flow.skipped ? [{}, {}] : flow.answers;
   const body = flow.body || [null, null], tuned = flow.tuned || [null, null];
-  const picked = pickedLine(flow, bedData);
-  const side = (index, lineId) => buildSide(answers[index], body[index], tuned[index], bedData.prebuilds, bedData.bodies, lineId);
-  const pair = lineId => { const first = side(0, lineId); return [first, isSolo(flow) ? first : side(1, lineId)]; };
-  const free = pair(null), sides = picked ? pair(picked.id) : free;
+  const picked = pickedLine(flow, bedData), solo = isSolo(flow);
+  const side = (index, fitted) => buildSide(answers[index], body[index], tuned[index], bedData.prebuilds, bedData.bodies, fitted);
+  const both = list => (solo ? [list[0], list[0]] : list);
+  const people = solo ? [side(0, null)] : [side(0, null), side(1, null)];
+  const free = both(people);
   const answersLine = bedData.lines.find(line => line.id === lineForBed(free));
+  // The bed being built is always a real one: whichever model it is, its one-sheet layers are worked out for it.
+  const line = picked || answersLine;
+  const model = fitToModel(people.map(each => ({ comfort: each.comfort, support: each.support, weight: each.sleeper.weight })), line.id, flow.shared);
+  const shared = model.shared, byHand = Object.values(shared).some(each => each.byHand);
+  const sides = both(people.map((each, index) => ({ ...side(index, model.sides[index]), isTuned: each.isTuned || byHand })));
   const sameBothSides = JSON.stringify([sides[0].comfort, sides[0].support]) === JSON.stringify([sides[1].comfort, sides[1].support]);
-  return { sides, line: picked || answersLine, answersLine, picked: Boolean(picked), sameBothSides };
+  return { sides, line, answersLine, picked: Boolean(picked), sameBothSides, shared };
 }
