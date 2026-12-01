@@ -58,7 +58,7 @@ function render({ moveFocus = true } = {}) {
   for (const holder of app.querySelectorAll("[data-qr]")) patternQrSvg(holder.dataset.qr, { label: holder.dataset.qrLabel }).then(svg => { if (holder.isConnected) holder.innerHTML = svg; }).catch(() => holder.remove());
 
   // Questions: the glass bed lays layers down with every answer. Result: the real bed, built from the answers.
-  if (finished) showBuiltBed(bed);
+  if (finished) { showBuiltBed(bed); rememberBuild(bed); }
   else { art.innerHTML = glassBedHtml(flow, bed, coverOf(flow), words().ui.sleepers); delete art.dataset.real; }
 
   app.dataset.screen = flow.screen;
@@ -98,6 +98,19 @@ async function showBuiltBed(bed) {
   if (!worked) { noReal = true; delete art.dataset.real; art.innerHTML = glassBedHtml(flow, buildBed(flow, bedData), coverOf(flow), words().ui.sleepers); }
 }
 
+/**
+ * Finished builds, one per model, kept for this browser session only (sessionStorage, nothing sent anywhere).
+ * A bed page reads them: "Review and add to cart" opens the fitting on that build's final card (?review=<bed>).
+ */
+const BUILDS = "builds";
+function rememberBuild(bed) {
+  if (flow.manual || flow.skipped) return;
+  const slug = bed.line.name.toLowerCase();
+  const builds = readState(BUILDS, {}) || {};
+  builds[slug] = { code: bedCodeFor(flow, bed), name: bed.line.name, flow: { ...flow, resume: undefined } };
+  saveState(BUILDS, builds);
+}
+
 let wentAt = -1e4;   // when the screen last changed, so a double click cannot run through two screens
 function go(nextFlow) {
   flow = nextFlow;
@@ -125,7 +138,8 @@ const ACTIONS = {
   foam: button => {
     const side = Number(button.dataset.side), zone = Number(button.dataset.zone);
     popZone = { side, zone };
-    retune({ ...withFoam(flow, side, zone, button.dataset.foam), focus: side, zone });
+    const whole = wholeLayer(buildBed(flow, bedData).line.id) === "comfort";
+    retune({ ...(whole ? [0, 1, 2].reduce((next, each) => withFoam(next, side, each, button.dataset.foam), flow) : withFoam(flow, side, zone, button.dataset.foam)), focus: side, zone });
     refocus(`[data-action="foam"][data-side="${side}"][data-zone="${zone}"][data-foam="${button.dataset.foam}"]`);
   },
   "save-pdf": () => window.print(),   // the browser's own "Save as PDF": nothing leaves the device
@@ -319,13 +333,15 @@ async function start() {
   if (!SCREENS.includes(flow.screen)) flow = { ...newFlow(), model: flow.model };            // a saved screen this page does not know starts over too
   if (MANUAL && !flow.manual) flow = manualFlow(flow.model);
   // The fitting always opens on its first screen; a visitor who was part way through can pick it up from there
-  if (!MANUAL && flow.screen !== "intro") flow = { ...flow, resume: flow.screen, screen: "intro" };
+  if (!MANUAL && flow.screen !== "intro" && !new URLSearchParams(location.search).get("review")) flow = { ...flow, resume: flow.screen, screen: "intro" };
   // "Build your bed" on a bed page sends the bed, cover and size along, so the fitting starts from that bed
+  // and skips "Which bed are we building?". From anywhere else the visitor picks the bed.
   const asked = new URLSearchParams(location.search);
-  if (asked.get("bed")) {
-    flow = { ...flow, model: { bed: asked.get("bed"), cover: asked.get("cover"), size: asked.get("size") } };
-    history.replaceState(null, "", location.pathname);
-  }
+  const saved = asked.get("review") && (readState(BUILDS, {}) || {})[asked.get("review")];
+  if (saved) flow = { ...saved.flow, screen: "result" };   // a bed page's "Review and add to cart": straight to that build's final card
+  else if (asked.get("bed")) flow = { ...flow, fromBedPage: true, picked: asked.get("bed"), model: { bed: asked.get("bed"), cover: asked.get("cover"), size: asked.get("size") } };
+  else if (!MANUAL) flow = { ...flow, fromBedPage: false };
+  if (asked.size) history.replaceState(null, "", location.pathname);
   flow = { ...flow, model: knownModel(flow.model) };
   render({ moveFocus: false });
 }

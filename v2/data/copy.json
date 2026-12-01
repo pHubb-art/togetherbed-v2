@@ -413,8 +413,49 @@
         "support": "Support: {support}, set by your body",
         "recommend": "We recommend {comfort} on top",
         "reset": "Back to what we recommend",
-        "note": "Only the comfort layers change here. You can still change anything on the next screen.",
-        "next": "See my bed"
+        "note": "Next you review your bed. To change it after that, come back to this step.",
+        "next": "See my bed",
+        "wholeSide": "Shoulders to feet, one piece",
+        "foamMeans": {
+          "latex": "Hemp latex: springy and lifted. You lie on it more than in it, and it bounces back fast.",
+          "memory": "Memory foam: a slow, close hug. It shapes around you and takes pressure off shoulders and hips.",
+          "hybrid": "Hybrid foam: contours like memory foam, with a quicker bounce, so it is easier to turn over."
+        },
+        "wordsTitle": "What these words mean",
+        "words": [
+          [
+            "Plush",
+            "The softest top. You sink in a little and it eases pressure."
+          ],
+          [
+            "Medium",
+            "In between. A little give, then support."
+          ],
+          [
+            "Firm",
+            "The firmest top. You stay up on the bed."
+          ],
+          [
+            "Support",
+            "The coil layer under the comfort layer. It holds your spine straight and is set by your body type."
+          ],
+          [
+            "Hemp latex",
+            "Natural and springy. Used in every zone of Naturals."
+          ],
+          [
+            "Memory foam",
+            "Slow and contouring. Good for sinking in a little."
+          ],
+          [
+            "Hybrid foam",
+            "Contouring with more bounce. Good if you move around."
+          ],
+          [
+            "Zone",
+            "One third of your side: shoulders, hips or legs. Each can be set on its own."
+          ]
+        ]
       }
     },
     "config": {
@@ -505,6 +546,17 @@
           "danger": "Far from standard."
         }
       }
+    },
+    "review": {
+      "headline": "Your bed, *ready to review.*",
+      "body": "This is the bed your answers built. Check it over, then add it to your cart. To change anything, go back a step.",
+      "change": "Go back and change it"
+    },
+    "saved": {
+      "title": "You've built this bed.",
+      "pattern": "Your pattern {code}",
+      "review": "Review and add to cart",
+      "again": "Or build it again from the start with the button above."
     }
   },
   "swap": {

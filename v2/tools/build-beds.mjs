@@ -142,6 +142,7 @@ for (const bed of pages.beds) {
           ${pickerHtml("size", text.size, beds.sizes.map(size => [size.id, size.label, ` data-add="${size.priceAdd}" data-dims="${dimsText(size.id)}" data-label="${escapeHtml(size.label)}"`]))}
           <p class="buy-dims num" id="bed-dims">${dimsText(beds.sizes[0].id)} <a href="#specs">${escapeHtml(text.specs.headline.replace(/\*/g, ""))}</a></p>
           <button class="btn" type="submit" id="buy-button">${escapeHtml(text.cta)}</button>
+          <div class="buy-saved mold sq" id="my-build" data-bed="${bed.slug}" data-title="${escapeHtml(copy.fit.saved.title)}" data-pattern="${escapeHtml(copy.fit.saved.pattern)}" data-review="${escapeHtml(copy.fit.saved.review)}" data-again="${escapeHtml(copy.fit.saved.again)}" data-href="${toRoot}fit/?review=${bed.slug}" hidden></div>
           <p class="buy-why">${escapeHtml(text.why)}</p>
         </form>
         <div class="buy-steps well">

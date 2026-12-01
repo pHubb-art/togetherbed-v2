@@ -342,3 +342,13 @@
 .choice-model { display: grid; gap: var(--space-1); align-content: start; text-align: left; }
 .choice-model .model-tag { display: inline-flex; align-items: center; gap: 0.5em; font-size: var(--step--1); color: var(--text-muted); }
 .choice-model .choice-meta { font-size: var(--step--1); color: var(--text-muted); }
+
+/* The final card is review only: Add to cart sits right under the bed's name */
+.fit-buy-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+/* Plain meanings for every choice on the comfort step */
+.foam-def { margin: 0; }
+.fit-words { margin-top: var(--space-4); }
+.fit-words summary { cursor: pointer; font-weight: var(--weight-bold); min-height: 44px; display: flex; align-items: center; }
+.fit-words dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; font-size: var(--step--1); }
+.fit-words dt { font-weight: var(--weight-bold); }
+.fit-words dd { margin: 0; color: var(--text-muted); }

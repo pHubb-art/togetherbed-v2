@@ -12,6 +12,7 @@ import { blocksDifferent } from "../fit/bed-lines.js";
 import { zoneFlag, sideFlag } from "./guardrails.js";
 import { ICONS } from "./icon-data.js";
 import { EDITIONS, EDITION_FOAMS, coverOf, foamsFor, foamColor, suggestedEdition } from "./foams.js";
+import { wholeLayer } from "../fit/bed-lines.js";
 import { isSolo } from "./flow.js";
 
 const escapeHtml = text => String(text ?? "").replace(/[&<>"']/g, char =>
@@ -335,7 +336,7 @@ function modelCard(copy, flow, bed, bedData, color) {
   const chosen = flow.model && bedData.lines.find(each => slugFor(each) === flow.model.bed);
   const pointsTo = bed.answersLine || line;   // the bed the answers point to, against the one being built
   const verdict = !chosen || chosen.id === pointsTo.id ? text.match : chosen.id < pointsTo.id ? text.more : text.less;
-  const sides = (flow.solo ? [bed.sides[0]] : bed.sides).map((side, index) =>
+  const sides = (isSolo(flow) ? [bed.sides[0]] : bed.sides).map((side, index) =>
     `${copy.ui.sleepers[index]}: ${["shoulders", "hips", "legs"].map((zone, z) => `${zone} ${side.comfort[z]} on ${side.support[z]}`).join(", ")}`).join("\n");
   const bedCode = bedCodeFor(flow, bed);
   const link = new URL(`../build/?code=${bedCode}`, location.href).href;
@@ -346,6 +347,10 @@ function modelCard(copy, flow, bed, bedData, color) {
       <p class="eyebrow">${escapeHtml(text.eyebrow)}</p>
       <h2><strong>${escapeHtml(line.name)}</strong> ${modelTagHtml(code.replace(/^./, first => first.toUpperCase()), line.id)} <span class="pill">${escapeHtml(copy.fit.color.label)} ${escapeHtml(copy.fit.color.number.replace("{number}", color.number))}</span></h2>
       <p>${escapeHtml(fill(verdict, { name: pointsTo.name, code: text.codes[pointsTo.id], chosen: chosen ? `${chosen.name} ${text.codes[chosen.id]}` : "" }))}</p>
+      <div class="btn-row fit-buy-row">
+        <button class="btn" type="button" data-action="add-bed">${escapeHtml(text.add)}</button>
+        <button class="btn btn-quiet" type="button" data-action="${flow.manual ? "tune" : "back"}">${escapeHtml(flow.manual ? text.customize : copy.fit.review.change)}</button>
+      </div>
       <p class="fit-code"><span class="fit-qr" data-qr="${bedCode}" data-qr-label="${escapeHtml(text.codeLabel)}"></span><span>${escapeHtml(text.codeLabel)}</span> <a class="num" href="../build/?code=${bedCode}"><strong>${bedCode}</strong></a></p>
       <p class="field-hint">${escapeHtml(text.codeNote)}</p>
       <div class="fit-keep">
@@ -355,10 +360,6 @@ function modelCard(copy, flow, bed, bedData, color) {
           <button class="keep-btn mold sq" type="button" data-action="save-pdf">${escapeHtml(text.save)}</button>
           <button class="keep-btn mold sq" type="button" data-action="copy-link" data-link="${escapeHtml(link)}" data-done="${escapeHtml(text.copied)}">${escapeHtml(text.copy)}</button>
         </div>
-      </div>
-      <div class="btn-row">
-        <button class="btn" type="button" data-action="add-bed">${escapeHtml(text.add)}</button>
-        <button class="btn btn-quiet" type="button" data-action="tune">${escapeHtml(text.customize)}</button>
       </div>
       <div class="btn-row">
         <a class="btn btn-quiet" href="../beds/${slugFor(line)}/index.html">${escapeHtml(fill(text.see, { name: line.name }))}</a>
@@ -463,18 +464,18 @@ function configurator(copy, flow, bed, fits) {
  * @param fits  each side's fit before any hand changes: [{ comfort, support }]
  */
 export function resultView(copy, flow, bed, bedData, color, fits) {
-  const sides = flow.solo ? [bed.sides[0]] : bed.sides;
+  const sides = isSolo(flow) ? [bed.sides[0]] : bed.sides;
   const codes = color.number.split(" / ");
-  const text = copy.fit.config;
+  const text = copy.fit.config, review = copy.fit.review;
   return `
     <div class="fit-hero">
       <p class="eyebrow">${escapeHtml(text.eyebrow)}</p>
-      <h1 class="is-set-light" tabindex="-1">${headline(text.headline)}</h1>
-      <p class="lede">${escapeHtml(text.body)}</p>
+      <h1 class="is-set-light" tabindex="-1">${headline(flow.manual ? text.headline : review.headline)}</h1>
+      <p class="lede">${escapeHtml(flow.manual ? text.body : review.body)}</p>
     </div>
-    <div class="fit-people" data-count="${sides.length}">${sides.map((side, index) => personCard(copy, flow, side, index, codes[index] || codes[0], fits[index])).join("")}</div>
     ${modelCard(copy, flow, bed, bedData, color)}
-    ${configurator(copy, flow, bed, fits)}
+    <div class="fit-people" data-count="${sides.length}">${sides.map((side, index) => personCard(copy, flow, side, index, codes[index] || codes[0], fits[index])).join("")}</div>
+    ${flow.manual ? configurator(copy, flow, bed, fits) : ""}
     <details class="fit-why">
       <summary>${escapeHtml(text.why)}</summary>
       <div class="fit-sides" data-count="${sides.length}">${sides.map((side, index) => sideExplained(copy, flow, bed, side, index, bedData.zones)).join("")}</div>
@@ -565,16 +566,17 @@ export function tuneView(copy, flow, bed, bedData) {
  */
 export function comfortView(copy, flow, bed, fits) {
   const text = copy.fit.v2.comfort, config = copy.fit.config;
-  const sideIndex = flow.solo ? 0 : (flow.focus ?? 0), side = bed.sides[sideIndex], fit = fits[sideIndex];
-  const tabs = flow.solo ? "" : `<div class="seg-row sq config-tabs" role="tablist">${bed.sides.map((each, index) =>
+  const solo = isSolo(flow), sideIndex = solo ? 0 : (flow.focus ?? 0), side = bed.sides[sideIndex], fit = fits[sideIndex];
+  const tabs = solo ? "" : `<div class="seg-row sq config-tabs" role="tablist">${bed.sides.map((each, index) =>
     `<button class="seg-tab${index === sideIndex ? " is-on" : ""}" type="button" role="tab" aria-selected="${index === sideIndex}" data-action="focus" data-side="${index}">${escapeHtml(sleeperLabel(copy, index))}</button>`).join("")}</div>`;
-  const rows = [0, 1, 2].map(zone => {
+  const onePiece = wholeLayer(bed.line.id) === "comfort";   // Tailored: one comfort piece per side, so one row for the whole side
+  const rows = (onePiece ? [0] : [0, 1, 2]).map(zone => {
     const now = side.comfort[zone], at = COMFORT_LEVELS.indexOf(now), flag = zoneFlag(side, fit, zone), same = now === fit.comfort[zone];
     const button = (dir, label) => `<button class="adjust-btn mold sq" type="button" data-action="step" data-side="${sideIndex}" data-layer="comfort" data-zone="${zone}" data-dir="${dir}"${(dir < 0 ? at <= 0 : at >= COMFORT_LEVELS.length - 1) ? " disabled" : ""}>${escapeHtml(label)}</button>`;
     return `
       <li class="adjust-zone mold sq${same ? "" : " is-changed"}">
-        <p class="adjust-head"><img class="icon" src="${iconSrc(["shoulders", "hips", "legs"][zone])}" alt="" width="28" height="28"><strong>${escapeHtml(config.zones[zone])}</strong>
-          <span class="adjust-support">${escapeHtml(fill(text.support, { support: side.support[zone] }))}</span></p>
+        <p class="adjust-head"><img class="icon" src="${iconSrc(onePiece ? "sits_full" : ["shoulders", "hips", "legs"][zone])}" alt="" width="28" height="28"><strong>${escapeHtml(onePiece ? text.wholeSide : config.zones[zone])}</strong>
+          <span class="adjust-support">${escapeHtml(fill(text.support, { support: onePiece ? [...new Set(side.support)].join(" · ") : side.support[zone] }))}</span></p>
         <p class="adjust-rec muted">${escapeHtml(fill(text.recommend, { comfort: fit.comfort[zone] }))}</p>
         <div class="adjust-row" role="group" aria-label="${escapeHtml(`${config.zones[zone]}, ${config.top}`)}">
           ${button(-1, config.softer)}
@@ -582,6 +584,7 @@ export function comfortView(copy, flow, bed, fits) {
           ${button(1, config.firmer)}
         </div>
         ${foamRow(config, flow, sideIndex, zone)}
+        <p class="field-hint foam-def">${escapeHtml(text.foamMeans[foamsFor(flow, sideIndex)[zone]] || "")}</p>
         ${same ? "" : `<p class="adjust-flag" data-level="${flag.level}">${escapeHtml(config.flags[flag.reason] || "")}</p>`}
       </li>`;
   }).join("");
@@ -592,6 +595,10 @@ export function comfortView(copy, flow, bed, fits) {
       <p class="fit-adjust-lede">${escapeHtml(fill(text.body, { edition: config.editions[coverOf(flow)] }))}</p>
       ${tabs}
       <ol class="adjust-zones">${rows}</ol>
+      <details class="fit-words">
+        <summary>${escapeHtml(text.wordsTitle)}</summary>
+        <dl>${text.words.map(([term, meaning]) => `<dt>${escapeHtml(term)}</dt><dd>${escapeHtml(meaning)}</dd>`).join("")}</dl>
+      </details>
       ${side.isTuned ? `<button class="btn btn-quiet" type="button" data-action="reset" data-side="${sideIndex}">${escapeHtml(text.reset)}</button>` : ""}
       <p class="field-hint">${escapeHtml(text.note)}</p>
     </div>

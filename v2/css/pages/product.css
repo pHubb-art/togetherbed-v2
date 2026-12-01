@@ -185,3 +185,9 @@
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(255 255 255 / 0.6), 0 20px 36px -24px rgb(90 40 50 / 0.4);
 }
 .product-page .photo-card .art { border-image: none; border-radius: 18px; corner-shape: squircle; background: rgb(255 255 255 / 0.4); }
+
+/* A bed this visitor already built: its pattern and "Review and add to cart" (js/product/main.js) */
+.buy-saved { --sq-r: 22px; display: grid; gap: var(--space-3); padding: var(--space-5); margin-top: var(--space-3); }
+.buy-saved[hidden] { display: none; }
+.buy-saved p { margin: 0; }
+.buy-saved .num { display: block; margin-top: 2px; color: var(--text-muted); }

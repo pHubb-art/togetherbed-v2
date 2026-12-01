@@ -7,6 +7,7 @@
  * The form itself is plain HTML: "Build your bed" opens Sleep Fit with the choices in the address.
  */
 import { setupGallery } from "../shared/gallery.js";
+import { readState } from "../shared/storage.js";
 
 const form = document.getElementById("buy-form");
 const gallery = document.getElementById("gallery");
@@ -44,4 +45,19 @@ if (bar && "IntersectionObserver" in window) {
   new IntersectionObserver(([entry]) => {
     bar.classList.toggle("is-up", !entry.isIntersecting && entry.boundingClientRect.top < 0);
   }).observe(button);
+}
+
+/* ---------- A bed this visitor already built (Patrick, 2026-12-01) ----------
+   Sleep Fit keeps each finished build for this browser session (nothing is sent anywhere). If one is
+   this model, it shows here with "Review and add to cart", which opens that build's final card. */
+const mine = document.getElementById("my-build");
+const built = mine && (readState("builds", {}) || {})[mine.dataset.bed];
+if (built) {
+  const escape = text => String(text).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+  mine.innerHTML = `<p><strong>${escape(mine.dataset.title)}</strong> <span class="num">${escape(mine.dataset.pattern.replace("{code}", built.code))}</span></p>
+    <a class="btn" href="${escape(mine.dataset.href)}">${escape(mine.dataset.review)}</a>
+    <p class="field-hint">${escape(mine.dataset.again)}</p>`;
+  mine.hidden = false;
+  document.getElementById("buy-button")?.classList.add("btn-quiet");
+  document.querySelector(".buy-why")?.setAttribute("hidden", "");   // "No Add to cart" no longer holds: this build can go in the cart
 }
