@@ -131,6 +131,16 @@
 .choice-figure { grid-template-columns: 1fr; }
 .choice-figure::after { position: absolute; top: 12px; right: 12px; }
 .choice-figure strong { grid-column: 1; text-align: center; }
+/* "Pick someone like me": the twelve body types as characters, three across on phones, four on wide screens */
+.fit-pick { margin: var(--space-4) 0 var(--space-3); }
+.fit-pick-figure { max-width: 16rem; margin-bottom: var(--space-3); }
+.fit-pick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.fit-pick-grid .choice-pick { display: grid; grid-template-columns: 1fr; justify-items: center; align-content: start; grid-template-rows: auto auto 1fr; gap: 2px; padding: var(--space-2) 6px var(--space-3); text-align: center; }
+.choice-pick img { width: auto; height: 104px; object-fit: contain; }
+.choice-pick strong { grid-column: 1; }
+.choice-pick > span { grid-column: 1; font-size: 0.72rem; line-height: 1.25; color: var(--text-muted); }
+.choice-pick::after { position: absolute; top: 8px; right: 8px; }
+@media (min-width: 40rem) { .fit-pick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .fit-measures { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-3); }
 .fit-measures .field { display: grid; grid-template-columns: 24px 1fr; gap: 4px var(--space-2); align-items: center; }
 .fit-measures .field .icon { width: 22px; height: 22px; }

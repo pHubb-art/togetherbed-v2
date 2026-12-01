@@ -269,6 +269,14 @@ function onAnswer(event) {
     flow = withAnswer(flow, "also", (answers.also || []).filter(pose => pose !== answers.usual));
   }
   saveState(STORE, flow);
+  if (flow.screen === "how") {
+    // "Pick someone like me": the chosen character's body type answers body and shape, so the match lands on them
+    const answers = flow.answers[flow.sleeper], body = answers.how === "character" && bedData.bodies.find(each => String(each.id) === String(answers.pick));
+    if (answers.how !== "character") flow = withAnswer(flow, "pick", null);
+    else { flow = withAnswer(flow, "figure", answers.figure === "m" ? "m" : "w"); if (body) for (const [field, value] of [["height", body.height], ["weight", body.weight], ["sits", body.sits]]) flow = withAnswer(flow, field, value); }
+    saveState(STORE, flow);
+    if (event.type === "change") return redrawInPlace(event.target);
+  }
   if (flow.screen === "sleep" && event.type === "change") redrawInPlace(event.target);   // the "also" row follows the usual position
   else drawBed(buildBed(flow, bedData));   // the block bed follows every answer
   const next = app.querySelector("[data-action=next]");
@@ -295,8 +303,9 @@ function onPhoto(input) {
   const url = URL.createObjectURL(file), text = copy.fit.v2.how;
   flow = withAnswer(flow, "how", "photo");
   saveState(STORE, flow);
-  const details = app.querySelector("[name='a-how']"), next = app.querySelector("[data-action=next]");
-  if (details) details.checked = false;
+  const next = app.querySelector("[data-action=next]");
+  for (const other of app.querySelectorAll("[name='a-how']")) other.checked = false;
+  app.querySelector(".fit-pick")?.remove();
   if (next) next.disabled = false;
   box.innerHTML = `<figure class="fit-photo-preview mold"><img src="${url}" alt=""><span class="scan-line" aria-hidden="true"></span><figcaption class="glass-caption"><strong>${text.photoScanning}</strong></figcaption></figure>
     <p class="field-hint">${text.photoDone}</p><button class="btn btn-quiet" type="button" data-action="photo-remove">${text.photoRemove}</button>`;

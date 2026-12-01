@@ -66,7 +66,7 @@
   },
   "fit": {
     "headline": "Find the bed that fits you *both.*",
-    "intro": "A few quick questions for each of you: your build, how you sleep and how you like a bed to feel. We match you to one of twelve body types, then build your side zone by zone.",
+    "intro": "A few quick questions about each of you, never about coils or foam. We recommend your support from one of twelve body types, and you choose your comfort, zone by zone.",
     "paths": {
       "quick": {
         "label": "Start the fitting",
@@ -89,14 +89,6 @@
           "back": "On my back",
           "side": "On my side",
           "stomach": "On my stomach"
-        }
-      },
-      "build": {
-        "prompt": "How would you describe your build?",
-        "options": {
-          "lighter": "Lighter",
-          "average": "Average",
-          "heavier": "Heavier"
         }
       },
       "pain": {
@@ -174,7 +166,7 @@
         "pose-side": "On your side your hips carry the most weight. They sink a little while the support below keeps them level with your shoulders.",
         "pose-back": "On your back your hips should stay level, so your lower back keeps its natural curve.",
         "pose-stomach": "On your stomach, hips that sink arch the lower back, so this zone holds you up more.",
-        "build-lighter": "A lighter build does not press as deep, so a softer surface lets you settle in.",
+        "build-lighter": "A lighter build does not press as deep, so a softer surface lets you sink in.",
         "build-heavier": "A heavier build presses deeper, so the support here does more of the work.",
         "pain-back": "A sore lower back needs firm support under the hips.",
         "pain-hips": "Sore hips need less pressure, so softer comfort helps here.",
@@ -265,8 +257,8 @@
         ]
       },
       "how": {
-        "prompt": "How should we *size you up?*",
-        "promptNamed": "{name}, how should we *size you up?*",
+        "prompt": "How would you like to *tell us about you?*",
+        "promptNamed": "{name}, how would you like to *tell us about you?*",
         "photo": "Use a photo",
         "photoUsed": "Use a different photo",
         "best": "Best results",
@@ -277,7 +269,15 @@
         "note": "A photo stays on this screen. It is never uploaded, and it is gone when you leave.",
         "photoScanning": "Reading your outline",
         "photoDone": "Photo read. Next, a few details to go with it.",
-        "photoRemove": "Remove photo"
+        "photoRemove": "Remove photo",
+        "character": "Pick someone like me",
+        "characterBlurb": "Twelve body types. Choose the one closest to you.",
+        "pickPrompt": "Who is closest to you?",
+        "pickFigure": "Show me",
+        "figures": {
+          "w": "Women",
+          "m": "Men"
+        }
       },
       "body": {
         "prompt": "Let's start with *you.*",
@@ -301,7 +301,7 @@
             "Broad up top, narrower hips"
           ],
           "Middle": [
-            "Around the belly",
+            "Around the middle",
             "Most of it at the waist"
           ],
           "Hips": [
@@ -484,7 +484,7 @@
         "ok": "Right on the fit.",
         "taste": "Your call. Comfort is personal.",
         "caution": "Check this one.",
-        "danger": "Danger zone."
+        "danger": "Not recommended."
       },
       "flags": {
         "fit": "Matched to your body.",
@@ -668,7 +668,7 @@
     },
     "fit": {
       "title": "Sleep Fit | Find your together bed build",
-      "description": "Answer a few questions about how you sleep and get a suggested build for each side of the bed. Do it together in a few minutes."
+      "description": "Answer a few questions about you, not about coils. We recommend your support, you choose your comfort, and each side of the bed gets its own build."
     },
     "stores": {
       "title": "Find a together bed store near you",

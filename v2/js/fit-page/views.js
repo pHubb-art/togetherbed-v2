@@ -59,8 +59,16 @@ const feetAndInchesShort = inches => `${Math.floor(inches / 12)} ft ${inches % 1
 
 /** The question screens. Each draws its own controls; main.js reads them back by their names (a-figure, a-height ...). */
 const QUESTION_BODIES = {
-  how(text, answers) {
-    const used = answers.how === "photo";
+  how(text, answers, side, more) {
+    const used = answers.how === "photo", picking = answers.how === "character", figure = answers.figure === "m" ? "m" : "w";
+    // "Pick someone like me": the twelve body types as their characters, women or men
+    const pickHtml = !picking ? "" : `
+      <fieldset class="fit-sub fit-pick"><legend>${escapeHtml(text.pickPrompt)}</legend>
+        <div class="seg-row well fit-pick-figure" style="--seg-count:2" role="group" aria-label="${escapeHtml(text.pickFigure)}">${Object.entries(text.figures).map(([id, label]) =>
+          `<label class="seg"><input type="radio" name="a-figure" value="${id}"${figure === id ? " checked" : ""}><span>${escapeHtml(label)}</span></label>`).join("")}</div>
+        <div class="choices fit-pick-grid">${more.bodies.map(body => { const person = body.people[figure];
+          return `<label class="choice choice-pick sq"><input type="radio" name="a-pick" value="${body.id}"${String(answers.pick) === String(body.id) ? " checked" : ""}><img src="../${escapeHtml(person.img)}" alt="" width="90" height="180" loading="lazy"><strong>${escapeHtml(person.name)}</strong><span>${escapeHtml(body.type)}</span></label>`; }).join("")}</div>
+      </fieldset>`;
     return `
       <div class="choices fit-how">
         <div class="fit-photo fit-how-photo" data-photo>
@@ -68,7 +76,8 @@ const QUESTION_BODIES = {
         </div>
         <p class="fit-how-or" aria-hidden="true">${escapeHtml(text.or)}</p>
         <label class="choice sq"><input type="radio" name="a-how" value="details"${answers.how === "details" ? " checked" : ""}>${icon("height")}<strong>${escapeHtml(text.details)}</strong><span>${escapeHtml(text.detailsBlurb)}</span></label>
-      </div>
+        <label class="choice sq"><input type="radio" name="a-how" value="character"${picking ? " checked" : ""}>${icon("body")}<strong>${escapeHtml(text.character)}</strong><span>${escapeHtml(text.characterBlurb)}</span></label>
+      </div>${pickHtml}
       <p class="field-hint">${escapeHtml(text.note)}</p>`;
   },
   body(text, answers) {
@@ -180,7 +189,7 @@ export const weightOutOfRange = weight => weight !== null && weight !== undefine
 
 /** Can this screen move on yet? */
 export function screenReady(screen, answers) {
-  if (screen === "how") return Boolean(answers.how);
+  if (screen === "how") return answers.how === "character" ? Boolean(answers.pick) : Boolean(answers.how);
   if (screen === "body") return Boolean(answers.figure && answers.height && answers.weight >= 80 && answers.weight <= 450);
   if (screen === "shape") return Boolean(answers.sits);
   if (screen === "sleep") return Boolean(answers.usual);
@@ -198,7 +207,7 @@ export function questionView(copy, flow, bedData, bed) {
     <p class="fit-who" data-sleeper="${flow.sleeper}">${escapeHtml(sleeperLabel(copy, flow.sleeper))}${flow.screen === "match" ? ` · <span class="muted">${escapeHtml(text.eyebrow)}</span>` : ""}</p>
     <div class="fit-question fit-q-${flow.screen}">
       <h1 tabindex="-1">${headline(prompt)}</h1>
-      ${QUESTION_BODIES[flow.screen](text, answers, side)}
+      ${QUESTION_BODIES[flow.screen](text, answers, side, { bodies: bedData.bodies, figures: copy.fit.v2.body.figures })}
     </div>
     <div class="btn-row">
       <button class="btn btn-quiet" type="button" data-action="back">${escapeHtml(copy.ui.back)}</button>

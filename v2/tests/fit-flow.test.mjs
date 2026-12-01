@@ -209,3 +209,15 @@ test("'Evenly' and 'All over' are one answer", async () => {
   const broad = presets.bodies.find(body => body.sits === "All over");
   assert.equal(matchBody(presets.bodies, { height: broad.height, weight: broad.weight, sits: "Even" }).id, broad.id);
 });
+
+test("picking a character skips body and shape and lands on the match", async () => {
+  const { newFlow, nextScreen, previousScreen, withAnswer } = await import("../js/fit-page/flow.js");
+  let flow = { ...newFlow(), screen: "how" };
+  flow = withAnswer(withAnswer(flow, "how", "character"), "pick", "9");
+  assert.equal(nextScreen(flow).screen, "match");
+  assert.equal(previousScreen({ ...flow, screen: "match" }).screen, "how");
+  // typed details still go through body and shape
+  const typed = withAnswer({ ...newFlow(), screen: "how" }, "how", "details");
+  assert.equal(nextScreen(typed).screen, "body");
+  assert.equal(previousScreen({ ...typed, screen: "match" }).screen, "shape");
+});

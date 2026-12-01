@@ -12,7 +12,8 @@
  *        a one-piece layer is drawn as one sheet, a zoned layer as three blocks (Patrick, 2026-12-01).
  *   who: your first name, and whether the fitting is for you alone or for you and a partner (then their name too).
  *        "Just me" there means no partner screen later: the questions end on the result, both sides matching.
- *   how: a photo (best results, never uploaded) or typing your details in.
+ *   how: three ways in (Patrick, 2026-12-01): a photo (best results, never uploaded), typing your details in, or
+ *        "Pick someone like me": choose one of the twelve characters, which skips body and shape and lands on the match.
  *   body: figure, height, weight. shape: where the weight sits (or a photo). match: the closest body type, shown
  *   as its character. sleep: usual position and any others. feel: softer, in between or firmer. allergy: latex, wool.
  * "Skip" on the intro and "Just me" on the partner screen jump ahead.
@@ -35,7 +36,7 @@ export function newFlow() {
 }
 
 function emptyAnswers() {
-  return { how: null, figure: null, height: null, weight: null, sits: null, usual: null, also: [], feel: null, allergies: [] };
+  return { how: null, pick: null, figure: null, height: null, weight: null, sits: null, usual: null, also: [], feel: null, allergies: [] };
 }
 
 /** One sleeper: said "Just me" up front, or "Just me" on the partner screen. Their build fills both sides of the bed. */
@@ -44,9 +45,13 @@ export const isSolo = flow => Boolean(flow.solo || flow.together === false);
 /** "Build your bed" on a bed page already picked the model: the fitting goes straight from names to the questions (Patrick, 2026-12-01). */
 export const skipsBedStep = flow => Boolean(flow.fromBedPage && flow.model?.bed);
 
+/** This sleeper chose a character on the "how" screen, so body and shape are already answered. */
+export const pickedCharacter = flow => { const answers = flow.answers?.[flow.sleeper]; return Boolean(answers?.how === "character" && answers.pick); };
+
 /** The screen after the current one. */
 export function nextScreen(flow) {
   const position = QUESTION_ORDER.indexOf(flow.screen);
+  if (flow.screen === "how" && pickedCharacter(flow)) return { ...flow, screen: "match" };
   if (flow.screen === "intro") return { ...flow, screen: "who", sleeper: 0 };
   if (flow.screen === "who") return { ...flow, screen: skipsBedStep(flow) ? QUESTION_ORDER[0] : "bed", sleeper: 0 };
   if (flow.screen === "bed") return { ...flow, screen: QUESTION_ORDER[0], sleeper: 0 };
@@ -70,6 +75,7 @@ function lastScreen(flow) {
 /** The screen before the current one. */
 export function previousScreen(flow) {
   const position = QUESTION_ORDER.indexOf(flow.screen);
+  if (flow.screen === "match" && pickedCharacter(flow)) return { ...flow, screen: "how" };
   if (position > 0) return { ...flow, screen: QUESTION_ORDER[position - 1] };
   if (flow.screen === QUESTION_ORDER[0]) return flow.sleeper === 0 ? { ...flow, screen: skipsBedStep(flow) ? "who" : "bed" } : { ...flow, screen: "partner", sleeper: 0 };
   if (flow.screen === "bed") return { ...flow, screen: "who" };
