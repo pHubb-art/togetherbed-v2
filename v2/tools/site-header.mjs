@@ -23,13 +23,13 @@ const EXPLORE = [
   { id: "stores", path: "stores/", icon: "pin" },
   { id: "sheets", path: "sheets/", icon: "sheets" },
   { id: "pillows", path: "pillows/", icon: "pillow" },
-  { id: "protectors", path: "protectors/", icon: "cover" },
+  { id: "protectors", path: "protectors/", icon: "protector" },
   { id: "help", path: "help/", icon: "help" },
   { id: "home", path: "", icon: "play" },
   { id: "account", path: "account/", icon: "account" }
 ];
 
-const DEPT_ICONS = { mattresses: "sides", bedding: "sheets", shop: "kit", beds: "sides", sheets: "sheets", pillows: "pillow", protectors: "cover", inside: "layers", stores: "store" };
+const DEPT_ICONS = { mattresses: "sides", bedding: "sheets", shop: "kit", beds: "sides", sheets: "sheets", pillows: "pillow", protectors: "protector", inside: "layers", stores: "store" };
 const FEEL_ICONS = { cool: "cover_performance", soft: "plush", classic: "medium", natural: "cover_naturals" };
 
 const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -137,7 +137,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
             ${learnStrip([[nav.compare, `${toRoot}compare/`, "compare"], [nav.inside, `${toRoot}inside/`, "layers"], ["Your trial", `${toRoot}help/trial/`, "trial"], ["Delivery", `${toRoot}help/delivery/`, "truck"], [nav.stores, `${toRoot}stores/`, "store"]])}
           </div>`);
 
-  const kinds = [["sheets", nav.sheets, "sheets", "Cool, soft or recovery fabrics"], ["pillows", nav.pillows, "pillow", "A loft and fill for each of you"], ["protectors", nav.protectors, "cover", "Keeps the cover clean and fresh"]];
+  const kinds = [["sheets", nav.sheets, "sheets", "Cool, soft or recovery fabrics"], ["pillows", nav.pillows, "pillow", "A loft and fill for each of you"], ["protectors", nav.protectors, "protector", "Keeps the cover clean and fresh"]];
   // Bedding works like Mattresses: a feature card and quick links on the left, three photo cards with the
   // facts underneath, then a strip of things worth knowing (Patrick 2026-11-29: "it needs to look all the same").
   const kindName = { sheets: "Sheets", pillows: "Pillows", protectors: "Mattress protector" };
@@ -164,7 +164,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
           <div class="mega-main">
             <div class="mega-head"><p class="menu-label">Best sellers, one of each</p><a class="mega-all" href="${toRoot}shop/">${escapeHtml(nav.shop)} →</a></div>
             <div class="mega-beds">${productCard("sheets", pure.sheets.products[0])}${productCard("pillows", pure.pillows.products[0])}${productCard("protectors", pure.protectors.products[0])}</div>
-            ${learnStrip([["One pillow for each side", `${toRoot}pillows/`, "sides"], ["Sheets that run cool", `${toRoot}sheets/`, "sheets"], ["Keep the cover fresh", `${toRoot}protectors/`, "cover"], [nav.stores, `${toRoot}stores/`, "store"]], "Good to know")}
+            ${learnStrip([["One pillow for each side", `${toRoot}pillows/`, "sides"], ["Sheets that run cool", `${toRoot}sheets/`, "sheets"], ["Keep the cover fresh", `${toRoot}protectors/`, "protector"], [nav.stores, `${toRoot}stores/`, "store"]], "Good to know")}
           </div>`);
 
   /* Each department is a word (a link to its page) with a caret that opens its mega menu right under

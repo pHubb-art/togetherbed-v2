@@ -2,7 +2,7 @@
  * Writes the four "Where does your weight sit?" icons (Patrick, 2026-12-01): simple line drawings of a body,
  * each one a cut-out of the part that answer is about, over the usual two glass squircles.
  *   icon_sits_upper.svg   shoulders and chest
- *   icon_sits_middle.svg  the belly
+ *   (icon_sits_middle.svg, the belly, is hand-drawn in the design system and comes in with tools/copy-icons.py)
  *   icon_sits_lower.svg   hips, seat and thighs
  *   icon_sits_full.svg    the whole body (evenly, all over)
  * One figure is drawn in a 40 x 100 box (front view). Each icon frames a window of it, so the line
@@ -47,7 +47,6 @@ function figure(shape, extra = "") {
 /* s shoulder tip, c chest, w waist, h hips, t thigh (x on the left side: smaller is wider) */
 const ICONS = {
   sits_upper: { shape: { s: 4.4, c: 9.8, w: 12.8, h: 12, t: 12.3 }, view: [2, 2, 36], extra: "M15.6 31.4Q17.8 33.4 20 32.2Q22.2 33.4 24.4 31.4" },
-  sits_middle: { shape: { s: 8, c: 11.6, w: 5.6, h: 10, t: 11.2, arms: false }, view: [1, 22, 38], extra: "M20 43.4v.1" },
   sits_lower: { shape: { s: 9, c: 12, w: 12.8, h: 6.4, t: 8, arms: false }, view: [1, 38, 38], extra: "" }
 };
 
