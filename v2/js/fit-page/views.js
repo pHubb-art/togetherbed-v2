@@ -10,6 +10,7 @@ import { zoneColors } from "./build-panes.js";
 import { pairMarkHtml } from "../shared/zone-pairs.js";
 import { blocksDifferent } from "../fit/bed-lines.js";
 import { zoneFlag, sideFlag } from "./guardrails.js";
+import { ICONS } from "./icon-data.js";
 import { EDITIONS, EDITION_FOAMS, coverOf, foamsFor, foamColor, suggestedEdition } from "./foams.js";
 
 const escapeHtml = text => String(text ?? "").replace(/[&<>"']/g, char =>
@@ -49,7 +50,9 @@ export function introView(copy, flow, bedData) {
     <p class="fit-elsewhere">${escapeHtml(copy.fit.elsewhere.presets)} <a href="../presets/">${escapeHtml(copy.fit.elsewhere.presetsLink)}</a> · ${escapeHtml(copy.fit.elsewhere.code)} <a href="../build/">${escapeHtml(copy.fit.elsewhere.codeLink)}</a></p>`;
 }
 
-const icon = name => `<img class="icon" src="../img/icons/icon_${name}.svg" alt="" width="28" height="28">`;
+/** Where an icon's picture comes from: packed into icon-data.js (tools/build-fit-icons.mjs), so it never depends on a separate file being there. */
+const iconSrc = name => ICONS[name] || `../img/icons/icon_${name}.svg`;
+const icon = name => `<img class="icon" src="${iconSrc(name)}" alt="" width="28" height="28">`;
 const feetAndInchesShort = inches => `${Math.floor(inches / 12)} ft ${inches % 12} in`;
 
 /** The question screens. Each draws its own controls; main.js reads them back by their names (a-figure, a-height ...). */
@@ -183,7 +186,7 @@ export function materialsView(copy, flow) {
     const info = text.editions[each];
     return `
       <label class="choice sq choice-edition"><input type="radio" name="m-cover" value="${each}"${each === cover ? " checked" : ""}>
-        <img class="icon" src="../img/icons/icon_cover_${each}.svg" alt="" width="36" height="36">
+        <img class="icon" src="${iconSrc(`cover_${each}`)}" alt="" width="36" height="36">
         <strong>${escapeHtml(config.editions[each])}${each === suggested.edition ? ` <em class="pill pill-honey">${escapeHtml(text.suggest)}</em>` : ""}</strong>
         <span>${escapeHtml(info.line)}</span>
         <ul class="edition-facts">${text.facts.map((label, index) => `<li><b>${escapeHtml(label)}</b> ${escapeHtml(info.facts[index])}</li>`).join("")}</ul>
@@ -317,7 +320,7 @@ function modelCard(copy, flow, bed, bedData, color) {
       <div class="fit-keep">
         <p class="fit-keep-title"><strong>${escapeHtml(text.keep)}</strong> <span class="muted">${escapeHtml(text.emailNote)}</span></p>
         <div class="fit-keep-row">
-          <a class="keep-btn mold sq is-main" href="${mail}"><img class="icon" src="../img/icons/icon_email.svg" alt="" width="26" height="26"><span>${escapeHtml(text.email)}</span></a>
+          <a class="keep-btn mold sq is-main" href="${mail}"><img class="icon" src="${iconSrc("email")}" alt="" width="26" height="26"><span>${escapeHtml(text.email)}</span></a>
           <button class="keep-btn mold sq" type="button" data-action="save-pdf">${escapeHtml(text.save)}</button>
           <button class="keep-btn mold sq" type="button" data-action="copy-link" data-link="${escapeHtml(link)}" data-done="${escapeHtml(text.copied)}">${escapeHtml(text.copy)}</button>
         </div>
@@ -361,9 +364,9 @@ function stepper(text, layer, side, sideIndex, zone, levels) {
   const label = layer === "comfort" ? text.top : text.support;
   return `<div class="stepper" role="group" aria-label="${escapeHtml(`${text.zones[zone]}, ${label}`)}">
           <span class="stepper-label">${escapeHtml(label)}</span>
-          <button class="step-btn mold" type="button" data-action="step" data-side="${sideIndex}" data-layer="${layer}" data-zone="${zone}" data-dir="-1" aria-label="${escapeHtml(text.softer)}"${at <= 0 ? " disabled" : ""}><img src="../img/icons/icon_minus.svg" alt="" width="18" height="18"></button>
+          <button class="step-btn mold" type="button" data-action="step" data-side="${sideIndex}" data-layer="${layer}" data-zone="${zone}" data-dir="-1" aria-label="${escapeHtml(text.softer)}"${at <= 0 ? " disabled" : ""}><img src="${iconSrc("minus")}" alt="" width="18" height="18"></button>
           <strong class="step-value" aria-live="polite">${escapeHtml(now)}</strong>
-          <button class="step-btn mold" type="button" data-action="step" data-side="${sideIndex}" data-layer="${layer}" data-zone="${zone}" data-dir="1" aria-label="${escapeHtml(text.firmer)}"${at >= levels.length - 1 ? " disabled" : ""}><img src="../img/icons/icon_plus.svg" alt="" width="18" height="18"></button>
+          <button class="step-btn mold" type="button" data-action="step" data-side="${sideIndex}" data-layer="${layer}" data-zone="${zone}" data-dir="1" aria-label="${escapeHtml(text.firmer)}"${at >= levels.length - 1 ? " disabled" : ""}><img src="${iconSrc("plus")}" alt="" width="18" height="18"></button>
         </div>`;
 }
 
@@ -397,7 +400,7 @@ function configurator(copy, flow, bed, fits) {
     return `
       <li class="config-zone${flow.zone === zone ? " is-open" : ""}" data-level="${flag.level}">
         <button class="config-zone-head" type="button" data-action="zone" data-zone="${zone}">
-          <img class="icon" src="../img/icons/icon_${["shoulders", "hips", "legs"][zone]}.svg" alt="" width="28" height="28">
+          <img class="icon" src="${iconSrc(["shoulders", "hips", "legs"][zone])}" alt="" width="28" height="28">
           <strong>${escapeHtml(text.zones[zone])}</strong>
           <span class="muted">${escapeHtml(fill(text.fit, { comfort: fit.comfort[zone], support: fit.support[zone] }))}</span>
         </button>
@@ -539,7 +542,7 @@ export function comfortView(copy, flow, bed, fits) {
     const button = (dir, label) => `<button class="adjust-btn mold sq" type="button" data-action="step" data-side="${sideIndex}" data-layer="comfort" data-zone="${zone}" data-dir="${dir}"${(dir < 0 ? at <= 0 : at >= COMFORT_LEVELS.length - 1) ? " disabled" : ""}>${escapeHtml(label)}</button>`;
     return `
       <li class="adjust-zone mold sq${same ? "" : " is-changed"}">
-        <p class="adjust-head"><img class="icon" src="../img/icons/icon_${["shoulders", "hips", "legs"][zone]}.svg" alt="" width="28" height="28"><strong>${escapeHtml(config.zones[zone])}</strong>
+        <p class="adjust-head"><img class="icon" src="${iconSrc(["shoulders", "hips", "legs"][zone])}" alt="" width="28" height="28"><strong>${escapeHtml(config.zones[zone])}</strong>
           <span class="adjust-support">${escapeHtml(fill(text.support, { support: side.support[zone] }))}</span></p>
         <p class="adjust-rec muted">${escapeHtml(fill(text.recommend, { comfort: fit.comfort[zone] }))}</p>
         <div class="adjust-row" role="group" aria-label="${escapeHtml(`${config.zones[zone]}, ${config.top}`)}">
