@@ -120,3 +120,23 @@
 .pc-by { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-4) 0 0; font-size: var(--step--1); color: var(--text-muted); }
 .pc-by .partner-logo { width: 92px; height: auto; }
 .shop-all .pc-bed .pc-brand { text-transform: none; letter-spacing: 0; font-size: var(--step-0); font-weight: var(--weight-bold); }
+
+
+/* ---------- Product cards, lined up (Patrick 2026-12-01) ----------
+   The cards in a row share rows (subgrid): names, descriptions and colors sit level, and the price with
+   the sizes under it sticks to the bottom of every card. */
+@supports (grid-template-rows: subgrid) {
+  .pc-grid { row-gap: 0; }
+  .pc-card { display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 6px; margin-bottom: var(--space-6); }
+  .pc-tile { grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: 6px; }
+  .pc-text { display: contents; }
+  .pc-text > * { margin-inline: var(--space-3); justify-self: start; }
+  .pc-photos { grid-row: 1; margin-bottom: var(--space-2); }
+  .pc-brand { grid-row: 2; }
+  .pc-name { grid-row: 3; }
+  .pc-line { grid-row: 4; }
+  .pc-dots { grid-row: 5; }
+  .pc-price { grid-row: 6; align-self: end; margin-top: var(--space-2); }
+  .pc-sizes { grid-row: 7; align-self: end; }
+  @media (max-width: 39.99rem) { .pc-card { margin-bottom: var(--space-3); row-gap: 3px; } .pc-tile { row-gap: 3px; } .pc-text > * { margin-inline: 6px; } }
+}

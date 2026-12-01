@@ -301,7 +301,8 @@
           "Adjustable loft: add or take out fill until it fits",
           "Four fills: Fiber, Foam & Fiber, Foam, Latex & Fiber",
           "Each side can pick its own fill"
-        ]
+        ],
+        "tile": 2
       },
       {
         "h": "cooling-softcell-chill-pillow",

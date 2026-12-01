@@ -104,10 +104,12 @@ export function siteHeaderHtml(nav, current, toRoot) {
     return `<a class="mega-bed" href="${toRoot}beds/${bed.slug}/"${here(`bed-${bed.slug}`)}>
               <span class="mega-bed-photo"><img src="${toRoot}${photo.files["800"]}" alt="" loading="lazy" decoding="async" width="600" height="400"></span>
               <span class="mega-bed-text">
-                <strong>${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.layers)}</strong>
+                <strong class="mega-bed-name">${escapeHtml(line.name)}</strong>
+                <span class="mega-bed-sub">${modelTagHtml(bed.code, bed.layers)}</span>
                 <span class="mega-bed-layers">${escapeHtml(layersLine(bed.layers))}</span>
                 <span class="mega-bed-tag">${escapeHtml(bed.tagline)}</span>
-                <span class="mega-bed-meta"><span class="num">${escapeHtml(nav.from)} ${money(line.fromPrice)}</span><span class="pill">${escapeHtml(nav.where[line.where])}</span></span>
+                <span class="mega-bed-price num">${escapeHtml(nav.from)} ${money(line.fromPrice)}</span>
+                <span class="mega-bed-extra"><span class="pill">${escapeHtml(nav.where[line.where])}</span></span>
               </span>
             </a>`;
   }).join("");
@@ -140,12 +142,13 @@ export function siteHeaderHtml(nav, current, toRoot) {
   // facts underneath, then a strip of things worth knowing (Patrick 2026-11-29: "it needs to look all the same").
   const kindName = { sheets: "Sheets", pillows: "Pillows", protectors: "Mattress protector" };
   const productCard = (kind, product) => `<a class="mega-bed is-product" href="${toRoot}${kind}/${product.h}/">
-              <span class="mega-bed-photo"><img src="${toRoot}${pureImg(product.img[0], 400)}" alt="" loading="lazy" decoding="async" width="400" height="400"></span>
+              <span class="mega-bed-photo"><img src="${toRoot}${pureImg(product.img[product.tile || 0], 400)}" alt="" loading="lazy" decoding="async" width="400" height="400"></span>
               <span class="mega-bed-text">
-                <strong>${escapeHtml(product.name)}</strong>
-                <span class="mega-bed-layers">${escapeHtml(kindName[kind])} by PureCare</span>
+                <strong class="mega-bed-name">${escapeHtml(product.name)}</strong>
+                <span class="mega-bed-sub">${escapeHtml(kindName[kind])} by PureCare</span>
                 <span class="mega-bed-tag">${escapeHtml(product.line)}</span>
-                <span class="mega-bed-meta"><span class="num">${escapeHtml(nav.from)} ${money(product.from)}</span><span class="pill">${escapeHtml(product.sizes.join(", "))}</span></span>
+                <span class="mega-bed-price num">${escapeHtml(nav.from)} ${money(product.from)}</span>
+                <span class="mega-bed-extra">${product.sizes.map(size => `<span class="pill">${escapeHtml(size)}</span>`).join("")}</span>
               </span>
             </a>`;
   const beddingPanel = panel("bedding", `<div class="mega-start">

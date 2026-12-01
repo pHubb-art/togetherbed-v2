@@ -945,3 +945,24 @@ html.viewer-open { overflow: hidden; }
 /* Model name: plain words with a three-bar layer icon (js/shared/model-tag.js). A solid bar is one piece, a split bar is zoned. */
 .model-tag { display: inline-flex; align-items: center; gap: 0.4em; white-space: nowrap; vertical-align: middle; }
 .model-icon { width: 1.15em; height: auto; flex: none; }
+
+
+/* ---------- Mega menu cards, lined up (Patrick 2026-12-01) ----------
+   The three cards share rows (subgrid), so every name, model tag, bold layer line, description and price
+   sits level across them. The name has its own larger line; the price and the sizes or where-to-buy
+   stick to the bottom. */
+@media (min-width: 60rem) {
+  .mega-beds { grid-auto-rows: auto; row-gap: 0; }
+  .mega-bed { grid-row: span 7; grid-template-rows: subgrid; row-gap: 6px; padding-bottom: var(--space-4); }
+  .mega-bed-text { display: contents; }
+  .mega-bed-text > * { margin-inline: var(--space-4); }
+  .mega-bed-name { grid-row: 2; margin-top: var(--space-2); font-size: var(--step-1); line-height: 1.1; }
+  .mega-bed-sub { grid-row: 3; font-size: var(--step--1); color: var(--text-muted); }
+  .mega-bed-sub .model-tag { display: inline-flex; align-items: center; gap: 6px; }
+  .mega-bed-sub .model-icon { width: 18px; height: auto; }
+  .mega-bed-layers { grid-row: 4; }
+  .mega-bed-tag { grid-row: 5; }
+  .mega-bed-price { grid-row: 6; align-self: end; margin-top: var(--space-2); font-size: var(--step-0); font-weight: var(--weight-bold); }
+  .mega-bed-extra { grid-row: 7; display: flex; flex-wrap: wrap; gap: 6px; align-self: end; }
+  .mega-bed-extra .pill { padding: 2px 8px; border-radius: 8px; corner-shape: squircle; background: var(--bg); font-size: var(--step--1); }
+}

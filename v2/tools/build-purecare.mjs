@@ -35,15 +35,15 @@ function tile(product, kind, toRoot, index) {
   return `<li class="pc-card mold" data-group="${product.group}" data-sizes="${escapeHtml(product.sizes.join("|"))}" data-price="${product.from}" data-order="${index}">
           <a class="pc-tile" href="${toRoot}${kind}/${product.h}/">
             <span class="pc-photos">
-              ${pureImg(product.img[0], product.name, { sizes: "(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw", eager: index === 0, className: "pc-main" })}
-              ${pureImg(product.img[1], "", { sizes: "(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw", className: "pc-alt" })}
+              ${pureImg(product.img[product.tile || 0], product.name, { sizes: "(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw", eager: index === 0, className: "pc-main" })}
+              ${pureImg(product.img[product.tile ? 0 : 1], "", { sizes: "(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw", className: "pc-alt" })}
             </span>
             <span class="pc-text">
               <span class="pc-brand">PureCare</span>
               <strong class="pc-name">${escapeHtml(product.name)}</strong>
-              <span class="pc-price"><span>${escapeHtml(ui.from)}</span> <b class="num">${price(product.from)}</b></span>
               <span class="pc-line">${escapeHtml(product.line)}</span>
               ${colorDots(product)}
+              <span class="pc-price"><span>${escapeHtml(ui.from)}</span> <b class="num">${price(product.from)}</b></span>
               <span class="pc-sizes">${escapeHtml((product.fills || product.sizes).join(", "))}</span>
             </span>
           </a>
@@ -207,8 +207,8 @@ function bedTile(bed, toRoot, index) {
             <span class="pc-text">
               <span class="pc-brand">${escapeHtml(text.bedBrand)}</span>
               <strong class="pc-name">${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.layers)}</strong>
-              <span class="pc-price"><span>${escapeHtml(ui.from)}</span> <b class="num">${price(line.fromPrice)}</b></span>
               <span class="pc-line">${escapeHtml(bed.tagline)}</span>
+              <span class="pc-price"><span>${escapeHtml(ui.from)}</span> <b class="num">${price(line.fromPrice)}</b></span>
               <span class="pc-sizes">${escapeHtml(text.bedNote)}</span>
             </span>
           </a>
