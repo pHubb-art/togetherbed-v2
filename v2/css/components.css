@@ -475,13 +475,14 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 .carousel { padding-block: 34px 44px; margin-block: -20px; }
 .photo-card { --sq-r: 26px; display: grid; gap: var(--space-4); align-content: start; padding: 12px 12px var(--space-5); scroll-snap-align: start; }
 .card-picture { display: block; }
-.card-picture > img, .card-picture picture img { --sq-r: 14px; display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.card-picture > img, .card-picture picture img { --sq-r: 14px; display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }   /* every carousel card is square (Patrick 2026-12-01) */
 .photo-card p { padding-inline: 6px; font-size: var(--step--1); line-height: 1.45; }
 .photo-card p strong { display: block; margin-bottom: 2px; font-size: var(--step-0); }
-.card-designed .card-picture > img { aspect-ratio: 4 / 5; object-fit: cover; }
+.card-designed .card-picture > img { aspect-ratio: 1; object-fit: cover; }
 .card-person { object-position: 30% 50%; background: #ead8c8; }
+.card-picture > img.card-person { object-fit: contain; object-position: 50% 100%; }   /* square cards: the whole person, never cut off */
 /* Glass drawings on a card: the bed's layers, never photos */
-.art { --sq-r: 18px; position: relative; display: grid; place-content: center; aspect-ratio: 4 / 5; padding: 14%; border: 0 solid transparent; border-image: var(--mold-pressed) 100 fill / 45px / 27px stretch; }
+.art { --sq-r: 18px; position: relative; display: grid; place-content: center; aspect-ratio: 1; padding: 14%; border: 0 solid transparent; border-image: var(--mold-pressed) 100 fill / 45px / 27px stretch; }
 .art .pane { position: absolute; inset: 0; }
 .art-cell { position: relative; display: block; }
 /* Seen from above: two sides of three zones, each zone 30 by about 27, the sides touching */
@@ -493,10 +494,10 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 .art-swap .is-lifted .pane { box-shadow: 0 18px 22px -10px rgb(90 40 50 / 0.4); }
 /* Side on: three layers, bottom up, each one piece or zoned, with its count beside it */
 .art-stack { grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: center; height: 100%; }
-.art-tier { display: grid; grid-template-columns: minmax(0, 1fr) 2.2em; align-items: center; gap: 12px; translate: calc(var(--n) * 4px - 4px) 0; }
+.art-tier { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; translate: calc(var(--n) * 4px - 4px) 0; }
 .art-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; height: 46px; }
 .art-tier .art-cell .pane { --sq-r: 30%; }
-.art-tier b { font-size: var(--step-2); font-weight: var(--weight-light); }
+.art-tier b { font-size: var(--step-0); font-weight: var(--weight-light); white-space: nowrap; }
 @media (min-width: 40rem) { .carousel { --card: 22rem; gap: var(--space-4); } }
 @media (min-width: 60rem) {
   .carousel { --card: 26rem; padding-inline: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter))); scroll-padding-inline: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter))); }
@@ -758,7 +759,16 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 .gallery-track::-webkit-scrollbar, .gallery-thumbs::-webkit-scrollbar { display: none; }
 .gallery-track li { scroll-snap-align: start; scroll-snap-stop: always; }
 .gallery-track .frame { --sq-r: 30px; display: block; padding: 9px; }
-.gallery-track img { --sq-r: 21px; display: block; width: 100%; height: auto; object-fit: cover; background: #fff; cursor: zoom-in; }
+/* Every photo is square (Patrick 2026-12-01: the stage changing height was not working). A photo far from square
+   is framed whole on a soft wash (js/shared/gallery.js marks it .is-framed), so the bed or the part is never cropped. */
+.gallery-track img { --sq-r: 21px; display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: #fff; cursor: zoom-in; }
+/* Framed: the whole photo across the square, and the same photo, softly blurred, fills the rest of it */
+.gallery-track .frame.is-framed { position: relative; }
+.gallery-track .frame.is-framed::before {
+  content: ""; position: absolute; inset: var(--frame-pad, 9px); border-radius: 21px; background: var(--fill) center / cover, #fff7f1;
+  filter: blur(26px) saturate(1.15) brightness(1.06); clip-path: inset(0 round 21px); opacity: 0.85;
+}
+.gallery-track img.is-framed { position: relative; object-fit: contain; background: rgb(255 247 241 / 0.35); }
 .gallery-track:focus-visible { outline: none; }
 .gallery-track:focus-visible .frame { outline: 2px solid var(--text); outline-offset: 2px; }
 .gallery-expand {
@@ -789,7 +799,7 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 .gallery-count { margin: 0; text-align: center; font-size: var(--step--1); color: var(--text-muted); }
 @media (min-width: 60rem) {
   .gallery-track { margin-inline: -26px; padding-inline: 26px; scroll-padding-inline: 26px; gap: 52px; }
-  .gallery-track .frame { --sq-r: 36px; padding: 12px; }
+  .gallery-track .frame { --sq-r: 36px; --frame-pad: 12px; padding: 12px; }
   .gallery-track img { --sq-r: 24px; }
   .gallery-expand { margin: 22px 22px 0 0; }
   .gallery-thumbs button { width: 76px; height: 76px; }

@@ -98,7 +98,7 @@ function cardHtml(card, toRoot) {
   const words = `<p${kind === "designed" ? ' class="visually-hidden"' : ""}><strong>${escapeHtml(card.title)}</strong>${card.text ? ` ${escapeHtml(card.text)}` : ""}</p>`;
   if (kind === "designed") return `
         <li class="photo-card mold card-designed">
-          <span class="card-picture"><img class="sq" src="${toRoot}${card.image}-540.webp" srcset="${toRoot}${card.image}-540.webp 540w, ${toRoot}${card.image}-1080.webp 1080w" sizes="(min-width: 60rem) 26rem, 78vw" width="1080" height="1350" alt="" loading="lazy" decoding="async"></span>
+          <span class="card-picture"><img class="sq" src="${toRoot}${card.image}-540.webp" srcset="${toRoot}${card.image}-540.webp 540w, ${toRoot}${card.image}-1080.webp 1080w" sizes="(min-width: 60rem) 26rem, 78vw" width="1080" height="1080" alt="" loading="lazy" decoding="async"></span>
           ${words}
         </li>`;
   let picture;

@@ -152,7 +152,7 @@
      around it, centered, so there is still no empty space inside the frame */
   .product .gallery-track li { display: grid; justify-items: center; }
   .product .gallery-track .frame { max-width: 100%; }
-  .product .gallery-track img { width: auto; max-width: 100%; max-height: calc(100svh - var(--header-h) - 12.5rem); }
+  .product .gallery-track img { width: min(100%, calc(100svh - var(--header-h) - 12.5rem)); max-height: none; }
   .buy h1 { font-size: clamp(3.5rem, 5vw, 5rem); }
   .buy-bar { display: none; }
   .product-page .site-footer { padding-bottom: var(--space-7); }

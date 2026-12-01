@@ -1,5 +1,5 @@
 /**
- * Renders the designed carousel images for the bed pages: six 4:5 cards per bed (1080 x 1350), each a
+ * Renders the designed carousel images for the bed pages: six SQUARE cards per bed (1080 x 1080, Patrick 2026-12-01), each a
  * finished graphic with the bed's name, a headline, a line of copy and its art (glass layers, a
  * character, or a photo), on a soft gradient in the brand colors ; or a full-bleed photo with the words on frosted glass. Written to img/carousel/<slug>-<n>.webp
  * (1080 and 540 wide). build-beds.mjs shows them when they exist.
@@ -45,8 +45,8 @@ const photoSrc = id => { const photo = photos[id]; return photo.files["1600"] ||
 const fullPage = (bed, line, card, index, total, photoId) => `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/mold.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css">
 <style>
-  html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; background: #000; }
-  .c { position: relative; width: 1080px; height: 1350px; overflow: hidden; color: var(--text); font-family: var(--font-sans); }
+  html, body { margin: 0; width: 1080px; height: 1080px; overflow: hidden; background: #000; }
+  .c { position: relative; width: 1080px; height: 1080px; overflow: hidden; color: var(--text); font-family: var(--font-sans); }
   .c > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }
   /* layout "top" (wide photos): the photo across the top, the words below on the card's own ground, nothing over the photo's action */
   .c.is-top { background: radial-gradient(120% 70% at 85% 100%, var(--ground) 0%, #fff7f1 70%); }
@@ -96,10 +96,28 @@ const fullPage = (bed, line, card, index, total, photoId) => `<!doctype html><ht
   .c-tile .art-row { height: 50px; gap: 4px; }
   .c-tile .art-tier b { font-size: 40px; }
   .c-tile .art-bed { gap: 5px; }
+  /* Square cards (Patrick 2026-12-01): the photo sits whole inside the card as a framed print, so the bed
+     (or the small part) is always in it, never cropped away. The words sit below it on the card's ground. */
+  .c.is-top::after { display: none; }
+  .c.is-top > img.c-shot { inset: auto; left: 50%; top: 128px; translate: -50% 0; width: auto; height: auto; max-width: 944px; max-height: 520px;
+    object-fit: contain; border-radius: 40px; corner-shape: squircle; box-shadow: 0 40px 70px -36px rgb(90 40 50 / .55), 0 0 0 10px rgb(255 255 255 / .75); }
+  .c-glass { position: absolute; inset: auto; width: 360px; height: 330px; z-index: 0; }
+  .c-glass.g1 { left: 40px; top: 96px; rotate: -6deg; } .c-glass.g2 { right: 36px; top: 360px; rotate: 5deg; }
+  .c.is-top .c-top { top: 52px; left: 72px; right: 72px; justify-content: space-between; }
+  .c.is-top .c-panel { top: 690px; padding: 0 72px 48px; }
+  .c.is-top .c-panel > .pane { display: none; }
+  .c.is-top .c-panel h2 { font-size: 72px; }
+  .c.is-top .c-panel p { margin-top: 16px; font-size: 30px; max-width: 34ch; }
+  .c.is-top .c-foot { margin-top: auto; }
+  .c.is-top .c-inart { width: 180px; height: 180px; }
+  .c.is-top .c-inart > div { transform: scale(0.28125); }
+  .c-split { left: 64px; right: 64px; top: 128px; height: 520px; gap: 16px; background: none; }
+  .c-split figure { border-radius: 40px; corner-shape: squircle; box-shadow: 0 40px 70px -36px rgb(90 40 50 / .5); }
+  .c-split::after { border-radius: 40px; }
 </style></head><body>
 <div class="c is-top${card.split ? " is-split" : ""}" style="--focus:${card.focus || "50% 50%"};--ground:${GROUNDS[index % GROUNDS.length]}">
   ${card.split ? `<div class="c-split">${card.split.map(half => `<figure style="--focus:${half.focus || "50% 50%"}"><img src="${photoSrc(half.photo)}" alt=""><figcaption>${escapeHtml(half.label)}</figcaption></figure>`).join("")}</div>`
-               : `<img src="${photoSrc(photoId)}" alt="">`}
+               : `<i class="pane sq c-glass g1" style="--c:var(--color-${["rose", "honey", "lilac"][index % 3]});--a:.5"></i><i class="pane sq c-glass g2" style="--c:var(--color-${["apricot", "rose", "honey"][index % 3]});--a:.45"></i><img class="c-shot" src="${photoSrc(photoId)}" alt="">`}
   <div class="c-top"><span>The ${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.layers)}</span><span class="num">${index + 1} / ${total}</span></div>
   <div class="c-panel frost">
     <i class="pane sq" style="--c:var(--color-${["rose", "honey", "lilac"][index % 3]});--a:.55"></i><i class="pane sq" style="--c:var(--color-${["apricot", "rose", "honey"][index % 3]});--a:.45"></i>
@@ -111,8 +129,8 @@ const fullPage = (bed, line, card, index, total, photoId) => `<!doctype html><ht
 const cardPage = (bed, line, card, index, total) => `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/mold.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css">
 <style>
-  html, body { margin: 0; width: 1080px; height: 1350px; overflow: hidden; background: var(--bg); }
-  .c { position: relative; width: 1080px; height: 1350px; overflow: hidden; color: var(--text);
+  html, body { margin: 0; width: 1080px; height: 1080px; overflow: hidden; background: var(--bg); }
+  .c { position: relative; width: 1080px; height: 1080px; overflow: hidden; color: var(--text);
        background: radial-gradient(120% 80% at 80% 10%, ${GROUNDS[index % GROUNDS.length]} 0%, #fff7f1 70%); font-family: var(--font-sans); }
   .c-top { position: absolute; left: 72px; right: 72px; top: 64px; display: flex; justify-content: space-between; align-items: center; font-size: 26px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
   .c-top .num { letter-spacing: 0; font-weight: 400; color: rgb(35 31 32 / .6); }
@@ -145,6 +163,14 @@ const cardPage = (bed, line, card, index, total) => `<!doctype html><html><head>
   .c-person { position: relative; width: 640px; height: 720px; }
   .c-person .pane { inset: auto; width: 300px; height: 270px; right: calc(var(--i) * 30px); bottom: calc(40px + var(--i) * 210px); left: auto; rotate: calc(var(--i) * 3deg - 3deg); }
   .c-person img { position: absolute; left: 40px; bottom: 0; height: 720px; width: auto; }
+  /* Square cards (Patrick 2026-12-01): the same parts, set smaller so the art and the words both fit */
+  .c-stage { top: 128px; height: 520px; }
+  .c-stage > * { scale: 0.78; }
+  .c-words { top: 680px; bottom: auto; }
+  .c-words h2 { font-size: 72px; }
+  .c-words p { margin-top: 16px; font-size: 30px; max-width: 34ch; }
+  .c-cta { margin-top: 18px; font-size: 24px; }
+  .c-foot { bottom: 48px; }
 </style></head><body>
 <div class="c">
   <div class="c-top"><span>The ${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.layers)}</span><span class="num">${index + 1} / ${total}</span></div>
@@ -157,7 +183,7 @@ const out = new URL("img/carousel/", root);
 fs.mkdirSync(out, { recursive: true });
 const tmpName = "_carousel-card.html";
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
+const page = await browser.newPage({ viewport: { width: 1080, height: 1080 } });
 for (const bed of pages.beds) {
   const line = beds.lines.find(each => each.id === bed.line);
   const cards = bed.designed;

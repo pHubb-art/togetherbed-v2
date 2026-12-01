@@ -7,8 +7,8 @@
  *   full screen: the whole photo, uncropped, with arrows, a count, swipe, the arrow keys and Escape.
  * The markup comes from tools/page.mjs (galleryHtml). Photos can be hidden (a bed's other covers):
  * hidden ones are skipped everywhere, and refresh() starts again from the first one shown.
- * Each photo keeps its own shape, full width: the stage takes the height of the photo you are on and
- * eases to the next one's height, so there is never empty space at the sides (Patrick 2026-11-29).
+ * Every photo is square (Patrick 2026-12-01; the stage easing between heights was not working). A photo that
+ * is far from square is shown whole, framed on a soft wash (.is-framed), so its subject is never cropped.
  */
 const SCROLL_END = "onscrollend" in window;
 const shown = list => [...list].filter(item => !item.hidden);
@@ -40,7 +40,16 @@ export function setupGallery(gallery) {
     const pad = getComputedStyle(track);
     track.style.height = `${slide.offsetHeight + parseFloat(pad.paddingTop) + parseFloat(pad.paddingBottom)}px`;
   }
-  for (const img of track.querySelectorAll("img")) if (!img.complete) img.addEventListener("load", () => fit(), { once: true });
+  const frame = img => {
+    const ratio = img.naturalWidth / img.naturalHeight, framed = Boolean(ratio) && (ratio > 1.18 || ratio < 0.85);
+    img.classList.toggle("is-framed", framed);
+    img.parentElement.classList.toggle("is-framed", framed);
+    if (framed) img.parentElement.style.setProperty("--fill", `url("${img.currentSrc || img.src}")`);
+  };
+  for (const img of track.querySelectorAll("img")) {
+    if (img.complete) frame(img);
+    else img.addEventListener("load", () => { frame(img); fit(); }, { once: true });
+  }
   window.addEventListener("resize", () => fit(), { passive: true });
 
   function mark(index = currentIndex()) {
