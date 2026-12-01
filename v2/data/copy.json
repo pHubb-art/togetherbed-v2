@@ -248,6 +248,22 @@
         "partnerName": "Your partner's first name",
         "note": "Names only label the two sides on this page. Nothing is sent anywhere."
       },
+      "bed": {
+        "prompt": "Which bed are we *building?*",
+        "body": "Pick one and it builds right beside you as you answer. Not sure? Let your answers choose.",
+        "lines": {
+          "1": "Comfort tuned zone by zone, over one support piece on each side.",
+          "2": "Support tuned zone by zone, under one comfort piece on each side.",
+          "3": "Comfort and support both tuned, zone by zone."
+        },
+        "from": "From {price}",
+        "online": "Order online",
+        "store": "Built in store",
+        "auto": [
+          "Help me choose",
+          "Answer the questions and we'll point you to the one that fits."
+        ]
+      },
       "how": {
         "prompt": "How should we *size you up?*",
         "promptNamed": "{name}, how should we *size you up?*",
@@ -280,33 +296,28 @@
       "shape": {
         "prompt": "Where does your weight *sit?*",
         "options": {
-          "Even": [
-            "Evenly",
-            "About the same all the way down"
-          ],
           "Shoulders": [
             "Shoulders and chest",
             "Broad up top, narrower hips"
           ],
           "Middle": [
-            "Around the middle",
+            "Around the belly",
             "Most of it at the waist"
           ],
           "Hips": [
             "Hips and seat",
-            "Fuller below the waist"
+            "Fuller below the waist, into the legs"
           ],
-          "All over": [
-            "All over",
-            "Broad from top to bottom"
+          "Even": [
+            "Evenly, all over",
+            "About the same from top to bottom"
           ]
         },
         "icons": {
-          "Even": "body",
-          "Shoulders": "shoulders",
-          "Middle": "stomach",
-          "Hips": "hips",
-          "All over": "full"
+          "Shoulders": "sits_upper",
+          "Middle": "sits_middle",
+          "Hips": "sits_lower",
+          "Even": "sits_full"
         },
         "photoDone": "In the app, your photo picks this for you. For now, choose the one closest to your photo."
       },

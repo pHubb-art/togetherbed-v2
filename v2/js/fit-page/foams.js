@@ -7,6 +7,7 @@
  * Foams are kept per side and zone (flow.foams); a foam the edition doesn't offer falls back to its default.
  */
 import { MATERIALS } from "../fit/build-color.js";
+import { isSolo } from "./flow.js";
 
 export const EDITIONS = ["naturals", "performance"];
 export const EDITION_FOAMS = { naturals: ["latex"], performance: ["memory", "hybrid"] };
@@ -37,7 +38,7 @@ export function withSideFoam(flow, sideIndex, foam) {
  *  or sits in between, hybrid for one who likes it firmer. Naturals is latex throughout. */
 export function withSuggestedFoams(flow) {
   if (coverOf(flow) !== "performance") return { ...flow, foams: null };
-  return [0, 1].reduce((next, index) => withSideFoam(next, index, flow.answers[flow.solo ? 0 : index]?.feel === "firmer" ? "hybrid" : "memory"), flow);
+  return [0, 1].reduce((next, index) => withSideFoam(next, index, flow.answers[isSolo(flow) ? 0 : index]?.feel === "firmer" ? "hybrid" : "memory"), flow);
 }
 
 /**
@@ -47,7 +48,7 @@ export function withSuggestedFoams(flow) {
  * from, or Performance.
  */
 export function suggestedEdition(flow) {
-  const answers = (flow.solo || flow.together === false ? flow.answers.slice(0, 1) : flow.answers).filter(Boolean);
+  const answers = (isSolo(flow) ? flow.answers.slice(0, 1) : flow.answers).filter(Boolean);
   if (answers.some(each => (each.allergies || []).includes("latex"))) return { edition: "performance", reason: "latex" };
   const feels = answers.map(each => each.feel).filter(Boolean);
   if (feels.length && feels.every(feel => feel === "firmer")) return { edition: "naturals", reason: "firmer" };

@@ -12,6 +12,7 @@ import { blocksDifferent } from "../fit/bed-lines.js";
 import { zoneFlag, sideFlag } from "./guardrails.js";
 import { ICONS } from "./icon-data.js";
 import { EDITIONS, EDITION_FOAMS, coverOf, foamsFor, foamColor, suggestedEdition } from "./foams.js";
+import { isSolo } from "./flow.js";
 
 const escapeHtml = text => String(text ?? "").replace(/[&<>"']/g, char =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -141,6 +142,35 @@ export function whoView(copy, flow) {
     <div class="btn-row">
       <button class="btn btn-quiet" type="button" data-action="back">${escapeHtml(copy.ui.back)}</button>
       <button class="btn sq" type="button" data-action="next"${flow.together === null || flow.together === undefined ? " disabled" : ""}>${escapeHtml(copy.ui.next)}</button>
+    </div>`;
+}
+
+/** Which bed are we building? The three models (and "help me choose"); the glass bed beside it becomes that model. */
+export function bedView(copy, flow, bedData) {
+  const text = copy.fit.v2.bed, codes = copy.fit.model.codes;
+  const current = flow.picked || flow.model?.bed || null;
+  const card = line => {
+    const slug = slugFor(line), code = codes[line.id];
+    return `<label class="choice sq choice-model"><input type="radio" name="b-bed" value="${slug}"${current === slug ? " checked" : ""}>
+        ${modelTagHtml(code.replace(/^./, first => first.toUpperCase()), line.id)}
+        <strong>${escapeHtml(line.name)}</strong>
+        <span>${escapeHtml(text.lines[line.id])}</span>
+        <span class="choice-meta">${escapeHtml(fill(text.from, { price: `$${line.fromPrice.toLocaleString("en-US")}` }))} · ${escapeHtml(line.where === "online" ? text.online : text.store)}</span>
+      </label>`;
+  };
+  const [autoLabel, autoHint] = text.auto;
+  return `
+    <p class="eyebrow fit-name">${escapeHtml(copy.fit.name)}</p>
+    <div class="fit-question fit-q-bed">
+      <h1 tabindex="-1">${headline(text.prompt)}</h1>
+      <p class="fit-adjust-lede">${escapeHtml(text.body)}</p>
+      <div class="choices fit-models">${bedData.lines.map(card).join("")}
+        <label class="choice sq choice-model is-auto"><input type="radio" name="b-bed" value="auto"${current === "auto" ? " checked" : ""}><strong>${escapeHtml(autoLabel)}</strong><span>${escapeHtml(autoHint)}</span></label>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-quiet" type="button" data-action="back">${escapeHtml(copy.ui.back)}</button>
+      <button class="btn sq" type="button" data-action="next"${current ? "" : " disabled"}>${escapeHtml(copy.ui.next)}</button>
     </div>`;
 }
 
@@ -303,7 +333,8 @@ function buildChoices(copy, bed, sides, color) {
 function modelCard(copy, flow, bed, bedData, color) {
   const text = copy.fit.model, line = bed.line, code = text.codes[line.id];
   const chosen = flow.model && bedData.lines.find(each => slugFor(each) === flow.model.bed);
-  const verdict = !chosen || chosen.id === line.id ? text.match : chosen.id < line.id ? text.more : text.less;
+  const pointsTo = bed.answersLine || line;   // the bed the answers point to, against the one being built
+  const verdict = !chosen || chosen.id === pointsTo.id ? text.match : chosen.id < pointsTo.id ? text.more : text.less;
   const sides = (flow.solo ? [bed.sides[0]] : bed.sides).map((side, index) =>
     `${copy.ui.sleepers[index]}: ${["shoulders", "hips", "legs"].map((zone, z) => `${zone} ${side.comfort[z]} on ${side.support[z]}`).join(", ")}`).join("\n");
   const bedCode = bedCodeFor(flow, bed);
@@ -314,7 +345,7 @@ function modelCard(copy, flow, bed, bedData, color) {
     <section class="card fit-model mold">
       <p class="eyebrow">${escapeHtml(text.eyebrow)}</p>
       <h2><strong>${escapeHtml(line.name)}</strong> ${modelTagHtml(code.replace(/^./, first => first.toUpperCase()), line.id)} <span class="pill">${escapeHtml(copy.fit.color.label)} ${escapeHtml(copy.fit.color.number.replace("{number}", color.number))}</span></h2>
-      <p>${escapeHtml(fill(verdict, { name: line.name, code, chosen: chosen ? `${chosen.name} ${text.codes[chosen.id]}` : "" }))}</p>
+      <p>${escapeHtml(fill(verdict, { name: pointsTo.name, code: text.codes[pointsTo.id], chosen: chosen ? `${chosen.name} ${text.codes[chosen.id]}` : "" }))}</p>
       <p class="fit-code"><span class="fit-qr" data-qr="${bedCode}" data-qr-label="${escapeHtml(text.codeLabel)}"></span><span>${escapeHtml(text.codeLabel)}</span> <a class="num" href="../build/?code=${bedCode}"><strong>${bedCode}</strong></a></p>
       <p class="field-hint">${escapeHtml(text.codeNote)}</p>
       <div class="fit-keep">
@@ -337,7 +368,7 @@ function modelCard(copy, flow, bed, bedData, color) {
 }
 
 /** The pattern (js/shared/bed-code.js): the whole bed in nine characters: model, sides, foams, top and size. */
-export const bedCodeFor = (flow, bed) => encodeBed({ sides: flow.solo ? [bed.sides[0]] : bed.sides, cover: coverOf(flow), size: flow.model?.size || (flow.solo ? "X" : "Q"), line: bed.line?.id, foams: [foamsFor(flow, 0), foamsFor(flow, flow.solo ? 0 : 1)] });
+export const bedCodeFor = (flow, bed) => encodeBed({ sides: bed.sides, cover: coverOf(flow), size: flow.model?.size || "Q", line: bed.line?.id, foams: [foamsFor(flow, 0), foamsFor(flow, isSolo(flow) ? 0 : 1)] });   // just me: both sides carry the one build
 
 /** A person's card: who they sleep like, their side's glass, and the side's code. */
 function personCard(copy, flow, side, index, code, fit) {

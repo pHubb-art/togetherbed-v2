@@ -9,7 +9,8 @@
  */
 import { loadJson } from "../shared/load-json.js";
 import { saveState, readState, clearState } from "../shared/storage.js";
-import { newFlow, nextScreen, previousScreen, withAnswer, skipToResult, continueSolo, progress, QUESTION_ORDER, startEngineer, openTuning, withZoneLevel, resetTuning, withBody, withWho } from "./flow.js";
+import { newFlow, nextScreen, previousScreen, withAnswer, skipToResult, continueSolo, progress, QUESTION_ORDER, startEngineer, openTuning, withZoneLevel, resetTuning, withBody, withWho, withBedPick } from "./flow.js";
+import { wholeLayer } from "../fit/bed-lines.js";
 import { buildBed } from "./build-bed.js";
 import { buildColor, zoneColors } from "./build-panes.js";
 import { glassBedHtml, resetGlassBed } from "./glass-bed.js";
@@ -18,7 +19,7 @@ import { showRealBed, configureRealBed } from "./real-bed.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { addLine } from "../shared/cart-store.js";
 import { patternQrSvg } from "../shared/pattern-qr.js";
-import { introView, whoView, materialsView, comfortView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange, bedCodeFor } from "./views.js";
+import { bedView, introView, whoView, materialsView, comfortView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange, bedCodeFor } from "./views.js";
 
 const app = document.getElementById("fit-app");
 const bar = document.getElementById("fit-progress");
@@ -47,6 +48,7 @@ function render({ moveFocus = true } = {}) {
 
   if (flow.screen === "intro") app.innerHTML = introView(text, flow, bedData);
   else if (flow.screen === "who") app.innerHTML = whoView(text, flow);
+  else if (flow.screen === "bed") app.innerHTML = bedView(text, flow, bedData);
   else if (flow.screen === "materials") app.innerHTML = materialsView(text, flow);
   else if (flow.screen === "comfort") app.innerHTML = comfortView(text, flow, bed, fitsFor(flow));
   else if (flow.screen === "partner") app.innerHTML = partnerView(text, bedData);
@@ -170,7 +172,7 @@ function stepLevel(button) {
   const next = levels[Math.max(0, Math.min(levels.length - 1, levels.indexOf(current[layer][zone]) + dir))];
   popZone = { side, zone };
   const used = `[data-action="step"][data-side="${side}"][data-layer="${layer}"][data-zone="${zone}"][data-dir="${dir}"]`;
-  retune({ ...withZoneLevel(flow, side, layer, zone, next, current), focus: side, zone });
+  retune({ ...withZoneLevel(flow, side, layer, zone, next, current, wholeLayer(buildBed(flow, bedData).line.id) === layer), focus: side, zone });
   const again = app.querySelector(used);
   (again && !again.disabled ? again : app.querySelector(`[data-action="step"][data-side="${side}"][data-layer="${layer}"][data-zone="${zone}"]:not([disabled])`))?.focus({ preventScroll: true });
 }
@@ -207,7 +209,7 @@ function onTuneChange(control) {
   const [kind, side, field, zone] = control.name.split("-");
   if (kind === "tune") {
     const current = buildBed(flow, bedData).sides[Number(side)];
-    retune(withZoneLevel(flow, Number(side), field, Number(zone), control.value, current), control);
+    retune(withZoneLevel(flow, Number(side), field, Number(zone), control.value, current, wholeLayer(buildBed(flow, bedData).line.id) === field), control);
   } else if (kind === "body") {
     const read = name => Number(app.querySelector(`[name="body-${side}-${name}"]`).value) || null;
     retune(withBody(flow, Number(side), { height: read("height"), weight: read("weight") }), control);
@@ -285,6 +287,7 @@ app.addEventListener("change", event => {
   if (flow.screen === "tune") return onTuneChange(event.target);
   if (event.target.matches("[data-photo-input]")) return onPhoto(event.target);
   if (event.target.name?.startsWith("w-")) return onWho(event);
+  if (event.target.name === "b-bed") { retune(withBedPick(flow, event.target.value)); return refocus(`[name="b-bed"][value="${event.target.value}"]`); }
   if (event.target.name === "m-cover") { retune(withSuggestedFoams({ ...flow, cover: event.target.value, foams: null })); return refocus(`[name="m-cover"][value="${event.target.value}"]`); }
   onAnswer(event);
 });
@@ -293,7 +296,7 @@ app.addEventListener("input", event => {
   if (event.target.name?.startsWith("w-name")) onWho(event);
 });
 
-const SCREENS = ["intro", "who", "materials", "comfort", ...QUESTION_ORDER, "partner", "tune", "result"];
+const SCREENS = ["intro", "who", "bed", "materials", "comfort", ...QUESTION_ORDER, "partner", "tune", "result"];
 /** The bed a visitor started from, kept only if it names a real bed. An unknown cover or size falls back to Performance, Queen. */
 function knownModel(model) {
   if (!model || !bedData.lines.some(line => line.name.toLowerCase() === model.bed)) return undefined;

@@ -9,9 +9,9 @@ const beds = JSON.parse(fs.readFileSync(new URL("../data/beds.json", import.meta
 test("the full two-person path visits every screen in order", () => {
   let flow = newFlow();
   const seen = [];
-  for (let step = 0; step < 20 && flow.screen !== "result"; step++) { seen.push(`${flow.screen}${flow.sleeper}`); flow = nextScreen(flow); }
+  for (let step = 0; step < 30 && flow.screen !== "result"; step++) { seen.push(`${flow.screen}${flow.sleeper}`); flow = nextScreen(flow); }
   const each = ["how", "body", "shape", "match", "sleep", "feel", "allergy"];
-  assert.deepEqual(seen, ["intro0", "who0", ...each.map(screen => screen + 0), "partner0", ...each.map(screen => screen + 1), "materials1", "comfort1"]);
+  assert.deepEqual(seen, ["intro0", "who0", "bed0", ...each.map(screen => screen + 0), "partner0", ...each.map(screen => screen + 1), "materials1", "comfort1"]);
   assert.equal(flow.screen, "result");
 });
 
@@ -170,4 +170,42 @@ test("the edition we suggest follows the answers", async () => {
   assert.deepEqual([foamsFor(suggested, 0)[0], foamsFor(suggested, 1)[0]], ["hybrid", "hybrid"]);   // both like it firmer
   assert.equal(withSuggestedFoams({ ...flow, cover: "naturals" }).foams, null);
   assert.deepEqual(foamsFor(withSideFoam({ ...flow, cover: "performance" }, 0, "hybrid"), 0), ["hybrid", "hybrid", "hybrid"]);
+});
+
+test("a picked bed is built as that model: Fit's support and Tailored's comfort are one piece per side", async () => {
+  const { withBedPick } = await import("../js/fit-page/flow.js");
+  const presets = JSON.parse(fs.readFileSync(new URL("../data/fit-presets.json", import.meta.url), "utf8"));
+  const data = { ...beds, bodies: presets.bodies };
+  let flow = newFlow();
+  flow.answers[0] = { ...flow.answers[0], figure: "w", height: 64, weight: 230, sits: "Hips", usual: "side", feel: "softer" };
+  flow.answers[1] = { ...flow.answers[1], figure: "m", height: 70, weight: 150, sits: "Shoulders", usual: "back", feel: "firmer" };
+  const free = buildBed(flow, data);
+  assert.equal(free.picked, false);
+  for (const [pick, layer, id] of [["fit", "support", 1], ["tailored", "comfort", 2]]) {
+    const bed = buildBed(withBedPick(flow, pick), data);
+    assert.equal(bed.line.id, id);
+    assert.equal(bed.answersLine.id, free.line.id);
+    for (const side of bed.sides) assert.equal(new Set(side[layer]).size, 1);
+  }
+  const auto = withBedPick(withBedPick(flow, "fit"), "auto");
+  assert.equal(buildBed(auto, data).line.id, free.line.id);
+});
+
+test("'Just me' fills both sides while the questions are still going", async () => {
+  const { withWho } = await import("../js/fit-page/flow.js");
+  const { glassBedHtml, resetGlassBed } = await import("../js/fit-page/glass-bed.js");
+  let flow = withWho(newFlow(), { names: ["Sam", ""], together: false });
+  flow = { ...flow, screen: "feel" };
+  flow.answers[0] = { ...flow.answers[0], sits: "Even", usual: "side", feel: "firmer" };
+  resetGlassBed();
+  const html = glassBedHtml(flow, buildBed(flow, beds), "performance", ["Sam", "Partner"]);
+  assert.equal((html.match(/bed-cell is-empty/g) || []).length, 0);
+  assert.equal((html.match(/glass-bed-name"/g) || []).length, 1);
+});
+
+test("'Evenly' and 'All over' are one answer", async () => {
+  const { matchBody } = await import("../js/fit-page/fit-profile.js");
+  const presets = JSON.parse(fs.readFileSync(new URL("../data/fit-presets.json", import.meta.url), "utf8"));
+  const broad = presets.bodies.find(body => body.sits === "All over");
+  assert.equal(matchBody(presets.bodies, { height: broad.height, weight: broad.weight, sits: "Even" }).id, broad.id);
 });

@@ -7,7 +7,7 @@
  */
 import fs from "node:fs";
 
-const NAMES = ["height", "weight", "scan", "body", "shoulders", "stomach", "hips", "legs", "full", "side", "back", "combo",
+const NAMES = ["height", "weight", "scan", "sits_upper", "sits_middle", "sits_lower", "sits_full", "shoulders", "hips", "legs", "side", "back", "combo",
   "plush", "medium", "firm", "cover_naturals", "cover_performance", "email", "minus", "plus"];
 const root = new URL("../", import.meta.url);
 const entries = NAMES.map(name => {

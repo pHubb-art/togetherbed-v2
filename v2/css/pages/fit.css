@@ -13,7 +13,6 @@
 .fit-page { background: var(--linen); }
 .glass-bed { display: grid; justify-items: center; gap: var(--space-3); width: 100%; }
 .glass-bed .bed3d { width: min(52vw, 16rem); --turn3: -32deg; --lift: 22px; margin-top: 2svh; }
-.glass-bed.is-solo .bed3d { width: min(28vw, 9rem); }
 .glass-bed .bed-plane { gap: 6px; transform-origin: 50% 55%; }
 .glass-bed .pane.is-new { animation: pane-drop 0.85s var(--ease) both; animation-delay: calc(var(--z) * 0.18s + var(--n) * 0.08s); }
 @keyframes pane-drop { from { opacity: 0; transform: translateZ(calc(var(--z) * var(--lift) + 240px)); } }
@@ -107,7 +106,6 @@
   /* The bed takes the right half and stays put; the questions scroll in the left half */
   .fit-art { inset: var(--header-h) 0 0 50vw; height: auto; }
   .glass-bed .bed3d { width: min(24vw, 26rem); --lift: 38px; margin-top: -6vh; }
-  .glass-bed.is-solo .bed3d { width: min(13vw, 14rem); }
   .fit-shell { margin: 0; width: 50vw; min-height: calc(100svh - var(--header-h)); padding: var(--space-8) var(--space-7) var(--space-8) max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));
     border-radius: 0 48px 48px 0; corner-shape: squircle; }
   .fit-shell > * { max-width: 34rem; }
@@ -257,7 +255,6 @@
 @media (max-width: 59.99rem) {
   .fit-page:has(.fit-question) .fit-art { height: 24svh; }
   .fit-page:has(.fit-question) .glass-bed .bed3d { width: min(34vw, 10rem); --lift: 14px; margin-top: 0; }
-  .fit-page:has(.fit-question) .glass-bed.is-solo .bed3d { width: min(18vw, 6rem); }
   .fit-page:has(.fit-question) .glass-bed-names { display: none; }
   .fit-page:has(.fit-question) .fit-shell { margin-top: 22svh; min-height: 0; padding-block: var(--space-3) 0; }
   .fit-page:has(.fit-question) #fit-app > * + * { margin-top: var(--space-3); }
@@ -329,3 +326,19 @@
   body, .fit-page { background: #fff !important; }
   .fit-model, .fit-person { box-shadow: none !important; border: 1px solid #ccc; }
 }
+
+/* ---------- The picked model in the glass bed (Patrick, 2026-12-01) ----------
+   A one-piece layer (Fit's support, Tailored's comfort, every top) is drawn as one sheet down the side:
+   its three cells close the gap between them and only the outer corners stay round. */
+.glass-bed .bed-cell .pane.is-whole { border-radius: 0; }
+.glass-bed .bed-cell .pane.whole-0 { inset: 0 0 -3px 0; border-top-left-radius: 18%; border-top-right-radius: 18%; }
+.glass-bed .bed-cell .pane.whole-1 { inset: -3px 0; }
+.glass-bed .bed-cell .pane.whole-2 { inset: -3px 0 0 0; border-bottom-left-radius: 18%; border-bottom-right-radius: 18%; }
+.glass-bed .pane.is-whole.is-coil { background-size: 84% 28%, auto, auto, auto; }
+
+/* ---------- Which bed are we building? ---------- */
+.fit-models { display: grid; gap: var(--space-3); }
+@media (min-width: 40rem) { .fit-models { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.choice-model { display: grid; gap: var(--space-1); align-content: start; text-align: left; }
+.choice-model .model-tag { display: inline-flex; align-items: center; gap: 0.5em; font-size: var(--step--1); color: var(--text-muted); }
+.choice-model .choice-meta { font-size: var(--step--1); color: var(--text-muted); }

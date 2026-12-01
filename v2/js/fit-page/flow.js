@@ -3,11 +3,13 @@
  * Pure logic with no page code, so it can be tested on its own.
  *
  * Screens, in order:
- *   intro -> who -> (how, body, shape, match, sleep, feel, allergy) for sleeper 1 -> partner -> the same for sleeper 2 -> materials -> comfort -> result
+ *   intro -> who -> bed -> (how, body, shape, match, sleep, feel, allergy) for sleeper 1 -> partner -> the same for sleeper 2 -> materials -> comfort -> result
  *   materials: Naturals or Performance for the whole bed, both defined, one suggested; asked once, after everyone's questions.
  *              It sets the cover, the top layer and which foams the next screen suggests.
  *   comfort:   support is shown as set (it comes from the body type); the top layers we recommend, zone by zone,
  *              each with "softer" and "firmer" and, in Performance, the foam to swap.
+ *   bed: which of the three beds to build (or "help me choose"). The glass bed beside the questions is that model:
+ *        a one-piece layer is drawn as one sheet, a zoned layer as three blocks (Patrick, 2026-12-01).
  *   who: your first name, and whether the fitting is for you alone or for you and a partner (then their name too).
  *        "Just me" there means no partner screen later: the questions end on the result, both sides matching.
  *   how: a photo (best results, never uploaded) or typing your details in.
@@ -36,11 +38,15 @@ function emptyAnswers() {
   return { how: null, figure: null, height: null, weight: null, sits: null, usual: null, also: [], feel: null, allergies: [] };
 }
 
+/** One sleeper: said "Just me" up front, or "Just me" on the partner screen. Their build fills both sides of the bed. */
+export const isSolo = flow => Boolean(flow.solo || flow.together === false);
+
 /** The screen after the current one. */
 export function nextScreen(flow) {
   const position = QUESTION_ORDER.indexOf(flow.screen);
   if (flow.screen === "intro") return { ...flow, screen: "who", sleeper: 0 };
-  if (flow.screen === "who") return { ...flow, screen: QUESTION_ORDER[0], sleeper: 0 };
+  if (flow.screen === "who") return { ...flow, screen: "bed", sleeper: 0 };
+  if (flow.screen === "bed") return { ...flow, screen: QUESTION_ORDER[0], sleeper: 0 };
   if (flow.screen === "partner") return { ...flow, screen: QUESTION_ORDER[0], sleeper: 1 };
   if (position >= 0 && position < QUESTION_ORDER.length - 1) return { ...flow, screen: QUESTION_ORDER[position + 1] };
   if (flow.screen === QUESTION_ORDER.at(-1)) {
@@ -62,7 +68,8 @@ function lastScreen(flow) {
 export function previousScreen(flow) {
   const position = QUESTION_ORDER.indexOf(flow.screen);
   if (position > 0) return { ...flow, screen: QUESTION_ORDER[position - 1] };
-  if (flow.screen === QUESTION_ORDER[0]) return flow.sleeper === 0 ? { ...flow, screen: "who" } : { ...flow, screen: "partner", sleeper: 0 };
+  if (flow.screen === QUESTION_ORDER[0]) return flow.sleeper === 0 ? { ...flow, screen: "bed" } : { ...flow, screen: "partner", sleeper: 0 };
+  if (flow.screen === "bed") return { ...flow, screen: "who" };
   if (flow.screen === "who") return { ...flow, screen: "intro" };
   if (flow.screen === "partner") return { ...flow, screen: QUESTION_ORDER.at(-1), sleeper: 0 };
   if (flow.screen === "tune") return { ...flow, screen: "result" };
@@ -97,6 +104,7 @@ export function progress(flow) {
   const position = QUESTION_ORDER.indexOf(flow.screen);
   if (flow.screen === "intro") return 0;
   if (flow.screen === "who") return 0.03;
+  if (flow.screen === "bed") return 0.05;
   if (flow.screen === "result" || flow.screen === "tune") return 1;
   if (flow.screen === "materials") return 0.95;
   if (flow.screen === "comfort") return 0.98;
@@ -126,9 +134,10 @@ const replaceAt = (list, index, value) => (list || [null, null]).map((entry, pos
  * @param zone     0 shoulders, 1 hips, 2 legs
  * @param current  the side's levels on screen now: { comfort: [3], support: [3] }
  */
-export function withZoneLevel(flow, side, layer, zone, value, current) {
+export function withZoneLevel(flow, side, layer, zone, value, current, whole = false) {
   const levels = { comfort: [...current.comfort], support: [...current.support] };
-  levels[layer][zone] = value;
+  if (whole) levels[layer] = [value, value, value];   // a one-piece layer on this model: the whole side changes together
+  else levels[layer][zone] = value;
   return { ...flow, tuned: replaceAt(flow.tuned, side, levels) };
 }
 
@@ -140,6 +149,15 @@ export function resetTuning(flow, side) {
 /** The "who" screen: first names (labels only) and whether a partner is being fitted too. */
 export function withWho(flow, { names, together }) {
   return { ...flow, names: (names || flow.names || ["", ""]).map(name => String(name || "").trim().slice(0, 24)), together: together ?? flow.together ?? null };
+}
+
+/**
+ * The bed being built: "fit", "tailored", "bespoke", or "auto" (let the answers choose).
+ * Kept on flow.model with the size and top a bed page may have sent along.
+ */
+export function withBedPick(flow, pick) {
+  const model = flow.model || { size: "Q" };
+  return { ...flow, picked: pick, model: pick === "auto" ? (flow.model ? { ...model, bed: null } : undefined) : { ...model, bed: pick, size: model.size || "Q" } };
 }
 
 /** Record height and weight for one sleeper. Either can be null when left empty. */

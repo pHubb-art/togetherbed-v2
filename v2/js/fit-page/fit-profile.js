@@ -21,9 +21,13 @@ function distance(body, answers) {
   let total = 0;
   if (answers.height) total += ((answers.height - body.height) / 3) ** 2;           // 3 inches is one step
   if (answers.weight) total += ((answers.weight - body.weight) / 22) ** 2;          // 22 pounds is one step
-  if (answers.sits && answers.sits !== body.sits) total += answers.sits === "All over" && body.sits === "Middle" || answers.sits === "Middle" && body.sits === "All over" ? 0.8 : 1.6;
+  const asked = sitsGroup(answers.sits), theirs = sitsGroup(body.sits);
+  if (asked && asked !== theirs) total += [asked, theirs].includes("Middle") && [asked, theirs].includes("Even") ? 0.8 : 1.6;
   return total;
 }
+
+/** "Evenly" and "All over" are one answer now (Patrick, 2026-12-01): height and weight tell a slim even build from a broad one. */
+const sitsGroup = sits => (sits === "All over" ? "Even" : sits);
 
 /** The closest of the twelve body types to these answers. */
 export function matchBody(bodies, answers = {}) {

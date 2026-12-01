@@ -24,6 +24,9 @@ export function lineForBed(sides) {
   return Math.max(...sides.map(lineForSide));
 }
 
+/** The layer a model makes in one piece per side: Fit's support, Tailored's comfort. Bespoke zones both. */
+export const wholeLayer = lineId => ({ 1: "support", 2: "comfort" })[lineId] || null;
+
 /** Middle value of a list of feels, on that feel's soft-to-firm scale. */
 export function typicalLevel(values, scale) {
   const ranks = values.map(value => scale.indexOf(value)).sort((a, b) => a - b);
