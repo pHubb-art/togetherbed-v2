@@ -104,7 +104,7 @@ export const COLORS = {
   cover: { smooth: "#C9C3D8", quilted: "#E0CFA6" },
   base: "#BDB8B4", plum: "#3B3550", paper: "#FFF7F1"
 };
-export const FULLNESS = { Plush: 0.4, Medium: 0.66, Firm: 0.92 };
+export const FULLNESS = { Plush: 0.66, Medium: 0.66, Firm: 0.66 };   // firmness is the tint now (2026-12-02), not how full the glass is
 const COIL_FULLNESS = 0.92, TOP_FULLNESS = 0.16;
 /** Every bed is built the same way: six coil blocks, six comfort blocks, one top piece. */
 const LAYER_FORM = { support: "zones", comfort: "zones", top: "sheet" };
@@ -126,7 +126,7 @@ export function pieceColor(material, fullness, deepen = 0.16) {
 function pieceOf(build, layer, side, zone) {
   const s = build.sides[side] || build.sides[0];
   if (layer === "support") return { material: "coil", level: s.support[zone], color: COLORS.coil[s.support[zone]] || COLORS.coil.Firm, full: COIL_FULLNESS, deepen: 0 };
-  if (layer === "comfort") { const foam = s.foams?.[zone] || "memory"; return { material: foam, level: s.comfort[zone], color: COLORS[foam], full: FULLNESS[s.comfort[zone]] }; }
+  if (layer === "comfort") { const foam = s.foams?.[zone] || "memory"; return { material: foam, level: s.comfort[zone], color: LINEUP.foamTints[foam]?.[s.comfort[zone]] || COLORS[foam], full: FULLNESS[s.comfort[zone]] }; }
   return { material: build.top, level: "", color: COLORS.cover[build.top] || COLORS.cover.smooth, full: TOP_FULLNESS };
 }
 

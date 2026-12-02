@@ -3,12 +3,16 @@
  *
  *   Start      Start fresh, start from your fitting (if this browser tab has one), or start from someone
  *              like you (the twelve body types). No fitting yet: a link to get fitted.
- *   The cards  Top, foam, support, firmness head to toe, done. The card flips to the next one and back.
- *   The bed    The whole bed in blocks beside the cards. Its pieces fly in when the build starts, a changed
- *              piece lifts out and settles back, and the top sits down while it is being picked.
+ *   The cards  Top, the feel zone by zone, the support zone by zone, then each zone with its picks and a
+ *              foam swap. The card flips to the next one and back. Everything stays on this one page.
+ *   The bed    Nothing is built before a path is picked. Then glass cubes: the layers stay lifted apart while
+ *              they are set (the comfort blocks sit down on the coils for the feel, and lift off them for
+ *              the support), and everything closes at the end under a top you can still see through.
  *   One or two One sleeper: every change is the whole bed. "Add a partner's side" opens a second set of
  *              cards on the same screen for the other side.
- *   The price  Follows every pick.
+ *   The end    The glass bed closes. A beat later the real bed is built from the same choices (./real-bed.js,
+ *              the 3D model), and "Look inside" opens it up to turn by hand.
+ *   The price  Not shown until a path is picked. Then it follows every pick.
  *
  * The build is kept for this tab only (session storage). Nothing is sent anywhere.
  * The logic is in ./builder.js; the words are in data/pages.json ("customizePage"), stamped into the page.
@@ -17,8 +21,8 @@ import { saveState, readState, clearState } from "../shared/storage.js";
 import { showBlockBed, clearBlockBed } from "../shared/block-bed.js";
 import { addLine } from "../shared/cart-store.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
-import { MODELS, foamColor, coilColor } from "../shared/lineup.js";
-import { newBuild, validBuild, withStart, withTop, withSize, withFoam, withLevel, withPartner, withStep, stepsFor, sideFoam, sideLevel, lineOf, priceOf, topAdd, foamAdd, patternOf, supportNote } from "./builder.js";
+import { MODELS, foamColor, coilColor, topColor } from "../shared/lineup.js";
+import { newBuild, validBuild, withStart, withTop, withSize, withFoam, withLevel, withPartner, withStep, stepsFor, sideLevel, lineOf, priceOf, topAdd, foamAdd, patternOf, supportNote, layersShown } from "./builder.js";
 
 const STORE = "customize";
 const data = JSON.parse(document.getElementById("customize-data").textContent), text = data.text;
@@ -95,7 +99,7 @@ function startCard(side) {
 function presetsCard(side) {
   const words = text.presets, figure = view[side].figure;
   return `
-    <button class="cz-backlink" type="button" data-presets="close">← ${escapeHtml(words.back)}</button>
+    <button class="cz-chip" type="button" data-presets="close">${escapeHtml(words.back)}</button>
     <h2 class="cz-title" tabindex="-1">${headline(side === 0 ? words.headline : words.headlinePartner)}</h2>
     ${segHtml({ name: "figure", label: words.figure, value: figure, options: Object.entries(words.figures).map(([id, label]) => ({ id, label })) })}
     <div class="cz-people">${data.bodies.map(body => { const person = body.people[figure];
@@ -117,8 +121,8 @@ function stepHead(side, step) {
 function stepFoot(side, step) {
   const steps = stepsFor(side), at = steps.indexOf(step), last = steps[at + 1] === "done";
   return `<div class="cz-nav">
-      ${at > 0 ? `<button class="btn btn-quiet" type="button" data-move="-1">${escapeHtml(text.back)}</button>` : `<button class="btn btn-quiet" type="button" data-restart-side>${escapeHtml(text.back)}</button>`}
-      <button class="btn" type="button" data-move="1">${escapeHtml(last ? (build.partner ? text.finish : text.next) : text.next)}</button>
+      ${at > 0 ? `<button class="cz-chip" type="button" data-move="-1">${escapeHtml(text.back)}</button>` : `<button class="cz-chip" type="button" data-restart-side>${escapeHtml(text.back)}</button>`}
+      <button class="btn" type="button" data-move="1">${escapeHtml(text.next)}</button>
     </div>`;
 }
 
@@ -132,69 +136,60 @@ function topCard(side) {
     <p class="cz-lede">${escapeHtml(words.body)}</p>
     <div class="choices">${data.lines.map(line => optionHtml({
       name: "top", value: line.id, checked: build.top === line.id, title: words.options[line.id].title, body: words.options[line.id].body,
-      tag: addWords(topAdd(line.id, data.pricing, sizeNow())) })).join("")}</div>
+      tag: addWords(topAdd(line.id, data.pricing, sizeNow())), swatch: swatchHtml(topColor(line.id)) })).join("")}</div>
     <fieldset class="seg-group cz-size"><legend>${escapeHtml(words.size)}</legend>${segHtml({ name: "size", label: words.size, value: build.size, options: sizes })}<p class="cz-size-note num">${escapeHtml(sizeNow().note || "")}</p></fieldset>
     ${stepFoot(side, "top")}`;
 }
 
-/** One row per zone, for foam, support or firmness set zone by zone. */
-const zoneRows = (side, layer, options, values, fit) => `<div class="cz-zones">${text.zones.map((zone, at) => `
-    <fieldset class="seg-group cz-zone" data-zone="${at}"><legend>${escapeHtml(zone)}</legend>${segHtml({ name: `${layer}-${at}`, label: zone, value: values[at], options: options.map(option => ({ ...option, rec: fit?.[at] === option.id })) })}</fieldset>`).join("")}</div>`;
+/** One question per zone, head to toe. A recommended answer (from a fitting or a preset) carries a dot. */
+const zoneRows = (layer, questions, options, values, fit) => `<div class="cz-zones">${questions.map((question, at) => `
+    <fieldset class="seg-group cz-zone" data-zone="${at}"><legend>${escapeHtml(question)}</legend>${segHtml({ name: `${layer}-${at}`, label: question, value: values[at], options: options.map(option => ({ ...option, rec: fit?.[at] === option.id })) })}</fieldset>`).join("")}</div>`;
 
-function foamCard(side) {
-  const words = text.foam, own = build.sides[side], one = sideFoam(own), byZone = view[side].zones.foam || !one;
-  const blocks = build.partner || sizeNow().sides === 1 ? 3 : 6;   // one sleeper's foam fills the whole bed; a Twin XL is one side
-  return `${stepHead(side, "foam")}
+function feelCard(side) {
+  const words = text.feel, own = build.sides[side], one = sideLevel(own, "comfort"), levels = COMFORT_LEVELS.map(level => ({ id: level, label: level }));
+  return `${stepHead(side, "feel")}
     <h2 class="cz-title" tabindex="-1">${headline(words.headline)}</h2>
-    <p class="cz-lede">${escapeHtml(words.body)}${build.partner ? ` ${escapeHtml(words.bodyPartner)}` : ""}</p>
-    ${byZone ? `<p class="cz-zone-price num">${escapeHtml(data.foams.map(foam => `${foam.label} ${addWords(foamAdd(foam.id, data.pricing, sizeNow()) * (blocks / 3)).toLowerCase()}`).join(" · "))} ${escapeHtml(text.price.aZone)}</p>` + zoneRows(side, "foam", data.foams.map(foam => ({ id: foam.id, label: foam.label.replace(/ foam$/, "") })), own.foams) : `<div class="choices">${data.foams.map(foam => optionHtml({
-      name: "foam", value: foam.id, checked: one === foam.id, title: foam.label, body: foam.feel,
-      tag: addWords(foamAdd(foam.id, data.pricing, sizeNow()) * blocks, build.partner), swatch: swatchHtml(foamColor(foam.id)) })).join("")}</div>`}
-    <button class="cz-toggle" type="button" data-zones="foam" aria-pressed="${byZone}">${escapeHtml(byZone ? text.foam.whole : text.support.byZone)}</button>
-    ${stepFoot(side, "foam")}`;
+    <p class="cz-lede">${escapeHtml(words.body)}</p>
+    <fieldset class="seg-group cz-all"><legend>${escapeHtml(words.all)}</legend>${segHtml({ name: "comfort-all", label: words.all, value: one || "", options: levels })}</fieldset>
+    ${zoneRows("comfort", words.questions, levels, own.comfort, own.fit?.comfort)}
+    ${stepFoot(side, "feel")}`;
 }
 
+/** Support is always set zone by zone (Patrick, 2026-12-02). */
 function supportCard(side) {
-  const words = text.support, own = build.sides[side], one = sideLevel(own, "support"), byZone = view[side].zones.support || !one;
-  const fitOne = own.fit && own.fit.support.every(level => level === own.fit.support[0]) ? own.fit.support[0] : null, note = supportNote(own);
+  const words = text.support, own = build.sides[side], note = supportNote(own);
   return `${stepHead(side, "support")}
     <h2 class="cz-title" tabindex="-1">${headline(words.headline)}</h2>
     <p class="cz-lede">${escapeHtml(words.body)}</p>
-    ${byZone ? zoneRows(side, "support", SUPPORT_LEVELS.map(level => ({ id: level, label: level })), own.support, own.fit?.support) : `<div class="choices">${SUPPORT_LEVELS.map(level => optionHtml({
-      name: "support", value: level, checked: one === level, title: level, body: words.options[level], extra: fitOne === level ? recommended : "", swatch: swatchHtml(coilColor(level)) })).join("")}</div>`}
+    ${zoneRows("support", words.questions, SUPPORT_LEVELS.map(level => ({ id: level, label: words.answers[level] || level })), own.support, own.fit?.support)}
     ${note ? `<p class="cz-note" role="status">${escapeHtml(words[note])}</p>` : ""}
-    <button class="cz-toggle" type="button" data-zones="support" aria-pressed="${byZone}">${escapeHtml(byZone ? words.whole : words.byZone)}</button>
     ${stepFoot(side, "support")}`;
-}
-
-function firmnessCard(side) {
-  const words = text.firmness, own = build.sides[side], one = sideLevel(own, "comfort");
-  return `${stepHead(side, "firmness")}
-    <h2 class="cz-title" tabindex="-1">${headline(words.headline)}</h2>
-    <p class="cz-lede">${escapeHtml(words.body)}</p>
-    ${zoneRows(side, "comfort", COMFORT_LEVELS.map(level => ({ id: level, label: level })), own.comfort, own.fit?.comfort)}
-    <fieldset class="seg-group cz-all"><legend>${escapeHtml(words.all)}</legend>${segHtml({ name: "comfort-all", label: words.all, value: one || "", options: COMFORT_LEVELS.map(level => ({ id: level, label: level })) })}</fieldset>
-    ${stepFoot(side, "firmness")}`;
 }
 
 const listed = values => [...new Set(values)];
 function doneCard(side) {
-  const words = text.done, own = build.sides[side];
+  const words = text.done, own = build.sides[side], size = sizeNow();
   const title = !build.partner ? words.headlineSolo : own.name ? fill(words.headline, { name: own.name }) : side === 0 ? words.headlineYou : fill(words.headline, { name: text.sleepers[1] });
-  const zoned = layer => (sideLevel(own, layer) || own[layer].map((level, at) => fill(words.on, { zone: text.zones[at], level })).join(", "));
-  const rows = [
-    ...(side === 0 ? [["top", text.top.options[build.top].title]] : []),
-    ["foam", listed(own.foams).map(foamLabel).join(" + ")], ["support", zoned("support")], ["firmness", zoned("comfort")]
-  ];
+  const blocks = build.partner || size.sides === 1 ? 1 : 2;   // one sleeper's zone is that zone on both sides
+  const foamOptions = data.foams.map(foam => ({ id: foam.id, label: words.foamShort[foam.id] || foam.label }));
+  const change = (step, label) => `<button class="cz-chip" type="button" data-goto="${step}">${escapeHtml(label)}</button>`;
   return `
     <p class="cz-who"><i class="cz-side-dot" data-side="${side}" aria-hidden="true"></i><b>${escapeHtml(nameOf(side))}</b></p>
     <h2 class="cz-title" tabindex="-1">${headline(title)}</h2>
-    <dl class="cz-summary">${rows.map(([step, value]) => `<div><dt>${escapeHtml(words.rows[step])}</dt><dd>${escapeHtml(value)}</dd><dd><button class="cz-change" type="button" data-goto="${step}">${escapeHtml(words.change)}<span class="visually-hidden"> ${escapeHtml(words.rows[step])}</span></button></dd></div>`).join("")}</dl>
-    ${side === 1 ? `<p class="cz-lede">${escapeHtml(fill(text.top.shared, { name: nameOf(0), top: text.top.options[build.top].title }))}</p>` : ""}`;
+    <p class="cz-lede">${escapeHtml(words.body)}</p>
+    <div class="cz-top-row"><span>${swatchHtml(topColor(build.top))}<b>${escapeHtml(text.top.options[build.top].title)}</b></span>${side === 0 ? change("top", words.changeTop) : `<span class="cz-shared">${escapeHtml(fill(text.top.shared, { name: nameOf(0), top: text.top.options[build.top].title }))}</span>`}</div>
+    <ol class="cz-each">${text.zones.map((zone, at) => `
+      <li class="cz-each-zone">
+        <h3>${swatchHtml(foamColor(own.foams[at], own.comfort[at]))}${escapeHtml(zone)}</h3>
+        <dl><div><dt>${escapeHtml(words.feel)}</dt><dd>${escapeHtml(own.comfort[at])}</dd></div><div><dt>${escapeHtml(words.support)}</dt><dd>${escapeHtml(text.support.answers[own.support[at]] || own.support[at])}</dd></div></dl>
+        <fieldset class="seg-group cz-swap"><legend>${escapeHtml(words.foam)}</legend>${segHtml({ name: `foam-${at}`, label: `${zone}: ${words.foam}`, value: own.foams[at], options: foamOptions })}</fieldset>
+      </li>`).join("")}</ol>
+    <p class="cz-zone-price num">${escapeHtml(data.foams.map(foam => fill(words.foamPrice, { foam: words.foamShort[foam.id] || foam.label, price: addWords(foamAdd(foam.id, data.pricing, size) * blocks).toLowerCase() })).join(" · "))} ${escapeHtml(words.aBlock)}</p>
+    <div class="cz-chips">${change("feel", words.changeFeel)}${change("support", words.changeSupport)}</div>`;
 }
 
-const CARDS = { start: startCard, presets: presetsCard, top: topCard, foam: foamCard, support: supportCard, firmness: firmnessCard, done: doneCard };
-const ORDER = ["start", "presets", "top", "foam", "support", "firmness", "done"];
+const CARDS = { start: startCard, presets: presetsCard, top: topCard, feel: feelCard, support: supportCard, done: doneCard };
+const ORDER = ["start", "presets", "top", "feel", "support", "done"];
 const cardOf = side => (build.started[side] ? build.step[side] : view[side].picking ? "presets" : "start");
 
 /**
@@ -238,12 +233,15 @@ function showCard(side, { focusTitle = false } = {}) {
 
 function drawBed(pop) {
   const started = build.started[0], card = cardOf(build.showing);
+  if (!started) { clearBlockBed(bedHolder); return; }   // no bed until a path is picked
+  const shown = [0, 1].map(side => layersShown(build, build.partner ? side : 0));
+  const open = { top: "top", feel: "comfort", support: "support" }[card];   // the layer being set is in clear view
   showBlockBed(bedHolder, {
     model: lineOf(build), sides: build.sides, solo: !build.partner, flights: true, size: sizeNow(),
-    earned: started ? [2, 2] : [0, 0],
+    shown: { support: shown.map(each => each.comfort), comfort: shown.map(each => each.comfort) },   // the coils arrive with the comfort blocks, so nothing ever floats
     focus: build.partner ? build.showing : null,
-    top: started && topDown ? MODELS[build.top].top : null,
-    topUp: !["top", "done"].includes(card) || (build.partner && build.showing === 1 && card !== "done"),
+    top: topDown ? MODELS[build.top].top : null, topColor: topColor(build.top), etched: true,
+    open,
     pop, names: build.partner ? [nameOf(0), nameOf(1)] : [],
     words: { layers: text.bed.layers, foams: Object.fromEntries(data.foams.map(foam => [foam.id, foam.label])), coils: text.bed.coils, topNote: "" }
   });
@@ -254,6 +252,7 @@ function drawPrice() {
   const cost = priceOf(build, data.pricing, data.sizes), line = lineById(lineOf(build));
   const foams = listed(build.sides.flatMap(side => side.foams)).map(foamLabel).join(" + ");
   const started = build.started[0];
+  if (!started) { priceBox.innerHTML = ""; lastPrice = null; return; }
   priceBox.innerHTML = `
     <p class="cz-price-what"><b>${escapeHtml(started ? text.top.options[build.top].title : line.name)}</b><span>${escapeHtml(started ? `${foams} · ${cost.size.label}` : cost.size.label)}</span></p>
     <p class="cz-price-now"><span>${escapeHtml(text.price.label)}</span><b class="num${lastPrice !== null && lastPrice !== cost.price ? " is-tick" : ""}" data-dir="${cost.price < lastPrice ? "down" : "up"}">${money(cost.price)}</b></p>`;
@@ -271,15 +270,70 @@ function drawFoot() {
   const words = text.finish, done = allDone(), code = done ? patternOf(build) : null;
   foot.innerHTML = `
     ${build.started[0] ? `<div class="cz-partner">${build.partner
-      ? `<button class="btn btn-quiet btn-small" type="button" data-partner="off">${escapeHtml(text.partner.remove)}</button>`
-      : `<button class="btn btn-quiet" type="button" data-partner="on">${escapeHtml(text.partner.add)}</button><span>${escapeHtml(text.partner.addNote)}</span>`}</div>` : ""}
+      ? `<button class="cz-chip" type="button" data-partner="off">${escapeHtml(text.partner.remove)}</button>`
+      : `<button class="cz-chip" type="button" data-partner="on">${escapeHtml(text.partner.add)}</button><span>${escapeHtml(text.partner.addNote)}</span>`}</div>` : ""}
     ${done ? `<div class="cz-finish mold sq">
       <p class="cz-pattern"><span>${escapeHtml(words.pattern)}</span><a class="num" href="../build/?code=${code}">${code}</a></p>
       <p class="cz-pattern-note">${escapeHtml(words.patternNote)}</p>
       <button class="btn" type="button" data-add>${escapeHtml(words.add)} · ${money(priceOf(build, data.pricing, data.sizes).price)}</button>
-      <p class="cz-finish-links"><a href="../build/?code=${code}">${escapeHtml(words.see)}</a><button class="cz-change" type="button" data-restart>${escapeHtml(words.restart)}</button></p>
+      <p class="cz-finish-links"><a class="cz-chip" href="../build/?code=${code}">${escapeHtml(words.see)}</a><button class="cz-chip" type="button" data-restart>${escapeHtml(words.restart)}</button></p>
     </div>` : build.partner && build.started[0] && build.step[0] === "done" ? `<p class="cz-waiting">${escapeHtml(build.sides[1].name ? fill(text.done.waiting, { name: build.sides[1].name }) : text.done.waitingNoName)}</p>` : ""}
-    ${build.started[0] && !done ? `<p class="cz-finish-links"><button class="cz-change" type="button" data-restart>${escapeHtml(words.restart)}</button></p>` : ""}`;
+    ${build.started[0] && !done ? `<p class="cz-finish-links"><button class="cz-chip" type="button" data-restart>${escapeHtml(words.restart)}</button></p>` : ""}`;
+}
+
+/* ---------- The real bed, at the end ---------- */
+
+const realBox = root.querySelector("[data-real]"), viewBox = root.querySelector("[data-view]");
+/** view: "glass" (the cubes) or "real" (the 3D model); open: its layers lifted apart; scene: ./real-bed.js once loaded. */
+const real = { view: "glass", open: false, scene: null, loading: false, failed: false, wasDone: false, timer: null };
+
+const realColors = () => {
+  const side = at => build.sides[build.partner ? at : 0];
+  return { foams: [0, 1].map(at => side(at).foams.map((foam, zone) => foamColor(foam, side(at).comfort[zone]))), coils: [0, 1].map(at => side(at).support.map(coilColor)), top: topColor(build.top) };
+};
+
+/** Switch to the real bed and build it piece by piece. The 3D code and model load now, the first time. */
+async function showReal() {
+  real.view = "real";
+  if (!real.scene && !real.failed) {
+    real.loading = true;
+    drawView();
+    try {
+      const { createRealBed } = await import("./real-bed.js");
+      const scene = createRealBed(realBox.querySelector("canvas"));
+      await scene.ready;
+      real.scene = scene;
+    } catch { real.failed = true; real.view = "glass"; }
+    real.loading = false;
+  }
+  if (real.scene && allDone() && real.view === "real") { real.scene.setColors(realColors()); real.scene.setOpen(real.open); real.scene.build(); }
+  drawView();
+}
+
+function drawView() {
+  const done = allDone();
+  if (done && !real.wasDone) { clearTimeout(real.timer); real.timer = setTimeout(() => { if (allDone()) showReal(); }, calm.matches ? 0 : 2100); }   // the glass bed closes first
+  if (!done) { clearTimeout(real.timer); real.view = "glass"; real.open = false; }
+  real.wasDone = done;
+  const on = done && real.view === "real";
+  root.classList.toggle("shows-real", on);
+  realBox.hidden = !on;
+  viewBox.hidden = !done;
+  if (!done) { viewBox.innerHTML = ""; return; }
+  if (on) real.scene?.setColors(realColors());
+  const words = text.real, held = viewBox.contains(document.activeElement) ? document.activeElement : null;
+  const key = (label, items) => `<li><b>${escapeHtml(label)}</b>${items.map(([color, name]) => `<span>${swatchHtml(color)}${escapeHtml(name)}</span>`).join("")}</li>`;
+  const sides = build.partner ? build.sides : [build.sides[0]];
+  viewBox.innerHTML = `
+    ${segHtml({ name: "view", label: words.label, value: on ? "real" : "glass", options: Object.entries(words.views).map(([id, label]) => ({ id, label })) })}
+    ${real.failed ? `<p class="cz-view-note">${escapeHtml(words.failed)}</p>` : real.loading ? `<p class="cz-view-note">${escapeHtml(words.loading)}</p>` : on ? `
+    <p class="cz-view-row"><button class="cz-chip" type="button" data-inside aria-pressed="${real.open}">${escapeHtml(real.open ? words.close : words.open)}</button><span class="cz-view-note">${escapeHtml(words.hint)}${sizeNow().id === "Q" ? "" : ` ${escapeHtml(words.queen)}`}</span></p>
+    ${real.open ? `<ul class="cz-key">
+      ${key(words.top, [[topColor(build.top), text.top.options[build.top].title]])}
+      ${key(words.comfort, listed(sides.flatMap(side => side.foams)).map(foam => [foamColor(foam), foamLabel(foam)]))}
+      ${key(words.coils, SUPPORT_LEVELS.filter(level => sides.some(side => side.support.includes(level))).map(level => [coilColor(level), text.support.answers[level] || level]))}
+    </ul>` : ""}` : ""}`;
+  if (held) (held.name ? viewBox.querySelector(`[name="${held.name}"]:checked`) : viewBox.querySelector("[data-inside]"))?.focus({ preventScroll: true });
 }
 
 function render({ pop, focusSide = null } = {}) {
@@ -293,6 +347,7 @@ function render({ pop, focusSide = null } = {}) {
   drawPrice();
   drawTabs();
   drawFoot();
+  drawView();
   saveState(STORE, build);
 }
 
@@ -307,7 +362,7 @@ function begin(side, start) {
   if (start.like) build.sides[side].like = start.like;
   if (!build.partner) build.sides[1] = { ...build.sides[0] };
   view[side].picking = false;
-  if (first) { topDown = false; setTimeout(() => { topDown = true; drawBed(); }, calm.matches ? 0 : 1700); }
+  if (first) topDown = true;
   render({ focusSide: side });
 }
 
@@ -376,8 +431,8 @@ root.addEventListener("click", event => {
     if (side === 0 && !build.partner) { restart(); return; }
     render({ focusSide: side });
   }
-  else if (target.dataset.zones) { view[side].zones[target.dataset.zones] = target.getAttribute("aria-pressed") !== "true"; render(); }
   else if (target.dataset.partner) { build = withPartner(build, target.dataset.partner === "on"); view[1].picking = false; render({ focusSide: build.partner ? 1 : 0 }); }
+  else if ("inside" in target.dataset) { real.open = !real.open; real.scene?.setOpen(real.open); drawView(); }
   else if ("add" in target.dataset) addToCart();
   else if ("restart" in target.dataset) restart();
   else if (inPanel) render();
@@ -388,13 +443,12 @@ root.addEventListener("change", event => {
   if (input.closest("[data-panel]") && build.showing !== side) build = { ...build, showing: side };
   const zone = Number(name.split("-")[1]);
   let pop;
+  if (name === "view") { if (value === "real") showReal(); else { real.view = "glass"; drawView(); } return; }
   if (name === "showing") { build = { ...build, showing: Number(value) }; }
   else if (name === "figure") { view[side].figure = value; }
   else if (name === "top") { build = withTop(build, Number(value)); }
   else if (name === "size") { build = withSize(build, value); }
-  else if (name === "foam") { build = withFoam(build, side, value); pop = { side, layer: "comfort", zone: null }; }
   else if (name.startsWith("foam-")) { build = withFoam(build, side, value, zone); pop = { side, layer: "comfort", zone }; }
-  else if (name === "support") { build = withLevel(build, side, "support", null, value); pop = { side, layer: "support", zone: null }; }
   else if (name.startsWith("support-")) { build = withLevel(build, side, "support", zone, value); pop = { side, layer: "support", zone }; }
   else if (name === "comfort-all") { build = withLevel(build, side, "comfort", null, value); pop = { side, layer: "comfort", zone: null }; }
   else if (name.startsWith("comfort-")) { build = withLevel(build, side, "comfort", zone, value); pop = { side, layer: "comfort", zone }; }

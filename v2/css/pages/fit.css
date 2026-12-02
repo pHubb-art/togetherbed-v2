@@ -524,3 +524,34 @@ button.choice { width: 100%; font: inherit; color: inherit; text-align: left; }
   .in-store .fit-art { height: 42svh; }
   .in-store .fit-shell { margin-top: 40svh; padding-inline: var(--space-6); }
 }
+
+/* Glass cubes (Patrick, 2026-12-02): every block is a closed cube with a top, and every face is glass you can
+   see through. Where pieces overlap, their colors mix like paint swatches laid over each other: the top's color
+   over the foam's, the foam's over the gray of the coils. Firmer pieces are fuller, never solid. */
+.bb-blk .bb-face {
+  --glass: color-mix(in srgb, var(--c), var(--deep, #3b3550) calc(var(--a, 0.5) * var(--deepen, 16%)));
+  background-color: color-mix(in srgb, var(--glass) calc((var(--a, 0.5) * 0.36 + 0.4) * 100%), transparent);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.62), inset 0 0 1.4cqi rgb(255 255 255 / 0.16);
+}
+.bb-blk .bb-f-top { background-image: radial-gradient(90% 100% at 30% 30%, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 70%); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.9), inset 0 0 1.4cqi rgb(255 255 255 / 0.22); }
+.bb-blk .bb-f-left, .bb-blk .bb-f-back { background-color: color-mix(in srgb, color-mix(in srgb, var(--glass), #2a2030 14%) calc((var(--a, 0.5) * 0.36 + 0.4) * 100%), transparent); }
+
+/* Opening the bed up while it is built (Customize your own; data-open on the bed). The layers lift apart so
+   the one being set is in clear view: "top" lifts the top; "comfort" sets the comfort blocks down on the coils
+   with the top held high, so you look in at each zone; "support" lifts the comfort blocks off the coils too.
+   No data-open: everything closes, and the top stays see-through. */
+.bb-layer { translate: 0 calc(var(--raise, 0) * var(--in) * -1); transition: translate 0.95s cubic-bezier(0.22, 1.08, 0.36, 1); }
+.bb-rig { transition: scale 0.95s var(--ease, ease), translate 0.95s var(--ease, ease); }
+.block-bed[data-open="top"] .bb-top { --raise: 7; }
+.block-bed[data-open="comfort"] .bb-top { --raise: 11; }
+.block-bed[data-open="support"] .bb-comfort { --raise: 8; }
+.block-bed[data-open="support"] .bb-top { --raise: 16; }
+.block-bed[data-open="comfort"] .bb-rig { scale: 0.88; translate: 0 2cqi; }
+.block-bed[data-open="support"] .bb-rig { scale: 0.8; translate: 0 4cqi; }
+@media (prefers-reduced-motion: reduce) { .bb-layer, .bb-rig { transition: none; } }
+
+/* The etched top (Customize your own): a smooth glass top in its bed's color, with the lightning lines etched in,
+   mirrored left and right. It replaces the quilt stitch on every top. */
+.block-bed.has-etched-top .bb-top .is-in .bb-f-top { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80' preserveAspectRatio='none' fill='none' stroke='white' stroke-opacity='.75' stroke-width='.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M7 5l5 17-4 3 6 18-4 3 6 18-3 3 3 8'/%3E%3Cpath d='M15 4l5 16-4 3 6 18-4 3 6 18-3 3 3 8'/%3E%3Cpath d='M23 5l4 15-4 3 5 18-4 3 5 18-3 3 2 8'/%3E%3C/g%3E%3Cg transform='translate(60 0) scale(-1 1)'%3E%3Cpath d='M7 5l5 17-4 3 6 18-4 3 6 18-3 3 3 8'/%3E%3Cpath d='M15 4l5 16-4 3 6 18-4 3 6 18-3 3 3 8'/%3E%3Cpath d='M23 5l4 15-4 3 5 18-4 3 5 18-3 3 2 8'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(90% 100% at 30% 30%, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 70%); background-size: 100% 100%; }
+.block-bed.has-etched-top .bb-top .bb-sheet.is-in { --show: 0.36; }   /* thin enough that each zone's own mix of colors reads through it */
+.block-bed.has-etched-top[data-open] .bb-top .bb-sheet.is-in { --show: 0.4; }

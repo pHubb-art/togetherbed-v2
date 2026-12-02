@@ -54,14 +54,14 @@ test("one sleeper changes the whole bed; a partner's side is their own", () => {
   assert.deepEqual(withPartner(build, false).sides[1].comfort, build.sides[0].comfort, "back to one sleeper: one build again");
 });
 
-test("the cards go top, foam, support, firmness, done; the partner skips the top", () => {
-  assert.deepEqual(stepsFor(0), ["top", "foam", "support", "firmness", "done"]);
-  assert.deepEqual(stepsFor(1), ["foam", "support", "firmness", "done"]);
+test("the cards go top, feel, support, each zone; the partner skips the top", () => {
+  assert.deepEqual(stepsFor(0), ["top", "feel", "support", "done"]);
+  assert.deepEqual(stepsFor(1), ["feel", "support", "done"]);
   let build = started();
   assert.equal(build.step[0], "top");
   build = withStep(withStep(build, 0, 1), 0, 1);
   assert.equal(build.step[0], "support");
-  assert.equal(withStep(build, 0, -1).step[0], "foam");
+  assert.equal(withStep(build, 0, -1).step[0], "feel");
   assert.equal(withStep(build, 0, "done").step[0], "done");
   assert.equal(withStep(withStep(build, 0, "done"), 0, 1).step[0], "done", "nothing after done");
   assert.equal(withStep(build, 1, "top").step[1], build.step[1], "the top is not the partner's card");

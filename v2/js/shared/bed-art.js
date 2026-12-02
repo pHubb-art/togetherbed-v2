@@ -20,7 +20,7 @@ export function bedArtHtml({ sides, layers = 2, fresh = layers, names = [], base
     if (!side || !layers) return `<span class="bed-cell is-empty"></span>`;
     const stack = [
       { color: coilColor(side.support[zone]), a: 0.9, coil: true },
-      { color: foamColor(side.foams?.[zone]), a: FOAM_FULLNESS[side.comfort[zone]] ?? 0.66 }
+      { color: foamColor(side.foams?.[zone], side.comfort[zone]), a: FOAM_FULLNESS[side.comfort[zone]] ?? 0.66 }
     ].slice(0, layers);
     return `<span class="bed-cell">${stack.map((layer, z) =>
       `<i class="pane sq${layer.coil ? " is-coil" : ""}${z >= fresh ? " is-new" : ""}" style="--c:${layer.color};--a:${layer.a};--z:${z};--n:${zone}"></i>`).join("")}</span>`;
