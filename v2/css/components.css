@@ -233,9 +233,20 @@ button.choice::after { display: none; }   /* a row that goes somewhere, not an a
 .field input, .field select, .field textarea {
   --sq-r: 14px;
   width: 100%;
-  min-height: 48px;
+  min-height: 52px;
   padding: 0.6rem 0.9rem;
-}                                      /* a field is a well pressed into the surface (css/mold.css) */
+}
+/* One size for every box you type or pick in, site-wide (Patrick, 2026-12-02): a text field and a dropdown
+   beside each other are the same height, with the same type and the same padding. */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="hidden"], [type="color"]), select) {
+  box-sizing: border-box; height: 52px; margin: 0; font: inherit; font-size: 1rem; line-height: 1.2; color: inherit;
+}
+.field input, .field select { height: 52px; font-size: 1rem; line-height: 1.2; }
+html select, html .field select { appearance: none; -webkit-appearance: none; padding-right: 2.4rem; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231f1a1d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.9rem center; background-size: 12px 8px; }
+input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }                                      /* a field is a well pressed into the surface (css/mold.css) */
 .field textarea { min-height: 7rem; resize: vertical; }
 .field-hint { font-size: var(--step--1); color: var(--text-muted); }
 

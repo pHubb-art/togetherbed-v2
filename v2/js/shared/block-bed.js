@@ -53,6 +53,8 @@ const listed = values => [...new Set(values)];
  *   model    1 Hybrid, 2 Performance, 3 Natural (kept on the bed for styling; the pieces come from `sides`)
  *   sides    [{ support: [3 levels], comfort: [3 levels], foams: [3 of latex | memory | hybrid] }, the same for side two]
  *   earned   [n, n] how many layers each side has so far, bottom up (0 to 2); left out = both
+ *   waiting  true: a piece not earned yet sits in its place as a clear block, so the whole bed always shows
+ *            (the fitting). Left out, it waits out of sight above the bed.
  *   solo     one sleeper: both sides are theirs
  *   focus    the side being changed (0 or 1), or null
  *   zone     the zone being changed (0 to 2), or null
@@ -75,6 +77,7 @@ export function showBlockBed(holder, state) {
   const earned = state.earned || [2, 2], sides = state.sides;
   bed.dataset.model = state.model;
   bed.classList.toggle("is-solo", Boolean(state.solo));
+  bed.classList.toggle("shows-waiting", Boolean(state.waiting));
   if (state.focus === 0 || state.focus === 1) bed.dataset.focus = state.focus; else delete bed.dataset.focus;
   if (state.zone === 0 || state.zone === 1 || state.zone === 2) bed.dataset.zone = state.zone; else delete bed.dataset.zone;
 

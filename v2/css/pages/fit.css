@@ -134,8 +134,10 @@
 .fit-measures .field { display: grid; grid-template-columns: 24px 1fr; gap: 4px var(--space-2); align-items: center; }
 .fit-measures .field .icon { width: 22px; height: 22px; }
 .fit-measures select, .fit-measures .unit-input { grid-column: 1 / -1; }
-.unit-input { display: flex; align-items: center; gap: var(--space-2); }
-.unit-input input { width: 100%; min-width: 0; }
+/* The unit sits inside the field, so height and weight are the same width as well as the same height */
+.unit-input { position: relative; display: block; }
+.unit-input input { width: 100%; min-width: 0; padding-right: 2.8rem; }
+.unit-input > span { position: absolute; right: 0.9rem; top: 50%; translate: 0 -50%; color: var(--text-muted); pointer-events: none; }
 .pill-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .pill-check input { position: absolute; opacity: 0; }
 .pill-check .pill { min-height: 44px; padding-inline: var(--space-4); cursor: pointer; }
@@ -263,7 +265,6 @@
     background: linear-gradient(to bottom, rgb(243 232 223 / 0), var(--linen) 30%);
   }
   .fit-question + .btn-row > .btn-quiet { min-width: 5rem; }
-  .fit-measures select { padding-inline: var(--space-2); font-size: 0.95rem; text-overflow: ellipsis; }
 }
 /* The photo on the "how" card: small and whole, so the card, the note and the Next button share one phone screen */
 .fit-how-photo .fit-photo-preview { width: min(100%, 168px); justify-self: center; }
@@ -361,6 +362,8 @@
 }
 /* Clear-to-solid is done on the faces, never on the box: opacity on a 3D box would flatten it */
 .bb-box.is-in { --lift: 0px; --show: 1; }
+/* The fitting: a piece not answered yet sits in place as a clear block, so no layer ever looks missing */
+.block-bed.shows-waiting .bb-blk:not(.is-in) { --lift: 0px; --show: 0.28; }
 .bb-sheet { --w: calc(60 * var(--in)); --d: calc(80 * var(--in)); --r: 3cqi; }
 .bb-blk { --w: calc(29 * var(--in)); --d: calc(25.7 * var(--in)); --r: 2.4cqi; --px: calc(var(--sx) * 15 * var(--in) * var(--spread)); --pz: calc(var(--zi) * 26.67 * var(--in) * var(--spread)); }
 .bb-face {
@@ -480,3 +483,39 @@ button.choice { width: 100%; font: inherit; color: inherit; text-align: left; }
 }
 .fit-size { margin: 0 0 var(--space-4); }
 .fit-size .field-hint { margin: var(--space-2) 0 0; }
+
+/* ---------- In a store ----------
+   associate/ runs this page full screen on a tablet and marks it "in-store". No menu, no footer: the
+   questions fill the left of the screen with large touch targets and the buttons stay at the bottom; the
+   bed builds in its own panel on the right. Upright tablets keep the bed on top, larger. */
+.in-store { --header-h: 0px; }
+.in-store .site-header, .in-store .site-footer, .in-store .skip-link, .in-store .crumbs { display: none !important; }
+.in-store body { padding-top: 0; }
+.in-store .fit-art { background: linear-gradient(150deg, color-mix(in srgb, var(--color-lilac) 26%, var(--linen)), var(--linen) 45%, color-mix(in srgb, var(--color-apricot) 30%, var(--linen))); }
+.in-store #fit-app h1 { font-size: clamp(2.4rem, 1.6rem + 2.6vw, 3.6rem); }
+.in-store #fit-app .lede, .in-store .fit-adjust-lede { font-size: var(--step-1); line-height: 1.4; }
+.in-store .choice { min-height: 76px; padding: var(--space-4) var(--space-5); }
+.in-store .choice strong { font-size: var(--step-1); }
+.in-store .seg span { min-height: 56px; font-size: var(--step-0); }
+.in-store .field input, .in-store .field select { height: 60px; font-size: 1.15rem; }
+.in-store .btn-row { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-6); padding-block: var(--space-4); background: var(--linen); box-shadow: 0 -18px 18px -6px var(--linen); }
+.in-store .btn-row .btn { min-height: 64px; font-size: var(--step-1); }
+.in-store .btn-row .btn:not(.btn-quiet) { flex: 1; max-width: 24rem; }
+.in-store .btn-row .btn-quiet { min-width: 6rem; }
+.in-store #fit-progress { height: 10px; }
+@media (min-width: 60rem) {
+  .in-store .fit-art { inset: 16px 16px 16px 54vw; border-radius: 44px; corner-shape: squircle; box-shadow: inset 3px 3px 10px var(--soft-lo), inset -3px -3px 10px var(--soft-hi); }
+  .in-store .fit-shell { display: flex; flex-direction: column; width: 54vw; height: 100dvh; min-height: 0; overflow-y: auto; padding: var(--space-6) var(--space-7) 0; border-radius: 0; }
+  .in-store .fit-shell > * { max-width: 40rem; width: 100%; }
+  .in-store #fit-app { display: flex; flex-direction: column; flex: 1; margin-top: var(--space-5); }
+  .in-store #fit-app > :first-child { margin-top: auto; }
+  .in-store #fit-app > .btn-row, .in-store #fit-app > :last-child { margin-bottom: 0; }
+  .in-store #fit-app > .btn-row { margin-top: auto; }
+  .in-store #fit-app > :nth-last-child(2) { margin-bottom: var(--space-4); }
+  .in-store .bb-stage { width: min(94%, 46rem, 84svh); }
+  .in-store .block-bed { margin-top: 0; }
+}
+@media (max-width: 59.99rem) {
+  .in-store .fit-art { height: 42svh; }
+  .in-store .fit-shell { margin-top: 40svh; padding-inline: var(--space-6); }
+}

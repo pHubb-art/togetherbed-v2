@@ -138,9 +138,7 @@ function clearForNext(message = words.cleared) {
 // Inside the stage the fitting shows no menu, footer or links away: the customer stays in Sleep Fit
 frame.addEventListener("load", () => {
   try {
-    const style = frame.contentDocument.createElement("style");
-    style.textContent = ".site-header, .site-footer, .skip-link, .crumbs { display: none !important; } body { padding-top: 0 !important; }";
-    frame.contentDocument.head.append(style);
+    frame.contentDocument.documentElement.classList.add("in-store");   // css/pages/fit.css: the tablet layout, no menu or footer
   } catch (error) { /* another origin: leave it as it is */ }
 });
 
