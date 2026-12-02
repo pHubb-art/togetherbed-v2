@@ -141,7 +141,7 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
         ${words(story.question)}`)}
       ${scene("her-close", "her", 1, story.herClose, `${shapes(["rose", 0.45, "big"], ["lilac", 0.34, "small"])}
         ${clipHtml(story.herClose)}
-        ${words(story.herClose)}`, " is-boxed")}
+        ${words(story.herClose)}`)}
       ${scene("her-side", "her", 1, story.herSide, `${shapes(["rose", 0.4, "big"], ["lilac", 0.3, "small"])}
         ${clipHtml(story.herSide)}
         ${sideBedHtml("her")}
@@ -151,7 +151,7 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
         ${words(story.him)}`, "", "sheet")}
       ${scene("him-close", "him", 1, story.himClose, `${shapes(["apricot", 0.5, "big"], ["honey", 0.36, "small"])}
         ${clipHtml(story.himClose)}
-        ${words(story.himClose)}`, " is-flipped is-boxed")}
+        ${words(story.himClose)}`, " is-flipped")}
       ${scene("his-side", "him", 1, story.hisSide, `${shapes(["apricot", 0.42, "big"], ["honey", 0.32, "small"])}
         ${clipHtml(story.hisSide)}
         ${sideBedHtml("him")}
@@ -161,7 +161,8 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
         ${queenHtml()}
         ${words(story.gap, { to: 0.42 })}
         ${words2(story.overlap, calloutsHtml(story.overlap.callouts, [story.herSide.foam, story.hisSide.foam]), { from: 0.56 })}`, "", "sheet")}
-      ${scene("build", "bed", story.build.steps.length - 0.5, {}, `<div class="build-bed" id="bed-stage">
+      ${scene("build", "bed", story.build.steps.length - 0.5, {}, `${shapes(["honey", 0.38, "big"], ["lilac", 0.3, "small"], ["rose", 0.3, "low"])}
+        <div class="build-bed" id="bed-stage">
           <img src="${toRoot}img/bed-poster.webp" width="1200" height="900" alt="The together bed" loading="lazy" decoding="async">
           <canvas id="bed-canvas" aria-hidden="true"></canvas>
         </div>

@@ -604,14 +604,34 @@
 .thought-dot { position: absolute; aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / 0.8); border: 1.5px solid rgb(255 255 255 / 0.95); box-shadow: 0 6px 14px -8px rgb(120 60 70 / 0.4); }
 .thought-dot.d1 { width: 9%; left: -9%; bottom: -6%; }
 .thought-dot.d2 { width: 5%; left: -18%; bottom: -16%; }
-#scene-question .clip-box { --h: 50svh; --at: -2vw; }
-#scene-question .scene-copy { top: calc(var(--header-h) + 2svh + 44vw + 4svh); }
-#scene-question .scene-copy h2 { font-size: clamp(2rem, 8vw, 3rem); max-width: 13ch; }
+/* Phones: the bubble up on the left, the question under it, Elena big on the right looking up at it */
+.thought { width: 40vw; left: 5vw; top: calc(var(--header-h) + 1svh); transform-origin: 100% 100%; }
+.thought-dot.d1 { left: auto; right: -9%; }
+.thought-dot.d2 { left: auto; right: -18%; }
+#scene-question .clip-box { --h: 64svh; --at: calc(100vw - var(--w) * 0.86); }
+#scene-question .scene-copy { top: calc(var(--header-h) + 1svh + 40vw + 3svh); right: auto; width: 54vw; }
+#scene-question .scene-copy h2 { font-size: clamp(1.7rem, 7.4vw, 2.6rem); max-width: none; }
+/* Wide screens: Elena big, a little in from the left; her thought up in the middle, clear of her face;
+   the question on the right under it */
 @media (min-width: 60rem) {
-  #scene-question .clip-box { --h: 66svh; --at: 9vw; }
-  .thought { width: 31svh; left: calc(9vw + 66svh * 0.5625 * 0.7); top: calc(var(--header-h) + 2svh); }
-  #scene-question .scene-copy { top: 46svh; left: 46vw; width: 44vw; }
-  #scene-question .scene-copy h2 { font-size: clamp(2.75rem, 4.6vw, 5rem); max-width: 12ch; }
+  #scene-question .clip-box { --h: 84svh; --at: 20vw; }
+  .thought { width: 30svh; left: 47vw; top: calc(var(--header-h) + 1svh); transform-origin: 0 100%; }
+  .thought-dot.d1 { right: auto; left: -9%; }
+  .thought-dot.d2 { right: auto; left: -18%; }
+  #scene-question .scene-copy { top: 44svh; left: 60vw; width: 36vw; }
+  #scene-question .scene-copy h2 { font-size: clamp(2.75rem, 4.4vw, 4.8rem); max-width: 11ch; }
+}
+
+/* The bed builds on its own colours too: a peek at the real thing among the drawings */
+@media (max-width: 59.99rem) {
+  #scene-build .shape.big { --s: 110vw; left: -5vw; top: 10svh; }
+  #scene-build .shape.small { top: 6svh; }
+  #scene-build .shape.low { top: 62svh; left: -24vw; }
+}
+@media (min-width: 60rem) {
+  #scene-build .shape.big { --s: 52vw; left: 40vw; top: 16svh; }
+  #scene-build .shape.small { left: 30vw; top: 62svh; }
+  #scene-build .shape.low { --s: 24vw; left: 82vw; top: 8svh; }
 }
 
 /* Each person in a box of their own: the close-ups and the two side scenes sit in a big squircle card
@@ -623,16 +643,6 @@
 }
 .is-boxed.is-flipped .clip-box { --box: var(--color-apricot); }
 .is-boxed .clip-box::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 18% 12%, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 50%); }
-/* Close-ups, phones: the card under the words, clear of the story buttons */
-#scene-her-close .clip-box, #scene-him-close .clip-box { --h: calc(92vw / var(--ar)); --at: 4vw; bottom: 14svh; }
-@media (min-width: 60rem) {
-  .is-boxed .clip-box { border-radius: 48px; }
-  #scene-her-close .clip-box { --h: 66svh; --at: 4vw; bottom: 8svh; }
-  #scene-him-close .clip-box { --h: 66svh; --at: calc(96vw - var(--w)); bottom: 8svh; }
-  #scene-her-close .scene-copy { left: calc(8vw + 66svh * var(--ar, 1.3333)); width: auto; right: 4vw; }
-  #scene-her-close .scene-copy, #scene-him-close .scene-copy { top: 30svh; }
-  #scene-him-close .scene-copy { left: 5vw; width: auto; right: calc(8vw + 66svh * 1.3333); }
-}
 /* The two side scenes: the adjusting clip plays inside the card (no zoomed full screen), the side builds beside it */
 .is-boxed > .film { display: none; }
 .is-boxed .clip-box video { -webkit-mask-image: none; mask-image: none; }
