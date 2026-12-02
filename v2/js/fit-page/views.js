@@ -72,7 +72,7 @@ const QUESTION_BODIES = {
     return `
       <div class="choices fit-how">
         <div class="fit-photo fit-how-photo" data-photo>
-          <label class="choice sq choice-photo${used ? " is-used" : ""}">${icon("scan")}<strong>${escapeHtml(used ? text.photoUsed : text.photo)}</strong><span>${escapeHtml(text.photoBlurb)}</span><em class="pill">${escapeHtml(text.best)}</em><input type="file" accept="image/*" data-photo-input hidden></label>
+          <button class="choice sq choice-photo${used ? " is-used" : ""}" type="button" data-action="camera">${icon("scan")}<strong>${escapeHtml(used ? text.photoUsed : text.photo)}</strong><span>${escapeHtml(text.photoBlurb)}</span><em class="pill">${escapeHtml(text.best)}</em></button>
         </div>
         <p class="fit-how-or" aria-hidden="true">${escapeHtml(text.or)}</p>
         <label class="choice sq"><input type="radio" name="a-how" value="details"${answers.how === "details" ? " checked" : ""}>${icon("height")}<strong>${escapeHtml(text.details)}</strong><span>${escapeHtml(text.detailsBlurb)}</span></label>

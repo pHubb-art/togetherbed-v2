@@ -114,38 +114,50 @@ const patterns = words.patterns, example = builds.a.pattern, profile = words.pro
 
 /* ---------- Training: lessons in two tracks, each module a card that opens ---------- */
 const train = words.training;
+const two = number => String(number).padStart(2, "0");
 const lessonHtml = (module, lesson, index) => `<li class="train-lesson" data-lesson="${module.id}:${index}">
-              <details>
+              <details name="lesson-${module.id}">
                 <summary><i class="sq train-dot" aria-hidden="true"></i><span>${escapeHtml(lesson.title)}</span><span class="muted num">${fill(train.minutes, { n: lesson.minutes })}</span></summary>
                 <div class="train-body">
                   <ul>${lesson.points.map(point => `<li>${escapeHtml(point)}</li>`).join("")}</ul>
                   <p class="train-say"><span>${escapeHtml(train.say)}</span>${escapeHtml(lesson.say)}</p>
                   <div class="train-check"><span>${escapeHtml(train.check)}</span><strong>${escapeHtml(lesson.check[0])}</strong>
                     <details><summary>${escapeHtml(train.answer)}</summary><p>${escapeHtml(lesson.check[1])}</p></details></div>
-                  <button class="btn btn-quiet btn-small" type="button" data-lesson-done aria-pressed="false">${escapeHtml(train.mark)}</button>
+                  <button class="btn btn-small" type="button" data-lesson-done aria-pressed="false">${escapeHtml(train.mark)}</button>
                 </div>
               </details>
             </li>`;
-const moduleHtml = module => `<li class="train-module mold" data-module="${module.id}">
-          <details>
+const moduleHtml = (module, index) => `<li class="train-module mold" data-module="${module.id}">
+          <details name="train-module">
             <summary>
-              <span class="train-video" aria-hidden="true">${iconHtml("play", { line: true })}<em>${escapeHtml(train.video)}</em></span>
-              <span class="train-title"><strong>${escapeHtml(module.title)}</strong><span>${escapeHtml(module.summary)}</span>
-                <span class="muted num">${fill(train.minutes, { n: module.minutes })} · ${fill(train.lessons, { n: module.lessons.length })} · <span data-module-progress>${fill(train.watched, { done: 0, total: module.lessons.length })}</span></span></span>
+              <span class="train-num num" aria-hidden="true">${two(index + 1)}</span>
+              <span class="train-title"><strong>${escapeHtml(module.title)}</strong><span>${escapeHtml(module.summary)}</span></span>
+              <span class="train-meta"><span class="num">${fill(train.minutes, { n: module.minutes })} · ${fill(train.lessons, { n: module.lessons.length })}</span><span class="train-bar" aria-hidden="true"><i data-module-bar></i></span><span class="num" data-module-progress>${fill(train.watched, { done: 0, total: module.lessons.length })}</span></span>
             </summary>
-            <ol class="train-lessons">
-            ${module.lessons.map((lesson, index) => lessonHtml(module, lesson, index)).join("\n            ")}
-            </ol>
+            <div class="train-open">
+              <div class="train-video" aria-hidden="true">${iconHtml("play", { line: true })}<em>${escapeHtml(train.video)}</em></div>
+              <ol class="train-lessons">
+            ${module.lessons.map((lesson, at) => lessonHtml(module, lesson, at)).join("\n            ")}
+              </ol>
+            </div>
           </details>
         </li>`;
 const lessonCount = desk.training.reduce((sum, module) => sum + module.lessons.length, 0);
-const trainingHtml = `<section class="desk-panel wrap" data-panel="training" hidden>
-      ${head(train, `<p class="desk-confirm"><span class="ph-tag">${escapeHtml(train.draft)}</span> ${escapeHtml(train.draftNote)}</p>
-      <p class="train-total"><span class="train-bar" aria-hidden="true"><i data-train-bar></i></span><strong data-train-total>${fill(train.watched, { done: 0, total: lessonCount })}</strong></p>`)}
-      ${Object.entries(train.tracks).map(([track, label]) => `<h3 class="desk-sub">${escapeHtml(label)}</h3>
-      <ul class="desk-list train-list">
-        ${desk.training.filter(module => module.track === track).map(moduleHtml).join("\n        ")}
-      </ul>`).join("\n      ")}
+const minuteCount = desk.training.reduce((sum, module) => sum + module.minutes, 0);
+const trainingHtml = `<section class="desk-panel wrap train" data-panel="training" hidden>
+      ${head(train)}
+      <div class="train-top mold">
+        <div class="train-total"><strong data-train-total>${fill(train.watched, { done: 0, total: lessonCount })}</strong><span class="muted num">${fill(train.all, { modules: desk.training.length, minutes: minuteCount })}</span>
+          <span class="train-bar" aria-hidden="true"><i data-train-bar></i></span></div>
+        <button class="btn" type="button" data-train-next>${iconHtml("play", { line: true })}<span data-train-next-label>${escapeHtml(train.begin)}</span></button>
+      </div>
+      ${Object.entries(train.tracks).map(([track, label]) => { const own = desk.training.filter(module => module.track === track); return `<div class="train-track">
+        <div class="train-track-head"><h3>${escapeHtml(label)}</h3><p>${escapeHtml(train.trackNotes[track])}</p></div>
+        <ol class="desk-list train-list">
+        ${own.map(moduleHtml).join("\n        ")}
+        </ol>
+      </div>`; }).join("\n      ")}
+      <p class="desk-confirm"><span class="ph-tag">${escapeHtml(train.draft)}</span> ${escapeHtml(train.draftNote)}</p>
     </section>`;
 
 const deskHtml = `<div data-view="desk" hidden>
@@ -158,6 +170,7 @@ const deskHtml = `<div data-view="desk" hidden>
       <div class="desk-go">
         <button class="btn" type="button" data-start>${iconHtml("full", { line: true })}${escapeHtml(words.start)}</button>
         <p class="muted">${escapeHtml(words.startHint)}</p>
+        <button class="btn btn-quiet" type="button" data-open-tab="training">${iconHtml("play", { line: true })}${escapeHtml(words.openTraining)}</button>
         <dl class="desk-profile mold" aria-label="${escapeHtml(profile.title)}">
           <div><dt>${escapeHtml(profile.name)}</dt><dd>${escapeHtml(desk.associate)}</dd></div>
           <div><dt>${escapeHtml(profile.email)}</dt><dd data-profile-email>${escapeHtml(desk.associateEmail)}</dd></div>
@@ -227,10 +240,20 @@ const deskHtml = `<div data-view="desk" hidden>
   </div>`;
 
 /* ---------- The full-screen stage and the customer's hand-off card ---------- */
-const hand = words.handOff, named = text => fill(text, { name: desk.associate });
+const welcome = words.welcome, hand = words.handOff, named = text => fill(text, { name: desk.associate });
 const stage = `<div class="associate-stage" data-stage hidden>
-      <iframe title="Sleep Fit" data-frame></iframe>
+      <iframe title="Sleep Fit" data-frame allow="camera; fullscreen"></iframe>
+      <div class="stage-welcome" data-welcome hidden>
+        <div class="stage-welcome-card mold">
+          <p class="eyebrow">${escapeHtml(welcome.eyebrow)}</p>
+          <h2>${headlineHtml(welcome.headline)}</h2>
+          <p>${escapeHtml(welcome.body)}</p>
+          <ul>${welcome.lines.map(([icon, line]) => `<li>${iconHtml(icon)}<span>${escapeHtml(line)}</span></li>`).join("")}</ul>
+          <button class="btn" type="button" data-welcome-go>${escapeHtml(welcome.go)}</button>
+        </div>
+      </div>
       <div class="associate-bar">
+        <p class="stage-private">${iconHtml("check", { line: true })}<span>${escapeHtml(welcome.short)}</span></p>
         <button class="btn" type="button" data-hand-off>${iconHtml("email", { line: true })}${escapeHtml(words.bar.handOff)}</button>
         <button class="btn btn-quiet" type="button" data-next>${escapeHtml(words.bar.next)}</button>
         <button class="btn btn-quiet" type="button" data-exit>${escapeHtml(words.bar.exit)}</button>
@@ -268,7 +291,7 @@ const stage = `<div class="associate-stage" data-stage hidden>
 /** What the page's script needs to draw new rows and a looked-up bed: words and names, no people. */
 const forScript = {
   cleared: words.cleared, sent: hand.sent, sentShared: hand.sentShared, associateEmail: desk.associateEmail,
-  training: { watched: train.watched, mark: train.mark, undo: train.undo }, today: { emailed: today.emailed, notEmailed: today.notEmailed, contact: today.contact, outcome: today.outcome, anonymous: today.anonymous, justNow: today.justNow },
+  training: { watched: train.watched, mark: train.mark, undo: train.undo, begin: train.begin, resume: train.resume, allDone: train.allDone }, today: { emailed: today.emailed, notEmailed: today.notEmailed, contact: today.contact, outcome: today.outcome, anonymous: today.anonymous, justNow: today.justNow },
   leads: { noPhone: leads.noPhone, mark: leads.mark, undo: leads.undo },
   patterns: { bad: patterns.bad, open: patterns.open, ring: patterns.ring, ringNote: patterns.ringNote, sides: patterns.sides, zones: patterns.zones, on: patterns.on, tag: support.placeholderTag },
   lines: Object.fromEntries(bedData.lines.map(line => [line.id, { name: line.name, words: codeWords(line.id) }])),

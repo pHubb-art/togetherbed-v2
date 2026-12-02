@@ -45,3 +45,15 @@ test("the store desk has a tab and a panel for each section", () => {
     assert.ok(associate.includes(`data-panel="${id}"`), `${id} panel`);
   }
 });
+
+test("the camera asks on our own screen first, says the photo stays on the device, and offers a way without it", () => {
+  const camera = JSON.parse(read("data/copy.json")).fit.v2.camera, code = read("js/fit-page/camera.js");
+  assert.ok(camera.how.length >= 3 && camera.private.includes("never uploaded") && camera.choose && camera.denied);
+  assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage/.test(code), "the photo is never sent or stored");
+  assert.ok(code.indexOf("data-cam-allow") < code.indexOf("getUserMedia"), "the browser is only asked after our own button");
+});
+
+test("a showroom fitting opens on a privacy card and may use the camera", () => {
+  assert.ok(associate.includes("data-welcome-go") && associate.includes('allow="camera; fullscreen"'));
+  assert.ok(desk.words.welcome.lines.some(([, line]) => /never uploaded/.test(line)));
+});

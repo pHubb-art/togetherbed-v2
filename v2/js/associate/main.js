@@ -108,13 +108,15 @@ function wipe() {
   } catch (error) { /* storage unavailable: nothing was kept */ }
 }
 
+/** A fitting opens on the welcome card: what it is and what stays private. The fitting loads behind it. */
 async function start() {
   wipe();
   frame.src = FIT;
   stage.hidden = false;
+  welcome.hidden = false;
   document.body.classList.add("is-associate");
   try { await stage.requestFullscreen?.(); } catch (error) { /* not allowed: the stage still covers the screen */ }
-  frame.focus();
+  welcome.querySelector("[data-welcome-go]").focus();
 }
 
 function leave() {
@@ -129,6 +131,7 @@ function leave() {
 function clearForNext(message = words.cleared) {
   wipe();
   frame.src = FIT;
+  welcome.hidden = false;
   status.textContent = message;
 }
 
@@ -136,12 +139,15 @@ function clearForNext(message = words.cleared) {
 frame.addEventListener("load", () => {
   try {
     const style = frame.contentDocument.createElement("style");
-    style.textContent = ".site-header, .site-footer, .skip-link, .crumbs { display: none !important; }";
+    style.textContent = ".site-header, .site-footer, .skip-link, .crumbs { display: none !important; } body { padding-top: 0 !important; }";
     frame.contentDocument.head.append(style);
   } catch (error) { /* another origin: leave it as it is */ }
 });
 
+const welcome = stage.querySelector("[data-welcome]");
+welcome.querySelector("[data-welcome-go]").addEventListener("click", () => { welcome.hidden = true; frame.focus(); });
 document.querySelector("[data-start]").addEventListener("click", start);
+document.querySelector("[data-open-tab]").addEventListener("click", event => { openTab(event.currentTarget.dataset.openTab); document.querySelector(".desk-tabs").scrollIntoView({ block: "start", behavior: "smooth" }); });
 stage.querySelector("[data-exit]").addEventListener("click", leave);
 stage.querySelector("[data-next]").addEventListener("click", () => clearForNext());
 document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && !stage.hidden) leave(); });
@@ -223,16 +229,29 @@ function drawTraining() {
     lesson.classList.toggle("is-done", on);
     button.setAttribute("aria-pressed", String(on));
     button.textContent = on ? words.training.undo : words.training.mark;
+    button.classList.toggle("btn-quiet", on);
   }
   for (const module of document.querySelectorAll("[data-module]")) {
     const own = [...module.querySelectorAll("[data-lesson]")], done = own.filter(lesson => lesson.classList.contains("is-done")).length;
     module.classList.toggle("is-done", done === own.length);
     module.querySelector("[data-module-progress]").textContent = fill(words.training.watched, { done, total: own.length });
+    module.querySelector("[data-module-bar]").style.width = `${(100 * done) / own.length}%`;
   }
   const done = lessons.filter(lesson => lesson.classList.contains("is-done")).length;
   document.querySelector("[data-train-total]").textContent = fill(words.training.watched, { done, total: lessons.length });
   document.querySelector("[data-train-bar]").style.width = `${lessons.length ? (100 * done) / lessons.length : 0}%`;
+  const next = nextLesson(), button = document.querySelector("[data-train-next]");
+  button.disabled = !next;
+  button.querySelector("[data-train-next-label]").textContent = !next ? words.training.allDone : done ? fill(words.training.resume, { lesson: next.querySelector("summary span").textContent }) : words.training.begin;
 }
+const nextLesson = () => document.querySelector("[data-lesson]:not(.is-done)");
+document.querySelector("[data-train-next]").addEventListener("click", () => {
+  const lesson = nextLesson();
+  if (!lesson) return;
+  lesson.closest("[data-module]").querySelector("details").open = true;
+  lesson.querySelector("details").open = true;
+  lesson.scrollIntoView({ block: "center", behavior: "smooth" });
+});
 document.addEventListener("click", event => {
   const button = event.target.closest("[data-lesson-done]");
   if (!button) return;

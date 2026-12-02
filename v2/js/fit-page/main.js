@@ -17,6 +17,7 @@ import { topOf, foamsFor, withFoam, withSideFoam, withBedFoams, lineIdOf } from 
 import { bedPrice } from "../shared/lineup.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { addLine } from "../shared/cart-store.js";
+import { openCamera } from "./camera.js";
 import { patternQrSvg } from "../shared/pattern-qr.js";
 import { bedView, introView, whoView, materialsView, comfortView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange, bedCodeFor, sheetBuild } from "./views.js";
 
@@ -304,9 +305,9 @@ function onWho(event) {
   (flow.together ? app.querySelector("[name='w-name1']") : app.querySelector("[name='w-together']:checked"))?.focus({ preventScroll: true });
 }
 
-/** The photo option: shown on this screen only, never uploaded or kept. */
-function onPhoto(input) {
-  const file = input.files?.[0], box = app.querySelector("[data-photo]");
+/** The photo option: taken with the camera (camera.js) or chosen from the device. Shown on this screen only, never uploaded or kept. */
+function usePhoto(file) {
+  const box = app.querySelector("[data-photo]");
   if (!file || !box) return;
   const url = URL.createObjectURL(file), text = copy.fit.v2.how;
   flow = withAnswer(flow, "how", "photo");
@@ -320,10 +321,10 @@ function onPhoto(input) {
   setTimeout(() => box.querySelector("figure")?.classList.add("is-read"), 1800);
   ACTIONS["photo-remove"] = () => { URL.revokeObjectURL(url); flow = withAnswer(flow, "how", null); render({ moveFocus: false }); };
 }
+ACTIONS.camera = () => openCamera({ words: copy.fit.v2.camera, onPhoto: usePhoto });
 
 app.addEventListener("change", event => {
   if (flow.screen === "tune") return onTuneChange(event.target);
-  if (event.target.matches("[data-photo-input]")) return onPhoto(event.target);
   if (event.target.name?.startsWith("w-")) return onWho(event);
   if (event.target.name === "b-bed") { retune(withBedPick(flow, event.target.value)); return refocus(`[name="b-bed"][value="${event.target.value}"]`); }
   if (event.target.name === "m-bed") { retune(withBedFoams(withBedPick(flow, event.target.value))); return refocus(`[name="m-bed"][value="${event.target.value}"]`); }

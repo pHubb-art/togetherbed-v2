@@ -414,7 +414,7 @@
     "deskEyebrow": "Store desk",
     "deskHeadline": "Good to see you, *{name}.*",
     "start": "Start a fitting, full screen",
-    "startHint": "The screen clears before every customer.",
+    "startHint": "Opens the fitting full screen, with no menu. The screen clears before every customer.",
     "stats": {
       "fittings": "Fittings today",
       "emailed": "Results emailed",
@@ -558,7 +558,7 @@
     },
     "training": {
       "headline": "Training, *in real detail.*",
-      "body": "Everything behind the bed and the fitting, in more depth than the public site. Watch a lesson, read the key points, and try the question at the end.",
+      "body": "How the bed is built and how to sell it, in more depth than the public site. Each lesson is a few minutes: watch, read the key points, try the question.",
       "draft": "First outline",
       "draftNote": "Lesson outlines are a first draft for the team to correct. Videos are still to be filmed.",
       "video": "Video to come",
@@ -573,7 +573,41 @@
       "tracks": {
         "bed": "Know the bed",
         "sell": "Sell it"
+      },
+      "all": "{modules} modules · about {minutes} minutes",
+      "begin": "Start the first lesson",
+      "resume": "Continue: {lesson}",
+      "allDone": "All lessons done",
+      "trackNotes": {
+        "bed": "What is inside, how it goes together and what moves the price.",
+        "sell": "The fitting, the hand-off, the words to use and your desk."
       }
+    },
+    "openTraining": "Open training",
+    "welcome": {
+      "eyebrow": "Welcome",
+      "headline": "Let's fit *your bed.*",
+      "body": "A few questions about how you sleep, an optional photo, and your bed comes together on this screen. It takes about three minutes.",
+      "lines": [
+        [
+          "check",
+          "Everything you tell us stays on this screen. Nothing is saved or sent while you answer."
+        ],
+        [
+          "scan",
+          "A photo is optional. It is used here to read your outline, never uploaded and never kept."
+        ],
+        [
+          "email",
+          "At the end you choose: email it to yourself, share it with your associate, or neither."
+        ],
+        [
+          "swap",
+          "When you are done the screen is cleared for the next person."
+        ]
+      ],
+      "go": "Start my fitting",
+      "short": "Private: your answers and photo stay on this screen and are cleared when you finish."
     }
   },
   "associateEmail": "jordan@samplesleepgallery.example",
