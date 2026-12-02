@@ -3,13 +3,13 @@
  * Two sides across, three zones head to foot, true to size: each block is 30 inches wide and a third of
  * 80 long. Bottom up: a thin gray base, six 8 inch coil blocks, six 4 inch comfort blocks (half the coils).
  *
- * It shows the two layers a person can change and nothing else (Patrick, 2026-12-02). The top, one solid
- * piece that zips over everything, is the same on every build of a bed, so the builder leaves it off and
- * the blocks stay in view.
+ * Every block is a closed glass cube you can see through, and so is the top when a build names one: where
+ * they overlap, the colors mix (Patrick, 2026-12-02). Sleep Fit shows the two layers a person can change;
+ * Customize your own adds the top and opens the layers up while each one is set.
  *
  * Color says what a piece is (js/shared/lineup.js). Gray is the base of every build: the coils come in
- * three grays, light, medium and heavier, one per support level. A comfort block takes its foam's color,
- * purple for hybrid foam, blue for memory foam, oat for latex, and is fuller the firmer it is.
+ * three grays, one per support level. A comfort block takes its foam's color, orchid for hybrid foam, sky
+ * for memory foam, apricot for natural latex foam, in a deeper tint the firmer it is.
  *
  * The bed is drawn once and then only updated, so changes animate. Styles: css/pages/fit.css (.block-bed).
  */
@@ -53,6 +53,9 @@ const listed = values => [...new Set(values)];
  *   model    1 Hybrid, 2 Performance, 3 Natural (kept on the bed for styling; the pieces come from `sides`)
  *   sides    [{ support: [3 levels], comfort: [3 levels], foams: [3 of latex | memory | hybrid] }, the same for side two]
  *   earned   [n, n] how many layers each side has so far, bottom up (0 to 2); left out = both
+ *   shown    { support: [bool, bool], comfort: [bool, bool] } instead of earned, when the layers do not
+ *            arrive bottom up (Customize your own sets the feel before the support)
+ *   topColor a color for the top instead of its own; etched: true draws the mirrored lightning lines on it
  *   waiting  true: a piece not earned yet sits in its place as a clear block, so the whole bed always shows
  *            (the fitting). Left out, it waits out of sight above the bed.
  *   solo     one sleeper: both sides are theirs
@@ -64,6 +67,8 @@ const listed = values => [...new Set(values)];
  *            (zone left out: all three of that side; both: the same pieces on the two sides)
  *   names    a label for each side
  *   top      "smooth" or "quilted": draws the one-piece top (left out: no top, as in Sleep Fit)
+ *   open     "top", "comfort" or "support": the layers lift apart so that layer is in clear view (see fit.css);
+ *            left out, the bed is closed
  *   topUp    true: the top hovers above the bed, see-through, so the blocks under it stay in view
  *   flights  true: pieces fly in from around the bed instead of lowering straight down
  *   words    { layers: { comfort, support }, foams: { latex, memory, hybrid }, coils, topNote } for the legend
@@ -92,11 +97,11 @@ export function showBlockBed(holder, state) {
     for (const block of el.querySelectorAll(".bb-blk")) {
       const side = Number(block.dataset.side), zone = Number(block.dataset.zone);
       if (layer === "support") setPiece(block, coilColor(sides[side].support[zone]), 0.9);
-      else setPiece(block, foamColor(sides[side].foams?.[zone]), FOAM_FULLNESS[sides[side].comfort[zone]] ?? 0.6);
-      block.classList.toggle("is-in", earned[side] > index);
+      else setPiece(block, foamColor(sides[side].foams?.[zone], sides[side].comfort[zone]), FOAM_FULLNESS[sides[side].comfort[zone]] ?? 0.6);
+      block.classList.toggle("is-in", state.shown ? Boolean(state.shown[layer]?.[side]) : earned[side] > index);
     }
     const row = bed.querySelector(`.bb-legend [data-layer="${layer}"]`);
-    row.hidden = Math.max(...earned) <= index;
+    row.hidden = state.shown ? !state.shown[layer]?.some(Boolean) : Math.max(...earned) <= index;
     if (state.words) {
       row.querySelector(".bb-legend-name").textContent = state.words.layers[layer];
       row.querySelector(".bb-legend-how").textContent = layer === "support" ? state.words.coils
@@ -106,11 +111,13 @@ export function showBlockBed(holder, state) {
     }
   });
   const topSheet = bed.querySelector(".bb-top .bb-sheet");
-  if (state.top) setPiece(topSheet, COLORS.top[state.top] || COLORS.top.smooth, 0.92);
-  topSheet.classList.toggle("is-in", Boolean(state.top) && Math.min(...earned) >= LAYERS.length);
+  if (state.top) setPiece(topSheet, state.topColor || COLORS.top[state.top] || COLORS.top.smooth, 0.92);
+  topSheet.classList.toggle("is-in", Boolean(state.top) && (Boolean(state.shown) || Math.min(...earned) >= LAYERS.length));
+  bed.classList.toggle("has-etched-top", Boolean(state.etched));
   bed.dataset.top = state.top || "";
   bed.classList.toggle("is-top-up", Boolean(state.topUp));
   bed.classList.toggle("has-flights", Boolean(state.flights));
+  if (state.open) bed.dataset.open = state.open; else delete bed.dataset.open;
   bed.querySelector(".bb-top-note").textContent = Math.min(...earned) >= LAYERS.length ? state.words?.topNote || "" : "";
 
   if (state.pop) {

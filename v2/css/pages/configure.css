@@ -137,3 +137,56 @@
 }
 @media (prefers-reduced-motion: reduce) { .cz-flip { transition: none; } .cz-price-now b.is-tick { animation: none; } }
 .cz-size-note { margin: var(--space-2) 0 0; font-size: var(--step--1); color: var(--text-muted); line-height: 1.4; }
+
+/* ---------- Round two (Patrick, 2026-12-02) ---------- */
+/* Before a path is picked there is no bed and no price: only the card, in the middle */
+.cz:not(.is-started) .cz-art, .cz:not(.is-started) .cz-price { display: none; }
+/* Small squircle buttons, where underlined links used to be */
+.cz-chip { --sq-r: 13px; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-4); border: 0; border-radius: 13px; corner-shape: squircle; background: rgb(255 255 255 / 0.6); box-shadow: 3px 3px 8px var(--soft-lo, rgb(120 90 80 / 0.18)), -3px -3px 8px var(--soft-hi, rgb(255 255 255 / 0.9)); font: inherit; font-size: var(--step--1); font-weight: 700; color: inherit; text-decoration: none; cursor: pointer; transition: translate 0.15s, box-shadow 0.15s; }
+.cz-chip:hover { translate: 0 -1px; }
+.cz-chip:active { translate: 0 1px; box-shadow: inset 2px 2px 5px var(--soft-lo, rgb(120 90 80 / 0.18)); }
+.cz-chips { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+/* Zone questions */
+.cz-zone legend { font-size: var(--step-0); font-weight: 700; line-height: 1.25; }
+.cz-all { padding: var(--space-3) var(--space-4) var(--space-4); border: 0; border-top: 0; border-radius: 18px; corner-shape: squircle; background: rgb(255 255 255 / 0.45); }
+.cz-all legend { float: left; width: 100%; padding: 0; font-size: var(--step--1); font-weight: 700; }
+.cz-all .seg-row { clear: both; }
+/* Each zone, with its picks and a foam swap */
+.cz-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.cz-top-row > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+.cz-shared { font-size: var(--step--1); color: var(--text-muted); }
+.cz-each { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.cz-each-zone { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-4); align-items: center; padding: var(--space-3) var(--space-4) var(--space-4); border-radius: 20px; corner-shape: squircle; background: rgb(255 255 255 / 0.45); }
+.cz-each-zone h3 { display: inline-flex; align-items: center; gap: 8px; font-size: var(--step-0); font-weight: 800; }
+.cz-each-zone dl { margin: 0; display: flex; gap: var(--space-4); font-size: var(--step--1); }
+.cz-each-zone dl div { display: grid; text-align: right; }
+.cz-each-zone dt { color: var(--text-muted); font-size: 0.72rem; }
+.cz-each-zone dd { margin: 0; font-weight: 700; }
+.cz-swap { grid-column: 1 / -1; }
+.cz-swap legend { margin-bottom: 4px; font-size: 0.72rem; color: var(--text-muted); }
+.cz-swap .seg span { font-size: var(--step--1); }
+@media (min-width: 62rem) {
+  .cz:not(.is-started) { grid-template-columns: minmax(0, 40rem); justify-content: center; }
+  .cz:not(.is-started) .cz-side { position: static; grid-row: 2; }
+}
+
+/* ---------- The real bed, at the end ----------
+   Once the build is done the glass bed gives way to the real one (js/configure/real-bed.js), in the same place.
+   Under it: which of the two is showing, "Look inside", and the color key while it is open. */
+@media (min-width: 60rem) { .cz-art { position: relative; top: auto; } }   /* on phones it is already pinned (sticky) */
+.cz-real { position: absolute; inset: 0; }
+.cz-real[hidden] { display: none; }
+.cz-real canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; outline-offset: -4px; animation: cz-real-in 0.7s var(--ease) both; }
+.cz-real canvas:active { cursor: grabbing; }
+@keyframes cz-real-in { from { opacity: 0; } }
+.cz-bed { transition: opacity 0.6s var(--ease); }
+.shows-real .cz-bed { opacity: 0; pointer-events: none; }
+.cz-view { order: 2; position: relative; z-index: 4; display: grid; justify-items: center; gap: var(--space-3); padding-block: var(--space-3); }
+.cz-view[hidden] { display: none; }
+.cz-view .seg-row { width: min(100%, 22rem); }
+.cz-view-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-4); margin: 0; }
+.cz-view-note { margin: 0; font-size: var(--step--1); color: var(--text-muted); }
+.cz-key { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: var(--step--1); }
+.cz-key li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-4); }
+.cz-key b { min-width: 4.5rem; }
+.cz-key span { display: inline-flex; align-items: center; gap: 6px; }

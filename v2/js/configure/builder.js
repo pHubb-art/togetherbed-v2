@@ -20,8 +20,12 @@ import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { FOAMS, MODELS, MODEL_IDS, bedPrice, topStep, foamStep } from "../shared/lineup.js";
 import { encodeBed } from "../shared/bed-code.js";
 
-/** The cards a sleeper is walked through, in order. The top belongs to the whole bed, so only the first sleeper sees it. */
-export const STEPS = ["top", "foam", "support", "firmness", "done"];
+/**
+ * The cards a sleeper is walked through, in order (Patrick, 2026-12-02): the top, then the feel of the comfort layer
+ * zone by zone, then the support zone by zone, then "each zone", where every zone shows its picks and its foam
+ * can be swapped. The top belongs to the whole bed, so only the first sleeper sees it.
+ */
+export const STEPS = ["top", "feel", "support", "done"];
 export const stepsFor = side => (side === 0 ? STEPS : STEPS.filter(step => step !== "top"));
 
 const three = value => [value, value, value];
@@ -31,7 +35,7 @@ const copySide = side => ({ ...side, foams: [...side.foams], support: [...side.s
 
 /** A new build: nothing started yet, one sleeper, the Performance bed in Queen. */
 export function newBuild() {
-  return { started: [false, false], partner: false, size: "Q", top: 2, sides: [standardSide(), standardSide()], step: ["top", "foam"], showing: 0 };
+  return { started: [false, false], partner: false, size: "Q", top: 2, sides: [standardSide(), standardSide()], step: ["top", "feel"], showing: 0 };
 }
 
 /** A saved build is only used if it still has the shape this page writes. */
@@ -88,7 +92,7 @@ export function withLevel(build, side, layer, zone, level) {
 export function withPartner(build, on) {
   if (on === build.partner) return build;
   const sides = [copySide(build.sides[0]), on ? { ...copySide(build.sides[0]), from: "fresh", name: "", fit: null } : copySide(build.sides[0])];
-  return { ...build, partner: on, sides, size: on && build.size === "X" ? "Q" : build.size, started: [build.started[0], false], step: [build.step[0], "foam"], showing: on ? 1 : 0 };
+  return { ...build, partner: on, sides, size: on && build.size === "X" ? "Q" : build.size, started: [build.started[0], false], step: [build.step[0], "feel"], showing: on ? 1 : 0 };
 }
 
 /** Move a sleeper's card forward or back (dir 1 or -1), or straight to a named step. */
@@ -138,4 +142,11 @@ export function supportNote(side) {
   if (!side.fit) return null;
   const moved = side.support.map((level, zone) => SUPPORT_LEVELS.indexOf(level) - SUPPORT_LEVELS.indexOf(side.fit.support[zone]));
   return moved.some(step => step < 0) ? "softer" : moved.some(step => step > 1) ? "firmer" : null;
+}
+
+/** Which layers of a side are on the bed yet: the comfort blocks arrive with "feel", the coils with "support". */
+export function layersShown(build, side) {
+  if (!build.started[side]) return { comfort: false, support: false };
+  const steps = stepsFor(side), at = steps.indexOf(build.step[side]);
+  return { comfort: at >= steps.indexOf("feel"), support: at >= steps.indexOf("support") };
 }

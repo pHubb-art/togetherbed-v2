@@ -894,7 +894,11 @@
       "K": [
         76,
         80
-      ], "C": [72, 84],
+      ],
+      "C": [
+        72,
+        84
+      ],
       "X": [
         38,
         80
@@ -1767,7 +1771,7 @@
     "start": {
       "eyebrow": "Customize your own",
       "headline": "Where do you *want to start?*",
-      "lede": "Four choices: your top, your foam, your support and your firmness. The price follows your picks.",
+      "lede": "Pick your path. Then your top, the feel of each zone and the support under it. The price shows as you pick.",
       "name": "Your first name",
       "nameHint": "Optional. It only labels your side on this screen.",
       "fresh": {
@@ -1818,10 +1822,9 @@
     },
     "steps": {
       "top": "Top",
-      "foam": "Foam",
+      "feel": "Feel",
       "support": "Support",
-      "firmness": "Firmness",
-      "done": "Done"
+      "done": "Each zone"
     },
     "stepOf": "Step {n} of {total}",
     "back": "Back",
@@ -1845,52 +1848,38 @@
     },
     "top": {
       "headline": "Pick *your top.*",
-      "body": "One piece that zips over the whole bed, so six blocks feel like one bed.",
+      "body": "One smooth piece that zips over the whole bed, so six blocks feel like one bed. Each top has its own color.",
       "options": {
         "1": {
           "title": "Hybrid top",
-          "body": "Smooth, with 2 inches of foam inside."
+          "body": "Light purple. Smooth, with 2 inches of foam inside."
         },
         "2": {
           "title": "Performance top",
-          "body": "Smooth, with 2 inches of foam inside. Our step up."
+          "body": "Blue. Smooth, with 2 inches of foam inside. Our step up."
         },
         "3": {
           "title": "Natural top",
-          "body": "Quilted with wool, with foam inside. Our finest top."
+          "body": "Green. Smooth, with wool and foam inside. Our finest top."
         }
       },
       "size": "Size",
       "shared": "The top is shared. {name} picked the {top}."
     },
-    "foam": {
-      "headline": "Pick *your foam.*",
-      "body": "The comfort layer, right under the top. It is what you feel first.",
-      "bodyPartner": "Each side can have its own foam.",
-      "mixed": "This side mixes foams from the fitting. Pick one to make it all the same.",
-      "whole": "Same foam head to toe"
-    },
     "support": {
       "headline": "Set *your support.*",
-      "body": "The coils underneath that hold you up. Heavier bodies need firmer support.",
-      "options": {
-        "Medium": "Lighter bodies, under about 135 lb",
-        "Firm": "Most bodies, 135 to 205 lb",
-        "Extra Firm": "Bigger bodies, over about 205 lb"
-      },
-      "byZone": "Set each zone on its own",
-      "whole": "Same support head to toe",
+      "body": "The coils underneath hold you up, zone by zone. Heavier parts of you need firmer support.",
       "softer": "Softer than recommended for this body. Hips and shoulders can sink out of line.",
-      "firmer": "Much firmer than recommended for this body. It can press where you are heaviest."
-    },
-    "firmness": {
-      "headline": "Pick *your firmness,* head to toe.",
-      "body": "How soft the comfort layer feels under each part of you. This one is all preference.",
-      "all": "Or set all three at once",
-      "notes": {
-        "Plush": "Sink in",
-        "Medium": "Balanced",
-        "Firm": "On top"
+      "firmer": "Much firmer than recommended for this body. It can press where you are heaviest.",
+      "questions": [
+        "Do you want firm support around your shoulders?",
+        "Do you want firm support in your hips and lower back?",
+        "Do you want firm support for your legs?"
+      ],
+      "answers": {
+        "Medium": "Medium",
+        "Firm": "Firm",
+        "Extra Firm": "Extra firm"
       }
     },
     "zones": [
@@ -1899,19 +1888,26 @@
       "Legs"
     ],
     "done": {
-      "headline": "{name}'s side *is set.*",
-      "headlineYou": "Your side *is set.*",
-      "headlineSolo": "Your bed *is built.*",
-      "rows": {
-        "top": "Top",
-        "foam": "Foam",
-        "support": "Support",
-        "firmness": "Firmness"
-      },
-      "change": "Change",
-      "on": "{zone} {level}",
+      "headline": "{name}'s zones *are set.*",
+      "headlineYou": "Your zones *are set.*",
+      "headlineSolo": "Each zone *is set.*",
       "waiting": "Waiting on {name}'s side.",
-      "waitingNoName": "Waiting on your partner's side."
+      "waitingNoName": "Waiting on your partner's side.",
+      "body": "Here is every zone and what you picked. Swap the foam in any zone and the price follows. Any foam works under any top.",
+      "feel": "Feel",
+      "support": "Support",
+      "foam": "Foam",
+      "top": "Top",
+      "changeTop": "Change top",
+      "changeFeel": "Change feel",
+      "changeSupport": "Change support",
+      "foamShort": {
+        "hybrid": "Hybrid",
+        "memory": "Memory",
+        "latex": "Natural latex"
+      },
+      "foamPrice": "{foam} {price}",
+      "aBlock": "per zone"
     },
     "partner": {
       "add": "Add a partner's side",
@@ -1936,6 +1932,38 @@
       },
       "coils": "butterfly coils"
     },
-    "noscript": "Customize your own needs JavaScript. You can also get fitted in a store."
+    "noscript": "Customize your own needs JavaScript. You can also get fitted in a store.",
+    "feel": {
+      "headline": "Set *the feel.*",
+      "body": "The comfort layer is what you feel first. Answer for each part of you. This one is all preference.",
+      "all": "Want all three the same? Set it here.",
+      "questions": [
+        "How do you want it to feel on your shoulders?",
+        "How do you want it to feel on your hips?",
+        "How do you want it to feel on your legs?"
+      ],
+      "notes": {
+        "Plush": "Sink in",
+        "Medium": "Balanced",
+        "Firm": "On top"
+      }
+    },
+    "real": {
+      "label": "What you are looking at",
+      "views": {
+        "glass": "Your colors",
+        "real": "The real bed"
+      },
+      "canvas": "The real bed in 3D. Drag, or use the left and right arrow keys, to turn it.",
+      "loading": "Building the real bed.",
+      "open": "Look inside",
+      "close": "Close it up",
+      "hint": "Drag to turn it.",
+      "failed": "The 3D bed could not load on this device. Your colors show the same build.",
+      "queen": "Shown as a queen.",
+      "coils": "Coils",
+      "comfort": "Comfort",
+      "top": "Top"
+    }
   }
 }

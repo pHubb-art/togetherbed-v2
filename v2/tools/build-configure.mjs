@@ -33,13 +33,14 @@ const data = {
 };
 
 writePage("configure/index.html", pageHtml({
-  madeBy: "build-configure.mjs", toRoot, current: "configure", styles: ["fit", "configure"], bodyClass: "cz-page",
+  madeBy: "build-configure.mjs", toRoot, current: "configure", styles: ["fit", "configure"], bodyClass: "cz-page", threeD: true,
   title: text.title, description: text.description,
   scripts: ["js/configure/main.js"],
   main: `<main id="main" class="cz" data-cz>
     <h1 class="visually-hidden">${escapeHtml(text.crumb)}</h1>
     <div class="cz-side">
-      <div class="cz-art" aria-hidden="true"><div class="cz-bed" data-bed></div></div>
+      <div class="cz-art"><div class="cz-bed" data-bed aria-hidden="true"></div><div class="cz-real" data-real hidden><canvas tabindex="0" aria-label="${escapeHtml(text.real.canvas)}"></canvas></div></div>
+      <div class="cz-view" data-view hidden></div>
       <div class="cz-price" data-price aria-live="polite"></div>
       <div class="cz-foot" data-foot></div>
     </div>

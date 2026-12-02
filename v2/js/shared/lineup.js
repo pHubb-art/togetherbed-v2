@@ -35,23 +35,34 @@ export const MODEL_OF_FOAM = { hybrid: 1, memory: 2, latex: 3 };
 export const TOPS = ["smooth", "quilted"];
 
 /**
- * Colors (Patrick, 2026-12-02). Gray is the base of every build: the shell, and the coils in three grays,
- * light, medium and heavier, one per support level. Foam colors sit on top of the gray like glass, so the
- * same foam reads lighter over soft support and deeper over firm support.
- *   hybrid foam   purple   Lilac, from the Warm Layers palette
- *   memory foam   blue     Mist, new beside the palette
- *   latex         earthy   Oat, a lighter, earthier Honey
+ * Colors: the system Patrick approved on 2026-12-02 (/mnt/project-files/design-system/team-colors-1202/COLOR-SYSTEM.md).
+ * Gray is the base of every build: the shell, and the coils in three neutral grays, one per support level.
+ * Each foam is its brand color in three depths, and the depth IS the firmness: lighter is softer.
+ *   natural latex foam   Apricot   plush #F7DBB7, medium #E8A875, firm #D16F6C
+ *   hybrid foam          Orchid    plush #F3C8EF, medium #D199CC, firm #8070A7
+ *   memory foam          Sky       plush #D6FCFF, medium #78C2E8, firm #6185AB
+ * A foam block over a coil block mixes into that zone's own color (the glass does the mixing on screen). The two
+ * sides of a bed never overlap: the overlap is foam over coil, zone by zone.
  */
 export const COLORS = {
-  base: "#E6E2DF",
-  coil: { Medium: "#D5D0CC", Firm: "#AFA9A5", "Extra Firm": "#878180" },
-  foam: { latex: "#E3C792", memory: "#8DB5E2", hybrid: "#B7A3D9" },
-  top:  { smooth: "#F4F1EE", quilted: "#F3E9D6" }
+  base: "#ECEBEB",   // the E4E2E2 family, a shade lighter than a medium coil so the two never read as one piece
+  coil: { Medium: "#E4E2E2", Firm: "#9F9E9E", "Extra Firm": "#595959" },
+  foam: { latex: "#E8A875", memory: "#78C2E8", hybrid: "#D199CC" },   // each foam at medium: its brand color
+  foamTints: {
+    latex:  { Plush: "#F7DBB7", Medium: "#E8A875", Firm: "#D16F6C" },
+    hybrid: { Plush: "#F3C8EF", Medium: "#D199CC", Firm: "#8070A7" },
+    memory: { Plush: "#D6FCFF", Medium: "#78C2E8", Firm: "#6185AB" }
+  },
+  top:  { smooth: "#F4F1EE", quilted: "#F3E9D6" },
+  /* The three tops as glass (Patrick, 2026-12-02): light purple, blue and green, each etched with the lightning lines. */
+  tops: { 1: "#CFC2EA", 2: "#A9C8EC", 3: "#B4D2B3" }
 };
+export const topColor = line => COLORS.tops[line] || COLORS.tops[2];
 export const coilColor = level => COLORS.coil[level] || COLORS.coil.Firm;
-export const foamColor = foam => COLORS.foam[foam] || COLORS.foam.memory;
-/** How full a comfort block's color is for each level: firmer is fuller. */
-export const FOAM_FULLNESS = { Plush: 0.4, Medium: 0.66, Firm: 0.92 };
+/** A foam's color at a firmness (Plush, Medium or Firm). Firmness left out: medium, the foam's brand color. */
+export const foamColor = (foam, feel = "Medium") => (COLORS.foamTints[foam] || COLORS.foamTints.memory)[feel] || COLORS.foam[foam] || COLORS.foam.memory;
+/** How full a comfort block's glass is. The same at every level since 2026-12-02: firmness is the tint now. */
+export const FOAM_FULLNESS = { Plush: 0.66, Medium: 0.66, Firm: 0.66 };
 
 /**
  * The price of one bed before its size (Patrick, 2026-12-02): the Hybrid bed's price, plus what the top adds,
