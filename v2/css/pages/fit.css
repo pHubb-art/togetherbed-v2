@@ -429,7 +429,7 @@
 }
 
 /* ---------- The camera (js/fit-page/camera.js): approval, line-up guides, review ---------- */
-button.choice { width: 100%; border: 0; font: inherit; color: inherit; text-align: left; }
+button.choice { width: 100%; font: inherit; color: inherit; text-align: left; }
 .fit-camera { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--text); overflow: auto; }
 .fit-camera::backdrop { background: var(--bg); }
 .cam-shell { position: relative; min-height: 100%; display: grid; place-items: center; padding: var(--space-5) var(--space-4); }
