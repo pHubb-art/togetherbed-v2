@@ -78,12 +78,12 @@
     {
       "id": "smooth",
       "label": "Smooth top",
-      "note": "One solid piece with 2 inches of foam inside. Hybrid and Performance."
+      "note": "One solid piece with about an inch of foam inside. Hybrid and Performance."
     },
     {
       "id": "quilted",
       "label": "Quilted top with wool",
-      "note": "One solid piece, quilted with wool, with 1 to 2 inches of foam inside. Natural."
+      "note": "One solid piece, quilted with wool, with about an inch of foam inside. Natural."
     }
   ],
   "prebuilds": [

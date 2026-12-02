@@ -75,7 +75,7 @@ export const WORDS = {
     memory: "A slow, close hug. It shapes around you and takes pressure off shoulders and hips.",
     hybrid: "In between: it contours a little and bounces back, so it is easy to turn over.",
     latex: "Springy and lifted. You lie on it more than in it, and it bounces back fast.",
-    smooth: "One solid piece with 2 inches of foam inside. It zips over the blocks, so six pieces feel like one bed.",
+    smooth: "One solid piece with about an inch of foam inside. It zips over the blocks, so six pieces feel like one bed.",
     quilted: "One solid piece, quilted with wool, with a layer of foam inside. It zips over the blocks, so six pieces feel like one bed."
   },
   materialsTitle: "What each piece is",
