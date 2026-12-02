@@ -1,6 +1,6 @@
 /**
  * The one header every page shares, kept to a few words (Patrick, 2026-11-29):
- *   the logo, then "Mattresses" and "Bedding" with the black "Get fitted for your bed" button and "Customize your own" beside them,
+ *   the logo, then "Mattresses" and "Bedding" with the black "Get fitted" button and "Customize your own" beside them,
  *   then the cart and search.
  * On wide screens, Mattresses and Bedding open a mega menu on hover (or focus): links down the left,
  * photo cards with a see-through caption on the right. On phones the departments fold into the
@@ -199,6 +199,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
         </ul>
       </nav>
       <div class="header-actions">
+        <a class="header-signin" href="${toRoot}account/"${here("account")} aria-label="Sign in">${icon("account")}<span>Sign in</span></a>
         <a class="header-icon header-cart" href="${toRoot}cart/"${here("cart")} aria-label="${escapeHtml(nav.cart)}">${icon("cart")}<span class="cart-count" data-cart-count hidden>0</span></a>
         <button class="header-icon search-button" type="button" aria-expanded="false" aria-controls="site-search" aria-label="${escapeHtml(nav.search)}">${icon("search")}</button>
         <a class="btn btn-small header-build" href="${toRoot}fit/"${here("fit")}>${escapeHtml(nav.build)}</a>

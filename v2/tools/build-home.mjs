@@ -98,8 +98,9 @@ const words2 = (block, callouts, options = {}) => words(block, options).replace(
    Each is [color, alpha, class]: the class places it (css/pages/home.css, "Colour shapes"). */
 const shapes = (...list) => `<div class="shapes" aria-hidden="true">${list.map(([color, alpha, name]) =>
   `<i class="shape ${name}" style="--c:var(--color-${color});--a:${alpha}"></i>`).join("")}</div>`;
-/* Her thought, above her in a frosted squircle with two small dots trailing down to her: Nico beside a bed */
-const thought = block => `<div class="thought"><i class="thought-glass"></i><img src="${toRoot}media/story/${block.thought.file}" width="900" height="900" alt="${escapeHtml(block.thought.alt)}" decoding="async"><i class="thought-dot d1"></i><i class="thought-dot d2"></i></div>`;
+/* Her thought, in a frosted squircle beside her head: three small squircles rise from her head into it, one
+   after another, then the thought opens (Patrick 2026-12-02). Inside: Nico beside a bed */
+const thought = block => `<div class="thought"><i class="thought-glass"></i><img src="${toRoot}media/story/${block.thought.file}" width="900" height="900" alt="${escapeHtml(block.thought.alt)}" decoding="async"><i class="thought-dot d1"></i><i class="thought-dot d2"></i><i class="thought-dot d3"></i></div>`;
 const glass = (name, color, alpha) => `<i class="glass sq ${name}" style="--c:var(--color-${color});--a:${alpha}"></i>`;
 
 // "enter" is how a scene arrives: "cut" like a film cut, or "sheet", sliding up over the scene before it

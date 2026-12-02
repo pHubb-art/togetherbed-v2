@@ -158,7 +158,7 @@
           { "icon": "in_store", "title": "Lie on it first", "body": "Our stores build your sides with you before you decide." }
         ] },
         { "type": "partner", "headline": "Made with *PureCare.*", "body": "Our sheets, pillows and mattress protectors come from PureCare, chosen to keep each side cool, clean and comfortable.", "buttons": [["Shop bedding", "shop/", "quiet"]] },
-        { "type": "cta", "headline": "Find *your build.*", "body": "A few questions about each of you, and you'll see your bed layer by layer.", "buttons": [["Get fitted for your bed", "fit/"], ["Visit a store", "stores/", "quiet"]] }
+        { "type": "cta", "headline": "Find *your build.*", "body": "A few questions about each of you, and you'll see your bed layer by layer.", "buttons": [["Get fitted", "fit/"], ["Visit a store", "stores/", "quiet"]] }
       ]
     }
   ],

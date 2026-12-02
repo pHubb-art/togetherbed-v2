@@ -4,7 +4,7 @@
  * A bed page works like any shop product page: photos with a thumbnail strip, a buying box
  * (availability, price, size, dimensions, what happens next, reassurance), what is inside,
  * specs and dimensions, questions, and a comparison of the three beds.
- * One difference: the main button is "Get fitted for your bed", which opens the fitting, instead of "Add to cart".
+ * One difference: the main button is "Get fitted", which opens the fitting, instead of "Add to cart".
  * On phones a small bar with the price and that button stays at the bottom once the main one scrolls away.
  *   npm run build
  */

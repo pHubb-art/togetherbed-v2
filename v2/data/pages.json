@@ -160,7 +160,7 @@
         ],
         "endHeadline": "A bed built for *both of you.*",
         "endBody": "Answer a few questions about each of you and watch your bed come together.",
-        "cta": "Get fitted for your bed",
+        "cta": "Get fitted",
         "second": "See the three beds",
         "clip": "elena-and-nico-in-bed",
         "ground": "#cfae9a",
@@ -262,7 +262,7 @@
     "hero": {
       "headline": "A bed built for *both of you.*",
       "body": "Two sleepers, two feels, one bed. Each side is built for the person on it: a bed for your shoulders, a bed for your hips, a bed for your feet.",
-      "cta": "Get fitted for your bed",
+      "cta": "Get fitted",
       "second": "See the three beds",
       "photoPhone": "l07-p",
       "photoWide": "a09-p",
@@ -779,7 +779,7 @@
     "from": "From",
     "placeholder": "Queen. Other sizes are placeholder prices.",
     "size": "Size",
-    "cta": "Get fitted for your bed",
+    "cta": "Get fitted",
     "store": "Try it in a store",
     "why": "No Add to cart: every together bed is built for the people sleeping on it.",
     "where": {
@@ -915,7 +915,7 @@
         "Every part lifts out by hand."
       ]
     ],
-    "stickyCta": "Get fitted for your bed",
+    "stickyCta": "Get fitted",
     "inside": {
       "headline": "What is *inside.*",
       "body": "Every together bed is built the same way, seen here from the side. You choose two layers, block by block. The top is one piece, so it feels like one bed.",
@@ -1061,7 +1061,7 @@
     "lede": "Every together bed is built the same way: two sides, three zones, six coil blocks and six comfort blocks under one solid top. What changes is the foam you lie on and the top over it.",
     "layersLabel": "Inside, bottom to top",
     "see": "See {name}",
-    "build": "Get fitted for your bed",
+    "build": "Get fitted",
     "tableHeadline": "Side by *side.*",
     "rows": [
       [
@@ -1275,7 +1275,7 @@
         "color": "honey"
       }
     ],
-    "fitCta": "Get fitted for your bed",
+    "fitCta": "Get fitted",
     "storeCta": "Find a store",
     "artLabels": {
       "coils": "Three coil blocks: medium, firm, extra firm",
@@ -1323,8 +1323,8 @@
     "headline": "Your cart",
     "ui": {
       "empty": "Your cart is empty.",
-      "emptyBody": "Get fitted for your bed first. Once Sleep Fit gives you a pattern, you can add the bed here. Sheets, pillows and protectors can go in any time.",
-      "build": "Get fitted for your bed",
+      "emptyBody": "Get fitted first. Once Sleep Fit gives you a pattern, you can add the bed here. Sheets, pillows and protectors can go in any time.",
+      "build": "Get fitted",
       "sheets": "Shop sheets",
       "pillows": "Shop pillows",
       "code": "Pattern",
@@ -1425,7 +1425,7 @@
       "fitting": {
         "title": "Your fitting",
         "none": "You have not been fitted yet. A few questions about each of you, about three minutes, and your bed comes together.",
-        "start": "Get fitted for your bed",
+        "start": "Get fitted",
         "custom": "Customize your own",
         "has": "Your fitting is saved. Pick it up, change it or start again.",
         "again": "Open my fitting"
@@ -1784,7 +1784,7 @@
         "body": "Pick a sleeper with a body like yours and begin with their bed."
       },
       "unsure": "Not sure where to start?",
-      "unsureLink": "Get fitted for your bed"
+      "unsureLink": "Get fitted"
     },
     "partnerStart": {
       "eyebrow": "Your partner's side",

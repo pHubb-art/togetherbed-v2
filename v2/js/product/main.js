@@ -3,7 +3,7 @@
  * - Photos: js/shared/gallery.js (swipe, a thumbnail strip with arrows, full screen).
  * - Size: updates the price and the dimensions.
  * - On phones, a bar with the price and the button slides up once the main button is off screen.
- * The form itself is plain HTML: "Get fitted for your bed" opens Sleep Fit with the choices in the address.
+ * The form itself is plain HTML: "Get fitted" opens Sleep Fit with the choices in the address.
  */
 import { setupGallery } from "../shared/gallery.js";
 import { readState } from "../shared/storage.js";

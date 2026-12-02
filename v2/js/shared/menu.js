@@ -8,6 +8,8 @@
 /* ---------- Every page opens at its top ----------
    A link to another page always lands at the top, and so does coming back to one with the browser's
    back button, rather than wherever it was left. A link to a place on a page (#...) still goes there. */
+import "./squircle.js";   // true squircles in Safari too
+
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 const toTop = () => { if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" }); };
 toTop();
