@@ -122,15 +122,18 @@ function stepFoot(side, step) {
     </div>`;
 }
 
+/** The size picked, as data/beds.json describes it. */
+const sizeNow = () => data.sizes.find(size => size.id === build.size) || data.sizes[0];
+
 function topCard(side) {
-  const words = text.top, sizes = data.sizes.map(size => ({ id: size.id, label: size.label, off: size.id === "X" && build.partner }));
+  const words = text.top, sizes = data.sizes.map(size => ({ id: size.id, label: size.short || size.label, off: size.sides === 1 && build.partner }));
   return `${stepHead(side, "top")}
     <h2 class="cz-title" tabindex="-1">${headline(words.headline)}</h2>
     <p class="cz-lede">${escapeHtml(words.body)}</p>
     <div class="choices">${data.lines.map(line => optionHtml({
       name: "top", value: line.id, checked: build.top === line.id, title: words.options[line.id].title, body: words.options[line.id].body,
-      tag: addWords(topAdd(line.id, data.pricing)) })).join("")}</div>
-    <fieldset class="seg-group cz-size"><legend>${escapeHtml(words.size)}</legend>${segHtml({ name: "size", label: words.size, value: build.size, options: sizes })}</fieldset>
+      tag: addWords(topAdd(line.id, data.pricing, sizeNow())) })).join("")}</div>
+    <fieldset class="seg-group cz-size"><legend>${escapeHtml(words.size)}</legend>${segHtml({ name: "size", label: words.size, value: build.size, options: sizes })}<p class="cz-size-note num">${escapeHtml(sizeNow().note || "")}</p></fieldset>
     ${stepFoot(side, "top")}`;
 }
 
@@ -140,13 +143,13 @@ const zoneRows = (side, layer, options, values, fit) => `<div class="cz-zones">$
 
 function foamCard(side) {
   const words = text.foam, own = build.sides[side], one = sideFoam(own), byZone = view[side].zones.foam || !one;
-  const blocks = build.partner ? 3 : 6;   // one sleeper's foam fills the whole bed
+  const blocks = build.partner || sizeNow().sides === 1 ? 3 : 6;   // one sleeper's foam fills the whole bed; a Twin XL is one side
   return `${stepHead(side, "foam")}
     <h2 class="cz-title" tabindex="-1">${headline(words.headline)}</h2>
     <p class="cz-lede">${escapeHtml(words.body)}${build.partner ? ` ${escapeHtml(words.bodyPartner)}` : ""}</p>
-    ${byZone ? `<p class="cz-zone-price num">${escapeHtml(data.foams.map(foam => `${foam.label} ${addWords(foamAdd(foam.id, data.pricing) * (build.partner ? 1 : 2)).toLowerCase()}`).join(" · "))} ${escapeHtml(text.price.aZone)}</p>` + zoneRows(side, "foam", data.foams.map(foam => ({ id: foam.id, label: foam.label.replace(/ foam$/, "") })), own.foams) : `<div class="choices">${data.foams.map(foam => optionHtml({
+    ${byZone ? `<p class="cz-zone-price num">${escapeHtml(data.foams.map(foam => `${foam.label} ${addWords(foamAdd(foam.id, data.pricing, sizeNow()) * (blocks / 3)).toLowerCase()}`).join(" · "))} ${escapeHtml(text.price.aZone)}</p>` + zoneRows(side, "foam", data.foams.map(foam => ({ id: foam.id, label: foam.label.replace(/ foam$/, "") })), own.foams) : `<div class="choices">${data.foams.map(foam => optionHtml({
       name: "foam", value: foam.id, checked: one === foam.id, title: foam.label, body: foam.feel,
-      tag: addWords(foamAdd(foam.id, data.pricing) * blocks, build.partner), swatch: swatchHtml(foamColor(foam.id)) })).join("")}</div>`}
+      tag: addWords(foamAdd(foam.id, data.pricing, sizeNow()) * blocks, build.partner), swatch: swatchHtml(foamColor(foam.id)) })).join("")}</div>`}
     <button class="cz-toggle" type="button" data-zones="foam" aria-pressed="${byZone}">${escapeHtml(byZone ? text.foam.whole : text.support.byZone)}</button>
     ${stepFoot(side, "foam")}`;
 }

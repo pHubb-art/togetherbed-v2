@@ -9,7 +9,7 @@
  */
 import { loadJson } from "../shared/load-json.js";
 import { saveState, readState, clearState } from "../shared/storage.js";
-import { isSolo, newFlow, nextScreen, previousScreen, withAnswer, skipToResult, continueSolo, progress, QUESTION_ORDER, startEngineer, openTuning, withZoneLevel, resetTuning, withBody, withWho, withBedPick } from "./flow.js";
+import { isSolo, newFlow, nextScreen, previousScreen, withAnswer, skipToResult, continueSolo, progress, QUESTION_ORDER, startEngineer, openTuning, withZoneLevel, resetTuning, withBody, withWho, withBedPick, withSize } from "./flow.js";
 import { buildBed } from "./build-bed.js";
 import { buildColor } from "./build-panes.js";
 import { showBlockBed, clearBlockBed } from "../shared/block-bed.js";
@@ -118,7 +118,7 @@ let wentAt = -1e4;   // when the screen last changed, so a double click cannot r
 function go(nextFlow) {
   flow = nextFlow;
   // Arriving at the three beds with none picked yet ("Help me choose"): start on the one the answers point to
-  if (["materials", "comfort", "result"].includes(flow.screen) && !lineIdOf(flow)) flow = { ...flow, model: { size: "Q", ...flow.model, bed: buildBed(flow, bedData).answersLine.slug } };
+  if (["materials", "comfort", "result"].includes(flow.screen) && !lineIdOf(flow)) flow = { ...flow, model: { size: flow.size || "Q", ...flow.model, bed: buildBed(flow, bedData).answersLine.slug } };
   if (flow.screen === "comfort") flow = { ...flow, focus: flow.solo ? 0 : (flow.focus ?? 0), zone: null };
   wentAt = performance.now();
   render();
@@ -180,7 +180,7 @@ function addBedToCart() {
     key: `bed|${code}|${size.id}`, kind: "bed", code, where: line.where,
     name: text.cartName.replace("{name}", line.name).replace("{code}", text.codes[line.id]),
     option: text.cartOption.replace("{size}", size.label).replace("{top}", text.tops[top] || top),
-    price: bedPrice(line.id, [0, 1].map(side => foamsFor(showing(bed), side)), bedData.pricing, bedData.lines.find(each => each.id === 1).fromPrice) + (size.priceAdd || 0), url: `beds/${line.slug}/`
+    price: bedPrice(line.id, [0, 1].map(side => foamsFor(showing(bed), side)), bedData.pricing, bedData.lines.find(each => each.id === 1).fromPrice, size), url: `beds/${line.slug}/`
   });
   let toast = document.querySelector(".toast");
   if (!toast) { toast = document.createElement("div"); toast.className = "toast"; toast.setAttribute("role", "status"); document.body.append(toast); }
@@ -299,6 +299,7 @@ function onWho(event) {
   const read = name => app.querySelector(`[name="${name}"]`)?.value;
   const picked = app.querySelector("[name='w-together']:checked")?.value;
   flow = withWho(flow, { names: [read("w-name0") ?? flow.names?.[0], read("w-name1") ?? flow.names?.[1]], together: picked ? picked === "both" : null });
+  if (flow.together && bedData.sizes.find(size => size.id === (flow.model?.size || flow.size))?.sides === 1) flow = withSize(flow, "Q");   // a Twin XL is a bed for one
   saveState(STORE, flow);
   if (event.target.name !== "w-together" || event.type !== "change") return;
   render({ moveFocus: false });
@@ -326,6 +327,7 @@ ACTIONS.camera = () => openCamera({ words: copy.fit.v2.camera, onPhoto: usePhoto
 app.addEventListener("change", event => {
   if (flow.screen === "tune") return onTuneChange(event.target);
   if (event.target.name?.startsWith("w-")) return onWho(event);
+  if (event.target.name === "b-size") { flow = withSize(flow, event.target.value); saveState(STORE, flow); render({ moveFocus: false }); return refocus(`[name="b-size"][value="${event.target.value}"]`); }
   if (event.target.name === "b-bed") { retune(withBedPick(flow, event.target.value)); return refocus(`[name="b-bed"][value="${event.target.value}"]`); }
   if (event.target.name === "m-bed") { retune(withBedFoams(withBedPick(flow, event.target.value))); return refocus(`[name="m-bed"][value="${event.target.value}"]`); }
   onAnswer(event);

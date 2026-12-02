@@ -11,8 +11,10 @@
 import { existsSync } from "node:fs";
 import { pageHtml, writePage, readData, photoHtml, photoFile, carouselHtml, headlineHtml, escapeHtml, money, iconHtml, galleryHtml } from "./page.mjs";
 import { modelTagHtml } from "../js/shared/model-tag.js";
+import { bedPrice } from "../js/shared/lineup.js";
 
 const copy = readData("copy"), pages = readData("pages"), beds = readData("beds");
+const hybridPrice = beds.lines.find(line => line.id === 1).fromPrice;   // every size and upgrade is priced up from the queen Hybrid
 const text = pages.bedPage, toRoot = "../../";
 
 /** One row of two or three choices, for example the sizes. The first is chosen to start. */
@@ -140,7 +142,7 @@ for (const bed of pages.beds) {
         <p class="buy-price num"><strong id="bed-price" data-base="${line.fromPrice}">${money(line.fromPrice)}</strong> <span id="bed-size-name">${escapeHtml(beds.sizes[0].label)}</span><small>${escapeHtml(text.placeholder)}</small></p>
         <form class="buy-form" id="buy-form" action="${toRoot}fit/" method="get">
           <input type="hidden" name="bed" value="${bed.slug}">
-          ${pickerHtml("size", text.size, beds.sizes.map(size => [size.id, size.label, ` data-add="${size.priceAdd}" data-dims="${dimsText(size.id)}" data-label="${escapeHtml(size.label)}"`]))}
+          ${pickerHtml("size", text.size, beds.sizes.map(size => [size.id, size.label, ` data-add="${bedPrice(line.id, null, beds.pricing, hybridPrice, size) - line.fromPrice}" data-dims="${dimsText(size.id)}" data-label="${escapeHtml(size.label)}"`]))}
           <p class="buy-dims num" id="bed-dims">${dimsText(beds.sizes[0].id)} <a href="#specs">${escapeHtml(text.specs.headline.replace(/\*/g, ""))}</a></p>
           <button class="btn" type="submit" id="buy-button">${escapeHtml(text.cta)}</button>
           <div class="buy-saved mold sq" id="my-build" data-bed="${bed.slug}" data-title="${escapeHtml(copy.fit.saved.title)}" data-pattern="${escapeHtml(copy.fit.saved.pattern)}" data-review="${escapeHtml(copy.fit.saved.review)}" data-again="${escapeHtml(copy.fit.saved.again)}" data-href="${toRoot}fit/?review=${bed.slug}" hidden></div>

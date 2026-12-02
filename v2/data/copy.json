@@ -180,6 +180,7 @@
       "sizes": {
         "Q": "Queen",
         "K": "King",
+        "C": "California King",
         "X": "Twin XL"
       },
       "codeNote": "Nine characters that describe the bed, never you. Type it on Enter your pattern, or show it in a store, to see this bed again.",
@@ -212,6 +213,8 @@
       },
       "bed": {
         "prompt": "Which bed are we *building?*",
+        "size": "What size?",
+        "inSize": "{price} in {size}",
         "body": "All three are built the same way: coil support and one comfort layer, zone by zone, under one solid top. What changes is the foam and the top. Not sure? Let your answers choose.",
         "lines": {
           "1": "Hybrid foam blocks under a smooth top. The feel between the other two, and where our beds start.",
@@ -668,6 +671,7 @@
       "sizes": {
         "Q": "Queen",
         "K": "King",
+        "C": "California King",
         "X": "Twin XL"
       },
       "sleeps": {

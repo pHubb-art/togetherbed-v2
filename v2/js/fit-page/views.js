@@ -12,7 +12,7 @@ import { zoneFlag, sideFlag } from "./guardrails.js";
 import { ICONS } from "./icon-data.js";
 import { FOAMS, lineIdOf, topOf, bedFoam, foamsFor, foamColor, hasSwappedFoam, careFoam } from "./foams.js";
 import { isSolo } from "./flow.js";
-import { coilColor, FOAM_FULLNESS, modelOf } from "../shared/lineup.js";
+import { coilColor, FOAM_FULLNESS, modelOf, bedPrice } from "../shared/lineup.js";
 import { CARE_POINTS } from "../fit/care.js";
 
 const escapeHtml = text => String(text ?? "").replace(/[&<>"']/g, char =>
@@ -164,13 +164,16 @@ export function whoView(copy, flow) {
 export function bedView(copy, flow, bedData) {
   const text = copy.fit.v2.bed, codes = copy.fit.model.codes;
   const current = flow.picked || flow.model?.bed || null;
+  const sizes = bedData.sizes.filter(size => size.sides !== 1 || isSolo(flow));   // a Twin XL is one side: offered to one sleeper
+  const size = sizes.find(each => each.id === (flow.model?.size || flow.size)) || sizes[0];
+  const hybrid = bedData.lines.find(line => line.id === 1).fromPrice;
   const card = line => {
     const slug = slugFor(line), code = codes[line.id];
     return `<label class="choice sq choice-model"><input type="radio" name="b-bed" value="${slug}"${current === slug ? " checked" : ""}>
         ${modelTagHtml(code.replace(/^./, first => first.toUpperCase()), line.id)}
         <strong>${escapeHtml(line.name)}</strong>
         <span>${escapeHtml(text.lines[line.id])}</span>
-        <span class="choice-meta">${escapeHtml(fill(text.from, { price: `$${line.fromPrice.toLocaleString("en-US")}` }))} · ${escapeHtml(line.where === "online" ? text.online : text.store)}</span>
+        <span class="choice-meta">${escapeHtml(fill(text.inSize, { price: `$${bedPrice(line.id, null, bedData.pricing, hybrid, size).toLocaleString("en-US")}`, size: size.label }))} · ${escapeHtml(line.where === "online" ? text.online : text.store)}</span>
       </label>`;
   };
   const [autoLabel, autoHint] = text.auto;
@@ -179,6 +182,11 @@ export function bedView(copy, flow, bedData) {
     <div class="fit-question fit-q-bed">
       <h1 tabindex="-1">${headline(text.prompt)}</h1>
       <p class="fit-adjust-lede">${escapeHtml(text.body)}</p>
+      <fieldset class="fit-sub fit-size"><legend>${escapeHtml(text.size)}</legend>
+        <div class="seg-row well" style="--seg-count:${sizes.length}" role="group" aria-label="${escapeHtml(text.size)}">${sizes.map(each =>
+          `<label class="seg"><input type="radio" name="b-size" value="${each.id}"${each.id === size.id ? " checked" : ""}><span>${escapeHtml(each.short || each.label)}</span></label>`).join("")}</div>
+        <p class="field-hint num">${escapeHtml(size.note || "")}</p>
+      </fieldset>
       <div class="choices fit-models">${bedData.lines.map(card).join("")}
         <label class="choice sq choice-model is-auto"><input type="radio" name="b-bed" value="auto"${current === "auto" ? " checked" : ""}><strong>${escapeHtml(autoLabel)}</strong><span>${escapeHtml(autoHint)}</span></label>
       </div>

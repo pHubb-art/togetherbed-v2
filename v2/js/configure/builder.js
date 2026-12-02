@@ -12,10 +12,12 @@
  * Performance $3,499, Natural $3,999. A step up in foam is $50 a block (a zone of one side), so $150 a side
  * and $300 for the bed; the other $200 of each step is the top. So: the Hybrid price, plus $200 for each step
  * up in top, plus $50 for each step up in foam on each block (hybrid foam, then memory foam, then latex).
- * The numbers live in data/beds.json ("pricing" and the Hybrid bed's price), never here.
+ * Those are queen prices. A King or California King starts $800 higher and every step up costs 1.2 times as
+ * much (wider blocks); a Twin XL is one side: three blocks and half a top (see bedPrice in shared/lineup.js).
+ * The numbers live in data/beds.json ("pricing", "sizes" and the Hybrid bed's price), never here.
  */
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
-import { FOAMS, MODELS, MODEL_IDS, bedPrice } from "../shared/lineup.js";
+import { FOAMS, MODELS, MODEL_IDS, bedPrice, topStep, foamStep } from "../shared/lineup.js";
 import { encodeBed } from "../shared/bed-code.js";
 
 /** The cards a sleeper is walked through, in order. The top belongs to the whole bed, so only the first sleeper sees it. */
@@ -108,8 +110,8 @@ export const lineOf = build => build.top;
 export const isMixed = build => build.sides.some(side => side.foams.some(foam => foam !== MODELS[lineOf(build)].foam));
 
 /** What a top adds to the price, and what a foam adds for one block (one zone of one side). */
-export const topAdd = (top, pricing) => pricing.topAdd[top - 1] || 0;
-export const foamAdd = (foam, pricing) => pricing.foamPerZone[foam] || 0;
+export const topAdd = (top, pricing, size) => topStep(top, pricing, size);
+export const foamAdd = (foam, pricing, size) => foamStep(foam, pricing, size);
 
 /**
  * The price of a build.
@@ -119,9 +121,9 @@ export const foamAdd = (foam, pricing) => pricing.foamPerZone[foam] || 0;
  */
 export function priceOf(build, pricing, sizes) {
   const size = sizes.find(each => each.id === build.size) || sizes[0];
-  const top = topAdd(build.top, pricing);
-  const bed = bedPrice(build.top, build.sides.map(side => side.foams), pricing, pricing.base);
-  return { price: bed + (size.priceAdd || 0), top, foam: bed - pricing.base - top, size };
+  const top = topAdd(build.top, pricing, size);
+  const price = bedPrice(build.top, build.sides.map(side => side.foams), pricing, pricing.base, size);
+  return { price, top, foam: price - pricing.base - (size.priceAdd || 0) - top, size };
 }
 
 /** The nine-character pattern for this build. */
