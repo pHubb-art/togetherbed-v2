@@ -301,7 +301,7 @@
     {
       "slug": "hybrid",
       "line": 1,
-      "tile": "daxw-p",
+      "tile": "hybrid-reveal",
       "tagline": "Hybrid foam under a smooth top.",
       "headline": "*Hybrid*",
       "blurb": "Hybrid foam comfort blocks over butterfly coils, under one smooth top. It contours like memory foam and springs back like latex. Our entry bed, built for each of you like the other two.",
@@ -320,13 +320,13 @@
         ]
       ],
       "gallery": [
-        "daxw-p",
+        "hybrid-reveal",
+        "hybrid-exploded",
+        "top-smooth",
+        "lineup-side",
         "b01-p",
         "daw-p",
-        "dam-p",
-        "dac-p",
-        "daxc-p",
-        "a08-p"
+        "dam-p"
       ],
       "code": "Hybrid foam, smooth top",
       "promise": "The full together bed build, at our entry price.",
@@ -403,7 +403,7 @@
       },
       "designed": [
         {
-          "photo": "daxw-p",
+          "photo": "hybrid-reveal",
           "art": {
             "kind": "stack",
             "model": 1
@@ -458,7 +458,7 @@
     {
       "slug": "performance",
       "line": 2,
-      "tile": "l18-p",
+      "tile": "performance-reveal",
       "tagline": "Memory foam under a smooth top.",
       "headline": "*Performance*",
       "blurb": "Memory foam comfort blocks over butterfly coils, under one smooth top. A slow, close hug that takes pressure off your shoulders and hips, on a side built for you.",
@@ -477,15 +477,13 @@
         ]
       ],
       "gallery": [
-        "l18-p",
+        "performance-reveal",
+        "performance-exploded",
+        "top-smooth",
+        "lineup-side",
         "k07b-p",
         "k05b-p",
-        "l26-p",
-        "a18-p",
-        "l36-p",
-        "l34-p",
-        "a12-p",
-        "l22-p"
+        "l26-p"
       ],
       "code": "Memory foam, smooth top",
       "promise": "A slow, close hug, set zone by zone.",
@@ -562,7 +560,7 @@
       },
       "designed": [
         {
-          "photo": "l18-p",
+          "photo": "performance-reveal",
           "art": {
             "kind": "stack",
             "model": 2
@@ -617,7 +615,7 @@
     {
       "slug": "natural",
       "line": 3,
-      "tile": "dbxw-n",
+      "tile": "natural-reveal",
       "tagline": "Latex under a quilted wool top.",
       "headline": "*Natural*",
       "blurb": "Latex comfort blocks over butterfly coils, under one top quilted with wool. Springy and lifted, so you lie on the bed more than in it. Our top of the line.",
@@ -636,16 +634,13 @@
         ]
       ],
       "gallery": [
-        "dbxw-n",
+        "natural-reveal",
+        "natural-exploded",
+        "top-wool",
+        "lineup-side",
         "dbw-n",
         "dbm-n",
-        "dbc-n",
-        "dbxc-n",
-        "l29-n",
-        "l25-n",
-        "l31b-n",
-        "l37-n",
-        "l39-n"
+        "dbc-n"
       ],
       "code": "Latex, quilted wool top",
       "promise": "Latex, wool and a quilted top. Our top of the line.",
@@ -722,7 +717,7 @@
       },
       "designed": [
         {
-          "photo": "dbxw-n",
+          "photo": "natural-reveal",
           "art": {
             "kind": "stack",
             "model": 3
