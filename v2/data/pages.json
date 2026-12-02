@@ -14,15 +14,16 @@
         "headline": "How do I get a bed for *both* of us?",
         "clip": "elena-walking",
         "cutout": true,
-        "ground": "#f0dacd",
-        "alt": "Elena walking, wondering"
+        "ground": "#fdf1ec",
+        "alt": "Elena walking, wondering",
+        "thought": { "file": "together_bed_story_thought_nico-and-bed.webp", "alt": "Her thought: Nico, standing beside a bed" }
       },
       "herClose": {
         "headline": "Elena sleeps on her *side.*",
         "body": "Her shoulder and hip feel it by morning.",
         "clip": "elena-worry-to-relief",
         "cutout": true,
-        "ground": "#fdf2eb",
+        "ground": "#fdf0ec",
         "alt": "Elena rubbing her shoulder, then relaxing"
       },
       "herSide": {
@@ -49,7 +50,7 @@
         "headline": "Then there is *Nico.*",
         "clip": "nico-noticing",
         "cutout": true,
-        "ground": "#ead5c1",
+        "ground": "#fdf2ea",
         "alt": "Nico, hands in his pockets, noticing"
       },
       "himClose": {
@@ -57,7 +58,7 @@
         "body": "He runs warm and likes it firm.",
         "clip": "nico-doubt-to-grin",
         "cutout": true,
-        "ground": "#f9e9da",
+        "ground": "#fdf2ea",
         "alt": "Nico going from doubt to a grin"
       },
       "hisSide": {
@@ -85,7 +86,7 @@
         "body": "Usually, someone settles.",
         "clip": "elena-and-nico-across-the-gap",
         "cutout": true,
-        "ground": "#eed7c1",
+        "ground": "#fcf2ec",
         "alt": "Elena and Nico facing each other across a gap"
       },
       "overlap": {
@@ -182,7 +183,7 @@
         "headline": "Nobody *settles.*",
         "body": "Her side stays soft. His stays firm.",
         "clip": "elena-and-nico-together",
-        "ground": "#dcc2b0",
+        "ground": "#fbefe8",
         "alt": "Elena and Nico sitting close, laughing together",
         "cutout": true
       },

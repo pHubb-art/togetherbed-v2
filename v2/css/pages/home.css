@@ -169,17 +169,6 @@
   transition-delay: calc(0.9s + var(--n) * 0.3s);
 }
 
-/* ---------- Glass accents behind the words ----------
-   Two big loose panes. They never cross a person: they sit in the open part of the screen,
-   behind the words, and arrive from the top and from the side, then leave the same way. */
-.accent { inset: auto; z-index: 5; --x: 0%; --y: 0%; opacity: 0; transition: translate 1s var(--ease), rotate 1s var(--ease), opacity 0.5s linear; }
-.accent.a1 { width: 74vw; height: 74vw; top: calc(var(--header-h) - 30vw); right: -24vw; translate: 0 -110%; rotate: -24deg; }
-.accent.a2 { width: 46vw; height: 46vw; top: calc(var(--header-h) - 4vw); left: -16vw; translate: -110% 0; rotate: 30deg; }
-.scene.is-live .accent { opacity: 1; translate: 0 0; }
-.scene.is-live .accent.a1 { rotate: 7deg; transition-delay: 0.1s; }
-.scene.is-live .accent.a2 { rotate: -9deg; transition-delay: 0.3s; }
-
-/* ---------- 1. Her question, 4. Nico ---------- */
 #scene-question .clip-box { --h: 72svh; }
 #scene-him .clip-box { --h: 70svh; }
 
@@ -360,11 +349,6 @@
   .hero-glass-1 { width: 18vw; right: auto; left: 35vw; top: auto; bottom: 4svh; }
   .hero-glass-2 { width: 22vw; right: auto; left: 31vw; top: 4svh; }
   .hero-points li { white-space: nowrap; }
-  /* Nico's scenes: he stands on the right, the panes fill the open left. Elena's are mirrored. */
-  .accent.a1 { width: 34vw; height: 34vw; top: -12svh; right: auto; left: -6vw; }
-  .accent.a2 { width: 20vw; height: 20vw; top: 66svh; left: -5vw; translate: -110% 0; }
-  #scene-question .accent.a1, #scene-her-close .accent.a1 { left: 76vw; }
-  #scene-question .accent.a2, #scene-her-close .accent.a2 { left: 85vw; translate: 110% 0; }
   .scene-copy { top: 26svh; left: 7vw; right: auto; width: 38vw; gap: var(--space-4); }
   .scene-copy h2 { font-size: clamp(2.75rem, 4.2vw, 4.75rem); }
   .scene-copy p { font-size: var(--step-1); max-width: 24ch; }
@@ -554,4 +538,132 @@
 @media (min-width: 60rem) {
   .scene-orbit.is-settled .side3d { left: 46vw; width: 46vw; bottom: 6svh; }
   #scene-his-side.is-settled .side3d { left: 8vw; }
+}
+
+/* ---------- The scroll-test look, brought back (Patrick 2026-12-02) ----------
+   Colour shapes behind the people, her thought above her, each person in a box of their own,
+   and the two of them side by side on their own colours, which slide together and touch. */
+
+/* Colour shapes: big, soft, near-square squircles in the palette. They sit behind everything in the scene
+   and slide in from the edge when it starts. Elena's scenes put the big one on her side, Nico's on his. */
+.shapes { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.shape {
+  position: absolute; width: var(--s); height: calc(var(--s) * 0.9);
+  border-radius: calc(var(--s) * 0.2); corner-shape: squircle;
+  background:
+    radial-gradient(120% 80% at 18% 12%, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 46%),
+    linear-gradient(150deg, color-mix(in srgb, var(--c) calc((var(--a) + 0.12) * 100%), transparent), color-mix(in srgb, var(--c) calc(var(--a) * 100%), transparent) 60%, color-mix(in srgb, var(--c) calc((var(--a) + 0.2) * 100%), transparent));
+  opacity: 0; translate: var(--from, -30% 0); rotate: var(--r0, -6deg);
+  transition: opacity 0.6s linear, translate 1.2s var(--ease), rotate 1.2s var(--ease);
+}
+.scene.is-live .shape, .scene:first-child .shape { opacity: 1; translate: 0 0; rotate: var(--r, 0deg); }
+.scene.is-live .shape:nth-child(2) { transition-delay: 0.15s; }
+.scene.is-live .shape:nth-child(3) { transition-delay: 0.3s; }
+/* Phones */
+.shape.big { --s: 120vw; left: -10vw; top: 34svh; --r: -4deg; }
+.shape.low { --s: 70vw; left: 46vw; top: 70svh; --from: 30% 0; --r: 6deg; }
+.shape.small { --s: 44vw; left: 62vw; top: 14svh; --from: 0 -40%; --r: 8deg; }
+.is-flipped .shape.big { left: -10vw; --from: 30% 0; --r: 4deg; }
+#scene-him .shape.big { left: 10vw; --from: 30% 0; --r: 4deg; }
+#scene-him .shape.low { left: -20vw; --from: -30% 0; --r: -6deg; }
+#scene-him .shape.small { left: 4vw; top: 12svh; }
+.is-flipped .shape.small { left: 4vw; }
+@media (min-width: 60rem) {
+  .shape.big { --s: 58vw; left: -8vw; top: 26svh; }
+  .shape.low { --s: 30vw; left: 34vw; top: 62svh; }
+  .shape.small { --s: 18vw; left: 78vw; top: 12svh; }
+  #scene-him .shape.big, .is-flipped .shape.big { left: 50vw; }
+  #scene-him .shape.low { left: 30vw; top: 60svh; }
+  #scene-him .shape.small, .is-flipped .shape.small { left: 6vw; top: 64svh; }
+}
+.scene > .clip-box { z-index: 1; }
+
+/* Her side and his side, each on its own colour: on "built for both" the two shapes slide in and touch in
+   the middle, edge to edge, never over each other (--m from the script, 0 apart to 1 touching). */
+.shape.her, .shape.his { --s: 54vw; top: 30svh; height: 52svh; transition: opacity 0.6s linear, rotate 1.2s var(--ease); translate: none; rotate: none; }
+.shape.her { right: calc(50vw + (1 - var(--m, 0)) * 8vw); }
+.shape.his { left: calc(50vw + (1 - var(--m, 0)) * 8vw); }
+.scene.is-live .shape.her, .scene.is-live .shape.his { translate: none; rotate: none; }
+#scene-together .shape.her, #scene-together .shape.his { --m: 1; }
+@media (min-width: 60rem) {
+  .shape.her, .shape.his { --s: 40vw; top: 22svh; height: 66svh; }
+  .shape.her { right: calc(50vw + (1 - var(--m, 0)) * 12vw); }
+  .shape.his { left: calc(50vw + (1 - var(--m, 0)) * 12vw); }
+}
+
+/* Her thought: a frosted squircle above her with a picture of what she is wondering about,
+   two small dots trailing down to her head. The question sits under it. */
+.thought { position: absolute; z-index: 5; width: 44vw; aspect-ratio: 1; left: 44vw; top: calc(var(--header-h) + 2svh);
+  opacity: 0; scale: 0.7; transform-origin: 0 100%; transition: opacity 0.5s linear 0.6s, scale 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s; }
+.scene.is-live .thought, .scene:first-child .thought { opacity: 1; scale: 1; }
+.thought-glass { position: absolute; inset: 0; border-radius: 26%; corner-shape: squircle;
+  background: radial-gradient(120% 90% at 20% 10%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.2) 55%), linear-gradient(160deg, color-mix(in srgb, var(--color-rose) 26%, transparent), color-mix(in srgb, var(--color-rose) 12%, transparent));
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  border: 1.5px solid rgb(255 255 255 / 0.9); box-shadow: 0 18px 40px -20px rgb(120 60 70 / 0.4); }
+.thought img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: cover; border-radius: 22%; corner-shape: squircle; }
+.thought-dot { position: absolute; aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / 0.8); border: 1.5px solid rgb(255 255 255 / 0.95); box-shadow: 0 6px 14px -8px rgb(120 60 70 / 0.4); }
+.thought-dot.d1 { width: 9%; left: -9%; bottom: -6%; }
+.thought-dot.d2 { width: 5%; left: -18%; bottom: -16%; }
+#scene-question .clip-box { --h: 50svh; --at: -2vw; }
+#scene-question .scene-copy { top: calc(var(--header-h) + 2svh + 44vw + 4svh); }
+#scene-question .scene-copy h2 { font-size: clamp(2rem, 8vw, 3rem); max-width: 13ch; }
+@media (min-width: 60rem) {
+  #scene-question .clip-box { --h: 66svh; --at: 9vw; }
+  .thought { width: 31svh; left: calc(9vw + 66svh * 0.5625 * 0.7); top: calc(var(--header-h) + 2svh); }
+  #scene-question .scene-copy { top: 46svh; left: 46vw; width: 44vw; }
+  #scene-question .scene-copy h2 { font-size: clamp(2.75rem, 4.6vw, 5rem); max-width: 12ch; }
+}
+
+/* Each person in a box of their own: the close-ups and the two side scenes sit in a big squircle card
+   in their colour, instead of filling the screen (the cut-out is drawn on the card's colour). */
+.is-boxed .clip-box {
+  --box: var(--color-rose); overflow: hidden; border-radius: 30px; corner-shape: squircle;
+  background-color: color-mix(in srgb, var(--box) 34%, #fff7f1);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.8), 0 26px 50px -30px rgb(120 60 70 / 0.5);
+}
+.is-boxed.is-flipped .clip-box { --box: var(--color-apricot); }
+.is-boxed .clip-box::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 18% 12%, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 50%); }
+/* Close-ups, phones: the card under the words, clear of the story buttons */
+#scene-her-close .clip-box, #scene-him-close .clip-box { --h: calc(92vw / var(--ar)); --at: 4vw; bottom: 14svh; }
+@media (min-width: 60rem) {
+  .is-boxed .clip-box { border-radius: 48px; }
+  #scene-her-close .clip-box { --h: 66svh; --at: 4vw; bottom: 8svh; }
+  #scene-him-close .clip-box { --h: 66svh; --at: calc(96vw - var(--w)); bottom: 8svh; }
+  #scene-her-close .scene-copy { left: calc(8vw + 66svh * var(--ar, 1.3333)); width: auto; right: 4vw; }
+  #scene-her-close .scene-copy, #scene-him-close .scene-copy { top: 30svh; }
+  #scene-him-close .scene-copy { left: 5vw; width: auto; right: calc(8vw + 66svh * 1.3333); }
+}
+/* The two side scenes: the adjusting clip plays inside the card (no zoomed full screen), the side builds beside it */
+.is-boxed > .film { display: none; }
+.is-boxed .clip-box video { -webkit-mask-image: none; mask-image: none; }
+.scene-orbit.is-boxed .clip-box, .scene-orbit.is-boxed.is-settled .clip-box { --h: calc(92vw / var(--ar)); --at: 4vw; top: calc(var(--header-h) + 8px); bottom: auto; transition: none; }
+@media (max-width: 59.99rem) {
+  .scene-orbit.is-boxed .scene-copy { top: calc(var(--header-h) + 8px + 92vw / 1.7778 + 18px); }
+  .scene-orbit.is-boxed .look-tag { display: none; }
+  .scene-orbit.is-boxed .side3d, .scene-orbit.is-boxed.is-settled .side3d { left: 10vw; width: 80vw; bottom: 14svh; }
+}
+@media (min-width: 60rem) {
+  .scene-orbit.is-boxed .clip-box, .scene-orbit.is-boxed.is-settled .clip-box { --h: 52svh; --at: 4vw; top: auto; bottom: 9svh; }
+  #scene-his-side.is-boxed .clip-box, #scene-his-side.is-boxed.is-settled .clip-box { --at: calc(96vw - var(--w)); }
+  #scene-her-side.is-boxed .scene-copy { left: 4vw; top: calc(var(--header-h) + 5svh); width: 50vw; }
+  #scene-his-side.is-boxed .scene-copy { left: auto; right: 4vw; top: calc(var(--header-h) + 5svh); width: 50vw; text-align: right; justify-items: end; }
+  .scene-orbit.is-boxed .side3d, .scene-orbit.is-boxed.is-settled .side3d { left: auto; right: 2vw; width: 34vw; bottom: 12svh; }
+  #scene-his-side.is-boxed .side3d, #scene-his-side.is-boxed.is-settled .side3d { right: auto; left: 2vw; }
+}
+/* Once the camera has pulled back, the card closes in around the sleeper so they never stand small in an
+   empty studio: it narrows to a portrait card on them, and their side of the bed sits big beside it. */
+.scene-orbit.is-boxed .clip-box { transition: width 1.1s var(--ease), height 1.1s var(--ease), left 1.1s var(--ease); }
+.scene-orbit.is-boxed .clip-box video { object-position: var(--ox, 50%) 50%; transition: object-position 1.1s var(--ease); }
+#scene-her-side.is-boxed.is-settled .clip-box { --ox: 2%; }
+#scene-his-side.is-boxed.is-settled .clip-box { --ox: 98%; }
+@media (max-width: 59.99rem) {
+  .scene-orbit.is-boxed.is-settled .clip-box { --h: 66vw; --w: 50vw; }
+  #scene-his-side.is-boxed.is-settled .clip-box { --at: 46vw; }
+  .scene-orbit.is-boxed.is-settled .scene-copy { top: calc(var(--header-h) + 8px + 66vw + 18px); }
+}
+@media (min-width: 60rem) {
+  .scene-orbit.is-boxed.is-settled .clip-box { --h: 58svh; --w: calc(58svh * 0.78); bottom: 6svh; }
+  .scene-orbit.is-boxed.is-settled .side3d { right: 4vw; width: 50vw; bottom: 10svh; }
+  #scene-his-side.is-boxed.is-settled .side3d { right: auto; left: 4vw; }
+  .scene-orbit.is-boxed.is-settled .scene-copy { top: calc(var(--header-h) + 4svh); }
 }

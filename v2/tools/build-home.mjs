@@ -93,7 +93,13 @@ const calloutsHtml = (items, colors) => `<ol class="callouts">${items.map(([name
   `<li style="--i:${index}"><i class="dot" style="--c:var(--color-${colors[index]})"></i><span><b>${escapeHtml(name)}</b> ${escapeHtml(text)}</span></li>`).join("")}</ol>`;
 const words2 = (block, callouts, options = {}) => words(block, options).replace(/\n        <\/div>$/, `\n          ${callouts}\n        </div>`);
 
-const accents = (first, second) => `<i class="pane sq accent a1" style="--c:var(--color-${first});--a:0.5" aria-hidden="true"></i><i class="pane sq accent a2" style="--c:var(--color-${second});--a:0.34" aria-hidden="true"></i>`;
+/* Colour shapes behind the people, from the early scroll test (Patrick 2026-12-02): big soft squircles in the
+   palette, near square, that slide in from the edges when the scene starts. They sit behind the person, never on them.
+   Each is [color, alpha, class]: the class places it (css/pages/home.css, "Colour shapes"). */
+const shapes = (...list) => `<div class="shapes" aria-hidden="true">${list.map(([color, alpha, name]) =>
+  `<i class="shape ${name}" style="--c:var(--color-${color});--a:${alpha}"></i>`).join("")}</div>`;
+/* Her thought, above her in a frosted squircle with two small dots trailing down to her: Nico beside a bed */
+const thought = block => `<div class="thought"><i class="thought-glass"></i><img src="${toRoot}media/story/${block.thought.file}" width="900" height="900" alt="${escapeHtml(block.thought.alt)}" decoding="async"><i class="thought-dot d1"></i><i class="thought-dot d2"></i></div>`;
 const glass = (name, color, alpha) => `<i class="glass sq ${name}" style="--c:var(--color-${color});--a:${alpha}"></i>`;
 
 // "enter" is how a scene arrives: "cut" like a film cut, or "sheet", sliding up over the scene before it
@@ -129,25 +135,29 @@ const heroHtml = `<section class="hero">
 
 const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.stringify(story.acts))}">
     <div class="story-stage">
-      ${scene("question", "her", 1, story.question, `${clipHtml(story.question, { first: true })}
-        ${accents("rose", "honey")}
+      ${scene("question", "her", 1, story.question, `${shapes(["rose", 0.5, "big"], ["apricot", 0.4, "low"], ["honey", 0.36, "small"])}
+        ${clipHtml(story.question, { first: true })}
+        ${thought(story.question)}
         ${words(story.question)}`)}
-      ${scene("her-close", "her", 1, story.herClose, `${clipHtml(story.herClose)}
-        ${accents("rose", "lilac")}
-        ${words(story.herClose)}`)}
-      ${scene("her-side", "her", 1, story.herSide, `${clipHtml(story.herSide)}
+      ${scene("her-close", "her", 1, story.herClose, `${shapes(["rose", 0.45, "big"], ["lilac", 0.34, "small"])}
+        ${clipHtml(story.herClose)}
+        ${words(story.herClose)}`, " is-boxed")}
+      ${scene("her-side", "her", 1, story.herSide, `${shapes(["rose", 0.4, "big"], ["lilac", 0.3, "small"])}
+        ${clipHtml(story.herSide)}
         ${sideBedHtml("her")}
-        ${words2(story.herSide, picksHtml(story.herSide))}`, " scene-side scene-orbit")}
-      ${scene("him", "him", 1, story.him, `${clipHtml(story.him)}
-        ${accents("apricot", "honey")}
+        ${words2(story.herSide, picksHtml(story.herSide))}`, " scene-side scene-orbit is-boxed")}
+      ${scene("him", "him", 1, story.him, `${shapes(["apricot", 0.5, "big"], ["honey", 0.4, "low"], ["lilac", 0.3, "small"])}
+        ${clipHtml(story.him)}
         ${words(story.him)}`, "", "sheet")}
-      ${scene("him-close", "him", 1, story.himClose, `${clipHtml(story.himClose)}
-        ${accents("apricot", "lilac")}
-        ${words(story.himClose)}`, " is-flipped")}
-      ${scene("his-side", "him", 1, story.hisSide, `${clipHtml(story.hisSide)}
+      ${scene("him-close", "him", 1, story.himClose, `${shapes(["apricot", 0.5, "big"], ["honey", 0.36, "small"])}
+        ${clipHtml(story.himClose)}
+        ${words(story.himClose)}`, " is-flipped is-boxed")}
+      ${scene("his-side", "him", 1, story.hisSide, `${shapes(["apricot", 0.42, "big"], ["honey", 0.32, "small"])}
+        ${clipHtml(story.hisSide)}
         ${sideBedHtml("him")}
-        ${words2(story.hisSide, picksHtml(story.hisSide))}`, " scene-side scene-orbit is-flipped")}
-      ${scene("gap", "both", 2, story.gap, `${clipHtml(story.gap)}
+        ${words2(story.hisSide, picksHtml(story.hisSide))}`, " scene-side scene-orbit is-flipped is-boxed")}
+      ${scene("gap", "both", 2, story.gap, `${shapes(["rose", 0.42, "her"], ["apricot", 0.5, "his"])}
+        ${clipHtml(story.gap)}
         ${queenHtml()}
         ${words(story.gap, { to: 0.42 })}
         ${words2(story.overlap, calloutsHtml(story.overlap.callouts, [story.herSide.foam, story.hisSide.foam]), { from: 0.56 })}`, "", "sheet")}
@@ -161,7 +171,8 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
             ${buildSteps}
           </ol>
         </div>`, "", "sheet")}
-      ${scene("together", "both", 1, story.together, `${clipHtml(story.together)}
+      ${scene("together", "both", 1, story.together, `${shapes(["rose", 0.42, "her"], ["apricot", 0.5, "his"])}
+        ${clipHtml(story.together)}
         ${words(story.together)}`, "", "sheet")}
       ${scene("real", "real", 2, story.real, `${clipHtml(story.real, { inside: realStages() })}
         ${words(story.real, { to: 0.2 })}
