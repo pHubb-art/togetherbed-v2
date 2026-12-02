@@ -2,8 +2,9 @@
  * The store desk (associate/): what store staff land on after signing in. A design with sample data.
  *
  *   Signed in?   In this preview "signed in" is one flag in this tab (set by the sign-in page, or ?desk=1).
- *                It holds no email and no name. Sign out removes it.
- *   The desk     Five sections switched by the tabs: Today, Leads, Patterns, Kits, Orders.
+ *                It holds the work email typed at sign-in, nothing else. Sign out removes it.
+ *   The desk     Six sections switched by the tabs: Today, Shared with you, Patterns, Kits, Orders, Training.
+ *   Training     Lessons open in place. "Mark as done" is remembered in this tab only (key tb-staff-training).
  *   Patterns     Type a Pattern and see the bed. The code describes a bed, never a person (js/shared/bed-code.js).
  *   A fitting    Sleep Fit runs full screen inside this page, so the tablet shows no menu or browser.
  *   Hand-off     The customer's own card: email my results, and two separate yeses for the store (email, then
@@ -26,18 +27,24 @@ const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({ "&": "&am
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (whole, key) => values[key] ?? whole);
 
 /* ---------- Signed in or out ---------- */
+/** The flag is either "1" or, from the sign-in page, { email }: the work email the associate typed. */
 const store = { get: () => { try { return sessionStorage.getItem(SIGNED_IN); } catch (error) { return null; } },
-  set: on => { try { on ? sessionStorage.setItem(SIGNED_IN, "1") : sessionStorage.removeItem(SIGNED_IN); } catch (error) { /* no storage: the desk shows for this visit only */ } } };
+  set: on => { try { on ? sessionStorage.getItem(SIGNED_IN) || sessionStorage.setItem(SIGNED_IN, "1") : sessionStorage.removeItem(SIGNED_IN); } catch (error) { /* no storage: the desk shows for this visit only */ } } };
+function workEmail() {
+  try { const typed = JSON.parse(store.get() || "null")?.email; return typeof typed === "string" && typed ? typed : words.associateEmail; } catch (error) { return words.associateEmail; }
+}
 
 function show(signedIn) {
   views.out.hidden = signedIn;
   views.desk.hidden = !signedIn;
+  if (signedIn) document.querySelector("[data-profile-email]").textContent = workEmail();
 }
 if (new URLSearchParams(location.search).get("desk") === "1") store.set(true);
 show(Boolean(store.get()) || new URLSearchParams(location.search).get("desk") === "1");
 
 document.querySelector("[data-sign-out]").addEventListener("click", () => {
   store.set(false);
+  try { sessionStorage.removeItem("tb-staff-training"); } catch (error) { /* nothing was kept */ }
   wipe();
   history.replaceState(null, "", location.pathname);
   show(false);
@@ -200,6 +207,38 @@ handForm.addEventListener("submit", event => {
   handForm.reset();
   leave();
   openTab("today");
-  status.textContent = words.sent;
+  status.textContent = yesEmail && handBed ? fill(words.sentShared, { email: workEmail() }) : words.sent;
   status.scrollIntoView({ block: "center" });
 });
+
+/* ---------- Training: which lessons are done, kept in this tab only ---------- */
+const TRAINING = "tb-staff-training";   // not "tbv2-": clearing a fitting must not clear an associate's progress
+const readDone = () => { try { const list = JSON.parse(sessionStorage.getItem(TRAINING) || "[]"); return new Set(Array.isArray(list) ? list : []); } catch (error) { return new Set(); } };
+let lessonsDone = readDone();
+
+function drawTraining() {
+  const lessons = [...document.querySelectorAll("[data-lesson]")];
+  for (const lesson of lessons) {
+    const on = lessonsDone.has(lesson.dataset.lesson), button = lesson.querySelector("[data-lesson-done]");
+    lesson.classList.toggle("is-done", on);
+    button.setAttribute("aria-pressed", String(on));
+    button.textContent = on ? words.training.undo : words.training.mark;
+  }
+  for (const module of document.querySelectorAll("[data-module]")) {
+    const own = [...module.querySelectorAll("[data-lesson]")], done = own.filter(lesson => lesson.classList.contains("is-done")).length;
+    module.classList.toggle("is-done", done === own.length);
+    module.querySelector("[data-module-progress]").textContent = fill(words.training.watched, { done, total: own.length });
+  }
+  const done = lessons.filter(lesson => lesson.classList.contains("is-done")).length;
+  document.querySelector("[data-train-total]").textContent = fill(words.training.watched, { done, total: lessons.length });
+  document.querySelector("[data-train-bar]").style.width = `${lessons.length ? (100 * done) / lessons.length : 0}%`;
+}
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-lesson-done]");
+  if (!button) return;
+  const id = button.closest("[data-lesson]").dataset.lesson;
+  lessonsDone.has(id) ? lessonsDone.delete(id) : lessonsDone.add(id);
+  try { sessionStorage.setItem(TRAINING, JSON.stringify([...lessonsDone])); } catch (error) { /* no storage: progress lasts for this visit */ }
+  drawTraining();
+});
+drawTraining();

@@ -38,7 +38,7 @@ export const WORDS = {
   title: "Your bed build",
   kicker: "Sleep Fit",
   madeFor: { one: "Made for {a}", two: "Made for {a} and {b}" },
-  models: { 1: ["Hybrid", "Hybrid foam, smooth top"], 2: ["Performance", "Memory foam, smooth top"], 3: ["Natural", "Latex, quilted wool top"] },
+  models: { 1: ["Hybrid", "Hybrid foam, smooth top"], 2: ["Performance", "Memory foam, smooth top"], 3: ["Natural", "Natural latex foam, quilted wool top"] },
   tops: { smooth: "Smooth top", quilted: "Quilted wool top" },
   sizes: { Q: "Queen", K: "King", X: "Twin XL" },
   sleeps: { side: "Side sleeper", back: "Back sleeper", stomach: "Stomach sleeper", combo: "Moves around" },
@@ -66,7 +66,7 @@ export const WORDS = {
     coil: "Butterfly coils",
     memory: "Memory foam",
     hybrid: "Hybrid foam",
-    latex: "Latex",
+    latex: "Natural latex foam",
     smooth: "Smooth top",
     quilted: "Quilted top with wool"
   },

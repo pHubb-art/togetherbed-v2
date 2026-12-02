@@ -11,9 +11,9 @@
     { "id": "XF", "label": "Extra-firm support",  "digit": 1 }
   ],
   "materials": [
-    { "id": "latex",  "label": "Latex",       "line": 3, "feel": "Springy and lifted" },
+    { "id": "latex",  "label": "Natural latex foam",       "line": 3, "feel": "Springy and lifted" },
     { "id": "memory", "label": "Memory foam", "line": 2, "feel": "A slow, close hug" },
-    { "id": "hybrid", "label": "Hybrid foam", "line": 1, "feel": "In between: contouring, with bounce" }
+    { "id": "hybrid", "label": "Hybrid foam", "line": 1, "feel": "A blend of memory foam with a latex feel" }
   ],
   "zones": [
     { "id": "head", "label": "Head & shoulders" },

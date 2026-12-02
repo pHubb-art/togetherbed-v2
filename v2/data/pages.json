@@ -16,7 +16,10 @@
         "cutout": true,
         "ground": "#fdf1ec",
         "alt": "Elena walking, wondering",
-        "thought": { "file": "together_bed_story_thought_nico-and-bed.webp", "alt": "Her thought: Nico, standing beside a bed" }
+        "thought": {
+          "file": "together_bed_story_thought_nico-and-bed.webp",
+          "alt": "Her thought: Nico, standing beside a bed"
+        }
       },
       "herClose": {
         "headline": "Elena sleeps on her *side.*",
@@ -1339,32 +1342,36 @@
     }
   },
   "accountPage": {
+    "_cms": "Sign in (account/) and the customer's account, as a design. In this preview no email is sent; a name and email typed here stay in this browser tab only and go when you sign out or close it.",
     "title": "Sign in | together bed",
-    "description": "Sign in to keep your Sleep Fit, your patterns and your cart. Store staff sign in to run a fitting with you.",
+    "description": "Sign in as a customer to keep your fitting, your patterns and your orders. Store associates sign in here to open the store desk.",
     "crumb": "Sign in",
     "headline": "Sign in. *No password.*",
-    "lede": "We email you a link that signs you in. You don't need an account to use Sleep Fit or to shop. Signing in only keeps your answers and your builds for next time.",
+    "lede": "We email you a link that signs you in. Pick who is signing in.",
     "whoLabel": "Who is signing in",
-    "who": [
-      [
-        "shopper",
-        "For you"
-      ],
-      [
-        "staff",
-        "Store staff"
-      ]
-    ],
+    "who": {
+      "shopper": {
+        "title": "Sign in as a customer",
+        "body": "Your fitting, your beds and your orders, in one place."
+      },
+      "staff": {
+        "title": "Sign in as an associate",
+        "body": "For store staff. Run fittings on the store tablet and open your training."
+      }
+    },
     "panels": {
       "shopper": {
-        "lede": "Pick up where you left off, on any screen.",
+        "nameLabel": "Your first name",
         "emailLabel": "Your email",
         "emailHint": "We send one link. It works once, for 15 minutes.",
         "button": "Email me a sign-in link",
+        "sent": "Check your inbox for the sign-in link.",
+        "preview": "In this preview no email is sent. Open your account to see what you would land on.",
+        "open": "Open my account",
         "keeps": [
           [
             "tune",
-            "Your Sleep Fit answers, for each side"
+            "Your fitting, for each side of the bed"
           ],
           [
             "code",
@@ -1372,40 +1379,87 @@
           ],
           [
             "cart",
-            "Your cart, on any device"
+            "Your cart and your orders, on any device"
           ]
         ]
       },
       "staff": {
-        "lede": "Run a fitting with a customer on the store's screen. The screen clears between customers.",
         "emailLabel": "Your work email",
-        "emailHint": "Use the email your store gave you.",
+        "emailHint": "Use the email your store gave you. Your profile is already set up with it.",
         "button": "Email me a sign-in link",
+        "sent": "Check your inbox for the sign-in link. It works once, for 15 minutes.",
+        "preview": "In this preview no email is sent. Open the store desk to see what associates land on.",
+        "open": "Open the store desk",
         "keeps": [
           [
             "full",
-            "Full-screen fitting for the person in front of you"
+            "Full-screen fitting on the store tablet, for the person in front of you"
           ],
           [
             "email",
-            "Results go to the customer by email, only if they say yes"
+            "A copy of their bed comes to you only if they choose to share it"
           ],
           [
-            "store",
-            "Your store's builds, ready to ring up"
+            "play",
+            "Training: how the bed is built and how to sell it"
           ]
         ]
       }
     },
-    "notYet": "Sign-in isn't switched on in this preview yet, so nothing was sent or saved.",
     "badEmail": "That email doesn't look right. Check it and try again.",
+    "badName": "Add your first name so we know what to call you.",
     "privacyHeadline": "What we keep, and for how long",
     "privacy": [
       "No photos, ever. A body scan stays on your device.",
       "Nothing is saved unless you sign in.",
       "An account you don't use for six months is deleted, with everything in it.",
-      "A store sees your name and email only if you say yes. Your phone number is a separate yes."
-    ]
+      "A sales associate sees your bed and your email only if you choose to share them. Your phone number is a separate yes."
+    ],
+    "portal": {
+      "eyebrow": "Your account",
+      "headline": "Hello, *{name}.*",
+      "previewTag": "Preview",
+      "previewNote": "A design. Your name and email stay in this browser tab and go when you sign out.",
+      "signedInAs": "Signed in as {email}",
+      "signOut": "Sign out",
+      "fitting": {
+        "title": "Your fitting",
+        "none": "You have not been fitted yet. A few questions about each of you, about three minutes, and your bed comes together.",
+        "start": "Get fitted for your bed",
+        "custom": "Customize your own",
+        "has": "Your fitting is saved. Pick it up, change it or start again.",
+        "again": "Open my fitting"
+      },
+      "beds": {
+        "title": "Your beds",
+        "none": "Beds you build show up here with their pattern, so you can open them again or show them in a store.",
+        "open": "See this bed",
+        "customize": "Customize it",
+        "from": {
+          "fitting": "From your fitting",
+          "custom": "Built by hand"
+        }
+      },
+      "details": {
+        "title": "Your details",
+        "name": "First name",
+        "email": "Email",
+        "partner": "Partner's first name",
+        "partnerHint": "Optional. It labels their side of the bed.",
+        "save": "Save",
+        "saved": "Saved for this visit."
+      },
+      "orders": {
+        "title": "Your orders",
+        "none": "No orders yet. When you order, you can follow your bed here from built to delivered.",
+        "cart": "See my cart"
+      },
+      "store": {
+        "title": "Try it in a store",
+        "body": "Lie on it before you decide. An associate can run your fitting with you, and only gets a copy if you choose to share it.",
+        "cta": "Find a store"
+      }
+    }
   },
   "presetsPage": {
     "title": "Explore our presets: twenty-four sleepers and their beds | together bed",

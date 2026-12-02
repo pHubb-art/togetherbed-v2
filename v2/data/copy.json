@@ -168,7 +168,7 @@
       "codes": {
         "1": "hybrid foam, smooth top",
         "2": "memory foam, smooth top",
-        "3": "latex, quilted wool top"
+        "3": "natural latex foam, quilted wool top"
       },
       "add": "Add this bed to cart",
       "customize": "Customize",
@@ -216,7 +216,7 @@
         "lines": {
           "1": "Hybrid foam blocks under a smooth top. The feel between the other two, and where our beds start.",
           "2": "Memory foam blocks under a smooth top. A slow, close hug that takes pressure off.",
-          "3": "Latex blocks under a quilted top with wool. Springy, lifted and breathable."
+          "3": "Natural latex foam blocks under a quilted top with wool. Springy, lifted and breathable."
         },
         "from": "From {price}",
         "online": "Build it online or in a store",
@@ -388,7 +388,7 @@
       "allergy": {
         "prompt": "Anything we should keep *off* your side?",
         "options": {
-          "latex": "Latex",
+          "latex": "Natural latex foam",
           "wool": "Wool"
         },
         "none": "Leave empty if nothing.",
@@ -426,7 +426,7 @@
             "line": "Natural materials, with a springy, lifted feel.",
             "facts": [
               "Quilted with wool: one solid piece with a layer of foam inside",
-              "Latex, in plush, medium or firm",
+              "Natural latex foam, in plush, medium or firm",
               "Buoyant. You lie on it more than in it, and it springs back fast."
             ]
           }
@@ -455,9 +455,9 @@
         "note": "Next you review your bed. To change it after that, come back to this step.",
         "next": "See my bed",
         "foamMeans": {
-          "latex": "Latex: springy and lifted. You lie on it more than in it, and it bounces back fast.",
+          "latex": "Natural latex foam: springy and lifted. You lie on it more than in it, and it bounces back fast.",
           "memory": "Memory foam: a slow, close hug. It shapes around you and takes pressure off shoulders and hips.",
-          "hybrid": "Hybrid foam: in between. It contours a little and bounces back, so it is easy to turn over."
+          "hybrid": "Hybrid foam: a blend of memory foam with a latex feel. It contours a little and bounces back, so it is easy to turn over."
         },
         "wordsTitle": "What these words mean",
         "words": [
@@ -478,7 +478,7 @@
             "The coil block under each comfort block. It holds your spine straight and is set by your body type."
           ],
           [
-            "Latex",
+            "Natural latex foam",
             "Natural and springy. The Natural bed's own foam, and it can go in any bed."
           ],
           [
@@ -542,7 +542,7 @@
       "solo": "One side",
       "foam": "Foam",
       "foams": {
-        "latex": "Latex",
+        "latex": "Natural latex foam",
         "memory": "Memory foam",
         "hybrid": "Hybrid foam"
       },
@@ -628,7 +628,7 @@
         ],
         "3": [
           "Natural",
-          "Latex, quilted wool top"
+          "Natural latex foam, quilted wool top"
         ]
       },
       "tops": {
@@ -685,7 +685,7 @@
         "coil": "Butterfly coils",
         "memory": "Memory foam",
         "hybrid": "Hybrid foam",
-        "latex": "Latex",
+        "latex": "Natural latex foam",
         "smooth": "Smooth top",
         "quilted": "Quilted top with wool"
       },
