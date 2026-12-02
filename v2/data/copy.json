@@ -448,7 +448,7 @@
           "1": {
             "line": "Where our beds start, with the feel in between.",
             "facts": [
-              "Smooth: one solid piece with 2 inches of foam inside",
+              "Smooth: one solid piece with about an inch of foam inside",
               "Hybrid foam, in plush, medium or firm",
               "Contours a little and bounces back, so turning over is easy."
             ]
@@ -456,7 +456,7 @@
           "2": {
             "line": "High-end memory foam, with a close, contouring feel.",
             "facts": [
-              "Smooth: one solid piece with 2 inches of foam inside",
+              "Smooth: one solid piece with about an inch of foam inside",
               "Memory foam, in plush, medium or firm",
               "A slow, close hug. It shapes around you and takes pressure off."
             ]
@@ -734,7 +734,7 @@
         "memory": "A slow, close hug. It shapes around you and takes pressure off shoulders and hips.",
         "hybrid": "In between: it contours a little and bounces back, so it is easy to turn over.",
         "latex": "Springy and lifted. You lie on it more than in it, and it bounces back fast.",
-        "smooth": "One solid piece with 2 inches of foam inside. It zips over the blocks, so six pieces feel like one bed.",
+        "smooth": "One solid piece with about an inch of foam inside. It zips over the blocks, so six pieces feel like one bed.",
         "quilted": "One solid piece, quilted with wool, with a layer of foam inside. It zips over the blocks, so six pieces feel like one bed."
       },
       "materialsTitle": "What each piece is",
