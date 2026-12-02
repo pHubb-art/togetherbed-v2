@@ -34,10 +34,12 @@
   ],
   "_lines": "The three beds (2026-12-02). Same build in all three: six coil blocks, six comfort blocks, one top piece. A bed is named for the foam its comfort blocks start in and its top; any block's foam can be swapped. Names are working names and prices are SAMPLES: change them here and every page follows. 'where' is 'online' for all three until the team says which beds are store only.",
   "lines": [
-    { "id": 1, "slug": "hybrid",      "name": "Hybrid",      "foam": "hybrid", "top": "smooth",  "where": "online", "rule": "Hybrid foam comfort blocks under a smooth top. Our entry bed, and the feel between the other two.", "fromPrice": 1499 },
-    { "id": 2, "slug": "performance", "name": "Performance", "foam": "memory", "top": "smooth",  "where": "online", "rule": "Memory foam comfort blocks under a smooth top. A slow, close hug that takes pressure off.", "fromPrice": 2499 },
-    { "id": 3, "slug": "natural",     "name": "Natural",     "foam": "latex",  "top": "quilted", "where": "online", "rule": "Latex comfort blocks under a quilted top with wool. Springy, lifted and breathable.", "fromPrice": 2999 }
+    { "id": 1, "slug": "hybrid",      "name": "Hybrid",      "foam": "hybrid", "top": "smooth",  "where": "online", "rule": "Hybrid foam comfort blocks under a smooth top. Our entry bed, and the feel between the other two.", "fromPrice": 2999 },
+    { "id": 2, "slug": "performance", "name": "Performance", "foam": "memory", "top": "smooth",  "where": "online", "rule": "Memory foam comfort blocks under a smooth top. A slow, close hug that takes pressure off.", "fromPrice": 3499 },
+    { "id": 3, "slug": "natural",     "name": "Natural",     "foam": "latex",  "top": "quilted", "where": "online", "rule": "Latex comfort blocks under a quilted top with wool. Springy, lifted and breathable.", "fromPrice": 3999 }
   ],
+  "_pricing": "Patrick 2026-12-02: queen prices Hybrid 2999, Performance 3499, Natural 3999. Upgrades in $50 steps: each comfort zone's foam costs per step up (hybrid 0, memory 50, latex 100), the top costs smooth 0 / quilted 200 / quilted wool 400 over the bed's own. The builder applies these.",
+  "pricing": { "foamPerZone": { "hybrid": 0, "memory": 50, "latex": 100 }, "topAdd": [0, 200, 400] },
   "sizes": [
     { "id": "Q", "label": "Queen",    "sides": 2, "priceAdd": 0 },
     { "id": "K", "label": "King",     "sides": 2, "priceAdd": 400 },
