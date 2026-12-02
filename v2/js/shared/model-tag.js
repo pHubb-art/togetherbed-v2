@@ -2,9 +2,9 @@
  * How a bed is named on the site (lineup of 2026-12-02): its name, then plain words for what it is made of,
  * with a small icon. The three beds share one build, so the icon shows that build with the bed's own color:
  * the one-piece top as a thin bar, three comfort blocks in the foam's color, three coil blocks in gray.
- *   Hybrid       "Hybrid foam, smooth top"       purple
- *   Performance  "Memory foam, smooth top"       blue
- *   Natural      "Latex, quilted wool top"       oat
+ *   Hybrid       "Hybrid foam, smooth top"       orchid
+ *   Performance  "Memory foam, smooth top"       sky
+ *   Natural      "Natural latex foam, quilted wool top"   apricot
  * Plain strings, so the build tools (Node) and the pages share it.
  * The words themselves live in data/pages.json (beds[].code) and data/copy.json (fit.model.codes).
  */

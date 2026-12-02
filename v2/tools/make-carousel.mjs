@@ -29,20 +29,20 @@ const fromDisk = route => {
 };
 
 /* Each card's ground: a soft gradient from the page color into one brand color */
-const GROUNDS = ["#f9d9c6", "#f8e3b0", "#f6cfdc", "#e4dbf1", "#f9d9c6", "#f6cfdc"];
+const GROUNDS = ["#f8e0cb", "#d9effa", "#f6cfdc", "#f2dcef", "#f8e0cb", "#d9effa"];   /* Apricot, Sky, Rose, Orchid washes (color system 2026-12-02) */
 const PEOPLE = { elena: "03w", nico: "08m" };
 /* Each bed's six cards are data/pages.json beds[].designed: a photo card (full-bleed photo, words on frosted glass,
    its glass drawing as a small tile), a character card ("who") or a warranty badge ("badge"). Photography mixed in
    (Patrick 2026-11-29), and materials, guarantees and warranty as well as customization. */
-const TINT = { elena: ["rose", "apricot", "lilac"], nico: ["apricot", "honey", "lilac"] };
+const TINT = { elena: ["sky", "orchid", "apricot"], nico: ["apricot", "orchid", "sky"] };   /* her memory foam is Sky, his natural latex foam Apricot */
 
 const art = (card, slug) => {
-  if (card.badge) return `<div class="c-badge"><i class="pane sq" style="--c:var(--color-honey);--a:.6"></i><i class="pane sq" style="--c:var(--color-rose);--a:.5"></i><b>${escapeHtml(card.badge.value)}</b><span>${escapeHtml(card.badge.unit)}</span></div>`;
+  if (card.badge) return `<div class="c-badge"><i class="pane sq" style="--c:var(--color-apricot);--a:.55"></i><i class="pane sq" style="--c:var(--color-orchid);--a:.5"></i><i class="pane sq" style="--c:var(--color-sky);--a:.5"></i><b>${escapeHtml(card.badge.value)}</b><span>${escapeHtml(card.badge.unit)}</span></div>`;
   if (card.pair) return `<div class="c-pair">${card.pair.map((id, side) => `<div class="c-one" style="--side:${side}">${(side ? TINT.nico : TINT.elena).map((color, i) => `<i class="pane sq" style="--c:var(--color-${color});--a:${0.3 + i * 0.12};--i:${i}"></i>`).join("")}<img src="img/characters/${id}.webp" alt=""></div>`).join("")}</div>`;
   if (card.art) return `<div class="c-art c-${card.art.kind}">${artHtml(card.art)}</div>`;
   if (card.kind === "photo") {
     const photo = photos[card.photo];
-    return `<div class="c-photo"><i class="pane sq c-behind" style="--c:var(--color-lilac);--a:.4"></i><img src="${photo.files["1600"] || photo.files["800"]}" alt=""></div>`;
+    return `<div class="c-photo"><i class="pane sq c-behind" style="--c:var(--color-orchid);--a:.4"></i><img src="${photo.files["1600"] || photo.files["800"]}" alt=""></div>`;
   }
   if (card.kind === "person" || card.who) {
     const tint = TINT[card.who] || (card.who.endsWith("w") ? TINT.elena : TINT.nico);
@@ -91,6 +91,7 @@ const fullPage = (bed, line, card, index, total, photoId) => `<!doctype html><ht
   .frost { background: linear-gradient(150deg, rgb(255 255 255 / .86), rgb(255 247 241 / .72)); backdrop-filter: blur(22px) saturate(1.2); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .7), 0 30px 60px -30px rgb(40 20 25 / .5); }
   .c-top { position: absolute; z-index: 2; left: 48px; right: 48px; top: 48px; display: flex; justify-content: space-between; align-items: center; font-size: 26px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
   .c-top > span { padding: 16px 26px; border-radius: 26px; }
+  .c-top > .num { white-space: nowrap; flex: none; }   /* "1 / 7" never breaks, even beside the longest bed name */
   .c-top .num { letter-spacing: 0; font-weight: 400; color: rgb(35 31 32 / .65); }
   .c-panel { position: absolute; z-index: 2; left: 48px; right: 48px; bottom: 48px; padding: 52px 56px 44px; border-radius: 56px; }
   .c-panel h2 { margin: 0; font-size: 88px; line-height: .98; font-weight: 300; letter-spacing: -.02em; }
@@ -127,10 +128,10 @@ const fullPage = (bed, line, card, index, total, photoId) => `<!doctype html><ht
 </style></head><body>
 <div class="c is-top${card.split ? " is-split" : ""}" style="--focus:${card.focus || "50% 50%"};--ground:${GROUNDS[index % GROUNDS.length]}">
   ${card.split ? `<div class="c-split">${card.split.map(half => `<figure style="--focus:${half.focus || "50% 50%"}"><img src="${photoSrc(half.photo)}" alt=""><figcaption>${escapeHtml(half.label)}</figcaption></figure>`).join("")}</div>`
-               : `<i class="pane sq c-glass g1" style="--c:var(--color-${["rose", "honey", "lilac"][index % 3]});--a:.5"></i><i class="pane sq c-glass g2" style="--c:var(--color-${["apricot", "rose", "honey"][index % 3]});--a:.45"></i><img class="c-shot" src="${photoSrc(photoId)}" alt="">`}
+               : `<i class="pane sq c-glass g1" style="--c:var(--color-${["orchid", "sky", "apricot"][index % 3]});--a:.5"></i><i class="pane sq c-glass g2" style="--c:var(--color-${["apricot", "orchid", "sky"][index % 3]});--a:.45"></i><img class="c-shot" src="${photoSrc(photoId)}" alt="">`}
   <div class="c-top"><span>The ${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.line)}</span><span class="num">${index + 1} / ${total}</span></div>
   <div class="c-panel frost">
-    <i class="pane sq" style="--c:var(--color-${["rose", "honey", "lilac"][index % 3]});--a:.55"></i><i class="pane sq" style="--c:var(--color-${["apricot", "rose", "honey"][index % 3]});--a:.45"></i>
+    <i class="pane sq" style="--c:var(--color-${["orchid", "sky", "apricot"][index % 3]});--a:.55"></i><i class="pane sq" style="--c:var(--color-${["apricot", "orchid", "sky"][index % 3]});--a:.45"></i>
     <div class="c-row"><div><h2>${headlineHtml(card.title.replace(/^(\S+)/, "*$1*"))}</h2><p>${escapeHtml(card.text)}</p></div>${card.art ? `<div class="c-inart"><div>${artHtml(card.art)}</div></div>` : ""}</div>
     <div class="c-foot"><svg viewBox="0 0 471.62 120.56" role="img" aria-label="together bed"><use href="img/logo.svg#wordmark"></use></svg><span>Build yours at togetherbed.com</span></div>
   </div>
@@ -162,7 +163,8 @@ const cardPage = (bed, line, card, index, total) => `<!doctype html><html><head>
   .c-behind { inset: 40px -30px -30px 40px !important; rotate: 4deg; }
   .c-badge { position: relative; width: 640px; height: 640px; display: grid; place-content: center; text-align: center; }
   .c-badge .pane { inset: auto; width: 440px; height: 400px; left: 60px; top: 70px; rotate: -6deg; }
-  .c-badge .pane + .pane { left: 150px; top: 150px; rotate: 5deg; }
+  .c-badge .pane:nth-of-type(2) { left: 120px; top: 120px; rotate: 2deg; }
+  .c-badge .pane:nth-of-type(3) { left: 180px; top: 170px; rotate: 7deg; }
   .c-badge b { position: relative; font-size: 330px; line-height: .8; font-weight: 700; letter-spacing: -.05em; }
   .c-badge span { position: relative; font-size: 54px; font-weight: 300; margin-top: 18px; }
   .c-pair { position: relative; width: 900px; height: 600px; align-self: start; display: grid; grid-template-columns: 1fr 1fr; }
