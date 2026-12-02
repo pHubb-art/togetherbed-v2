@@ -40,7 +40,7 @@ export const WORDS = {
   madeFor: { one: "Made for {a}", two: "Made for {a} and {b}" },
   models: { 1: ["Hybrid", "Hybrid foam, smooth top"], 2: ["Performance", "Memory foam, smooth top"], 3: ["Natural", "Natural latex foam, quilted wool top"] },
   tops: { smooth: "Smooth top", quilted: "Quilted wool top" },
-  sizes: { Q: "Queen", K: "King", X: "Twin XL" },
+  sizes: { Q: "Queen", K: "King", C: "California King", X: "Twin XL" },
   sleeps: { side: "Side sleeper", back: "Back sleeper", stomach: "Stomach sleeper", combo: "Moves around" },
   sidesLine: { one: "The whole bed is yours, both sides built for you", two: "Two sides, each built for one of you" },
   head: "Head end",

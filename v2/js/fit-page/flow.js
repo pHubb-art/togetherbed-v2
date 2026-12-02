@@ -167,9 +167,14 @@ export function withWho(flow, { names, together }) {
  * Kept on flow.model with the size a bed page may have sent along. A new bed puts every block back on its own foam.
  */
 export function withBedPick(flow, pick) {
-  const model = flow.model || { size: "Q" };
+  const model = flow.model || { size: flow.size || "Q" };
   const changed = pick !== (flow.model?.bed || null);
-  return { ...flow, picked: pick, foams: changed ? null : flow.foams, model: pick === "auto" ? (flow.model ? { ...model, bed: null } : undefined) : { ...model, bed: pick, size: model.size || "Q" } };
+  return { ...flow, picked: pick, foams: changed ? null : flow.foams, model: pick === "auto" ? (flow.model ? { ...model, bed: null } : undefined) : { ...model, bed: pick, size: model.size || flow.size || "Q" } };
+}
+
+/** The size being built. Kept on the flow as well as on the bed, so it survives "Help me choose". A one-sided bed (Twin XL) is for one sleeper. */
+export function withSize(flow, size) {
+  return { ...flow, size, model: flow.model ? { ...flow.model, size } : flow.model };
 }
 
 /** Record height and weight for one sleeper. Either can be null when left empty. */

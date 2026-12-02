@@ -37,7 +37,7 @@ function render(bed, { animate = true } = {}) {
   const line = data.lines.find(each => each.id === bed.line);
   const pattern = bed.version < 3 ? encodeBed({ sides, size: bed.size, line: bed.line, foams: bed.foams }) : bed.code;   // an older code: the same bed's pattern today
   const size = data.sizes.find(each => each.id === bed.size) || data.sizes[0];
-  const price = bedPrice(bed.line, bed.foams, data.pricing, data.lines.find(each => each.id === 1).fromPrice) + (size.priceAdd || 0);   // a mixed build is priced by its own foams
+  const price = bedPrice(bed.line, bed.foams, data.pricing, data.lines.find(each => each.id === 1).fromPrice, size);   // a mixed build is priced by its own foams
   const twin = !solo && same(bed.sides[0], bed.sides[1]) && same(bed.foams[0], bed.foams[1]);
   const names = solo ? [words.one] : words.sides;
   const table = (side, foams) => `<table class="lookup-zones">

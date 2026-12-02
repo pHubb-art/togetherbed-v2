@@ -61,8 +61,16 @@ export const FOAM_FULLNESS = { Plush: 0.4, Medium: 0.66, Firm: 0.92 };
  * @param foams    [[3 foams], [3 foams]] per side (left out: the bed's own foam on every block)
  * @param pricing  data/beds.json "pricing": { topAdd: [3 dollars], foamPerZone: { hybrid, memory, latex } }
  * @param base     the Hybrid bed's price (data/beds.json lines)
+ * @param size     one of data/beds.json "sizes" { sides, priceAdd, upgrade }; left out, the price is the queen's.
+ *                 priceAdd is what the Hybrid costs more (or less) in this size; upgrade scales every step up,
+ *                 because a king's blocks are wider; a one-sided bed (Twin XL) has three blocks and half a top.
  */
-export function bedPrice(line, foams, pricing, base) {
-  const blocks = foams ? [foams[0], foams[1] || foams[0]].flat() : Array(6).fill(modelOf(line).foam);
-  return base + (pricing.topAdd[line - 1] || 0) + blocks.reduce((sum, foam) => sum + (pricing.foamPerZone[foam] || 0), 0);
+export function bedPrice(line, foams, pricing, base, size = null) {
+  const sides = size?.sides === 1 ? 1 : 2, own = Array(3).fill(modelOf(line).foam);
+  const blocks = (foams ? [foams[0], foams[1] || foams[0]] : [own, own]).slice(0, sides).flat();
+  return base + (size?.priceAdd || 0) + topStep(line, pricing, size) + blocks.reduce((sum, foam) => sum + foamStep(foam, pricing, size), 0);
 }
+/** What a top adds in this size: the queen step, scaled by the size, and half of it for a one-sided bed (Twin XL). */
+export const topStep = (line, pricing, size = null) => Math.round((pricing.topAdd[line - 1] || 0) * (size?.upgrade || 1) * (size?.sides === 1 ? 0.5 : 1));
+/** What a foam adds for one block (one zone of one side) in this size. */
+export const foamStep = (foam, pricing, size = null) => Math.round((pricing.foamPerZone[foam] || 0) * (size?.upgrade || 1));

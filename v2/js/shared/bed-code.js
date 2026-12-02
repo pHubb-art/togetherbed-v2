@@ -23,7 +23,8 @@ import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { FOAMS, MODELS, modelOf } from "./lineup.js";
 
 const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
-const SIZES = ["Q", "K", "X"];
+const SIZES = ["Q", "K", "X", "C"];   // C (California King) was added 2026-12-02 in the fourth slot the pattern already had
+const V1_SIZES = ["Q", "K", "X"];
 
 const checkChar = (chars, weights) => ALPHABET[[...chars].reduce((sum, char, index) => sum + ALPHABET.indexOf(char) * weights[index], 0) % 31];
 
@@ -123,7 +124,7 @@ function decodeV1(chars) {
   let number = [...body].reduce((sum, char) => sum * 32 + ALPHABET.indexOf(char), 0);
   if (number % V1.versions !== V1.version) return null;
   number = Math.floor(number / V1.versions);
-  const size = SIZES[number % SIZES.length]; number = Math.floor(number / SIZES.length);
+  const size = V1_SIZES[number % V1_SIZES.length]; number = Math.floor(number / V1_SIZES.length);
   const cover = V2_COVERS[number % V2_COVERS.length]; number = Math.floor(number / V2_COVERS.length);
   if (number >= 9 ** 6) return null;
   const zones = [];

@@ -38,7 +38,7 @@ test("the price follows every pick: the top by the bed, the foam by the zone", (
   assert.equal(price(build), 3999 - 3 * 100);
   build = withFoam(build, 1, "memory", 0);                  // and memory foam under their shoulders only
   assert.equal(price(build), 3999 - 300 + 50);
-  assert.equal(price(withSize(withPartner(build, false), "K")), 3999 + beds.sizes.find(size => size.id === "K").priceAdd);
+  assert.equal(price(withSize(withPartner(build, false), "K")), 4999);   // a King Natural: $800 more for the bed, and every step up costs 1.2 times the queen step
 });
 
 test("one sleeper changes the whole bed; a partner's side is their own", () => {

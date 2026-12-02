@@ -478,3 +478,5 @@ button.choice { width: 100%; font: inherit; color: inherit; text-align: left; }
   .cam-ask { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-7); }
   .cam-view.is-sample { width: 17rem; }
 }
+.fit-size { margin: 0 0 var(--space-4); }
+.fit-size .field-hint { margin: var(--space-2) 0 0; }
