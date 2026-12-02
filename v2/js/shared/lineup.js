@@ -52,3 +52,17 @@ export const coilColor = level => COLORS.coil[level] || COLORS.coil.Firm;
 export const foamColor = foam => COLORS.foam[foam] || COLORS.foam.memory;
 /** How full a comfort block's color is for each level: firmer is fuller. */
 export const FOAM_FULLNESS = { Plush: 0.4, Medium: 0.66, Firm: 0.92 };
+
+/**
+ * The price of one bed before its size (Patrick, 2026-12-02): the Hybrid bed's price, plus what the top adds,
+ * plus what each of the six comfort blocks' foam adds. Sleep Fit, Customize your own and Enter your pattern
+ * all use this, so one bed never has two prices.
+ * @param line     1, 2 or 3: the bed, which is also its top
+ * @param foams    [[3 foams], [3 foams]] per side (left out: the bed's own foam on every block)
+ * @param pricing  data/beds.json "pricing": { topAdd: [3 dollars], foamPerZone: { hybrid, memory, latex } }
+ * @param base     the Hybrid bed's price (data/beds.json lines)
+ */
+export function bedPrice(line, foams, pricing, base) {
+  const blocks = foams ? [foams[0], foams[1] || foams[0]].flat() : Array(6).fill(modelOf(line).foam);
+  return base + (pricing.topAdd[line - 1] || 0) + blocks.reduce((sum, foam) => sum + (pricing.foamPerZone[foam] || 0), 0);
+}

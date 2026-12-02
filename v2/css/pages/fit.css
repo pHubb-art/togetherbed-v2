@@ -379,6 +379,17 @@
 .bb-support { --deepen: 0%; }   /* a coil's gray already says how firm it is */
 .bb-base .bb-face { background-color: var(--c); background-image: none; }
 .bb-base .bb-sheet { --w: calc(61 * var(--in)); --d: calc(81 * var(--in)); }
+/* The one-piece top (only when a build names it). Sitting on the bed it is solid; hovering (.is-top-up) it is
+   see-through and lifted, so the blocks under it stay in view. The quilted wool top carries a diamond stitch. */
+.bb-top .bb-sheet { --w: calc(60 * var(--in)); --d: calc(80 * var(--in)); }
+.bb-top .bb-sheet:not(.is-in) { --lift: calc(-30 * var(--in)); }
+.bb-top .bb-face { background-color: color-mix(in srgb, var(--c) calc(var(--show) * 96%), transparent); opacity: 1; transition: background-color 0.6s var(--ease, ease) var(--wait, 0s), box-shadow 0.6s var(--ease, ease); }
+.bb-top .bb-sheet:not(.is-in) .bb-face { box-shadow: none; background-image: none; }
+.block-bed.is-top-up .bb-top .bb-sheet.is-in { --lift: calc(-10 * var(--in)); --show: 0.3; }
+.block-bed[data-top="quilted"] .bb-top .is-in .bb-f-top { background-image: repeating-linear-gradient(45deg, rgb(150 120 80 / 0.2) 0 1px, transparent 1px 3.4cqi), repeating-linear-gradient(-45deg, rgb(150 120 80 / 0.2) 0 1px, transparent 1px 3.4cqi); }
+/* Pieces that fly in (Customize your own): each block starts off to one side, turned, and lands in its place. */
+.block-bed.has-flights .bb-blk { --fly: 1; transform: translate3d(calc(var(--px, 0px) + var(--fx) * var(--in) * var(--fly)), calc(var(--lift) * (1 - var(--fly)) + var(--fy) * var(--in) * var(--fly)), calc(var(--pz, 0px) + var(--fz) * var(--in) * var(--fly))) rotateY(calc(var(--fr) * var(--fly))); --wait: calc(var(--l, 0) * 0.5s + var(--n, 0) * 0.09s); transition-duration: 0.9s; }
+.block-bed.has-flights .bb-blk.is-in { --fly: 0; }
 /* The side being changed stays full; the other side's blocks step back. */
 .block-bed[data-focus="0"] .bb-blk[data-side="1"].is-in, .block-bed[data-focus="1"] .bb-blk[data-side="0"].is-in { --show: 0.62; }
 /* A piece that was just changed lifts out and settles back, like a part being swapped */

@@ -14,6 +14,7 @@ import { buildBed } from "./build-bed.js";
 import { buildColor } from "./build-panes.js";
 import { showBlockBed, clearBlockBed } from "../shared/block-bed.js";
 import { topOf, foamsFor, withFoam, withSideFoam, withBedFoams, lineIdOf } from "./foams.js";
+import { bedPrice } from "../shared/lineup.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { addLine } from "../shared/cart-store.js";
 import { patternQrSvg } from "../shared/pattern-qr.js";
@@ -178,7 +179,7 @@ function addBedToCart() {
     key: `bed|${code}|${size.id}`, kind: "bed", code, where: line.where,
     name: text.cartName.replace("{name}", line.name).replace("{code}", text.codes[line.id]),
     option: text.cartOption.replace("{size}", size.label).replace("{top}", text.tops[top] || top),
-    price: line.fromPrice + (size.priceAdd || 0), url: `beds/${line.slug}/`
+    price: bedPrice(line.id, [0, 1].map(side => foamsFor(showing(bed), side)), bedData.pricing, bedData.lines.find(each => each.id === 1).fromPrice) + (size.priceAdd || 0), url: `beds/${line.slug}/`
   });
   let toast = document.querySelector(".toast");
   if (!toast) { toast = document.createElement("div"); toast.className = "toast"; toast.setAttribute("role", "status"); document.body.append(toast); }

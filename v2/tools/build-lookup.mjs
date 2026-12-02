@@ -15,7 +15,7 @@ const text = pages.lookupPage, toRoot = "../";
 
 const data = {
   lines: beds.lines.map(({ id, name, fromPrice, where, foam, slug }) => ({ id, name, fromPrice, where, foam, slug })),
-  sizes: beds.sizes,
+  sizes: beds.sizes, pricing: beds.pricing,
   codes: copy.fit.model.codes, tops: copy.fit.model.tops,
   foams: Object.fromEntries(beds.materials.map(material => [material.id, material.label])),
   modelWords: Object.fromEntries(pages.beds.map(bed => [bed.line, bed.code])),

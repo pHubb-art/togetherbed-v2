@@ -44,7 +44,7 @@ function emptyAnswers() {
 /** One sleeper: said "Just me" up front, or "Just me" on the partner screen. Their build fills both sides of the bed. */
 export const isSolo = flow => Boolean(flow.solo || flow.together === false);
 
-/** "Build your bed" on a bed page already picked the model: the fitting goes straight from names to the questions (Patrick, 2026-12-01). */
+/** "Get fitted for your bed" on a bed page already picked the model: the fitting goes straight from names to the questions (Patrick, 2026-12-01). */
 export const skipsBedStep = flow => Boolean(flow.fromBedPage && flow.model?.bed);
 
 /** This sleeper chose a character on the "how" screen, so body and shape are already answered. */

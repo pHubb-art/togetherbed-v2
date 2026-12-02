@@ -1,6 +1,6 @@
 /**
  * The one header every page shares, kept to a few words (Patrick, 2026-11-29):
- *   the logo, then "Mattresses" and "Bedding" with the black "Build your bed" button beside them,
+ *   the logo, then "Mattresses" and "Bedding" with the black "Get fitted for your bed" button and "Customize your own" beside them,
  *   then the cart and search.
  * On wide screens, Mattresses and Bedding open a mega menu on hover (or focus): links down the left,
  * photo cards with a see-through caption on the right. On phones the departments fold into the
@@ -51,7 +51,7 @@ const searchIndex = [
   ...pages.beds.map(bed => { const line = lineOf(bed); return { t: `${line.name}, ${bed.code.toLowerCase()}`, d: bed.tagline, k: `bed mattress ${line.foam} foam ${line.top} top ${line.where} ${money(line.fromPrice)}`, u: `beds/${bed.slug}/`, i: photos[bed.tile].files["800"] }; }),
   ...["sheets", "pillows", "protectors"].flatMap(kind => pure[kind].products.map(product => ({ t: product.name, d: product.line, k: `${kind} purecare ${product.group} ${(product.colors || []).map(([name]) => name).join(" ")} ${(product.fills || []).join(" ")}`, u: `${kind}/${product.h}/`, i: pureImg(product.img[0], 400) }))),
   { t: "Sleep Fit", d: "Answer a few questions about each of you and get your build code.", k: "fitting quiz build your bed customize code", u: "fit/" },
-  { t: "Build it yourself", d: "Skip the questions and change every layer of our standard bed.", k: "configurator manual custom standard layers zones blocks foam swap", u: "configure/" },
+  { t: "Customize your own", d: "Pick your top, your foam, your support and your firmness, and watch the price follow.", k: "customize configurator manual custom build it yourself layers zones blocks foam swap price top", u: "configure/" },
   { t: "Shop all", d: "Beds, sheets, pillows and mattress protectors in one place.", k: "shop all everything products store buy catalog", u: "shop/" },
   { t: "Explore our presets", d: "Twenty-four sleepers and the beds we'd build them, layer by layer.", k: "presets characters body types people examples sleepers builds tour", u: "presets/" },
   { t: "Enter your pattern", d: "See any bed from its nine-character pattern. No sign-in.", k: "pattern code build code bed code lookup look up receipt order see my bed", u: "build/" },
@@ -126,7 +126,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
               <span>${escapeHtml(nav.fitBody)}</span>
               <span class="btn">Start Sleep Fit</span>
             </a>
-            ${quickLinks([[nav.manual, `${toRoot}configure/`, "setup", "Change any block or its foam"], [nav.presets, `${toRoot}presets/`, "body", "24 sleepers and their beds"], [nav.lookup, `${toRoot}build/`, "code", "See any bed from its code"]])}
+            ${quickLinks([[nav.manual, `${toRoot}configure/`, "setup", "Pick your top, foam, support and firmness"], [nav.presets, `${toRoot}presets/`, "body", "24 sleepers and their beds"], [nav.lookup, `${toRoot}build/`, "code", "See any bed from its code"]])}
           </div>
           <div class="mega-main">
             <div class="mega-head"><p class="menu-label">Three beds, one build: pick your foam, each side is built for who sleeps there</p><a class="mega-all" href="${toRoot}shop/?dept=beds">${escapeHtml(nav.allMattresses)} →</a></div>
@@ -195,6 +195,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
         ${dept("mattresses", nav.mattresses, `${toRoot}shop/?dept=beds`, mattressPanel, ["mattresses", "bed", "compare", "presets", "lookup", "configure", "inside", "stores"])}
         ${dept("bedding", nav.bedding, `${toRoot}shop/`, beddingPanel, ["bedding", "sheets", "pillows", "protectors"])}
         <li class="dept-build"><a class="btn btn-small" href="${toRoot}fit/"${here("fit")}>${escapeHtml(nav.build)}</a></li>
+        <li class="dept dept-custom"><a class="dept-link" href="${toRoot}configure/"${here("configure")}>${escapeHtml(nav.manual)}</a></li>
         </ul>
       </nav>
       <div class="header-actions">

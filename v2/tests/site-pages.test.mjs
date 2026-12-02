@@ -1,6 +1,6 @@
 /**
  * The generated pages: every photo a page asks for exists, and every bed page
- * leads to Sleep Fit with a "Build your bed" button (there is no Add to cart).
+ * leads to Sleep Fit with a "Get fitted for your bed" button (there is no Add to cart).
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -38,7 +38,7 @@ test("each bed page has a buying box whose button opens Sleep Fit", () => {
   for (const bed of pages.beds) {
     const html = read(`beds/${bed.slug}/index.html`);
     assert.match(html, /<form[^>]+action="\.\.\/\.\.\/fit\/"/, `${bed.slug}: the form should open Sleep Fit`);
-    assert.match(html, /<button class="btn"[^>]* type="submit"[^>]*>Build your bed<\/button>/);
+    assert.match(html, /<button class="btn"[^>]* type="submit"[^>]*>Get fitted for your bed<\/button>/);
     assert.doesNotMatch(html, /<(button|a)[^>]*>\s*add to cart/i, `${bed.slug}: no Add to cart button`);
     assert.match(html, new RegExp(`name="bed" value="${bed.slug}"`));
   }

@@ -561,7 +561,7 @@
     "name": "Sleep Fit",
     "manual": {
       "introLine": "Know exactly what you want?",
-      "introLink": "Build it yourself, starting from our standard bed",
+      "introLink": "Customize your own",
       "toFit": "Take Sleep Fit instead",
       "restart": "Back to the standard bed",
       "config": {
@@ -837,7 +837,7 @@
     "label": "Main",
     "menu": "Menu",
     "close": "Close",
-    "build": "Build your bed",
+    "build": "Get fitted for your bed",
     "logoLabel": "together bed home",
     "home": "Home",
     "bed-hybrid": "Hybrid",
@@ -863,7 +863,7 @@
       "protectors": "A washable layer that keeps your bed fresh.",
       "presets": "Twenty-four sleepers and the beds we'd build them.",
       "lookup": "See any bed from its nine-character pattern.",
-      "manual": "Skip the questions and start from our standard bed.",
+      "manual": "Pick your top, foam, support and firmness yourself.",
       "account": "Your Sleep Fit and builds. Store staff sign in here too.",
       "help": "Trial, warranty, delivery and how to build it"
     },
@@ -891,7 +891,7 @@
     "account": "Sign in",
     "presets": "Explore our presets",
     "lookup": "Enter your pattern",
-    "manual": "Build it yourself",
+    "manual": "Customize your own",
     "mattresses": "Mattresses",
     "bedding": "Bedding",
     "allMattresses": "Shop all mattresses",

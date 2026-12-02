@@ -157,7 +157,7 @@
         ],
         "endHeadline": "A bed built for *both of you.*",
         "endBody": "Answer a few questions about each of you and watch your bed come together.",
-        "cta": "Build your bed",
+        "cta": "Get fitted for your bed",
         "second": "See the three beds",
         "clip": "elena-and-nico-in-bed",
         "ground": "#cfae9a",
@@ -259,7 +259,7 @@
     "hero": {
       "headline": "A bed built for *both of you.*",
       "body": "Two sleepers, two feels, one bed. Each side is built for the person on it: a bed for your shoulders, a bed for your hips, a bed for your feet.",
-      "cta": "Build your bed",
+      "cta": "Get fitted for your bed",
       "second": "See the three beds",
       "photoPhone": "l07-p",
       "photoWide": "a09-p",
@@ -776,7 +776,7 @@
     "from": "From",
     "placeholder": "Queen. Other sizes are placeholder prices.",
     "size": "Size",
-    "cta": "Build your bed",
+    "cta": "Get fitted for your bed",
     "store": "Try it in a store",
     "why": "No Add to cart: every together bed is built for the people sleeping on it.",
     "where": {
@@ -912,7 +912,7 @@
         "Every part lifts out by hand."
       ]
     ],
-    "stickyCta": "Build your bed",
+    "stickyCta": "Get fitted for your bed",
     "inside": {
       "headline": "What is *inside.*",
       "body": "Every together bed is built the same way, seen here from the side. You choose two layers, block by block. The top is one piece, so it feels like one bed.",
@@ -1058,7 +1058,7 @@
     "lede": "Every together bed is built the same way: two sides, three zones, six coil blocks and six comfort blocks under one solid top. What changes is the foam you lie on and the top over it.",
     "layersLabel": "Inside, bottom to top",
     "see": "See {name}",
-    "build": "Build your bed",
+    "build": "Get fitted for your bed",
     "tableHeadline": "Side by *side.*",
     "rows": [
       [
@@ -1272,7 +1272,7 @@
         "color": "honey"
       }
     ],
-    "fitCta": "Build your bed",
+    "fitCta": "Get fitted for your bed",
     "storeCta": "Find a store",
     "artLabels": {
       "coils": "Three coil blocks: medium, firm, extra firm",
@@ -1320,8 +1320,8 @@
     "headline": "Your cart",
     "ui": {
       "empty": "Your cart is empty.",
-      "emptyBody": "Build your bed first. Once Sleep Fit gives you a pattern, you can add the bed here. Sheets, pillows and protectors can go in any time.",
-      "build": "Build your bed",
+      "emptyBody": "Get fitted for your bed first. Once Sleep Fit gives you a pattern, you can add the bed here. Sheets, pillows and protectors can go in any time.",
+      "build": "Get fitted for your bed",
       "sheets": "Shop sheets",
       "pillows": "Shop pillows",
       "code": "Pattern",
@@ -1700,5 +1700,188 @@
     "missing": "Please fill in: {fields}.",
     "notYet": "Checkout isn't switched on in this preview, so nothing was charged, sent or saved."
   },
-  "_designedNote": "beds[].designed: the six designed carousel cards per bed (tools/make-carousel.mjs renders them, build-beds.mjs shows them). A card has a photo (full bleed, words on frosted glass, 'art' as a small glass tile), or 'who' (a character), or 'badge' (a big glass number). Trial, delivery and warranty numbers come from data/support.json and are placeholders until confirmed. 'layout' full (photo fills the card, words on frosted glass at the bottom) or top (photo across the top, words below, for wide photos); 'focus' is the photo's object-position, set so no face or action is covered. 'pair' is two characters (ids) with a presets nudge."
+  "_designedNote": "beds[].designed: the six designed carousel cards per bed (tools/make-carousel.mjs renders them, build-beds.mjs shows them). A card has a photo (full bleed, words on frosted glass, 'art' as a small glass tile), or 'who' (a character), or 'badge' (a big glass number). Trial, delivery and warranty numbers come from data/support.json and are placeholders until confirmed. 'layout' full (photo fills the card, words on frosted glass at the bottom) or top (photo across the top, words below, for wide photos); 'focus' is the photo's object-position, set so no face or action is covered. 'pair' is two characters (ids) with a presets nudge.",
+  "customizePage": {
+    "_cms": "Customize your own (configure/): the builder by hand. Every label a customer reads on that page is here. {name}, {price}, {amount}, {n}, {total} are filled in by the page.",
+    "title": "Customize your own | together bed",
+    "description": "Build your together bed by hand: pick your top, your foam, your support and your firmness, side by side, and watch the price follow your picks.",
+    "crumb": "Customize your own",
+    "sleepers": [
+      "You",
+      "Your partner"
+    ],
+    "start": {
+      "eyebrow": "Customize your own",
+      "headline": "Where do you *want to start?*",
+      "lede": "Four choices: your top, your foam, your support and your firmness. The price follows your picks.",
+      "name": "Your first name",
+      "nameHint": "Optional. It only labels your side on this screen.",
+      "fresh": {
+        "title": "Start fresh",
+        "body": "Begin with our most popular build and change anything."
+      },
+      "fitting": {
+        "title": "Start from {name}'s fitting",
+        "titleNoName": "Start from your fitting",
+        "body": "The bed your fitting built. Change anything from there."
+      },
+      "preset": {
+        "title": "Start from someone like you",
+        "body": "Pick a sleeper with a body like yours and begin with their bed."
+      },
+      "unsure": "Not sure where to start?",
+      "unsureLink": "Get fitted for your bed"
+    },
+    "partnerStart": {
+      "eyebrow": "Your partner's side",
+      "headline": "Now *their side.*",
+      "lede": "The top is one piece for both of you. Everything under it is theirs to pick.",
+      "name": "Their first name",
+      "same": {
+        "title": "Start from {name}'s side",
+        "titleNoName": "Start from your side",
+        "body": "Copy the first side, then change what they want."
+      },
+      "fitting": {
+        "title": "Start from {name}'s fitting",
+        "titleNoName": "Start from their fitting",
+        "body": "The side their fitting built."
+      },
+      "preset": {
+        "title": "Start from someone like them",
+        "body": "Pick a sleeper with a body like theirs."
+      }
+    },
+    "presets": {
+      "headline": "Pick someone *like you.*",
+      "headlinePartner": "Pick someone *like them.*",
+      "figure": "Show",
+      "figures": {
+        "w": "Women",
+        "m": "Men"
+      },
+      "back": "Back"
+    },
+    "steps": {
+      "top": "Top",
+      "foam": "Foam",
+      "support": "Support",
+      "firmness": "Firmness",
+      "done": "Done"
+    },
+    "stepOf": "Step {n} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "finish": {
+      "pattern": "Your pattern",
+      "patternNote": "Nine characters that describe this bed, never you.",
+      "add": "Add this bed to cart",
+      "added": "Your bed is in the cart with its pattern.",
+      "seeCart": "See cart",
+      "see": "See or save this bed",
+      "restart": "Start over",
+      "notYet": "Finish the cards to add your bed to the cart."
+    },
+    "recommended": "Recommended",
+    "from": {
+      "fitting": "From your fitting",
+      "preset": "Like {name}",
+      "fresh": "Started fresh",
+      "same": "Copied from the first side"
+    },
+    "top": {
+      "headline": "Pick *your top.*",
+      "body": "One piece that zips over the whole bed, so six blocks feel like one bed.",
+      "options": {
+        "1": {
+          "title": "Hybrid top",
+          "body": "Smooth, with 2 inches of foam inside."
+        },
+        "2": {
+          "title": "Performance top",
+          "body": "Smooth, with 2 inches of foam inside. Our step up."
+        },
+        "3": {
+          "title": "Natural top",
+          "body": "Quilted with wool, with foam inside. Our finest top."
+        }
+      },
+      "size": "Size",
+      "shared": "The top is shared. {name} picked the {top}."
+    },
+    "foam": {
+      "headline": "Pick *your foam.*",
+      "body": "The comfort layer, right under the top. It is what you feel first.",
+      "bodyPartner": "Each side can have its own foam.",
+      "mixed": "This side mixes foams from the fitting. Pick one to make it all the same.",
+      "whole": "Same foam head to toe"
+    },
+    "support": {
+      "headline": "Set *your support.*",
+      "body": "The coils underneath that hold you up. Heavier bodies need firmer support.",
+      "options": {
+        "Medium": "Lighter bodies, under about 135 lb",
+        "Firm": "Most bodies, 135 to 205 lb",
+        "Extra Firm": "Bigger bodies, over about 205 lb"
+      },
+      "byZone": "Set each zone on its own",
+      "whole": "Same support head to toe",
+      "softer": "Softer than recommended for this body. Hips and shoulders can sink out of line.",
+      "firmer": "Much firmer than recommended for this body. It can press where you are heaviest."
+    },
+    "firmness": {
+      "headline": "Pick *your firmness,* head to toe.",
+      "body": "How soft the comfort layer feels under each part of you. This one is all preference.",
+      "all": "Or set all three at once",
+      "notes": {
+        "Plush": "Sink in",
+        "Medium": "Balanced",
+        "Firm": "On top"
+      }
+    },
+    "zones": [
+      "Shoulders",
+      "Hips",
+      "Legs"
+    ],
+    "done": {
+      "headline": "{name}'s side *is set.*",
+      "headlineYou": "Your side *is set.*",
+      "headlineSolo": "Your bed *is built.*",
+      "rows": {
+        "top": "Top",
+        "foam": "Foam",
+        "support": "Support",
+        "firmness": "Firmness"
+      },
+      "change": "Change",
+      "on": "{zone} {level}",
+      "waiting": "Waiting on {name}'s side.",
+      "waitingNoName": "Waiting on your partner's side."
+    },
+    "partner": {
+      "add": "Add a partner's side",
+      "addNote": "They build their half right here, next to yours.",
+      "remove": "Just me",
+      "tabs": "Whose side"
+    },
+    "price": {
+      "label": "Your price",
+      "queen": "{size}",
+      "included": "Included",
+      "add": "+{amount}",
+      "addSide": "+{amount} for this side",
+      "topLine": "{top}",
+      "with": "{top} over {foams}",
+      "aZone": "a zone"
+    },
+    "bed": {
+      "layers": {
+        "comfort": "Comfort",
+        "support": "Support"
+      },
+      "coils": "butterfly coils"
+    },
+    "noscript": "Customize your own needs JavaScript. You can also get fitted in a store."
+  }
 }

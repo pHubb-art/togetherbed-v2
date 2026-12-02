@@ -142,11 +142,11 @@ function partnerHtml(toRoot) {
   return `<a class="footer-partner" href="${toRoot}sheets/"><span>${escapeHtml(ui.with)}</span>${partnerLogo(toRoot)}</a>`;
 }
 
-/* The footer: a closing band (the promise, Build your bed, find a store), then the links in columns by
+/* The footer: a closing band (the promise, Get fitted for your bed, find a store), then the links in columns by
    what people come for, then PureCare and the small print. Phones: two columns; wide screens: five. */
 const FOOTER_COLUMNS = [
   ["Shop", [["Shop all", "shop/"], ["The Hybrid", "beds/hybrid/"], ["The Performance", "beds/performance/"], ["The Natural", "beds/natural/"], ["Sheets", "sheets/"], ["Pillows", "pillows/"], ["Mattress protectors", "protectors/"]]],
-  ["Find your bed", [["Sleep Fit", "fit/"], ["Build it yourself", "configure/"], ["Explore our presets", "presets/"], ["Enter your pattern", "build/"], ["Compare the beds", "compare/"], ["Inside the bed", "inside/"]]],
+  ["Find your bed", [["Get fitted for your bed", "fit/"], ["Customize your own", "configure/"], ["Explore our presets", "presets/"], ["Enter your pattern", "build/"], ["Compare the beds", "compare/"], ["Inside the bed", "inside/"]]],
   ["Our promise", [["Your trial", "help/trial/"], ["Warranty", "help/warranty/"], ["Delivery and white glove", "help/delivery/"], ["Questions", "help/faq/"]]],
   ["How to", [["How to build your bed", "how-to-build/"], ["Help", "help/"], ["Find a store", "stores/"]]],
   ["together bed", [["About us", "about/"], ["Sign in", "account/"], ["Store associates", "associate/"], ["Cart", "cart/"]]]
@@ -162,7 +162,7 @@ function footerHtml(copy, toRoot) {
         <span class="footer-glass" aria-hidden="true"><i class="pane sq"></i><i class="pane sq"></i></span>
         <svg class="footer-word" viewBox="0 0 492.3 120.56" width="200" height="49" role="img" aria-label="together bed"><use href="${toRoot}img/logo.svg#wordmark"></use></svg>
         <p class="footer-promise">A bed built for <strong>both of you.</strong></p>
-        <div class="footer-actions"><a class="btn" href="${toRoot}fit/">Build your bed</a><a class="btn btn-quiet" href="${toRoot}stores/">Find a store</a></div>
+        <div class="footer-actions"><a class="btn" href="${toRoot}fit/">Get fitted for your bed</a><a class="btn btn-quiet" href="${toRoot}stores/">Find a store</a></div>
       </section>
       <div class="footer-cols">
         ${columns}
