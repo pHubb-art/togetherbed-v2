@@ -509,14 +509,12 @@
 /* The mirrored rig must not mirror the words: the tag sits outside the rig, so it reads the same on both sides */
 .scene-orbit .scene-copy { transition: opacity 0.6s var(--ease); }
 /* Firmer = fuller, darker glass: her soft top reads light, his firm build reads deep (Patrick, 2026-11-30) */
-.film-on .scene-orbit.is-settled .scene-copy { opacity: 0; }
 /* Phones: when the camera pulls back, the sleeper stands in one corner and looks across the screen.
    What they look at is their own build, named in words, at eye level. (On bigger screens the bed
    itself is there, with the same words on its glass tag.) */
 .look-tag { display: none; }
 @media (max-width: 59.99rem) {
   .scene-orbit .side-tag { display: none; }
-  .scene-orbit.is-settled .scene-copy { opacity: 0; }
   .look-tag { position: absolute; z-index: 6; top: calc(var(--header-h) + 9svh); left: 37vw; right: 5vw; margin: 0; display: grid; gap: 0.4em;
     opacity: 0; translate: 0 0.6em; transition: opacity 0.7s var(--ease) 0.5s, translate 0.7s var(--ease) 0.5s; }
   .look-tag b { font-size: var(--step-3); font-weight: 650; letter-spacing: -0.02em; line-height: 1.05; }
@@ -531,11 +529,29 @@
   .side3d { left: 67vw; width: 30vw; bottom: 4svh; }
   .side3d-him { left: 67vw; }   /* his clip opens over his shoulder on the left too, so his side also builds on the right */
   /* Nico's words wait until the camera has come round to the front: before that his face is where they sit */
-  .film-on #scene-his-side:not(.is-front) .scene-copy { opacity: 0; }
   #scene-his-side .scene-copy { transition: opacity 0.6s var(--ease); }
   /* The wide shot: it rises big into the empty space beside them, up where they look */
   .scene-orbit.is-settled .side3d { left: 38vw; width: 56vw; bottom: 11svh; }
   #scene-his-side.is-settled .side3d { left: 6vw; }
   .queen3d { left: 28vw; width: 44vw; bottom: 14svh; }
   #scene-his-side .clip-box, #scene-his-side.is-settled .clip-box { --at: calc((100vw - var(--w)) / 2); }
+}
+
+/* ---------- The two "sets her/his side" scenes (Patrick 2026-12-02) ----------
+   Words over the busy adjusting got lost: the clip now speeds through the adjusting (js/story/main.js rampRate)
+   and the words only come in once the camera is wide and the side has landed (.is-settled). The bed and its tag
+   already show each zone's pick, so the pick list stays out of these two scenes. */
+.scene-orbit .scene-copy > .side-picks { display: none; }
+.film-on .scene-orbit.is-live:not(.is-settled) .scene-copy.is-split h2 .w > span,
+.film-on .scene-orbit.is-live:not(.is-settled) .scene-copy.is-split h3 .w > span { translate: 0 108%; rotate: 6deg; transition: none; }
+.film-on .scene-orbit.is-live:not(.is-settled) .scene-copy.is-split strong::before { scale: 0 1; opacity: 0; transition: none; }
+.film-on .scene-orbit.is-live:not(.is-settled) .scene-copy.is-split > p .w > span { opacity: 0; translate: 0 0.5em; filter: blur(6px); transition: none; }
+/* Once the words are in, the landed side sits a little smaller and lower, so the words and the bed never overlap */
+@media (max-width: 59.99rem) {
+  .scene-orbit.is-settled .side3d { left: 15vw; width: 70vw; bottom: 17svh; }
+  .scene-orbit .scene-copy > p { display: none; }
+}
+@media (min-width: 60rem) {
+  .scene-orbit.is-settled .side3d { left: 46vw; width: 46vw; bottom: 6svh; }
+  #scene-his-side.is-settled .side3d { left: 8vw; }
 }

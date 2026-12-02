@@ -163,8 +163,8 @@ function advance() {
     playTimer = setTimeout(advance, 300);
     return;
   }
-  const left = video && video.duration && !video.paused ? (video.duration - video.currentTime) * 1000 / rateOf(video) : 0;
-  const wait = video ? left + READ + (entry.scene.id === "scene-real" ? REAL_STAGES : 0) : HOLD;
+  const left = video && video.duration && !video.paused ? clipLeft(entry) : 0;
+  const wait = video ? left + READ + (entry.build ? 1500 : 0) + (entry.scene.id === "scene-real" ? REAL_STAGES : 0) : HOLD;   // the ramped scenes say their words late: a little longer to read them
   playTimer = setTimeout(() => {
     if (!playing) return;
     if (headerInUse()) { playTimer = setTimeout(advance, 800); return; }
@@ -503,7 +503,7 @@ function frame(time) {
       entry.scene.style.setProperty("--pan", (calm ? 0.5 : pan).toFixed(4));
     }
     if (entry.press) pressFrom(entry);
-    if (entry.build) buildFrom(entry);
+    if (entry.build) { rampRate(entry); buildFrom(entry); }
     if (entry.cutout) { if (drawCutout(entry) && entry.scene.id === "scene-gap" && !bigScreen) copyGapParts(entry); }
     else paint(entry);
   }
@@ -541,6 +541,28 @@ function pressFrom(entry) {
 }
 /* A side of the bed builds while its sleeper slides the controls in the clip: data-build lists the clip seconds
    each layer lands, then when the wide shot arrives (the side glides beside them and their line appears). */
+/* Speed ramp (Patrick 2026-12-02): the adjusting is busy, so the clip runs through it fast, then eases back to
+   its own speed for the last stretch, when the camera is wide and the words come in. Clip seconds: fast until
+   RAMP[1], back to normal by RAMP[2]. The blocks follow the clip's own time, so they land in step at any speed. */
+const RAMP = [2.4, 6.6, 8.2];
+/** Milliseconds left in a clip at the speed it will play (the ramped clips change speed as they go). */
+function clipLeft(entry) {
+  const video = entry.video;
+  if (!entry.build) return (video.duration - video.currentTime) * 1000 / rateOf(video);
+  let ms = 0;
+  for (let t = video.currentTime; t < video.duration; t += 0.05) ms += 50 / rampAt(t);
+  return ms;
+}
+function rampAt(t) {
+  const [fast, from, to] = RAMP, s = Math.min(1, Math.max(0, (t - from) / (to - from)));
+  return Math.round((fast + (1 - fast) * s * s * (3 - 2 * s)) * 20) / 20;
+}
+function rampRate(entry) {
+  const video = entry.video;
+  if (!video || calm || video.paused) return;
+  const rate = rampAt(video.currentTime);
+  if (video.playbackRate !== rate) video.playbackRate = rate;
+}
 function buildFrom(entry) {
   const { times, slabs } = entry.build, t = entry.video.currentTime || 0;
   const step = calm ? times.length : times.filter(time => t >= time).length;
