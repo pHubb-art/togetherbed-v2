@@ -223,7 +223,7 @@ export function blockBedSvg(build, { yaw = 32, pitch = 24, width = 620 } = {}) {
   names.forEach((name, index) => {
     const x = build.solo ? 0 : (index ? 15 : -15);
     const [sx, sy] = view([x, -2, 46]);
-    const dot = build.solo ? COLORS.memory : index ? COLORS.hybrid : COLORS.memory;
+    const dot = index ? "#EB86A6" : "#F6A47A";   // people are apricot and rose, as in the line above the bed: never a foam color
     labels.push(`<g transform="translate(${sx.toFixed(2)} ${(sy + 5).toFixed(2)})"><rect x="-${(name.length * 1.35 + 3.4).toFixed(2)}" y="-2.3" width="2.6" height="2.6" rx="0.8" fill="${dot}"/><text x="${(-name.length * 1.35 + 0.2).toFixed(2)}" y="0.25" font-size="3.7" font-weight="700" fill="#231F20">${esc(name)}</text></g>`);
   });
   const [hx, hy] = view([0, y + 1.5, -40]);
