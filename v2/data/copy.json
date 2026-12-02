@@ -388,6 +388,10 @@
           "legs": [
             "Knees and legs",
             "Sore knees, or heavy, restless legs"
+          ],
+          "injury": [
+            "A past injury or surgery",
+            "A shoulder, back, hip or knee that needs care"
           ]
         },
         "icons": {
@@ -396,7 +400,8 @@
           "back": "sits_middle",
           "neck": "pillow",
           "joints": "body",
-          "legs": "legs"
+          "legs": "legs",
+          "injury": "body"
         },
         "none": "Pick any that fit. Leave it empty if nothing bothers you.",
         "note": "These are build recommendations from the people who build our beds. They are not medical advice. If pain is new, strong or does not go away, please see your doctor.",
@@ -409,6 +414,7 @@
           "legs": "One step softer, to ease your knees and legs."
         },
         "pillow": "With neck pain the pillow matters as much as the bed. Match its height to how you sleep.",
+        "injury": "You told us about a past injury or surgery. Show this to someone at a store, or bring it to a fitting: they can change any block on your side for it, and nothing about you is stored.",
         "tryFoam": "Our builders would try {foam} on your side.",
         "tryWhy": {
           "memory": "It shapes around you slowly and spreads pressure, which sore shoulders, hips and joints usually like.",

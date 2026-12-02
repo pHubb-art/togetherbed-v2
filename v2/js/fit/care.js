@@ -25,8 +25,9 @@ export const CARE_RULES = {
   back:      { id: "CARE-03", support: [0, 1, 0], floor: [null, "Medium", null] },                    // lower back pain
   neck:      { id: "CARE-04", ceiling: ["Medium", null, null], pillow: true },                        // neck pain
   joints:    { id: "CARE-05", comfort: [-1, -1, -1], foam: "memory" },                                // arthritis, sore joints all over
-  legs:      { id: "CARE-06", comfort: [0, 0, -1] }                                                   // knees and legs
-};
+  legs:      { id: "CARE-06", comfort: [0, 0, -1] },                                                  // knees and legs
+  injury:    { id: "CARE-07", flag: true }                                                            // a past injury or surgery: no automatic change,
+};                                                                                                    // the bed is checked with a person (store or chat)
 export const CARE_POINTS = Object.keys(CARE_RULES);
 
 /** Only the care points we know, in table order, without doubles. */
@@ -70,6 +71,6 @@ export function applyCare(levels, care) {
   return {
     comfort: comfort.map(index => COMFORT_LEVELS[index]), support: support.map(index => SUPPORT_LEVELS[index]),
     changed: before[0] === comfort.join() && before[1] === support.join() ? [[], [], []] : changed,
-    foam: foams[0] || null, pillow: points.some(point => CARE_RULES[point].pillow), points
+    foam: foams[0] || null, pillow: points.some(point => CARE_RULES[point].pillow), flag: points.some(point => CARE_RULES[point].flag), points
   };
 }

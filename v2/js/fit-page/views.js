@@ -319,6 +319,7 @@ function sideExplained(copy, flow, bed, side, index, zones) {
         zoneExplained(copy, side, zone, zoneIndex, pairs[zoneIndex], reasons[EXPLAIN_ZONES[zoneIndex]], copy.fit.config.foams[foamsFor(flow, index)[zoneIndex]].toLowerCase())).join("")}</ul>
       <p class="muted">${escapeHtml(copy.ui.pillow)}: ${escapeHtml(side.pillow)} · ${escapeHtml(copy.fit.tune.alignment)}: ${escapeHtml(side.alignment)}</p>
       ${care?.pillow ? `<p class="muted">${escapeHtml(v2.care.pillow)}</p>` : ""}
+      ${care?.flag ? `<p class="muted">${escapeHtml(v2.care.injury)}</p>` : ""}
       ${care?.points.length ? `<p class="field-hint">${escapeHtml(v2.care.note)}</p>` : ""}
     </section>`;
 }
