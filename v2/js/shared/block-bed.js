@@ -56,6 +56,8 @@ const listed = values => [...new Set(values)];
  *   waiting  true: a piece not earned yet sits in its place as a clear block, so the whole bed always shows
  *            (the fitting). Left out, it waits out of sight above the bed.
  *   solo     one sleeper: both sides are theirs
+ *   size     one of data/beds.json "sizes" ({ sides, wide, long }); left out, a queen. A one-sided size
+ *            (Twin XL) draws only side one: three blocks.
  *   focus    the side being changed (0 or 1), or null
  *   zone     the zone being changed (0 to 2), or null
  *   pop      { side, zone, layer, both } a piece that just changed and should lift out and settle back
@@ -78,6 +80,10 @@ export function showBlockBed(holder, state) {
   bed.dataset.model = state.model;
   bed.classList.toggle("is-solo", Boolean(state.solo));
   bed.classList.toggle("shows-waiting", Boolean(state.waiting));
+  const size = state.size || {};
+  bed.classList.toggle("is-single", size.sides === 1);
+  bed.style.setProperty("--bw", size.wide || 60);
+  bed.style.setProperty("--bl", size.long || 80);
   if (state.focus === 0 || state.focus === 1) bed.dataset.focus = state.focus; else delete bed.dataset.focus;
   if (state.zone === 0 || state.zone === 1 || state.zone === 2) bed.dataset.zone = state.zone; else delete bed.dataset.zone;
 

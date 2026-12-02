@@ -239,7 +239,7 @@ function showCard(side, { focusTitle = false } = {}) {
 function drawBed(pop) {
   const started = build.started[0], card = cardOf(build.showing);
   showBlockBed(bedHolder, {
-    model: lineOf(build), sides: build.sides, solo: !build.partner, flights: true,
+    model: lineOf(build), sides: build.sides, solo: !build.partner, flights: true, size: sizeNow(),
     earned: started ? [2, 2] : [0, 0],
     focus: build.partner ? build.showing : null,
     top: started && topDown ? MODELS[build.top].top : null,

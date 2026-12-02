@@ -1013,12 +1013,10 @@ html.viewer-open { overflow: hidden; }
   .mega-inner { padding-block: var(--space-2) 0; }
 }
 
-/* Sign in, in the bar on every screen (Patrick 2026-12-02): the account icon, with the words on wider screens.
+/* Sign in, in the bar on every screen (Patrick 2026-12-02): the account icon only, at the far right.
    It leads to the sign-in page with its two ways in, as a customer or as a store associate. */
 .header-signin { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; min-width: 44px; justify-content: center; color: var(--text); text-decoration: none; font-size: 0.94rem; white-space: nowrap; }
 .header-signin .icon { width: 26px; height: 26px; }
-.header-signin span { display: none; }
-@media (min-width: 60rem) { .header-signin { padding-inline: 6px 10px; } .header-signin span { display: inline; } }
 @media (max-width: 29.99rem) {
   .site-header > .wrap { padding-inline: var(--space-4) var(--space-2); gap: var(--space-2); }
   .site-header .logo svg { width: 110px; }

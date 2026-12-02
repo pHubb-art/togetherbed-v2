@@ -13,6 +13,8 @@
 .cmp-head { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .cmp-head h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); font-weight: var(--weight-light); line-height: 1; }
 .cmp-price { font-size: var(--step-1); font-weight: var(--weight-bold); margin: 0; }
+.cmp-price small { font-size: var(--step--1); font-weight: 500; color: var(--text-muted); }
+.cmp-sizes { margin: 2px 0 0; font-size: var(--step--1); color: var(--text-muted); }
 .cmp-tag { margin: 0; color: var(--text-muted); min-height: 2.8em; }
 .cmp-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 

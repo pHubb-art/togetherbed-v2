@@ -7,11 +7,17 @@
  */
 import { pageHtml, writePage, readData, photoHtml, photoFile, headlineHtml, escapeHtml, money } from "./page.mjs";
 import { modelTagHtml } from "../js/shared/model-tag.js";
+import { bedPrice } from "../js/shared/lineup.js";
 
 const pages = readData("pages"), beds = readData("beds");
 const text = pages.comparePage, where = pages.bedPage.where, toRoot = "../";
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 const lineOf = bed => beds.lines.find(line => String(line.id) === String(bed.line));
+
+/* Each bed's price in every size, from the same math as the builder and the cart (js/shared/lineup.js). */
+const base = beds.lines.find(line => line.id === 1).fromPrice;
+const priceIn = (bed, size) => bedPrice(lineOf(bed).id, null, beds.pricing, base, size);
+const sizePrices = bed => beds.sizes.filter(size => size.id !== "Q").map(size => `${size.short || size.label} ${money(priceIn(bed, size))}`).join(" · ");
 
 const made = bed => { const line = lineOf(bed); return { foam: pages.bedPage.foams[line.foam], top: pages.bedPage.tops[line.top] }; };
 
@@ -38,7 +44,8 @@ const card = bed => {
           <h2><strong>${escapeHtml(line.name)}</strong> ${modelTagHtml(bed.code, bed.line)}</h2>
           <p class="pill${line.where === "online" ? " pill-honey" : ""}">${escapeHtml(where[line.where])}</p>
         </div>
-        <p class="cmp-price num">${money(line.fromPrice)}</p>
+        <p class="cmp-price num">${money(line.fromPrice)} <small>${escapeHtml(text.queenWord || "queen")}</small></p>
+        <p class="cmp-sizes num">${escapeHtml(sizePrices(bed))}</p>
         <p class="cmp-tag">${escapeHtml(bed.tagline)}</p>
         ${layersArt(bed)}
         <div class="cmp-actions">
@@ -60,7 +67,8 @@ const table = `<section class="cmp-table wrap" id="table">
         <table class="compare-table">
           <thead><tr><td></td>${pages.beds.map(bed => `<th scope="col"><strong>${escapeHtml(lineOf(bed).name)}</strong> ${modelTagHtml(bed.code, bed.line)}</th>`).join("")}</tr></thead>
           <tbody>
-            ${text.rows.map(([label, key]) => `<tr><th scope="row">${escapeHtml(label)}</th>${pages.beds.map(bed => `<td>${escapeHtml(cell(bed, key))}</td>`).join("")}</tr>`).join("\n            ")}
+            ${text.rows.flatMap(([label, key]) => key !== "price" ? [`<tr><th scope="row">${escapeHtml(label)}</th>${pages.beds.map(bed => `<td>${escapeHtml(cell(bed, key))}</td>`).join("")}</tr>`]
+              : beds.sizes.map(size => `<tr><th scope="row">${escapeHtml(fill(text.sizePrice || "{size} price", { size: size.label }))}</th>${pages.beds.map(bed => `<td class="num">${money(priceIn(bed, size))}</td>`).join("")}</tr>`)).join("\n            ")}
           </tbody>
         </table>
       </div>

@@ -149,7 +149,7 @@ const FOOTER_COLUMNS = [
   ["Find your bed", [["Mattress fitting", "fit/"], ["Customize your own", "configure/"], ["Explore our presets", "presets/"], ["Enter your pattern", "build/"], ["Compare the beds", "compare/"], ["Inside the bed", "inside/"]]],
   ["Our promise", [["Your trial", "help/trial/"], ["Warranty", "help/warranty/"], ["Delivery and white glove", "help/delivery/"], ["Questions", "help/faq/"]]],
   ["How to", [["How to build your bed", "how-to-build/"], ["Help", "help/"], ["Find a store", "stores/"]]],
-  ["together bed", [["About us", "about/"], ["Sign in", "account/"], ["Store associates", "associate/"], ["Cart", "cart/"]]]
+  ["together bed", [["Our story", ""], ["About us", "about/"], ["Cart", "cart/"], ["Customer sign in", "account/"], ["Associate sign in", "account/?who=staff"], ["Store associate mode", "associate/"]]]
 ];
 function footerHtml(copy, toRoot) {
   const columns = FOOTER_COLUMNS.map(([title, links], index) => `<nav class="footer-col" aria-labelledby="footer-col-${index}">
