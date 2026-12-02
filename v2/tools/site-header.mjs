@@ -188,7 +188,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
   return `<header class="site-header" data-root="${toRoot}">
     <div class="wrap header-bar">
       <a class="logo" href="${toRoot}" aria-label="${escapeHtml(nav.logoLabel)}">
-        <svg viewBox="0 0 492.3 120.56" width="160" height="39" role="img" aria-label="together bed"><use href="${toRoot}img/logo.svg#wordmark"></use></svg>
+        <svg viewBox="0 0 471.62 120.56" width="153" height="39" role="img" aria-label="together bed"><use href="${toRoot}img/logo.svg#wordmark"></use></svg>
       </a>
       <nav class="depts" aria-label="${escapeHtml(nav.label)}">
         <ul>

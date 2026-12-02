@@ -100,7 +100,7 @@ function shopPage(kind) {
     ${crumbs(toRoot, [[page.eyebrow]])}
     <header class="pc-intro wrap">
       <div>
-        <p class="pc-partner"><svg viewBox="0 0 492.3 120.56" width="118" height="29" role="img" aria-label="together bed"><use href="${toRoot}img/logo.svg#wordmark"></use></svg><span aria-hidden="true">+</span>${partnerLogo(toRoot)}</p>
+        <p class="pc-partner"><svg viewBox="0 0 471.62 120.56" width="113" height="29" role="img" aria-label="together bed"><use href="${toRoot}img/logo.svg#wordmark"></use></svg><span aria-hidden="true">+</span>${partnerLogo(toRoot)}</p>
         <p class="eyebrow">${escapeHtml(page.eyebrow)}</p>
         <h1>${headlineHtml(page.headline)}</h1>
         <p class="lede">${escapeHtml(page.lede)}</p>
