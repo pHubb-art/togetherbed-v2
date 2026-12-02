@@ -504,9 +504,19 @@ function frame(time) {
     }
     if (entry.press) pressFrom(entry);
     if (entry.build) { rampRate(entry); buildFrom(entry); }
+    keepPlaying(entry, time);
     if (entry.cutout) { if (drawCutout(entry) && entry.scene.id === "scene-gap" && !bigScreen) copyGapParts(entry); }
     else paint(entry);
   }
+}
+/* Safari sometimes pauses a playing clip on its own (a speed change, a layout change around it). While its
+   scene is the one you are looking at, a clip that stopped before its end is started again, at most twice a second. */
+function keepPlaying(entry, time) {
+  const video = entry.video;
+  if (calm || !entry.live || !entry.ready || !video.paused || video.ended || time - (entry.nudged || 0) < 500) return;
+  if (video.duration && video.currentTime >= video.duration - 0.05) return;
+  entry.nudged = time;
+  video.play().catch(() => {});
 }
 /* Phones: the wide two-person clip does not fit beside the bed, so each person is shown on their own,
    head to waist, right above their side. Both are cut from the one clip the moment it is drawn
@@ -544,7 +554,7 @@ function pressFrom(entry) {
 /* Speed ramp (Patrick 2026-12-02): the adjusting is busy, so the clip runs through it fast, then eases back to
    its own speed for the last stretch, when the camera is wide and the words come in. Clip seconds: fast until
    RAMP[1], back to normal by RAMP[2]. The blocks follow the clip's own time, so they land in step at any speed. */
-const RAMP = [2.4, 6.6, 8.2];
+const RAMP = [2, 6.6, 8.2];   // Safari stalls above 2x and on many tiny speed changes: at most 2x, in steps of 0.25
 /** Milliseconds left in a clip at the speed it will play (the ramped clips change speed as they go). */
 function clipLeft(entry) {
   const video = entry.video;
@@ -555,7 +565,7 @@ function clipLeft(entry) {
 }
 function rampAt(t) {
   const [fast, from, to] = RAMP, s = Math.min(1, Math.max(0, (t - from) / (to - from)));
-  return Math.round((fast + (1 - fast) * s * s * (3 - 2 * s)) * 20) / 20;
+  return Math.round((fast + (1 - fast) * s * s * (3 - 2 * s)) * 4) / 4;
 }
 function rampRate(entry) {
   const video = entry.video;

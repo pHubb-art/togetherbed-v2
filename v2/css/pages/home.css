@@ -645,7 +645,11 @@
 .is-boxed .clip-box::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 18% 12%, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 50%); }
 /* The two side scenes: the adjusting clip plays inside the card (no zoomed full screen), the side builds beside it */
 .is-boxed > .film { display: none; }
-.is-boxed .clip-box video { -webkit-mask-image: none; mask-image: none; }
+/* The rounding goes on the video itself and the card does not clip it: Safari can stop drawing a playing
+   video inside a rounded box that hides its overflow */
+.is-boxed .clip-box { overflow: visible; }
+.is-boxed .clip-box::before { border-radius: inherit; }
+.is-boxed .clip-box video { -webkit-mask-image: none; mask-image: none; border-radius: inherit; }
 .scene-orbit.is-boxed .clip-box, .scene-orbit.is-boxed.is-settled .clip-box { --h: calc(92vw / var(--ar)); --at: 4vw; top: calc(var(--header-h) + 8px); bottom: auto; transition: none; }
 @media (max-width: 59.99rem) {
   .scene-orbit.is-boxed .scene-copy { top: calc(var(--header-h) + 8px + 92vw / 1.7778 + 18px); }
