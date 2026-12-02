@@ -160,7 +160,7 @@ function footerHtml(copy, toRoot) {
     <div class="wrap">
       <section class="footer-band" aria-label="together bed">
         <span class="footer-glass" aria-hidden="true"><i class="pane sq"></i><i class="pane sq"></i></span>
-        <svg class="footer-word" viewBox="0 0 492.3 120.56" width="200" height="49" role="img" aria-label="together bed"><use href="${toRoot}img/logo.svg#wordmark"></use></svg>
+        <svg class="footer-word" viewBox="0 0 471.62 120.56" width="192" height="49" role="img" aria-label="together bed"><use href="${toRoot}img/logo.svg#wordmark"></use></svg>
         <p class="footer-promise">A bed built for <strong>both of you.</strong></p>
         <div class="footer-actions"><a class="btn" href="${toRoot}fit/">Get fitted</a><a class="btn btn-quiet" href="${toRoot}stores/">Find a store</a></div>
       </section>

@@ -39,7 +39,7 @@
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(255 255 255 / 0.5), 0 14px 26px -14px rgb(160 120 98 / 0.55), 0 2px 5px -2px rgb(160 120 98 / 0.3);
 }
 .logo { display: inline-flex; color: var(--text); }
-.logo svg { width: 132px; height: auto; aspect-ratio: 492.3 / 120.56; }
+.logo svg { width: 126px; height: auto; aspect-ratio: 471.62 / 120.56; }
 .header-actions { display: flex; align-items: center; gap: var(--space-4); }
 .menu-button {
   --sq-r: 13px;
@@ -103,7 +103,7 @@
 @media (min-width: 60rem) { .menu-open { overflow: auto; } }
 @media (min-width: 60rem) {
   :root { --bar-h: 60px; --bar-gap: 14px; }
-  .logo svg { width: 160px; }
+  .logo svg { width: 153px; }
   .site-menu { padding: var(--space-6) 0 var(--space-7); }
   .menu-grid { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
   .menu-beds ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
