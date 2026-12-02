@@ -1,7 +1,8 @@
 /**
  * The one header every page shares, kept to a few words (Patrick, 2026-11-29):
- *   the logo, then "Mattresses" and "Bedding" with the black "Get fitted" button and "Customize your own" beside them,
- *   then the cart and search.
+ *   the logo, then "Mattresses" and "Bedding" with the black "Get fitted" button beside them,
+ *   then, from the far right going left, sign in (icon only), cart and search (Patrick 2026-12-02).
+ *   "Customize your own" lives in the Mattresses menu, after the fitting: people get fitted first.
  * On wide screens, Mattresses and Bedding open a mega menu on hover (or focus): links down the left,
  * photo cards with a see-through caption on the right. On phones the departments fold into the
  * Menu button, which drops the same content down as one list.
@@ -126,7 +127,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
               <span>${escapeHtml(nav.fitBody)}</span>
               <span class="btn">Start Sleep Fit</span>
             </a>
-            ${quickLinks([[nav.manual, `${toRoot}configure/`, "setup", "Pick your top, foam, support and firmness"], [nav.presets, `${toRoot}presets/`, "body", "24 sleepers and their beds"], [nav.lookup, `${toRoot}build/`, "code", "See any bed from its code"]])}
+            ${quickLinks([[nav.presets, `${toRoot}presets/`, "body", "24 sleepers and their beds"], [nav.lookup, `${toRoot}build/`, "code", "See any bed from its code"], [nav.manual, `${toRoot}configure/`, "setup", "Already fitted? Fine-tune every layer yourself"]])}
           </div>
           <div class="mega-main">
             <div class="mega-head"><p class="menu-label">Three beds, one build: pick your foam, each side is built for who sleeps there</p><a class="mega-all" href="${toRoot}shop/?dept=beds">${escapeHtml(nav.allMattresses)} →</a></div>
@@ -195,13 +196,12 @@ export function siteHeaderHtml(nav, current, toRoot) {
         ${dept("mattresses", nav.mattresses, `${toRoot}shop/?dept=beds`, mattressPanel, ["mattresses", "bed", "compare", "presets", "lookup", "configure", "inside", "stores"])}
         ${dept("bedding", nav.bedding, `${toRoot}shop/`, beddingPanel, ["bedding", "sheets", "pillows", "protectors"])}
         <li class="dept-build"><a class="btn btn-small" href="${toRoot}fit/"${here("fit")}>${escapeHtml(nav.build)}</a></li>
-        <li class="dept dept-custom"><a class="dept-link" href="${toRoot}configure/"${here("configure")}>${escapeHtml(nav.manual)}</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <a class="header-signin" href="${toRoot}account/"${here("account")} aria-label="Sign in">${icon("account")}<span>Sign in</span></a>
-        <a class="header-icon header-cart" href="${toRoot}cart/"${here("cart")} aria-label="${escapeHtml(nav.cart)}">${icon("cart")}<span class="cart-count" data-cart-count hidden>0</span></a>
         <button class="header-icon search-button" type="button" aria-expanded="false" aria-controls="site-search" aria-label="${escapeHtml(nav.search)}">${icon("search")}</button>
+        <a class="header-icon header-cart" href="${toRoot}cart/"${here("cart")} aria-label="${escapeHtml(nav.cart)}">${icon("cart")}<span class="cart-count" data-cart-count hidden>0</span></a>
+        <a class="header-signin" href="${toRoot}account/"${here("account")} aria-label="Sign in">${icon("account")}</a>
         <a class="btn btn-small header-build" href="${toRoot}fit/"${here("fit")}>${escapeHtml(nav.build)}</a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu" data-close="${escapeHtml(nav.close)}">${escapeHtml(nav.menu)}</button>
       </div>
