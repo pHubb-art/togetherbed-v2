@@ -13,13 +13,16 @@
 
 /* ---------- Header (markup comes from tools/site-header.mjs) ----------
    A linen bar that stays at the top: the logo, a link to start building, and the Menu button. */
-/* The bar is molded out of the linen across its whole width: lit along the top, a soft shadow under it
-   (Patrick 2026-11-29: the header gets the same soft UI, not a flat color). */
+/* The bar is a long squircle pill floating just in from the edges, molded out of the linen: lit along
+   the top, a soft shadow under it (Patrick 2026-12-02: bring back the pill menu from the scroll test).
+   The page shows around it as it scrolls. */
 .site-header {
   position: sticky; top: 0; z-index: 40;
-  background: linear-gradient(to bottom, #f8f0ea, var(--bg) 70%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(255 255 255 / 0.55), 0 14px 26px -18px rgb(160 120 98 / 0.55), 0 2px 4px -2px rgb(160 120 98 / 0.25);
+  padding: var(--bar-gap) var(--bar-gap) 0;
+  height: var(--header-h);
+  pointer-events: none;
 }
+.site-header > * { pointer-events: auto; }
 .site-header > .wrap {
   position: relative;
   z-index: 2;
@@ -27,7 +30,13 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  height: var(--header-h);
+  height: var(--bar-h);
+  max-width: calc(var(--page-max) + 2 * var(--space-5));
+  padding-inline: var(--space-5) var(--space-3);
+  border-radius: calc(var(--bar-h) / 2);
+  corner-shape: squircle;
+  background: linear-gradient(to bottom, #faf3ee, var(--bg) 75%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(255 255 255 / 0.5), 0 14px 26px -14px rgb(160 120 98 / 0.55), 0 2px 5px -2px rgb(160 120 98 / 0.3);
 }
 .logo { display: inline-flex; color: var(--text); }
 .logo svg { width: 132px; height: auto; aspect-ratio: 492.3 / 120.56; }
@@ -48,21 +57,22 @@
    rest of the site. Wide screens: beds as three cards on the left, Sleep Fit and the rest on the right. */
 .site-menu {
   position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
+  top: calc(100% - var(--bar-gap) + 6px);
+  left: var(--bar-gap);
+  right: var(--bar-gap);
   z-index: 1;
-  max-height: calc(100svh - var(--header-h));
+  max-height: calc(100svh - var(--header-h) - 2 * var(--bar-gap));
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--space-5) 0 var(--space-6);
   background: var(--bg);
-  border-radius: 0 0 32px 32px;
-  box-shadow: 0 24px 40px -18px var(--soft-lo), 0 0 0 100vmax rgb(58 34 40 / 0.28);
-  clip-path: inset(0 0 100% 0 round 0 0 32px 32px);
+  border-radius: 32px;
+  corner-shape: squircle;
+  box-shadow: 0 24px 40px -18px var(--soft-lo);
+  clip-path: inset(0 0 100% 0 round 32px);
   transition: clip-path 0.45s var(--ease);
 }
-.site-menu.is-open { clip-path: inset(0 0 -100vmax 0); }
+.site-menu.is-open { clip-path: inset(-40px -100vmax -100vmax -100vmax); }
 .site-menu > .wrap { opacity: 0; translate: 0 -10px; transition: opacity 0.3s linear, translate 0.45s var(--ease); }
 .site-menu.is-open > .wrap { opacity: 1; translate: 0 0; transition-delay: 0.12s; }
 .site-menu ul { display: grid; margin: 0; padding: 0; list-style: none; }
@@ -92,9 +102,9 @@
 .menu-open { overflow: hidden; }
 @media (min-width: 60rem) { .menu-open { overflow: auto; } }
 @media (min-width: 60rem) {
-  :root { --header-h: 76px; }
+  :root { --bar-h: 60px; --bar-gap: 14px; }
   .logo svg { width: 160px; }
-  .site-menu { padding: var(--space-6) 0 var(--space-7); border-radius: 0 0 44px 44px; }
+  .site-menu { padding: var(--space-6) 0 var(--space-7); }
   .menu-grid { grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
   .menu-beds ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
   .menu-bed { grid-template-columns: none; gap: var(--space-4); align-content: start; padding: 0; }
@@ -587,7 +597,7 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 .btn:not(.btn-quiet) .icon, .pill-honey .icon { color: currentColor; }
 
 /* While the menu is open, the bar stays solid above it so the menu scrolls underneath */
-.menu-open .site-header > .wrap { position: relative; z-index: 2; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+.menu-open .site-header > .wrap { position: relative; z-index: 2; }
 .site-header .site-menu[hidden] { display: none; }
 
 /* ---------- The bed in perspective (homepage story and Sleep Fit) ----------
@@ -655,8 +665,9 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 /* Wide screens: two words, Mattresses and Bedding, each with a caret that opens its mega menu,
    then the black Build your bed button right beside them; the cart and search sit on the right. */
 @media (min-width: 60rem) {
-  .site-header > .header-bar { position: static; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--space-6); }
+  .site-header > .header-bar { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--space-6); }
   .site-header > .header-bar > .header-actions { justify-self: end; }   /* the words sit in the middle of the bar (Patrick, 2026-11-29) */
+  .site-header > .header-bar { padding-inline: var(--space-6) var(--space-4); }   /* the mega menu hangs from the pill, as wide as it */
   .site-header .menu-button, .site-header .site-menu { display: none; }
   .header-actions > .header-build { display: none; }    /* on wide screens the button sits with the words */
   .depts { display: block; height: 100%; }
@@ -680,17 +691,18 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 .mega { display: none; }
 @media (min-width: 60rem) {
   .mega {
-    display: block; position: absolute; top: 100%; left: 0; right: 0; z-index: 1;
+    display: block; position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 1;
     padding: var(--space-6) 0 var(--space-7);
     background: var(--bg);
-    border-radius: 0 0 44px 44px;
+    border-radius: 44px;
+    corner-shape: squircle;
     box-shadow: 0 24px 40px -18px var(--soft-lo);
     visibility: hidden;
-    clip-path: inset(0 0 100% 0 round 0 0 44px 44px);
+    clip-path: inset(0 0 100% 0 round 44px);
     transition: clip-path 0.4s var(--ease), visibility 0s linear 0.4s;
   }
   .dept.is-open > .mega { visibility: visible; clip-path: inset(0 -100vmax -100vmax -100vmax); transition: clip-path 0.4s var(--ease), visibility 0s; }
-  .site-header.mega-open::after { content: ""; position: fixed; inset: var(--header-h) 0 0; z-index: 0; background: rgb(58 34 40 / 0.22); pointer-events: none; animation: dim-in 0.3s linear; }
+  .site-header.mega-open::after { content: ""; position: fixed; inset: 0; z-index: 0; background: rgb(58 34 40 / 0.22); pointer-events: none; animation: dim-in 0.3s linear; }
   .mega > .wrap { opacity: 0; translate: 0 -8px; transition: opacity 0.25s linear, translate 0.4s var(--ease); }
   .dept.is-open > .mega > .wrap { opacity: 1; translate: 0 0; transition-delay: 0.08s; }
 }
@@ -721,8 +733,8 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 .glass-meta .pill { background: rgb(255 255 255 / 0.7); border-radius: 9px; corner-shape: squircle; font-weight: var(--weight-regular); }
 
 /* Search drops down under the bar, the same way the menus do. */
-.site-search { position: absolute; top: 100%; left: 0; right: 0; z-index: 1; padding: var(--space-5) 0 var(--space-6); background: var(--bg); border-radius: 0 0 36px 36px; box-shadow: 0 24px 40px -18px var(--soft-lo), 0 0 0 100vmax rgb(58 34 40 / 0.22); clip-path: inset(0 0 100% 0); transition: clip-path 0.35s var(--ease); }
-.site-search.is-open { clip-path: inset(0 0 -100vmax 0); }
+.site-search { position: absolute; top: calc(100% - var(--bar-gap) + 6px); left: var(--bar-gap); right: var(--bar-gap); z-index: 1; padding: var(--space-5) 0 var(--space-6); background: var(--bg); border-radius: 36px; corner-shape: squircle; box-shadow: 0 24px 40px -18px var(--soft-lo); clip-path: inset(0 0 100% 0 round 36px); transition: clip-path 0.35s var(--ease); }
+.site-search.is-open { clip-path: inset(-40px -100vmax -100vmax -100vmax); }
 .site-search[hidden] { display: none; }
 .site-search > .wrap { display: grid; gap: var(--space-4); max-width: 52rem; }
 .search-field { --sq-r: 18px; display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-4); min-height: 56px; }
@@ -950,7 +962,7 @@ html.viewer-open { overflow: hidden; }
    The words are a short sentence, so they may wrap; inside a heading they are set small, under the bed's name. */
 .model-tag { display: inline-flex; align-items: center; gap: 0.4em; vertical-align: middle; }
 .model-tag > span { min-width: 0; }
-:is(h1, h2, h3) > .model-tag, .pc-name > .model-tag { display: flex; margin-top: 0.35em; font-size: var(--step--1); font-weight: var(--weight-regular, 400); line-height: 1.25; letter-spacing: 0; color: var(--text-muted); }
+:is(h1, h2, h3) > .model-tag, .pc-name > .model-tag, .menu-bed-text strong > .model-tag { display: flex; margin-top: 0.35em; font-size: var(--step--1); font-weight: var(--weight-regular, 400); line-height: 1.25; letter-spacing: 0; color: var(--text-muted); }
 .model-icon { width: 1.15em; height: auto; flex: none; }
 
 
@@ -972,4 +984,10 @@ html.viewer-open { overflow: hidden; }
   .mega-bed-price { grid-row: 6; align-self: end; margin-top: var(--space-2); font-size: var(--step-0); font-weight: var(--weight-bold); }
   .mega-bed-extra { grid-row: 7; display: flex; flex-wrap: wrap; gap: 6px; align-self: end; }
   .mega-bed-extra .pill { padding: 2px 8px; border-radius: 8px; corner-shape: squircle; background: var(--bg); font-size: var(--step--1); }
+}
+
+/* Whatever drops from the pill (phone menu, search, mega menu) dims the whole page behind it,
+   the strip around the pill too; the pill and the panel stay lit above the dim. */
+.menu-open .site-header::after, .site-header:has(> .site-search:not([hidden]))::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; background: rgb(58 34 40 / 0.24); pointer-events: none; animation: dim-in 0.3s linear;
 }

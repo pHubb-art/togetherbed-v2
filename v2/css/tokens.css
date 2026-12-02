@@ -74,7 +74,11 @@
   --step-3: clamp(2.75rem, 1.9rem + 4.2vw, 5.5rem);       /* headline: 44px on phones, up to 88px */
   --step-4: clamp(3.25rem, 1.8rem + 7.2vw, 7.5rem);       /* the one biggest line: 52px up to 120px */
   --gutter: 20px;
-  --header-h: 64px;
+  /* The header is a long squircle pill floating a little in from the edges (Patrick 2026-12-02, from the
+     early scroll test). --header-h is the room it takes at the top: the pill plus the gap above and below. */
+  --bar-h: 54px;
+  --bar-gap: 10px;
+  --header-h: calc(var(--bar-h) + var(--bar-gap) * 2);
 
   /* Space and shape. Shapes are squircles: see .sq in base.css.
      Corners stay tight so a shape reads as close to a square, but not quite. */
