@@ -366,6 +366,9 @@ async function start() {
   else if (asked.get("bed")) flow = { ...flow, fromBedPage: true, picked: asked.get("bed"), model: { bed: asked.get("bed"), size: asked.get("size") } };
   else if (!MANUAL) flow = { ...flow, fromBedPage: false };
   if (asked.size) history.replaceState(null, "", location.pathname);
+  // Signed in (account/): the fitting already knows their first name, and their partner's if they gave one
+  const account = readState("account", null);
+  if (account?.name && !flow.names?.some(Boolean)) flow = { ...flow, names: [account.name.split(" ")[0], (account.partner || "").split(" ")[0]] };
   flow = { ...flow, model: knownModel(flow.model) };
   if (!flow.model) flow = { ...flow, fromBedPage: false, picked: null, foams: null };
   if (MANUAL && !flow.model) flow = { ...flow, model: { bed: "performance", size: "Q" } };   // building by hand starts on Performance

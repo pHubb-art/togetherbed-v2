@@ -2,9 +2,10 @@
  * Writes associate/index.html: the store's side of the site, as a design (sample data, nothing sent or stored).
  *
  *   Signed out   what associate mode is, the four steps, and what a store keeps and never sees.
- *   Store desk   after staff sign in (account/, "Store staff"): start a fitting full screen, then five sections:
- *                Today (fittings), Leads (only people who said yes), Patterns (enter a code, see the bed),
- *                Kits (stock, sold in sides) and Orders (custom builds that drop-ship from the warehouse).
+ *   Store desk   after an associate signs in (account/, "Sign in as an associate"): their profile, start a fitting
+ *                full screen, then six sections: Today (fittings), Shared with you (only people who said yes),
+ *                Patterns (enter a code, see the bed), Kits (stock, sold in sides), Orders (custom builds that
+ *                drop-ship from the warehouse) and Training (lessons on how the bed is built and how to sell it).
  *   The stage    Sleep Fit full screen, with "Hand over the results" (the customer's own opt-ins),
  *                "Clear for the next customer" and "Back to the store desk".
  *
@@ -109,7 +110,43 @@ const stats = [
   ["leads", fittings.filter(fitting => fitting.contact !== "none").length], ["orders", desk.orders.filter(order => order.step < 3).length]
 ];
 const tabs = Object.entries(words.tabs);
-const patterns = words.patterns, example = builds.a.pattern;
+const patterns = words.patterns, example = builds.a.pattern, profile = words.profile;
+
+/* ---------- Training: lessons in two tracks, each module a card that opens ---------- */
+const train = words.training;
+const lessonHtml = (module, lesson, index) => `<li class="train-lesson" data-lesson="${module.id}:${index}">
+              <details>
+                <summary><i class="sq train-dot" aria-hidden="true"></i><span>${escapeHtml(lesson.title)}</span><span class="muted num">${fill(train.minutes, { n: lesson.minutes })}</span></summary>
+                <div class="train-body">
+                  <ul>${lesson.points.map(point => `<li>${escapeHtml(point)}</li>`).join("")}</ul>
+                  <p class="train-say"><span>${escapeHtml(train.say)}</span>${escapeHtml(lesson.say)}</p>
+                  <div class="train-check"><span>${escapeHtml(train.check)}</span><strong>${escapeHtml(lesson.check[0])}</strong>
+                    <details><summary>${escapeHtml(train.answer)}</summary><p>${escapeHtml(lesson.check[1])}</p></details></div>
+                  <button class="btn btn-quiet btn-small" type="button" data-lesson-done aria-pressed="false">${escapeHtml(train.mark)}</button>
+                </div>
+              </details>
+            </li>`;
+const moduleHtml = module => `<li class="train-module mold" data-module="${module.id}">
+          <details>
+            <summary>
+              <span class="train-video" aria-hidden="true">${iconHtml("play", { line: true })}<em>${escapeHtml(train.video)}</em></span>
+              <span class="train-title"><strong>${escapeHtml(module.title)}</strong><span>${escapeHtml(module.summary)}</span>
+                <span class="muted num">${fill(train.minutes, { n: module.minutes })} · ${fill(train.lessons, { n: module.lessons.length })} · <span data-module-progress>${fill(train.watched, { done: 0, total: module.lessons.length })}</span></span></span>
+            </summary>
+            <ol class="train-lessons">
+            ${module.lessons.map((lesson, index) => lessonHtml(module, lesson, index)).join("\n            ")}
+            </ol>
+          </details>
+        </li>`;
+const lessonCount = desk.training.reduce((sum, module) => sum + module.lessons.length, 0);
+const trainingHtml = `<section class="desk-panel wrap" data-panel="training" hidden>
+      ${head(train, `<p class="desk-confirm"><span class="ph-tag">${escapeHtml(train.draft)}</span> ${escapeHtml(train.draftNote)}</p>
+      <p class="train-total"><span class="train-bar" aria-hidden="true"><i data-train-bar></i></span><strong data-train-total>${fill(train.watched, { done: 0, total: lessonCount })}</strong></p>`)}
+      ${Object.entries(train.tracks).map(([track, label]) => `<h3 class="desk-sub">${escapeHtml(label)}</h3>
+      <ul class="desk-list train-list">
+        ${desk.training.filter(module => module.track === track).map(moduleHtml).join("\n        ")}
+      </ul>`).join("\n      ")}
+    </section>`;
 
 const deskHtml = `<div data-view="desk" hidden>
     <header class="desk-head wrap">
@@ -121,7 +158,12 @@ const deskHtml = `<div data-view="desk" hidden>
       <div class="desk-go">
         <button class="btn" type="button" data-start>${iconHtml("full", { line: true })}${escapeHtml(words.start)}</button>
         <p class="muted">${escapeHtml(words.startHint)}</p>
-        <p class="desk-signed">${fill(words.signedInAs, { name: desk.associate })} · <button class="link-button" type="button" data-sign-out>${escapeHtml(words.signOut)}</button></p>
+        <dl class="desk-profile mold" aria-label="${escapeHtml(profile.title)}">
+          <div><dt>${escapeHtml(profile.name)}</dt><dd>${escapeHtml(desk.associate)}</dd></div>
+          <div><dt>${escapeHtml(profile.email)}</dt><dd data-profile-email>${escapeHtml(desk.associateEmail)}</dd></div>
+          <div><dt>${escapeHtml(profile.store)}</dt><dd>${escapeHtml(desk.store.name)}</dd></div>
+          <p>${escapeHtml(profile.note)} <button class="link-button" type="button" data-sign-out>${escapeHtml(words.signOut)}</button></p>
+        </dl>
         <p class="associate-status" role="status" data-status></p>
       </div>
     </header>
@@ -129,7 +171,7 @@ const deskHtml = `<div data-view="desk" hidden>
       <div class="desk-stat mold"><dt>${escapeHtml(words.stats[id])}</dt><dd class="num" data-stat="${id}">${value}</dd></div>`).join("")}
     </dl>
     <div class="desk-tabs wrap">
-      <div class="seg-row well" style="--seg-count:${tabs.length}" role="group" aria-label="${escapeHtml(words.tabsLabel)}">${tabs.map(([id, label], index) =>
+      <div class="seg-row well desk-seg" style="--seg-count:${tabs.length}" role="group" aria-label="${escapeHtml(words.tabsLabel)}">${tabs.map(([id, label], index) =>
         `<label class="seg"><input type="radio" name="desk-tab" value="${id}"${index === 0 ? " checked" : ""}><span>${escapeHtml(label)}</span></label>`).join("")}</div>
     </div>
 
@@ -180,10 +222,12 @@ const deskHtml = `<div data-view="desk" hidden>
       </ul>
       <p class="desk-foot">${iconHtml("truck")}<span>${escapeHtml(orders.boxes)}. ${escapeHtml(patterns.ringNote)}</span></p>
     </section>
+
+    ${trainingHtml}
   </div>`;
 
 /* ---------- The full-screen stage and the customer's hand-off card ---------- */
-const hand = words.handOff;
+const hand = words.handOff, named = text => fill(text, { name: desk.associate });
 const stage = `<div class="associate-stage" data-stage hidden>
       <iframe title="Sleep Fit" data-frame></iframe>
       <div class="associate-bar">
@@ -202,12 +246,12 @@ const stage = `<div class="associate-stage" data-stage hidden>
             <input class="well" id="hand-email" name="email" type="email" autocomplete="off" inputmode="email">
             <span class="field-hint">${escapeHtml(hand.emailHint)}</span>
           </div>
-          <label class="hand-check"><input type="checkbox" name="storeEmail"><span>${escapeHtml(hand.storeEmail)}</span></label>
+          <label class="hand-check"><input type="checkbox" name="storeEmail"><span>${named(hand.storeEmail)}<small>${named(hand.storeEmailHint)}</small></span></label>
           <div class="field" data-needs="storeEmail" hidden>
             <label for="hand-name">${escapeHtml(hand.name)}</label>
             <input class="well" id="hand-name" name="name" type="text" autocomplete="off" autocapitalize="words" maxlength="40">
           </div>
-          <label class="hand-check" data-needs="storeEmail" hidden><input type="checkbox" name="storePhone"><span>${escapeHtml(hand.storePhone)}</span></label>
+          <label class="hand-check" data-needs="storeEmail" hidden><input type="checkbox" name="storePhone"><span>${named(hand.storePhone)}</span></label>
           <div class="field" data-needs="storePhone" hidden>
             <label for="hand-phone">${escapeHtml(hand.phone)}</label>
             <input class="well" id="hand-phone" name="phone" type="tel" autocomplete="off" inputmode="tel">
@@ -223,7 +267,8 @@ const stage = `<div class="associate-stage" data-stage hidden>
 
 /** What the page's script needs to draw new rows and a looked-up bed: words and names, no people. */
 const forScript = {
-  cleared: words.cleared, sent: hand.sent, today: { emailed: today.emailed, notEmailed: today.notEmailed, contact: today.contact, outcome: today.outcome, anonymous: today.anonymous, justNow: today.justNow },
+  cleared: words.cleared, sent: hand.sent, sentShared: hand.sentShared, associateEmail: desk.associateEmail,
+  training: { watched: train.watched, mark: train.mark, undo: train.undo }, today: { emailed: today.emailed, notEmailed: today.notEmailed, contact: today.contact, outcome: today.outcome, anonymous: today.anonymous, justNow: today.justNow },
   leads: { noPhone: leads.noPhone, mark: leads.mark, undo: leads.undo },
   patterns: { bad: patterns.bad, open: patterns.open, ring: patterns.ring, ringNote: patterns.ringNote, sides: patterns.sides, zones: patterns.zones, on: patterns.on, tag: support.placeholderTag },
   lines: Object.fromEntries(bedData.lines.map(line => [line.id, { name: line.name, words: codeWords(line.id) }])),
