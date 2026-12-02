@@ -365,7 +365,7 @@ export function sheetHtml(build, words) {
 
 export const SHEET_CSS = `
 .fit-sheet {
-  --apricot: #F6A47A; --rose: #EB86A6; --mulberry: #8E2F5E; --honey: #F4C866; --lilac: #B7A3D9;
+  --apricot: #E8A875; --rose: #EB86A6; --mulberry: #8E2F5E; --honey: #78C2E8; --lilac: #D199CC; --sky: #78C2E8; --orchid: #D199CC;
   --cream: #FFF7F1; --linen: #F3E8DF; --ink: #231F20; --muted: #6E5A63;
   font-family: "Albert Sans", system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact;
   font-size: 9.6pt; line-height: 1.38;

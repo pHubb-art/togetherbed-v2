@@ -10,25 +10,34 @@
   /* Brand colors */
   --color-ink: #231f20;            /* black ink (locked): text, logo */
   --color-pillow: #fff7f1;         /* page ground */
-  --color-apricot: #f6a47a;        /* sleeper one */
-  --color-rose: #eb86a6;           /* sleeper two */
-  --color-mulberry: #8e2f5e;       /* where the two layers overlap */
-  --color-honey: #f4c866;
-  --color-pearl: #f1e4ea;          /* earlier material colors, still used in art and washes */
-  --color-butter: #f7d774;
-  --color-orchid: #e3a6d6;
-  --color-lilac: #b7a3d9;          /* quiet accent, night; also hybrid foam */
+  /* Five colors, approved 2026-12-02 (/mnt/project-files/design-system/team-colors-1202/COLOR-SYSTEM.md):
+     Apricot = natural latex foam, Orchid = hybrid foam, Sky = memory foam, Rose and Mulberry accents.
+     Honey and Lilac are retired: their old names now point at Sky and Orchid so nothing falls back to them. */
+  --color-apricot: #e8a875;        /* natural latex foam, the warm lead */
+  --color-rose: #eb86a6;           /* warm accent */
+  --color-mulberry: #8e2f5e;       /* deep accent */
+  --color-sky: #78c2e8;            /* memory foam */
+  --color-orchid: #d199cc;         /* hybrid foam */
+  --color-honey: var(--color-sky);       /* retired: Sky */
+  --color-lilac: var(--color-orchid);    /* retired: Orchid */
+  --color-butter: #f7dbb7;         /* retired yellow: now the plush tint of Apricot */
+  --color-pearl: #f1e4ea;          /* a pale wash, still used behind art */
 
-  /* Material colors (Patrick, 2026-12-02; the same values as js/shared/lineup.js).
-     Gray is the base of every build: the shell, and the coils in three grays, one per support level.
-     Foam colors sit on the gray like glass, so they read lighter over soft support and deeper over firm. */
-  --color-base: #e6e2df;           /* the shell */
-  --color-coil-1: #d5d0cc;         /* medium support: light gray */
-  --color-coil-2: #afa9a5;         /* firm support: medium gray */
-  --color-coil-3: #878180;         /* extra firm support: heavier gray */
-  --color-hybrid: var(--color-lilac);   /* hybrid foam: purple */
-  --color-memory: #8db5e2;         /* memory foam (Performance): blue. New beside Warm Layers, name "Mist" */
-  --color-latex: #e3c792;          /* latex (Natural): a lighter, earthier honey, name "Oat" */
+  /* Foam tints: lighter is softer, firmness is the tint (never the glass's opacity). Ink text on plush and medium,
+     white text on firm. Where a foam block sits over a coil block, each channel is tint - 0.35 * (255 - gray). */
+  --color-latex-plush: #f7dbb7;  --color-latex-medium: #e8a875;  --color-latex-firm: #d16f6c;
+  --color-hybrid-plush: #f3c8ef; --color-hybrid-medium: #d199cc; --color-hybrid-firm: #8070a7;
+  --color-memory-plush: #d6fcff; --color-memory-medium: #78c2e8; --color-memory-firm: #6185ab;
+
+  /* Material colors (2026-12-02; the same values as js/shared/lineup.js). Gray is the base of every build:
+     the shell, and the coils in three neutral grays, one per support level. Each zone is foam over coil. */
+  --color-base: #ecebeb;           /* the shell, in the coil grays' family */
+  --color-coil-1: #e4e2e2;         /* medium support */
+  --color-coil-2: #9f9e9e;         /* firm support */
+  --color-coil-3: #595959;         /* extra firm support */
+  --color-hybrid: var(--color-orchid);   /* hybrid foam (Hybrid) */
+  --color-memory: var(--color-sky);      /* memory foam (Performance) */
+  --color-latex: var(--color-apricot);   /* natural latex foam (Natural) */
   --color-top-smooth: #f4f1ee;     /* the smooth top of Hybrid and Performance */
   --color-top-quilted: #f3e9d6;    /* the quilted wool top of Natural */
 
@@ -39,13 +48,13 @@
   --text: var(--color-ink);
   --text-muted: #564e4c;           /* use sparingly: body text is full ink */
   --line: #dccbbe;                 /* hairline between groups */
-  --sleeper-a: var(--color-apricot);
+  --sleeper-a: var(--color-apricot);   /* only to tell two names apart; colors never stand for a side */
   --sleeper-b: var(--color-rose);
-  --overlap: var(--color-mulberry);
+  --overlap: var(--color-mulberry);   /* a small "changed" mark */
   --accent: var(--color-ink);      /* the one primary button is black */
   --on-accent: #fff;
   --focus: var(--color-ink);
-  --layer-blend: multiply;        /* layers deepen where they overlap */
+  --layer-blend: multiply;        /* layers deepen where they cross: foam over coil, or the three brand panes */
   --glass-tint: rgb(255 247 241 / 0.55);
   --glass-edge: rgb(255 255 255 / 0.7);
   /* Soft UI ("Foam", locked by Patrick 2026-11-28): every control is molded out of a linen ground.

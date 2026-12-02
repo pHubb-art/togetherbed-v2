@@ -53,7 +53,7 @@ const signedOut = `<div data-view="out">
           <p class="associate-status">${escapeHtml(page.signedOut)}</p>
         </div>
       </div>
-      <div class="info-hero-art" aria-hidden="true"><i class="pane sq"></i><i class="pane sq"></i><span class="info-hero-icon mold">${iconHtml("store")}</span></div>
+      <div class="info-hero-art" aria-hidden="true"><i class="pane sq"></i><i class="pane sq"></i><i class="pane sq"></i><span class="info-hero-icon mold">${iconHtml("store")}</span></div>
     </header>
     <section class="info-block is-steps wrap">
       <h2 class="reveal">How it <strong>works.</strong></h2>

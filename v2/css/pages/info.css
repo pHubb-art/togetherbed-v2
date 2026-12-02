@@ -5,8 +5,9 @@
 .info-hero h1 { font-size: clamp(2.5rem, 1.8rem + 3.4vw, 4.5rem); font-weight: var(--weight-light); line-height: 1; letter-spacing: -0.02em; max-width: 13ch; }
 .info-hero .lede { margin-top: var(--space-4); max-width: 44ch; font-size: var(--step-0); line-height: 1.5; }
 .info-hero-art { position: relative; width: min(62vw, 300px); aspect-ratio: 1; justify-self: center; }
-.info-hero-art .pane { inset: 6% 14% 22% 6%; --c: var(--color-apricot); --a: 0.35; --turn: -4deg; animation: info-float 7s var(--ease) infinite alternate; }
-.info-hero-art .pane + .pane { inset: 22% 6% 6% 22%; --c: var(--color-lilac); --a: 0.4; --turn: 5deg; animation-delay: -3s; }
+.info-hero-art .pane { inset: 4% 24% 24% 4%; --c: var(--color-apricot); --a: 0.4; --turn: -4deg; animation: info-float 7s var(--ease) infinite alternate; }
+.info-hero-art .pane:nth-of-type(2) { inset: 14% 14% 14% 14%; --c: var(--color-orchid); --a: 0.4; --turn: 3deg; animation-delay: -2s; }
+.info-hero-art .pane:nth-of-type(3) { inset: 24% 4% 4% 24%; --c: var(--color-sky); --a: 0.4; --turn: 7deg; animation-delay: -4s; }
 .info-hero-icon { --sq-r: 26px; position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 34%; aspect-ratio: 1; }
 .info-hero-icon .icon { width: 56%; height: 56%; }
 @keyframes info-float { to { translate: 3% -4%; rotate: calc(var(--turn) * -1); } }

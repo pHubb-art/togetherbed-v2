@@ -111,10 +111,10 @@ const scene = (id, act, length, block, inner, extra = "", enter = "cut") => `<se
 const buildSteps = story.build.steps.map((step, index) => `<li data-step="${index}"><h3>${headlineHtml(step.title)}</h3><p>${escapeHtml(step.body)}</p></li>`).join("\n            ");
 
 /* ---------- The landing (Patrick, 2026-11-30, option B): the promise straight on the linen, the photo in a big raised
-   squircle, two see-through panes overlapping behind it. The story starts right under it. ---------- */
+   squircle, three see-through panes (Apricot, Orchid, Sky) crossing behind it. The story starts right under it. ---------- */
 const hero = home.hero;
 const heroHtml = `<section class="hero">
-    <i class="hero-glass hero-glass-1" aria-hidden="true"></i><i class="hero-glass hero-glass-2" aria-hidden="true"></i>
+    <i class="hero-glass hero-glass-1" aria-hidden="true"></i><i class="hero-glass hero-glass-2" aria-hidden="true"></i><i class="hero-glass hero-glass-3" aria-hidden="true"></i>
     <picture class="hero-frame">
       <source media="(min-width: 60rem)" srcset="${photoFile(hero.photoWide, toRoot, "1600")}">
       ${photoHtml(hero.photoPhone, toRoot, { sizes: "100vw", first: true, className: "hero-photo" })}
@@ -136,33 +136,33 @@ const heroHtml = `<section class="hero">
 
 const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.stringify(story.acts))}">
     <div class="story-stage">
-      ${scene("question", "her", 1, story.question, `${shapes(["rose", 0.5, "big"], ["apricot", 0.4, "low"], ["honey", 0.36, "small"])}
+      ${scene("question", "her", 1, story.question, `${shapes(["sky", 0.46, "big"], ["apricot", 0.4, "low"], ["orchid", 0.36, "small"])}
         ${clipHtml(story.question, { first: true })}
         ${thought(story.question)}
         ${words(story.question)}`)}
-      ${scene("her-close", "her", 1, story.herClose, `${shapes(["rose", 0.45, "big"], ["lilac", 0.34, "small"])}
+      ${scene("her-close", "her", 1, story.herClose, `${shapes(["sky", 0.44, "big"], ["orchid", 0.34, "small"])}
         ${clipHtml(story.herClose)}
         ${words(story.herClose)}`)}
-      ${scene("her-side", "her", 1, story.herSide, `${shapes(["rose", 0.4, "big"], ["lilac", 0.3, "small"])}
+      ${scene("her-side", "her", 1, story.herSide, `${shapes(["sky", 0.4, "big"], ["orchid", 0.3, "small"])}
         ${clipHtml(story.herSide)}
         ${sideBedHtml("her")}
         ${words2(story.herSide, picksHtml(story.herSide))}`, " scene-side scene-orbit is-boxed")}
-      ${scene("him", "him", 1, story.him, `${shapes(["apricot", 0.5, "big"], ["honey", 0.4, "low"], ["lilac", 0.3, "small"])}
+      ${scene("him", "him", 1, story.him, `${shapes(["apricot", 0.5, "big"], ["sky", 0.38, "low"], ["orchid", 0.3, "small"])}
         ${clipHtml(story.him)}
         ${words(story.him)}`, "", "sheet")}
-      ${scene("him-close", "him", 1, story.himClose, `${shapes(["apricot", 0.5, "big"], ["honey", 0.36, "small"])}
+      ${scene("him-close", "him", 1, story.himClose, `${shapes(["apricot", 0.5, "big"], ["orchid", 0.34, "small"])}
         ${clipHtml(story.himClose)}
         ${words(story.himClose)}`, " is-flipped")}
-      ${scene("his-side", "him", 1, story.hisSide, `${shapes(["apricot", 0.42, "big"], ["honey", 0.32, "small"])}
+      ${scene("his-side", "him", 1, story.hisSide, `${shapes(["apricot", 0.42, "big"], ["orchid", 0.32, "small"])}
         ${clipHtml(story.hisSide)}
         ${sideBedHtml("him")}
         ${words2(story.hisSide, picksHtml(story.hisSide))}`, " scene-side scene-orbit is-flipped is-boxed")}
-      ${scene("gap", "both", 2, story.gap, `${shapes(["rose", 0.42, "her"], ["apricot", 0.5, "his"])}
+      ${scene("gap", "both", 2, story.gap, `${shapes(["sky", 0.44, "her"], ["apricot", 0.5, "his"])}
         ${clipHtml(story.gap)}
         ${queenHtml()}
         ${words(story.gap, { to: 0.42 })}
         ${words2(story.overlap, calloutsHtml(story.overlap.callouts, [story.herSide.foam, story.hisSide.foam]), { from: 0.56 })}`, "", "sheet")}
-      ${scene("build", "bed", story.build.steps.length - 0.5, {}, `${shapes(["honey", 0.38, "big"], ["lilac", 0.3, "small"], ["rose", 0.3, "low"])}
+      ${scene("build", "bed", story.build.steps.length - 0.5, {}, `${shapes(["apricot", 0.38, "big"], ["orchid", 0.32, "small"], ["sky", 0.32, "low"])}
         <div class="build-bed" id="bed-stage">
           <img src="${toRoot}img/bed-poster.webp" width="1200" height="900" alt="The together bed" loading="lazy" decoding="async">
           <canvas id="bed-canvas" aria-hidden="true"></canvas>
@@ -173,7 +173,7 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
             ${buildSteps}
           </ol>
         </div>`, "", "sheet")}
-      ${scene("together", "both", 1, story.together, `${shapes(["rose", 0.42, "her"], ["apricot", 0.5, "his"])}
+      ${scene("together", "both", 1, story.together, `${shapes(["sky", 0.44, "her"], ["apricot", 0.5, "his"])}
         ${clipHtml(story.together)}
         ${words(story.together)}`, "", "sheet")}
       ${scene("real", "real", 2, story.real, `${clipHtml(story.real, { inside: realStages() })}

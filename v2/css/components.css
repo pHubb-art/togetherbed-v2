@@ -132,8 +132,9 @@
 .footer-promise { position: relative; margin: 0; font-size: clamp(1.7rem, 1.2rem + 2vw, 2.8rem); font-weight: var(--weight-light); line-height: 1.05; max-width: 14ch; }
 .footer-actions { position: relative; display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .footer-glass { position: absolute; right: -60px; top: -120px; width: min(46vw, 260px); aspect-ratio: 1; pointer-events: none; }
-.footer-glass .pane { inset: 0 18% 18% 0; --c: var(--color-apricot); --a: 0.28; --turn: -8deg; }
-.footer-glass .pane + .pane { inset: 18% 0 0 18%; --c: var(--color-lilac); --a: 0.34; --turn: 6deg; }
+.footer-glass .pane { inset: 0 26% 26% 0; --c: var(--color-apricot); --a: 0.34; --turn: -8deg; }
+.footer-glass .pane:nth-child(2) { inset: 13% 13% 13% 13%; --c: var(--color-orchid); --a: 0.34; --turn: 4deg; }
+.footer-glass .pane:nth-child(3) { inset: 26% 0 0 26%; --c: var(--color-sky); --a: 0.34; --turn: 10deg; }
 .footer-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
 .footer-col h2 { margin: 0 0 var(--space-2); font-size: var(--step--1); font-weight: var(--weight-bold); letter-spacing: 0.06em; text-transform: uppercase; }
 .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; }
@@ -152,8 +153,8 @@
 }
 
 /* ---------- Layer sheets: the brand motif ----------
-   Two translucent squircles, one per sleeper. Where they overlap
-   the color deepens, like layers in the bed. */
+   Three translucent squircles, Apricot, Orchid and Sky, one per foam. Where they cross
+   the color deepens, like foam over coil in the bed. (The two sides of a bed never overlap.) */
 .layers { position: relative; isolation: isolate; }
 .layer {
   position: absolute;
@@ -162,8 +163,8 @@
 }
 .layer-a { background: var(--sleeper-a); }
 .layer-b { background: var(--sleeper-b); }
-.layer-c { background: var(--color-honey); }
-.layer-d { background: var(--color-lilac); }
+.layer-c { background: var(--color-sky); }
+.layer-d { background: var(--color-orchid); }
 
 /* ---------- Placeholder art (character + bed renders arrive later) ---------- */
 .placeholder {
@@ -384,14 +385,14 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
    One row per zone: shoulders, hips, legs. Each sleeper has a stack of near-square
    cards in every row, one card per layer of their bed, piled slightly off-centre.
    Slivers of each layer show at the edges; the middle is that zone's color, and
-   where the two sleepers' stacks overlap the colors deepen again. */
+   the two sleepers' stacks sit side by side, never over each other: a bed's sides do not overlap. */
 .zone-pairs { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: var(--pair-gap, 2%); width: 100%; height: 100%; pointer-events: none; }
 .zone-pair { position: relative; isolation: isolate; min-height: 0; }
 .zone-stack {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: var(--shape-width, 58%);          /* two stacks wider than half the frame, so they overlap in the middle */
+  width: var(--shape-width, 48%);          /* two stacks, each a little under half the frame: side by side, touching at most */
   mix-blend-mode: multiply;
 }
 .zone-stack:first-child { left: var(--bleed, -4%); }      /* a negative bleed runs the stack off the edge of the frame */
@@ -895,8 +896,8 @@ html.viewer-open { overflow: hidden; }
   .mega-fit > .btn { position: relative; }
   .mega-fit-art { position: absolute; right: -22px; top: -22px; width: 84px; height: 84px; opacity: 0.85; }
   .mega-fit-art .pane { inset: 0 30% 30% 0; --c: var(--color-apricot); --a: 0.3; --turn: -6deg; }
-  .mega-fit-art .pane:nth-child(2) { inset: 15% 15% 15% 15%; --c: var(--color-rose); --a: 0.3; --turn: 4deg; }
-  .mega-fit-art .pane:nth-child(3) { inset: 30% 0 0 30%; --c: var(--color-lilac); --a: 0.34; --turn: -2deg; }
+  .mega-fit-art .pane:nth-child(2) { inset: 15% 15% 15% 15%; --c: var(--color-orchid); --a: 0.32; --turn: 4deg; }
+  .mega-fit-art .pane:nth-child(3) { inset: 30% 0 0 30%; --c: var(--color-sky); --a: 0.34; --turn: -2deg; }
   .mega-fit:hover .btn { translate: 0 -1px; }
   .mega-quick { list-style: none; margin: 0; padding: 0; display: grid; }
   .mega-quick a { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; min-height: 52px; padding: 6px 8px; margin-inline: -8px; border-radius: 14px; corner-shape: squircle; color: var(--text); text-decoration: none; transition: background 0.2s; }

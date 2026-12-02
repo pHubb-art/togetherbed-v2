@@ -26,7 +26,7 @@ const heroHtml = (page, extra = "") => `<header class="info-hero wrap">
         <h1>${headlineHtml(page.headline)}</h1>
         <p class="lede">${escapeHtml(page.lede)}</p>${extra}
       </div>
-      <div class="info-hero-art" aria-hidden="true"><i class="pane sq"></i><i class="pane sq"></i><span class="info-hero-icon mold">${iconHtml(page.icon)}</span></div>
+      <div class="info-hero-art" aria-hidden="true"><i class="pane sq"></i><i class="pane sq"></i><i class="pane sq"></i><span class="info-hero-icon mold">${iconHtml(page.icon)}</span></div>
     </header>${page.facts ? `
     <dl class="info-facts wrap">${page.facts.map(([label, value, ph], index) => `
       <div class="info-fact mold reveal" style="--i:${index}"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}${ph ? ` ${tag}` : ""}</dd></div>`).join("")}
