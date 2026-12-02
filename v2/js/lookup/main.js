@@ -6,6 +6,7 @@
  * The address follows the code (?code=…), so a shared link or Back lands on the same bed.
  */
 import { decodeBed, encodeBed } from "../shared/bed-code.js";
+import { bedPrice } from "../shared/lineup.js";
 import { modelTagHtml } from "../shared/model-tag.js";
 import { patternQrSvg } from "../shared/pattern-qr.js";
 import { bedArtHtml } from "../shared/bed-art.js";
@@ -36,7 +37,7 @@ function render(bed, { animate = true } = {}) {
   const line = data.lines.find(each => each.id === bed.line);
   const pattern = bed.version < 3 ? encodeBed({ sides, size: bed.size, line: bed.line, foams: bed.foams }) : bed.code;   // an older code: the same bed's pattern today
   const size = data.sizes.find(each => each.id === bed.size) || data.sizes[0];
-  const price = line.fromPrice + (size.priceAdd || 0);
+  const price = bedPrice(bed.line, bed.foams, data.pricing, data.lines.find(each => each.id === 1).fromPrice) + (size.priceAdd || 0);   // a mixed build is priced by its own foams
   const twin = !solo && same(bed.sides[0], bed.sides[1]) && same(bed.foams[0], bed.foams[1]);
   const names = solo ? [words.one] : words.sides;
   const table = (side, foams) => `<table class="lookup-zones">

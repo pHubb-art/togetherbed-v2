@@ -16,24 +16,31 @@
 import { COLORS, coilColor, foamColor, FOAM_FULLNESS } from "./lineup.js";
 
 /** Inches. The comfort layer is half the height of the coils (Patrick, 2026-12-01). */
-export const BED = { sideWidth: 30, zoneLength: 80 / 3, base: 1, support: 8, comfort: 4, layerGap: 2.6 };
+export const BED = { sideWidth: 30, zoneLength: 80 / 3, base: 1, support: 8, comfort: 4, top: 2, layerGap: 2.6 };
 
 const LAYERS = ["support", "comfort"];   // bottom up, above the base
 const FACES = ["top", "front", "back", "left", "right"];
+/* Where each block flies in from, in inches of the bed's own space (across, up, along), and how far it is turned:
+   like a brick dropped into place from somewhere around the bed, never twice from the same side in a row.
+   Used when the bed is drawn with `flights` (Customize your own); Sleep Fit lowers its pieces straight down. */
+const FLIGHTS = [[-34, -30, 18, -40], [30, -38, -22, 35], [-8, -46, -36, 25], [38, -20, 26, -30], [-28, -42, -28, 45], [12, -34, 38, -25], [-40, -18, -10, 30], [24, -48, 8, -45]];
+const flight = n => { const [x, y, z, turn] = FLIGHTS[n % FLIGHTS.length]; return `--fx:${x};--fy:${y};--fz:${z};--fr:${turn}deg`; };
 const facesHtml = etched => FACES.map(face => `<i class="bb-face bb-f-${face}${etched && face !== "top" ? " is-coil" : ""}"></i>`).join("");
 
 function skeletonHtml() {
   let y = BED.base + BED.layerGap;
   const layers = LAYERS.map((layer, index) => {
     const blocks = [0, 1].flatMap(side => [0, 1, 2].map(zone =>
-      `<div class="bb-box bb-blk" data-side="${side}" data-zone="${zone}" style="--sx:${side ? 1 : -1};--zi:${zone - 1};--n:${zone * 2 + side}">${facesHtml(layer === "support")}</div>`)).join("");
+      `<div class="bb-box bb-blk" data-side="${side}" data-zone="${zone}" style="--sx:${side ? 1 : -1};--zi:${zone - 1};--n:${zone * 2 + side};${flight(index * 6 + zone * 2 + side)}">${facesHtml(layer === "support")}</div>`)).join("");
     const html = `<div class="bb-layer bb-${layer}" data-layer="${layer}" style="--y:${y.toFixed(2)};--h:${BED[layer]};--l:${index}">${blocks}</div>`;
     y += BED[layer] + BED.layerGap;
     return html;
   }).join("");
+  // The one-piece top. Only drawn when a build names its top (state.top); it can sit on the bed or hover above it.
+  const top = `<div class="bb-layer bb-top" data-layer="top" style="--y:${y.toFixed(2)};--h:${BED.top};--l:2"><div class="bb-box bb-sheet">${facesHtml(false)}</div></div>`;
   const legend = [...LAYERS].reverse().map(layer =>
     `<li data-layer="${layer}"><i class="bb-key" aria-hidden="true"><b></b><b></b><b></b></i><span class="bb-legend-name"></span><span class="bb-legend-how"></span></li>`).join("");
-  return `<div class="bb-stage"><div class="bb-rig"><div class="bb-layer bb-base" style="--y:0;--h:${BED.base};--c:${COLORS.base}"><div class="bb-box bb-sheet is-in">${facesHtml(false)}</div></div>${layers}</div></div>
+  return `<div class="bb-stage"><div class="bb-rig"><div class="bb-layer bb-base" style="--y:0;--h:${BED.base};--c:${COLORS.base}"><div class="bb-box bb-sheet is-in">${facesHtml(false)}</div></div>${layers}${top}</div></div>
     <p class="bb-names"></p><ol class="bb-legend">${legend}</ol><p class="bb-top-note"></p>`;
 }
 
@@ -49,8 +56,12 @@ const listed = values => [...new Set(values)];
  *   solo     one sleeper: both sides are theirs
  *   focus    the side being changed (0 or 1), or null
  *   zone     the zone being changed (0 to 2), or null
- *   pop      { side, zone, layer } a piece that just changed and should lift out and settle back
+ *   pop      { side, zone, layer, both } a piece that just changed and should lift out and settle back
+ *            (zone left out: all three of that side; both: the same pieces on the two sides)
  *   names    a label for each side
+ *   top      "smooth" or "quilted": draws the one-piece top (left out: no top, as in Sleep Fit)
+ *   topUp    true: the top hovers above the bed, see-through, so the blocks under it stay in view
+ *   flights  true: pieces fly in from around the bed instead of lowering straight down
  *   words    { layers: { comfort, support }, foams: { latex, memory, hybrid }, coils, topNote } for the legend
  * }
  */
@@ -85,11 +96,20 @@ export function showBlockBed(holder, state) {
       row.querySelectorAll(".bb-key b").forEach((bar, at) => { bar.style.background = colors[Math.min(at, colors.length - 1)] || ""; });
     }
   });
+  const topSheet = bed.querySelector(".bb-top .bb-sheet");
+  if (state.top) setPiece(topSheet, COLORS.top[state.top] || COLORS.top.smooth, 0.92);
+  topSheet.classList.toggle("is-in", Boolean(state.top) && Math.min(...earned) >= LAYERS.length);
+  bed.dataset.top = state.top || "";
+  bed.classList.toggle("is-top-up", Boolean(state.topUp));
+  bed.classList.toggle("has-flights", Boolean(state.flights));
   bed.querySelector(".bb-top-note").textContent = Math.min(...earned) >= LAYERS.length ? state.words?.topNote || "" : "";
 
   if (state.pop) {
-    const piece = bed.querySelector(`.bb-layer[data-layer="${state.pop.layer || "comfort"}"] .bb-blk[data-side="${state.pop.side}"][data-zone="${state.pop.zone}"]`);
-    if (piece) { piece.classList.remove("is-pop"); piece.getBoundingClientRect(); piece.classList.add("is-pop"); }
+    const sides = state.pop.both ? [0, 1] : [state.pop.side], zones = state.pop.zone === null || state.pop.zone === undefined ? [0, 1, 2] : [state.pop.zone];
+    for (const side of sides) for (const zone of zones) {
+      const piece = bed.querySelector(`.bb-layer[data-layer="${state.pop.layer || "comfort"}"] .bb-blk[data-side="${side}"][data-zone="${zone}"]`);
+      if (piece) { piece.classList.remove("is-pop"); piece.getBoundingClientRect(); piece.classList.add("is-pop"); }
+    }
   }
   const names = bed.querySelector(".bb-names");
   const shown = (state.solo ? [0] : [0, 1]).map(index => `<span class="bb-name" data-sleeper="${index}"></span>`).join("");
