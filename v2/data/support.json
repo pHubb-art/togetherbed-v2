@@ -93,7 +93,7 @@
       "facts": [["Standard", "Free", false], ["Arrives", "5 to 8 days", false], ["White glove", "$199", false]],
       "blocks": [
         { "type": "compare", "headline": "Pick how it *arrives.*", "items": [
-          { "icon": "box", "title": "Standard delivery", "price": "Free", "points": ["Three labelled boxes at your door", "5 to 8 days", "Build it yourself in about 20 minutes", "QR code on each box opens the guide"] },
+          { "icon": "box", "title": "Standard delivery", "price": "Free", "points": ["Three labelled boxes at your door", "5 to 8 days", "Put it together yourself in about 20 minutes", "QR code on each box opens the guide"] },
           { "icon": "setup", "title": "White glove", "price": "$199", "points": ["We carry it in", "We build it in the room you choose", "We take the boxes away", "Old bed removal on request"], "featured": true }
         ] },
         { "type": "boxes", "headline": "What's in *each box.*", "items": [
