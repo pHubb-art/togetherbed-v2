@@ -80,7 +80,9 @@ test("care rules: each point changes what it says and nothing else", () => {
   // levels never leave the range we make, and unknown points are ignored
   assert.deepEqual(applyCare({ comfort: ["Plush", "Plush", "Plush"], support: ["Extra Firm", "Extra Firm", "Extra Firm"] }, CARE_POINTS).support, ["Extra Firm", "Extra Firm", "Extra Firm"]);
   assert.deepEqual(knownCare(["teeth", "back", "back"]), ["back"]);
-  assert.equal(applyCare(start, ["shoulders"]).foam, "memory");
+  assert.deepEqual(applyCare(start, ["shoulders"]).foams, ["memory", null, null], "a care point suggests a foam for its own zone only");
+  assert.equal(applyCare(start, ["injury"]).flag, true);
+  assert.deepEqual(applyCare(start, ["injury"]).comfort, start.comfort);
 });
 
 test("every care point has its words on the screen, and the screen says it is not medical advice", () => {

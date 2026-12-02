@@ -415,13 +415,13 @@
         },
         "pillow": "With neck pain the pillow matters as much as the bed. Match its height to how you sleep.",
         "injury": "You told us about a past injury or surgery. Show this to someone at a store, or bring it to a fitting: they can change any block on your side for it, and nothing about you is stored.",
-        "tryFoam": "Our builders would try {foam} on your side.",
+        "tryFoam": "Our builders would try {foam} in this zone.",
         "tryWhy": {
           "memory": "It shapes around you slowly and spreads pressure, which sore shoulders, hips and joints usually like.",
           "latex": "It pushes back gently and makes turning over easy.",
           "hybrid": "It contours a little and bounces back, so turning over stays easy."
         },
-        "tryCta": "Switch my side to {foam}",
+        "tryCta": "Use {foam} here",
         "noted": "Bed adjusted for: {list}."
       },
       "allergy": {

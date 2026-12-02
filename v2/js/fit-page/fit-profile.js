@@ -78,7 +78,7 @@ export function profileSide(bodies, answers = {}) {
   }
   const pose = Object.entries(weights).sort((a, b) => b[1] - a[1])[0][0];
   const cared = applyCare({ comfort, support }, answers.care);
-  return { body, comfort: cared.comfort, support: cared.support, care: { points: cared.points, changed: cared.changed, foam: cared.foam, pillow: cared.pillow }, pillow: body.pillow[pose] || "Medium", pose, combination: Object.keys(weights).length > 1, allergies: [...(answers.allergies || [])] };
+  return { body, comfort: cared.comfort, support: cared.support, care: { points: cared.points, changed: cared.changed, foams: cared.foams, pillow: cared.pillow, flag: cared.flag }, pillow: body.pillow[pose] || "Medium", pose, combination: Object.keys(weights).length > 1, allergies: [...(answers.allergies || [])] };
 }
 
 /** Care points in the words the explanations use (fit.explain in the copy). */

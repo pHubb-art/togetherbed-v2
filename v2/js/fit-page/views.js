@@ -10,7 +10,7 @@ import { zoneColors } from "./build-panes.js";
 import { pairMarkHtml } from "../shared/zone-pairs.js";
 import { zoneFlag, sideFlag } from "./guardrails.js";
 import { ICONS } from "./icon-data.js";
-import { FOAMS, lineIdOf, topOf, bedFoam, foamsFor, foamColor, hasSwappedFoam, careFoam } from "./foams.js";
+import { FOAMS, lineIdOf, topOf, bedFoam, foamsFor, foamColor, hasSwappedFoam, careFoams } from "./foams.js";
 import { isSolo } from "./flow.js";
 import { coilColor, FOAM_FULLNESS, modelOf, bedPrice } from "../shared/lineup.js";
 import { CARE_POINTS } from "../fit/care.js";
@@ -594,7 +594,7 @@ export function comfortView(copy, flow, bed, fits) {
   const solo = isSolo(flow), sideIndex = solo ? 0 : (flow.focus ?? 0), side = bed.sides[sideIndex], fit = fits[sideIndex];
   const tabs = solo ? "" : `<div class="seg-row sq config-tabs" role="tablist">${bed.sides.map((each, index) =>
     `<button class="seg-tab${index === sideIndex ? " is-on" : ""}" type="button" role="tab" aria-selected="${index === sideIndex}" data-action="focus" data-side="${index}">${escapeHtml(sleeperLabel(copy, index))}</button>`).join("")}</div>`;
-  const cared = fits[sideIndex].profile?.care, tryFoam = careFoam(flow, sideIndex);
+  const cared = fits[sideIndex].profile?.care, tryFoams = careFoams(flow, sideIndex);
   const rows = [0, 1, 2].map(zone => {
     const now = side.comfort[zone], at = COMFORT_LEVELS.indexOf(now), flag = zoneFlag(side, fit, zone), same = now === fit.comfort[zone];
     const button = (dir, label) => `<button class="adjust-btn mold sq" type="button" data-action="step" data-side="${sideIndex}" data-layer="comfort" data-zone="${zone}" data-dir="${dir}"${(dir < 0 ? at <= 0 : at >= COMFORT_LEVELS.length - 1) ? " disabled" : ""}>${escapeHtml(label)}</button>`;
@@ -610,6 +610,8 @@ export function comfortView(copy, flow, bed, fits) {
           ${button(1, config.firmer)}
         </div>
         ${foamRow(config, flow, sideIndex, zone)}
+        ${tryFoams[zone] ? `<p class="adjust-try-zone"><span>${escapeHtml(fill(care.tryFoam, { foam: config.foams[tryFoams[zone]].toLowerCase() }))} ${escapeHtml(care.tryWhy[tryFoams[zone]] || "")}</span>
+          <button class="btn btn-quiet btn-small" type="button" data-action="foam" data-side="${sideIndex}" data-zone="${zone}" data-foam="${tryFoams[zone]}">${escapeHtml(fill(care.tryCta, { foam: config.foams[tryFoams[zone]].toLowerCase() }))}</button></p>` : ""}
         <p class="field-hint foam-def">${escapeHtml(text.foamMeans[foamsFor(flow, sideIndex)[zone]] || "")}</p>
         ${same ? "" : `<p class="adjust-flag" data-level="${flag.level}">${escapeHtml(config.flags[flag.reason] || "")}</p>`}
       </li>`;
@@ -620,8 +622,6 @@ export function comfortView(copy, flow, bed, fits) {
       <h1 tabindex="-1">${headline(text.prompt)}</h1>
       <p class="fit-adjust-lede">${escapeHtml(fill(text.body, { name: bed.line.name, foam: config.foams[bedFoam(flow)].toLowerCase() }))}</p>
       ${tabs}
-      ${tryFoam ? `<div class="adjust-try mold sq"><p><strong>${escapeHtml(fill(care.tryFoam, { foam: config.foams[tryFoam].toLowerCase() }))}</strong> ${escapeHtml(care.tryWhy[tryFoam] || "")}</p>
-        <button class="btn btn-quiet" type="button" data-action="side-foam" data-side="${sideIndex}" data-foam="${tryFoam}">${escapeHtml(fill(care.tryCta, { foam: config.foams[tryFoam].toLowerCase() }))}</button></div>` : ""}
       <ol class="adjust-zones">${rows}</ol>
       <p class="field-hint fit-top-note">${escapeHtml(text.topNote[topOf(flow)])}</p>
       <details class="fit-words">

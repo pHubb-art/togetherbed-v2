@@ -10,7 +10,8 @@
  *   support  steps to move that zone's coil block (+1 = one step firmer)
  *   floor    the softest that zone's comfort may end up (so a sore lower back never ends on a plush hip block)
  *   ceiling  the firmest that zone's comfort may end up
- *   foam     the foam our builders reach for first, shown as a suggestion and never forced
+ *   foam     per zone, the foam our builders reach for first in that zone, shown as a suggestion and never forced
+ *            (Patrick 2026-12-02: care advice is zone by zone, never a whole-bed switch)
  *   pillow   true when the pillow matters as much as the bed
  *
  * FIRST DRAFT (2026-12-02), written from general bed-building practice so the screens have something real to
@@ -20,11 +21,11 @@
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "./constants.js";
 
 export const CARE_RULES = {
-  shoulders: { id: "CARE-01", comfort: [-1, 0, 0], foam: "memory" },                                  // pressure at the shoulder
-  hips:      { id: "CARE-02", comfort: [0, -1, 0], foam: "memory" },                                  // pressure at the hip
+  shoulders: { id: "CARE-01", comfort: [-1, 0, 0], foam: ["memory", null, null] },                                  // pressure at the shoulder
+  hips:      { id: "CARE-02", comfort: [0, -1, 0], foam: [null, "memory", null] },                                  // pressure at the hip
   back:      { id: "CARE-03", support: [0, 1, 0], floor: [null, "Medium", null] },                    // lower back pain
   neck:      { id: "CARE-04", ceiling: ["Medium", null, null], pillow: true },                        // neck pain
-  joints:    { id: "CARE-05", comfort: [-1, -1, -1], foam: "memory" },                                // arthritis, sore joints all over
+  joints:    { id: "CARE-05", comfort: [-1, -1, -1], foam: ["memory", "memory", "memory"] },                                // arthritis, sore joints all over
   legs:      { id: "CARE-06", comfort: [0, 0, -1] },                                                  // knees and legs
   injury:    { id: "CARE-07", flag: true }                                                            // a past injury or surgery: no automatic change,
 };                                                                                                    // the bed is checked with a person (store or chat)
@@ -39,7 +40,7 @@ const clamp = (value, top) => Math.max(0, Math.min(top, value));
  * One side's levels after the care points are applied.
  * @param levels { comfort: [3 levels], support: [3 levels] }
  * @param care   list of care points, for example ["shoulders", "back"]
- * @returns { comfort, support, changed: [[points that changed zone 0], [zone 1], [zone 2]], foam, pillow }
+ * @returns { comfort, support, changed: [[points that changed zone 0], [zone 1], [zone 2]], foams: [zone 0, 1, 2], pillow, flag }
  *
  * Steps add up first (sore hips and sore joints together are still at most the softest block), then the
  * floors and ceilings are applied, so a floor always wins over a "softer" step.
@@ -67,10 +68,10 @@ export function applyCare(levels, care) {
       comfort[zone] = c;
     }
   }
-  const foams = points.map(point => CARE_RULES[point].foam).filter(Boolean);
+  const foams = [0, 1, 2].map(zone => points.map(point => CARE_RULES[point].foam?.[zone]).find(Boolean) || null);
   return {
     comfort: comfort.map(index => COMFORT_LEVELS[index]), support: support.map(index => SUPPORT_LEVELS[index]),
     changed: before[0] === comfort.join() && before[1] === support.join() ? [[], [], []] : changed,
-    foam: foams[0] || null, pillow: points.some(point => CARE_RULES[point].pillow), flag: points.some(point => CARE_RULES[point].flag), points
+    foams, pillow: points.some(point => CARE_RULES[point].pillow), flag: points.some(point => CARE_RULES[point].flag), points
   };
 }

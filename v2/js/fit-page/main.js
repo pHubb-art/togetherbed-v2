@@ -13,7 +13,7 @@ import { isSolo, newFlow, nextScreen, previousScreen, withAnswer, skipToResult, 
 import { buildBed } from "./build-bed.js";
 import { buildColor } from "./build-panes.js";
 import { showBlockBed, clearBlockBed } from "../shared/block-bed.js";
-import { topOf, foamsFor, withFoam, withSideFoam, withBedFoams, lineIdOf } from "./foams.js";
+import { topOf, foamsFor, withFoam, withBedFoams, lineIdOf } from "./foams.js";
 import { bedPrice } from "../shared/lineup.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { addLine } from "../shared/cart-store.js";
@@ -146,8 +146,6 @@ const ACTIONS = {
     retune({ ...withFoam(flow, side, zone, button.dataset.foam), focus: side, zone });
     refocus(`[data-action="foam"][data-side="${side}"][data-zone="${zone}"][data-foam="${button.dataset.foam}"]`);
   },
-  // "Switch my side to memory foam": the foam our builders would try first for a care point
-  "side-foam": button => { const side = Number(button.dataset.side); retune({ ...withSideFoam(flow, side, button.dataset.foam), focus: side }); },
   // The build sheet (two Letter pages), then the browser's own "Save as PDF": it is made on this device and nothing is sent.
   "save-pdf": async button => {
     button.disabled = true;

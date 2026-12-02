@@ -168,7 +168,7 @@ test("the bed we suggest follows the answers", async () => {
   flow.answers[0].feel = "firmer"; flow.answers[1].feel = "firmer";
   assert.deepEqual(suggestedBed(flow), { line: 3, bed: "natural", reason: "firmer" });
   flow.answers[1].care = ["hips"];
-  assert.equal(suggestedBed(flow).reason, "pressure");
+  assert.equal(suggestedBed(flow).reason, "firmer", "a care point changes zones, never the whole bed (Patrick 2026-12-02)");
   assert.deepEqual(suggestedBed({ ...flow, solo: true }), { line: 3, bed: "natural", reason: "firmer" });   // just me: the partner's answers do not count
   flow.answers[1].allergies = ["wool"];
   assert.deepEqual(suggestedBed(flow), { line: 2, bed: "performance", reason: "wool" });
@@ -181,7 +181,7 @@ test("the bed we suggest follows the answers", async () => {
 
 test("foams can be swapped across beds, and a new bed puts every block back on its own foam", async () => {
   const { withBedPick } = await import("../js/fit-page/flow.js");
-  const { foamsFor, withFoam, withSideFoam, hasSwappedFoam, topOf, careFoam } = await import("../js/fit-page/foams.js");
+  const { foamsFor, withFoam, withSideFoam, hasSwappedFoam, topOf, careFoams } = await import("../js/fit-page/foams.js");
   let flow = withBedPick(newFlow(), "natural");
   assert.deepEqual(foamsFor(flow, 0), ["latex", "latex", "latex"]);
   assert.equal(topOf(flow), "quilted");
@@ -199,12 +199,14 @@ test("foams can be swapped across beds, and a new bed puts every block back on i
   allergic.answers[1].allergies = ["latex"];
   assert.deepEqual(foamsFor(allergic, 1), ["memory", "memory", "memory"]);
   assert.deepEqual(foamsFor(allergic, 0), ["latex", "latex", "latex"]);
-  // a care point suggests a foam only when the sleeper is not already on it
+  // a care point suggests a foam for its own zone only, and only when that block is not already on it
   const sore = withBedPick(newFlow(), "natural");
   sore.answers[0].care = ["shoulders"];
-  assert.equal(careFoam(sore, 0), "memory");
-  assert.equal(careFoam(sore, 1), null);
-  assert.equal(careFoam(withBedPick(sore, "performance"), 0), null);
+  assert.deepEqual(careFoams(sore, 0), ["memory", null, null]);
+  assert.deepEqual(careFoams(sore, 1), [null, null, null]);
+  assert.deepEqual(careFoams(withBedPick(sore, "performance"), 0), [null, null, null]);
+  sore.answers[0].care = ["joints"];
+  assert.deepEqual(careFoams(withFoam(sore, 0, 1, "memory"), 0), ["memory", null, "memory"]);
 });
 
 test("every bed is built the same way: picking one never changes a level", async () => {

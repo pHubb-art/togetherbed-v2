@@ -48,21 +48,23 @@ export const withBedFoams = flow => ({ ...flow, foams: null });
 export const hasSwappedFoam = flow => [0, 1].some(side => foamsFor(flow, side).some(foam => foam !== bedFoam(flow)));
 
 /**
- * The foam our builders would try first for this sleeper, when their care points name one that is not
- * already in their blocks (js/fit/care.js). Shown as a suggestion on the comfort screen, never applied for them.
+ * Zone by zone, the foam our builders would try first for this sleeper, when their care points name one that is
+ * not already in that block (js/fit/care.js): [shoulders, hips, legs], null where there is nothing to suggest.
+ * Shown as a suggestion on that zone of the comfort screen, never applied for them, never the whole bed.
  */
-export function careFoam(flow, sideIndex) {
-  const answers = answersOf(flow, sideIndex);
-  const foam = knownCare(answers.care).map(point => CARE_RULES[point].foam).find(Boolean) || null;
-  if (!foam || (foam === "latex" && noLatex(flow, sideIndex))) return null;
-  return foamsFor(flow, sideIndex).every(each => each === foam) ? null : foam;
+export function careFoams(flow, sideIndex) {
+  const points = knownCare(answersOf(flow, sideIndex).care), now = foamsFor(flow, sideIndex);
+  return [0, 1, 2].map(zone => {
+    const foam = points.map(point => CARE_RULES[point].foam?.[zone]).find(Boolean) || null;
+    if (!foam || (foam === "latex" && noLatex(flow, sideIndex)) || now[zone] === foam) return null;
+    return foam;
+  });
 }
 
 /**
  * Which bed we would pick from the answers, and why (the reason is a key into the copy). First match wins:
  *   latex     someone asked for no latex: Natural is latex, so Performance
  *   wool      someone asked for no wool: Natural's top is quilted with wool, so Performance
- *   pressure  someone named pressure at the shoulders or hips, or sore joints: memory foam, so Performance
  *   firmer    everyone likes it firmer: latex keeps you on top, so Natural
  *   softer    someone likes to sink in: memory foam, so Performance
  *   started   the bed they came in on, when nothing above speaks against it
@@ -74,7 +76,6 @@ export function suggestedBed(flow) {
   const pick = (line, reason) => ({ line, bed: MODELS[line].slug, reason });
   if (answers.some(each => (each.allergies || []).includes("latex"))) return pick(2, "latex");
   if (answers.some(each => (each.allergies || []).includes("wool"))) return pick(2, "wool");
-  if (answers.some(each => knownCare(each.care).some(point => CARE_RULES[point].foam === "memory"))) return pick(2, "pressure");
   const feels = answers.map(each => each.feel).filter(Boolean);
   if (feels.length && feels.every(feel => feel === "firmer")) return pick(3, "firmer");
   if (feels.includes("softer")) return pick(2, "softer");
