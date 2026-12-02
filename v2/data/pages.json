@@ -113,7 +113,7 @@
           ],
           [
             "His side",
-            "Latex that stays firm under his back."
+            "Natural latex foam that stays firm under his back."
           ]
         ]
       },
@@ -305,7 +305,7 @@
       "tile": "hybrid-reveal",
       "tagline": "Hybrid foam under a smooth top.",
       "headline": "*Hybrid*",
-      "blurb": "Hybrid foam comfort blocks over butterfly coils, under one smooth top. It contours like memory foam and springs back like latex. Our entry bed, built for each of you like the other two.",
+      "blurb": "Hybrid foam comfort blocks over butterfly coils, under one smooth top. Hybrid foam is a blend of memory foam with a latex feel. Our entry bed, built for each of you like the other two.",
       "choose": [
         [
           "Your comfort, zone by zone",
@@ -317,7 +317,7 @@
         ],
         [
           "Your foam",
-          "It starts in hybrid foam. Any block can be memory foam or latex instead."
+          "It starts in hybrid foam. Any block can be memory foam or natural latex foam instead."
         ]
       ],
       "gallery": [
@@ -410,7 +410,7 @@
             "model": 1
           },
           "title": "Hybrid foam.",
-          "text": "Between memory foam and latex: it contours, with some bounce.",
+          "text": "Hybrid foam: a blend of memory foam with a latex feel.",
           "focus": "50% 50%"
         },
         {
@@ -474,7 +474,7 @@
         ],
         [
           "Your foam",
-          "It starts in memory foam. Any block can be latex or hybrid foam instead."
+          "It starts in memory foam. Any block can be natural latex foam or hybrid foam instead."
         ]
       ],
       "gallery": [
@@ -617,9 +617,9 @@
       "slug": "natural",
       "line": 3,
       "tile": "natural-reveal",
-      "tagline": "Latex under a quilted wool top.",
+      "tagline": "Natural latex foam under a quilted wool top.",
       "headline": "*Natural*",
-      "blurb": "Latex comfort blocks over butterfly coils, under one top quilted with wool. Springy and lifted, so you lie on the bed more than in it. Our top of the line.",
+      "blurb": "Natural latex foam comfort blocks over butterfly coils, under one top quilted with wool. Springy and lifted, so you lie on the bed more than in it. Our top of the line.",
       "choose": [
         [
           "Your comfort, zone by zone",
@@ -631,7 +631,7 @@
         ],
         [
           "Your foam",
-          "It starts in latex. Any block can be memory foam or hybrid foam instead."
+          "It starts in natural latex foam. Any block can be memory foam or hybrid foam instead."
         ]
       ],
       "gallery": [
@@ -643,8 +643,8 @@
         "dbm-n",
         "dbc-n"
       ],
-      "code": "Latex, quilted wool top",
-      "promise": "Latex, wool and a quilted top. Our top of the line.",
+      "code": "Natural latex foam, quilted wool top",
+      "promise": "Natural latex foam, wool and a quilted top. Our top of the line.",
       "steps": [
         [
           "Answer a few questions",
@@ -667,7 +667,7 @@
             "kind": "stack",
             "model": 3,
             "title": "One build, three layers.",
-            "text": "Six coil blocks, six latex blocks, one quilted wool top."
+            "text": "Six coil blocks, six natural latex foam blocks, one quilted wool top."
           },
           {
             "kind": "six",
@@ -723,7 +723,7 @@
             "kind": "stack",
             "model": 3
           },
-          "title": "Latex.",
+          "title": "Natural latex foam.",
           "text": "Springy and lifted. You lie on it more than in it.",
           "focus": "50% 50%"
         },
@@ -751,7 +751,7 @@
         {
           "photo": "k09-p",
           "title": "Pressed and measured.",
-          "text": "Each latex block is pressed and measured before it leaves the workshop.",
+          "text": "Each natural latex foam block is pressed and measured before it leaves the workshop.",
           "focus": "30% 50%"
         },
         {
@@ -806,7 +806,7 @@
         {
           "photo": "k09-p",
           "title": "Checked by hand.",
-          "text": "Each latex block is pressed and measured."
+          "text": "Each natural latex foam block is pressed and measured."
         },
         {
           "photo": "k10-p",
@@ -975,7 +975,7 @@
         ],
         [
           "Comfort layer",
-          "Six {foam} blocks, each plush, medium or firm. Any block can be latex, memory foam or hybrid foam."
+          "Six {foam} blocks, each plush, medium or firm. Any block can be natural latex foam, memory foam or hybrid foam."
         ],
         [
           "Top",
@@ -1000,15 +1000,15 @@
         ],
         [
           "What is the difference between the three beds?",
-          "The foam and the top. Hybrid has hybrid foam under a smooth top, Performance has memory foam under a smooth top, and Natural has latex under a top quilted with wool. Underneath, all three are built the same way: six coil blocks and six comfort blocks, chosen for each of you."
+          "The foam and the top. Hybrid has hybrid foam under a smooth top, Performance has memory foam under a smooth top, and Natural has natural latex foam under a top quilted with wool. Underneath, all three are built the same way: six coil blocks and six comfort blocks, chosen for each of you."
         ],
         [
           "Can I mix foams?",
-          "Yes. Each bed starts in its own foam, and any comfort block can be latex, memory foam or hybrid foam under either top. If you love the quilted top and want memory foam at your shoulders, that is your bed."
+          "Yes. Each bed starts in its own foam, and any comfort block can be natural latex foam, memory foam or hybrid foam under either top. If you love the quilted top and want memory foam at your shoulders, that is your bed."
         ],
         [
           "What is hybrid foam?",
-          "A synthetic latex foam made to sit between the other two: it contours like memory foam and springs back like latex."
+          "Hybrid foam: a blend of memory foam with a latex feel. It sits between the other two."
         ],
         [
           "Can I change it later?",
@@ -1047,7 +1047,7 @@
     "foams": {
       "hybrid": "Hybrid foam",
       "memory": "Memory foam",
-      "latex": "Latex"
+      "latex": "Natural latex foam"
     }
   },
   "comparePage": {
@@ -1176,7 +1176,7 @@
         "id": "comfort",
         "eyebrow": "Comfort blocks",
         "headline": "One layer, *picked by feel.*",
-        "body": "Six blocks on the coils, each in plush, medium or firm. Latex in the Natural, memory foam in the Performance, hybrid foam in the Hybrid, and any block can be swapped for another foam.",
+        "body": "Six blocks on the coils, each in plush, medium or firm. Natural latex foam in the Natural, memory foam in the Performance, hybrid foam in the Hybrid, and any block can be swapped for another foam.",
         "gallery": [
           "k09-p",
           "l23-n",
@@ -1471,9 +1471,9 @@
       ],
       "same": "{level} all the way down",
       "why": {
-        "1": "Hybrid foam under a smooth top: the feel between memory foam and latex, at our entry price. Any block can be swapped for another foam.",
+        "1": "Hybrid foam under a smooth top: a blend of memory foam with a latex feel, at our entry price. Any block can be swapped for another foam.",
         "2": "Memory foam under a smooth top: a slow, close hug that takes pressure off. Any block can be swapped for another foam.",
-        "3": "Latex under a quilted wool top: springy, lifted and breathable. Any block can be swapped for another foam."
+        "3": "Natural latex foam under a quilted wool top: springy, lifted and breathable. Any block can be swapped for another foam."
       },
       "from": "From {price}, queen",
       "back": "Back",
@@ -1512,7 +1512,7 @@
     "shape": {
       "1": "Hybrid foam comfort blocks, smooth top.",
       "2": "Memory foam comfort blocks, smooth top.",
-      "3": "Latex comfort blocks, quilted wool top."
+      "3": "Natural latex foam comfort blocks, quilted wool top."
     },
     "lineupHint": "Twelve body types. Hover to bring someone forward, click to see their bed.",
     "lineupShow": [
@@ -1568,7 +1568,7 @@
       "why": {
         "1": "Hybrid foam comfort blocks over butterfly coils, under one smooth top.",
         "2": "Memory foam comfort blocks over butterfly coils, under one smooth top.",
-        "3": "Latex comfort blocks over butterfly coils, under one top quilted with wool."
+        "3": "Natural latex foam comfort blocks over butterfly coils, under one top quilted with wool."
       },
       "add": "Add this bed to cart",
       "added": "The bed is in your cart with its code.",

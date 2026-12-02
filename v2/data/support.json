@@ -67,7 +67,7 @@
       "blocks": [
         { "type": "cards", "headline": "What's *covered.*", "items": [
           { "icon": "support", "title": "Coil blocks", "body": "Coils that sag or break, and blocks that dip more than an inch." },
-          { "icon": "comfort", "title": "Comfort blocks", "body": "Latex, memory foam or hybrid foam that splits or loses its shape before its time." },
+          { "icon": "comfort", "title": "Comfort blocks", "body": "Natural latex foam, memory foam or hybrid foam that splits or loses its shape before its time." },
           { "icon": "zipper", "title": "Top and zippers", "body": "Seams that open and zippers that fail with normal use." },
           { "icon": "base", "title": "Base", "body": "The frame that holds the blocks together." }
         ] },
@@ -123,7 +123,7 @@
         { "type": "faq", "headline": "The *bed.*", "items": [
           ["What makes it two beds in one?", "Each side has its own blocks in three zones: shoulders, hips and legs. Each zone gets a coil block and a comfort block chosen for the person sleeping there, so every part of your body gets a bed of its own."],
           ["Will we feel a gap in the middle?", "No. The top is one solid piece across both sides, with foam inside, so the blocks underneath feel like one bed."],
-          ["What is the difference between the three beds?", "The foam and the top. Hybrid: hybrid foam under a smooth top. Performance: memory foam under a smooth top. Natural: latex under a top quilted with wool. All three are built the same way underneath, and any comfort block can be swapped for another foam."],
+          ["What is the difference between the three beds?", "The foam and the top. Hybrid: hybrid foam under a smooth top. Performance: memory foam under a smooth top. Natural: natural latex foam under a top quilted with wool. All three are built the same way underneath, and any comfort block can be swapped for another foam."],
           ["Can I change it later?", "Yes. The top unzips and every block lifts out, so one zone can change without replacing the bed."],
           ["Is there glue inside?", "No. The pieces are held by the base and the top, so every one can come out."]
         ] },

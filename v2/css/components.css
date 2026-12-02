@@ -13,12 +13,12 @@
 
 /* ---------- Header (markup comes from tools/site-header.mjs) ----------
    A linen bar that stays at the top: the logo, a link to start building, and the Menu button. */
-/* The bar is a full-width squircle floating just in from the edges, molded out of the linen: lit along
+/* The bar is a squircle as wide as the page's content column, centered, molded out of the linen: lit along
    the top, a soft shadow under it (Patrick 2026-12-02: bring back the pill menu from the scroll test).
    The page shows around it as it scrolls. */
 .site-header {
   position: sticky; top: 0; z-index: 40;
-  padding: var(--bar-gap) var(--bar-gap) 0;
+  padding: var(--bar-gap) max(var(--gutter), env(safe-area-inset-left, 0px)) 0;   /* the bar lines up with the page's content column */
   height: var(--header-h);
   pointer-events: none;
 }
@@ -31,7 +31,7 @@
   justify-content: space-between;
   gap: var(--space-4);
   height: var(--bar-h);
-  max-width: none;   /* the full width of the page on every screen (Patrick 2026-12-02) */
+  max-width: calc(var(--page-max) - 2 * var(--gutter));   /* as wide as the content column, centered (Patrick 2026-12-02) */
   padding-inline: var(--space-5) var(--space-3);
   border-radius: 22px;   /* a squircle, not a pill (Patrick 2026-12-02) */
   corner-shape: squircle;
@@ -58,8 +58,8 @@
 .site-menu {
   position: absolute;
   top: calc(100% - var(--bar-gap) + 6px);
-  left: var(--bar-gap);
-  right: var(--bar-gap);
+  left: max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter)));
+  right: max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter)));
   z-index: 1;
   max-height: calc(100svh - var(--header-h) - 2 * var(--bar-gap));
   overflow-y: auto;
@@ -733,7 +733,7 @@ button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, v
 .glass-meta .pill { background: rgb(255 255 255 / 0.7); border-radius: 9px; corner-shape: squircle; font-weight: var(--weight-regular); }
 
 /* Search drops down under the bar, the same way the menus do. */
-.site-search { position: absolute; top: calc(100% - var(--bar-gap) + 6px); left: var(--bar-gap); right: var(--bar-gap); z-index: 1; padding: var(--space-5) 0 var(--space-6); background: var(--bg); border-radius: 36px; corner-shape: squircle; box-shadow: 0 24px 40px -18px var(--soft-lo); clip-path: inset(0 0 100% 0 round 36px); transition: clip-path 0.35s var(--ease); }
+.site-search { position: absolute; top: calc(100% - var(--bar-gap) + 6px); left: max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter))); right: max(var(--gutter), calc((100% - var(--page-max)) / 2 + var(--gutter))); z-index: 1; padding: var(--space-5) 0 var(--space-6); background: var(--bg); border-radius: 36px; corner-shape: squircle; box-shadow: 0 24px 40px -18px var(--soft-lo); clip-path: inset(0 0 100% 0 round 36px); transition: clip-path 0.35s var(--ease); }
 .site-search.is-open { clip-path: inset(-40px -100vmax -100vmax -100vmax); }
 .site-search[hidden] { display: none; }
 .site-search > .wrap { display: grid; gap: var(--space-4); max-width: 52rem; }
@@ -990,4 +990,14 @@ html.viewer-open { overflow: hidden; }
    the strip around the pill too; the pill and the panel stay lit above the dim. */
 .menu-open .site-header::after, .site-header:has(> .site-search:not([hidden]))::after {
   content: ""; position: fixed; inset: 0; z-index: 0; background: rgb(58 34 40 / 0.24); pointer-events: none; animation: dim-in 0.3s linear;
+}
+/* The mega menu fits its own content (Patrick 2026-12-02): a panel centered under the bar, as wide as its
+   cards need, never stretched to the bar's width */
+@media (min-width: 60rem) {
+  .mega { left: 50%; right: auto; translate: -50% 0; width: min(64rem, calc(100vw - 2 * var(--gutter))); }
+  .mega > .wrap { max-width: none; padding-inline: var(--space-6); }
+}
+@media (min-width: 60rem) {
+  .mega { padding-block: var(--space-5) var(--space-5); }
+  .mega-inner { padding-block: var(--space-2) 0; }
 }
