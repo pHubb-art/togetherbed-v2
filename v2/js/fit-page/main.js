@@ -10,12 +10,10 @@
 import { loadJson } from "../shared/load-json.js";
 import { saveState, readState, clearState } from "../shared/storage.js";
 import { isSolo, newFlow, nextScreen, previousScreen, withAnswer, skipToResult, continueSolo, progress, QUESTION_ORDER, startEngineer, openTuning, withZoneLevel, resetTuning, withBody, withWho, withBedPick } from "./flow.js";
-import { layersOf } from "../fit/model-fit.js";
 import { buildBed } from "./build-bed.js";
 import { buildColor } from "./build-panes.js";
-import { layersEarned } from "./glass-bed.js";
 import { showBlockBed, clearBlockBed } from "../shared/block-bed.js";
-import { coverOf, foamsFor, withFoam, withSuggestedFoams, suggestedEdition } from "./foams.js";
+import { topOf, foamsFor, withFoam, withSideFoam, withBedFoams, lineIdOf } from "./foams.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { addLine } from "../shared/cart-store.js";
 import { patternQrSvg } from "../shared/pattern-qr.js";
@@ -49,7 +47,7 @@ function render({ moveFocus = true } = {}) {
   if (flow.screen === "intro") app.innerHTML = introView(text, flow, bedData);
   else if (flow.screen === "who") app.innerHTML = whoView(text, flow);
   else if (flow.screen === "bed") app.innerHTML = bedView(text, flow, bedData);
-  else if (flow.screen === "materials") app.innerHTML = materialsView(text, flow);
+  else if (flow.screen === "materials") app.innerHTML = materialsView(text, flow, bed, bedData);
   else if (flow.screen === "comfort") app.innerHTML = comfortView(text, flow, bed, fitsFor(flow));
   else if (flow.screen === "partner") app.innerHTML = partnerView(text, bedData);
   else if (flow.screen === "tune") app.innerHTML = tuneView(text, flow, bed, bedData);
@@ -70,28 +68,36 @@ function render({ moveFocus = true } = {}) {
 
 /** Each side's fit before any hand changes, for the guardrails. */
 function fitsFor(current) {
-  return buildBed({ ...current, shared: null, tuned: current.manual ? [STANDARD(), STANDARD()] : [null, null] }, bedData).sides;   // by hand, "the fit" is the standard build
+  return buildBed({ ...current, tuned: current.manual ? [STANDARD(), STANDARD()] : [null, null] }, bedData).sides;   // by hand, "the fit" is the standard build
 }
 
 /* Screens where the whole bed is on show. On the question screens in between, each layer has to be earned by an answer. */
 const WHOLE_BED = ["intro", "who", "bed", "materials", "comfort", "tune", "result"];
+/** Which layers a sleeper has earned so far: 0 none, 1 the coil support (their shape), 2 with the comfort blocks (their feel). */
+function layersEarned(current, sideIndex) {
+  const answers = current.answers[sideIndex];
+  return (answers.sits ? 1 : 0) + (answers.feel ? 1 : 0);
+}
 let popZone = null;
 /**
- * The block bed in the art panel (js/shared/block-bed.js): the model being built, each layer as one sheet or
- * six blocks, colored by material and firmness. The side being changed stays full; a changed piece lifts out.
+ * The block bed in the art panel (js/shared/block-bed.js): the two layers a person can change, coil blocks
+ * in gray by support level and comfort blocks in their foam's color. The top is left off. The side being
+ * changed stays full; a changed piece lifts out.
  */
 function drawBed(bed) {
   const solo = isSolo(flow), from = index => (solo ? 0 : index);
   const changing = flow.screen === "comfort" || (flow.screen === "result" && flow.manual);
   showBlockBed(art, {
-    model: bed.line.id, solo, cover: coverOf(flow),
-    sides: [0, 1].map(index => ({ support: bed.sides[from(index)].support, comfort: bed.sides[from(index)].comfort, foams: foamsFor(flow, from(index)) })),
-    earned: [0, 1].map(index => (WHOLE_BED.includes(flow.screen) ? 3 : layersEarned(flow, from(index)))),
+    model: bed.line.id, solo,
+    sides: [0, 1].map(index => ({ support: bed.sides[from(index)].support, comfort: bed.sides[from(index)].comfort, foams: foamsFor(showing(bed), from(index)) })),
+    earned: [0, 1].map(index => (WHOLE_BED.includes(flow.screen) || flow.skipped ? 2 : layersEarned(flow, from(index)))),
     focus: changing && !solo ? (flow.focus ?? 0) : null, zone: changing ? flow.zone ?? null : null, pop: popZone,
-    names: words().ui.sleepers, words: copy.fit.blockBed
+    names: words().ui.sleepers, words: { ...copy.fit.blockBed, foams: copy.fit.config.foams, topNote: copy.fit.blockBed.topNote[bed.line.top] }
   });
   popZone = null;
 }
+/** The flow with the bed on screen filled in: before a bed is picked ("Help me choose"), the one the answers point to. */
+const showing = bed => (lineIdOf(flow) ? flow : { ...flow, model: { ...flow.model, bed: bed.line.slug } });
 
 /**
  * Finished builds, one per model, kept for this browser session only (sessionStorage, nothing sent anywhere).
@@ -100,7 +106,7 @@ function drawBed(bed) {
 const BUILDS = "builds";
 function rememberBuild(bed) {
   if (flow.manual || flow.skipped) return;
-  const slug = bed.line.name.toLowerCase();
+  const slug = bed.line.slug;
   const builds = readState(BUILDS, {}) || {};
   builds[slug] = { code: bedCodeFor(flow, bed), name: bed.line.name, flow: { ...flow, resume: undefined } };
   saveState(BUILDS, builds);
@@ -109,9 +115,8 @@ function rememberBuild(bed) {
 let wentAt = -1e4;   // when the screen last changed, so a double click cannot run through two screens
 function go(nextFlow) {
   flow = nextFlow;
-  // Arriving at Naturals or Performance with nothing picked yet: start on the one the answers point to
-  if (flow.screen === "materials" && !flow.cover && !flow.model?.cover) flow = withSuggestedFoams({ ...flow, cover: suggestedEdition(flow).edition });
-  else if (flow.screen === "materials" && !flow.foams) flow = withSuggestedFoams(flow);
+  // Arriving at the three beds with none picked yet ("Help me choose"): start on the one the answers point to
+  if (["materials", "comfort", "result"].includes(flow.screen) && !lineIdOf(flow)) flow = { ...flow, model: { size: "Q", ...flow.model, bed: buildBed(flow, bedData).answersLine.slug } };
   if (flow.screen === "comfort") flow = { ...flow, focus: flow.solo ? 0 : (flow.focus ?? 0), zone: null };
   wentAt = performance.now();
   render();
@@ -129,16 +134,17 @@ const ACTIONS = {
   focus: button => { retune({ ...flow, focus: Number(button.dataset.side), zone: null }); refocus(`.${button.classList[0]}[data-action="focus"][data-side="${button.dataset.side}"]`); },
   zone: button => { const zone = Number(button.dataset.zone); retune({ ...flow, zone: flow.zone === zone ? null : zone }); refocus(`[data-action="zone"][data-zone="${zone}"]`); },
   step: button => stepLevel(button),
-  model: button => { retune({ ...withBedPick(flow, button.dataset.bed), zone: null }); refocus(`[data-action="model"][data-bed="${button.dataset.bed}"]`); },
-  edition: button => { retune({ ...flow, cover: button.dataset.cover }); refocus(`[data-action="edition"][data-cover="${button.dataset.cover}"]`); },
+  // another bed: its top, and every comfort block back on that bed's own foam
+  model: button => { retune({ ...withBedFoams(withBedPick(flow, button.dataset.bed)), zone: null }); refocus(`[data-action="model"][data-bed="${button.dataset.bed}"]`); },
+  // one block's foam, swapped: any of the three, whichever bed this is
   foam: button => {
     const side = Number(button.dataset.side), zone = Number(button.dataset.zone);
     popZone = { side, zone, layer: "comfort" };
-    // a one-sheet comfort layer is one foam for the whole bed
-    const sheet = layersOf(buildBed(flow, bedData).line.id).comfort === "sheet";
-    retune({ ...(sheet ? [0, 1].reduce((both, each) => [0, 1, 2].reduce((next, at) => withFoam(next, each, at, button.dataset.foam), both), flow) : withFoam(flow, side, zone, button.dataset.foam)), focus: side, zone });
+    retune({ ...withFoam(flow, side, zone, button.dataset.foam), focus: side, zone });
     refocus(`[data-action="foam"][data-side="${side}"][data-zone="${zone}"][data-foam="${button.dataset.foam}"]`);
   },
+  // "Switch my side to memory foam": the foam our builders would try first for a care point
+  "side-foam": button => { const side = Number(button.dataset.side); retune({ ...withSideFoam(flow, side, button.dataset.foam), focus: side }); },
   // The build sheet (two Letter pages), then the browser's own "Save as PDF": it is made on this device and nothing is sent.
   "save-pdf": async button => {
     button.disabled = true;
@@ -151,7 +157,7 @@ const ACTIONS = {
   "copy-link": button => navigator.clipboard?.writeText(button.dataset.link).then(() => { button.textContent = button.dataset.done; }, () => {}),
   "add-bed": () => addBedToCart(),
   reset: button => {
-    const side = Number(button.dataset.side), reset = { ...resetTuning(flow, side), shared: null };
+    const side = Number(button.dataset.side), reset = resetTuning(flow, side);
     retune(MANUAL ? { ...reset, tuned: reset.tuned.map((each, index) => index === side ? STANDARD() : each) } : reset);
   },
   resume: () => go({ ...flow, screen: flow.resume || "intro", resume: null }),
@@ -166,14 +172,13 @@ const ACTIONS = {
 function addBedToCart() {
   const text = copy.fit.model, bed = buildBed(flow, bedData), line = bed.line;
   const code = bedCodeFor(flow, bed);
-  const sizeId = flow.model?.size || "Q", cover = coverOf(flow);
+  const sizeId = flow.model?.size || "Q", top = topOf(showing(bed));
   const size = bedData.sizes.find(each => each.id === sizeId) || bedData.sizes[0];
-  const slug = line.name.toLowerCase();
   addLine({
-    key: `bed|${code}|${size.id}|${cover}`, kind: "bed", code, where: line.where,
+    key: `bed|${code}|${size.id}`, kind: "bed", code, where: line.where,
     name: text.cartName.replace("{name}", line.name).replace("{code}", text.codes[line.id]),
-    option: text.cartOption.replace("{size}", size.label).replace("{cover}", text.covers[cover] || cover),
-    price: line.fromPrice + (size.priceAdd || 0), url: `beds/${slug}/`
+    option: text.cartOption.replace("{size}", size.label).replace("{top}", text.tops[top] || top),
+    price: line.fromPrice + (size.priceAdd || 0), url: `beds/${line.slug}/`
   });
   let toast = document.querySelector(".toast");
   if (!toast) { toast = document.createElement("div"); toast.className = "toast"; toast.setAttribute("role", "status"); document.body.append(toast); }
@@ -183,15 +188,9 @@ function addBedToCart() {
   toast.timer = setTimeout(() => { toast.hidden = true; }, 4200);
 }
 
-/**
- * One piece changed by hand. A block belongs to its side; a one-sheet layer belongs to the whole bed, so it is
- * kept apart (flow.shared) and both sides follow it. A side's own levels (side.own) are what is kept for blocks,
- * so a shared sheet never leaks into one sleeper's own build.
- */
+/** One block changed by hand. It belongs to its side. */
 function withPiece(current, side, layer, zone, value) {
-  const bed = buildBed(current, bedData);
-  if (layersOf(bed.line.id)[layer] === "sheet") return { ...current, shared: { ...current.shared, [layer]: value } };
-  return withZoneLevel(current, side, layer, zone, value, bed.sides[side].own);
+  return withZoneLevel(current, side, layer, zone, value, buildBed(current, bedData).sides[side].own);
 }
 
 /** Softer or firmer on one layer of one zone: the bed lifts that piece out and sets the new one in. */
@@ -202,7 +201,7 @@ function stepLevel(button) {
   const next = levels[Math.max(0, Math.min(levels.length - 1, levels.indexOf(current[layer][zone]) + dir))];
   popZone = { side, zone, layer };
   const used = `[data-action="step"][data-side="${side}"][data-layer="${layer}"][data-zone="${zone}"][data-dir="${dir}"]`;
-  retune({ ...withPiece(flow, side, layer, zone, next), focus: side, zone: button.dataset.shared ? flow.zone ?? null : zone });
+  retune({ ...withPiece(flow, side, layer, zone, next), focus: side, zone });
   const again = app.querySelector(used);
   (again && !again.disabled ? again : app.querySelector(`[data-action="step"][data-side="${side}"][data-layer="${layer}"][data-zone="${zone}"]:not([disabled])`))?.focus({ preventScroll: true });
 }
@@ -326,7 +325,7 @@ app.addEventListener("change", event => {
   if (event.target.matches("[data-photo-input]")) return onPhoto(event.target);
   if (event.target.name?.startsWith("w-")) return onWho(event);
   if (event.target.name === "b-bed") { retune(withBedPick(flow, event.target.value)); return refocus(`[name="b-bed"][value="${event.target.value}"]`); }
-  if (event.target.name === "m-cover") { retune(withSuggestedFoams({ ...flow, cover: event.target.value, foams: null })); return refocus(`[name="m-cover"][value="${event.target.value}"]`); }
+  if (event.target.name === "m-bed") { retune(withBedFoams(withBedPick(flow, event.target.value))); return refocus(`[name="m-bed"][value="${event.target.value}"]`); }
   onAnswer(event);
 });
 app.addEventListener("input", event => {
@@ -335,12 +334,12 @@ app.addEventListener("input", event => {
 });
 
 const SCREENS = ["intro", "who", "bed", "materials", "comfort", ...QUESTION_ORDER, "partner", "tune", "result"];
-/** The bed a visitor started from, kept only if it names a real bed. An unknown cover or size falls back to Performance, Queen. */
+/** The bed a visitor started from, kept only if it names a real bed. An unknown size falls back to Queen.
+ *  The three beds were renamed on 2026-12-02: a saved or linked "fit", "tailored" or "bespoke" opens with no bed picked. */
 function knownModel(model) {
-  if (!model || !bedData.lines.some(line => line.name.toLowerCase() === model.bed)) return undefined;
-  const cover = Object.hasOwn(copy.fit.model.covers, model.cover) ? model.cover : "performance";
+  if (!model || !bedData.lines.some(line => line.slug === model.bed)) return undefined;
   const size = bedData.sizes.some(each => each.id === model.size) ? model.size : "Q";
-  return { bed: model.bed, cover, size };
+  return { bed: model.bed, size };
 }
 
 async function start() {
@@ -353,7 +352,7 @@ async function start() {
     return;
   }
   flow = readState(STORE, null) || (MANUAL ? manualFlow() : newFlow());
-  if (!("sits" in (flow.answers?.[0] || {}))) flow = { ...newFlow(), model: flow.model };   // a flow saved from the first prototype's questions starts over
+  if (!("care" in (flow.answers?.[0] || {}))) flow = { ...newFlow(), model: flow.model };   // a flow saved before the care question (or from the first prototype) starts over
   if (!SCREENS.includes(flow.screen)) flow = { ...newFlow(), model: flow.model };            // a saved screen this page does not know starts over too
   if (MANUAL && !flow.manual) flow = manualFlow(flow.model);
   // The fitting always opens on its first screen; a visitor who was part way through can pick it up from there
@@ -363,10 +362,12 @@ async function start() {
   const asked = new URLSearchParams(location.search);
   const saved = asked.get("review") && (readState(BUILDS, {}) || {})[asked.get("review")];
   if (saved) flow = { ...saved.flow, screen: "result" };   // a bed page's "Review and add to cart": straight to that build's final card
-  else if (asked.get("bed")) flow = { ...flow, fromBedPage: true, picked: asked.get("bed"), model: { bed: asked.get("bed"), cover: asked.get("cover"), size: asked.get("size") } };
+  else if (asked.get("bed")) flow = { ...flow, fromBedPage: true, picked: asked.get("bed"), model: { bed: asked.get("bed"), size: asked.get("size") } };
   else if (!MANUAL) flow = { ...flow, fromBedPage: false };
   if (asked.size) history.replaceState(null, "", location.pathname);
   flow = { ...flow, model: knownModel(flow.model) };
+  if (!flow.model) flow = { ...flow, fromBedPage: false, picked: null, foams: null };
+  if (MANUAL && !flow.model) flow = { ...flow, model: { bed: "performance", size: "Q" } };   // building by hand starts on Performance
   render({ moveFocus: false });
 }
 

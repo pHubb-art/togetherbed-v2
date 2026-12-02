@@ -548,6 +548,10 @@ function buildFrom(entry) {
   if (step === entry.build.step) return;
   entry.build.step = step;
   slabs.forEach((slab, index) => slab.classList.toggle("is-in", step > index));
+  // "A bed for each part of your body": each zone's line lights up as its comfort block lands
+  entry.build.picks ||= [...entry.scene.querySelectorAll(".side-picks li")];
+  const first = Number(entry.scene.querySelector(".side-picks")?.dataset.first || 0);
+  entry.build.picks.forEach((pick, zone) => pick.classList.toggle("is-set", step > first + zone));
   entry.scene.classList.toggle("is-settled", step >= times.length);
 }
 new IntersectionObserver(([seen]) => {

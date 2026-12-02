@@ -4,13 +4,13 @@
   "associate": "Jordan",
 
   "builds": {
-    "a": { "line": 1, "cover": "performance", "size": "Q", "sides": [{ "comfort": ["Plush", "Medium", "Medium"], "support": ["Firm", "Firm", "Firm"] }, { "comfort": ["Medium", "Firm", "Medium"], "support": ["Firm", "Firm", "Firm"] }] },
-    "b": { "line": 2, "cover": "naturals", "size": "K", "sides": [{ "comfort": ["Medium", "Medium", "Medium"], "support": ["Medium", "Firm", "Medium"] }, { "comfort": ["Medium", "Medium", "Medium"], "support": ["Firm", "Extra Firm", "Firm"] }] },
-    "c": { "line": 3, "cover": "performance", "size": "K", "sides": [{ "comfort": ["Plush", "Medium", "Plush"], "support": ["Medium", "Firm", "Medium"] }, { "comfort": ["Medium", "Firm", "Medium"], "support": ["Firm", "Extra Firm", "Firm"] }] },
-    "d": { "line": 1, "cover": "naturals", "size": "Q", "sides": [{ "comfort": ["Medium", "Medium", "Plush"], "support": ["Medium", "Medium", "Medium"] }, { "comfort": ["Medium", "Medium", "Plush"], "support": ["Medium", "Medium", "Medium"] }] },
-    "e": { "line": 3, "cover": "naturals", "size": "Q", "sides": [{ "comfort": ["Medium", "Firm", "Medium"], "support": ["Firm", "Extra Firm", "Extra Firm"] }, { "comfort": ["Plush", "Plush", "Medium"], "support": ["Medium", "Firm", "Medium"] }] },
-    "f": { "line": 2, "cover": "performance", "size": "Q", "sides": [{ "comfort": ["Firm", "Firm", "Firm"], "support": ["Firm", "Extra Firm", "Firm"] }, { "comfort": ["Firm", "Firm", "Firm"], "support": ["Medium", "Firm", "Firm"] }] },
-    "g": { "line": 1, "cover": "performance", "size": "K", "sides": [{ "comfort": ["Medium", "Medium", "Medium"], "support": ["Extra Firm", "Extra Firm", "Extra Firm"] }, { "comfort": ["Plush", "Medium", "Medium"], "support": ["Extra Firm", "Extra Firm", "Extra Firm"] }] }
+    "a": { "line": 1, "size": "Q", "sides": [{ "comfort": ["Plush", "Medium", "Medium"], "support": ["Firm", "Firm", "Firm"] }, { "comfort": ["Medium", "Firm", "Medium"], "support": ["Firm", "Firm", "Firm"] }] },
+    "b": { "line": 2, "size": "K", "sides": [{ "comfort": ["Medium", "Medium", "Medium"], "support": ["Medium", "Firm", "Medium"] }, { "comfort": ["Medium", "Medium", "Medium"], "support": ["Firm", "Extra Firm", "Firm"] }] },
+    "c": { "line": 3, "size": "K", "sides": [{ "comfort": ["Plush", "Medium", "Plush"], "support": ["Medium", "Firm", "Medium"] }, { "comfort": ["Medium", "Firm", "Medium"], "support": ["Firm", "Extra Firm", "Firm"] }] },
+    "d": { "line": 1, "size": "Q", "sides": [{ "comfort": ["Medium", "Medium", "Plush"], "support": ["Medium", "Medium", "Medium"] }, { "comfort": ["Medium", "Medium", "Plush"], "support": ["Medium", "Medium", "Medium"] }] },
+    "e": { "line": 3, "size": "Q", "sides": [{ "comfort": ["Medium", "Firm", "Medium"], "support": ["Firm", "Extra Firm", "Extra Firm"] }, { "comfort": ["Plush", "Plush", "Medium"], "support": ["Medium", "Firm", "Medium"] }] },
+    "f": { "line": 2, "size": "Q", "sides": [{ "comfort": ["Firm", "Firm", "Firm"], "support": ["Firm", "Extra Firm", "Firm"] }, { "comfort": ["Firm", "Firm", "Firm"], "support": ["Medium", "Firm", "Firm"] }] },
+    "g": { "line": 1, "size": "K", "sides": [{ "comfort": ["Medium", "Medium", "Medium"], "support": ["Extra Firm", "Extra Firm", "Extra Firm"] }, { "comfort": ["Plush", "Medium", "Medium"], "support": ["Extra Firm", "Extra Firm", "Extra Firm"] }] }
   },
 
   "fittings": [

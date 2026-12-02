@@ -33,7 +33,11 @@ folder is changed, so the live site (`index.html`, `compare/`) is unaffected.
 | `pillow.js` | Picks the pillow height |
 | `recommend.js` | Recommends comfort and support for each zone |
 | `quick-path.js` | Turns three quick answers into a sleeper profile |
-| `bed-lines.js` | Picks the closest pre-build and the product line |
+| `bed-lines.js` | Picks the closest pre-build |
+| `care.js` | Care points (pressure, lower back, joints): what our builders change for each |
+
+The three beds (Hybrid, Performance, Natural), their foams, tops and colors are in `js/shared/lineup.js`.
+How a bed is recommended is written up in `docs/builder-recommendations.md`.
 
 The logic is copied from the existing `index.html` without changing any number.
 `tests/fit-engine.test.mjs` runs the original and the v2 logic side by side on

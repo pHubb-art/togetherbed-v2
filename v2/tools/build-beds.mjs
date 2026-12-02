@@ -2,7 +2,7 @@
  * Writes one product page per bed (beds/<name>/index.html) from data/pages.json ("beds", "bedPage")
  * and the prices and sizes in data/beds.json.
  * A bed page works like any shop product page: photos with a thumbnail strip, a buying box
- * (availability, price, cover, size, dimensions, what happens next, reassurance), what is inside,
+ * (availability, price, size, dimensions, what happens next, reassurance), what is inside,
  * specs and dimensions, questions, and a comparison of the three beds.
  * One difference: the main button is "Build your bed", which opens the fitting, instead of "Add to cart".
  * On phones a small bar with the price and that button stays at the bottom once the main one scrolls away.
@@ -14,7 +14,6 @@ import { modelTagHtml } from "../js/shared/model-tag.js";
 
 const copy = readData("copy"), pages = readData("pages"), beds = readData("beds");
 const text = pages.bedPage, toRoot = "../../";
-const COVERS = ["performance", "naturals"];
 
 /** One row of two or three choices, for example the sizes. The first is chosen to start. */
 function pickerHtml(name, legend, options) {
@@ -26,26 +25,31 @@ function pickerHtml(name, legend, options) {
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 const dimsText = id => fill(text.dimsLine, { w: text.dims[id][0], l: text.dims[id][1], h: text.height });
 
-/** The glass picture of a bed's three layers, bottom up: support, comfort, top. Each is one piece or six. */
-// One layer of the bed as a tilted plane of glass slabs: one shared slab, or two sides by three zones.
+/** What a bed is made of, in words: its foam and its top (data/pages.json bedPage.foams and bedPage.tops). */
+const lineOf = bed => beds.lines.find(each => each.id === bed.line);
+const madeOf = bed => { const line = lineOf(bed); return { foam: text.foams[line.foam], top: text.tops[line.top] }; };
+
+/** The picture of what is inside, bottom up: the gray base, six coil blocks, six comfort blocks in the bed's
+ *  foam color, and the one-piece top. Every bed is built this way; the foam and the top are what change. */
+// One layer as a tilted plane of slabs: one piece, or two sides by three zones.
 // A slab is two faces, the lower one set back, so it reads as a thick piece seen from the side.
 const slab = (color, fullness) => `<span class="slab" style="--c:var(--color-${color});--a:${fullness}"><i class="sq"></i><i class="sq"></i></span>`;
 function insideHtml(bed) {
-  const inside = text.inside, shared = ["honey", "lilac", "lilac"];
-  const sheets = bed.layers.map((count, index) => {
-    const layer = inside.layers[index];
-    const slabs = count === 1
-      ? slab(shared[index], 0.5)
-      : [0, 1, 2].map(zone => slab("rose", zone === 1 ? 0.7 : 0.4) + slab("apricot", zone === 1 ? 0.9 : 0.6)).join("");   // hips are firmer, so fuller
-    return `<li class="tier reveal" style="--order:${2 - index}">
-          <div class="tier-art" aria-hidden="true"><div class="plane${count === 1 ? " is-one" : ""}">${slabs}</div></div>
-          <div class="tier-text"><p class="tier-count num">${count}</p><h3>${escapeHtml(layer.name)}</h3><p>${escapeHtml(count === 1 ? layer.one : layer.six)}</p><p class="tier-made"><small>${escapeHtml(inside.madeLabel)}</small> ${escapeHtml(layer.made)}</p></div>
-        </li>`;
-  });
+  const inside = text.inside, line = lineOf(bed), made = madeOf(bed);
+  const art = [
+    slab("base", 0.9),
+    [0, 1, 2].map(zone => slab(zone === 1 ? "coil-2" : "coil-1", 0.9) + slab(zone === 1 ? "coil-3" : "coil-2", 0.9)).join(""),   // hips are firmer, so a heavier gray
+    [0, 1, 2].map(zone => slab(line.foam, zone === 1 ? 0.6 : 0.4) + slab(line.foam, zone === 1 ? 0.9 : 0.7)).join(""),
+    slab(`top-${line.top}`, 0.9)
+  ];
+  const sheets = inside.layers.map((layer, index) => `<li class="tier reveal" style="--order:${inside.layers.length - 1 - index}">
+          <div class="tier-art" aria-hidden="true"><div class="plane${layer.count === 1 ? " is-one" : ""}">${art[index]}</div></div>
+          <div class="tier-text"><p class="tier-count num">${layer.count}</p><h3>${escapeHtml(layer.name)}</h3><p>${escapeHtml(layer.text)}</p><p class="tier-made"><small>${escapeHtml(inside.madeLabel)}</small> ${escapeHtml(fill(layer.made, made))}</p></div>
+        </li>`);
   return `<section class="inside wrap" id="inside">
       <div class="inside-head">
         <h2>${headlineHtml(inside.headline)}</h2>
-        <p class="inside-code">${modelTagHtml(bed.code, bed.layers)}</p>
+        <p class="inside-code">${modelTagHtml(bed.code, bed.line)}</p>
         <p class="lede">${escapeHtml(inside.body)}</p>
       </div>
       <ol class="tiers" reversed>
@@ -54,7 +58,7 @@ function insideHtml(bed) {
     </section>`;
 }
 
-const specsHtml = `<section class="specs wrap" id="specs">
+const specsHtml = bed => `<section class="specs wrap" id="specs">
       <h2>${headlineHtml(text.specs.headline)}</h2>
       <div class="specs-grid">
         <table class="spec-table">
@@ -64,7 +68,7 @@ const specsHtml = `<section class="specs wrap" id="specs">
           </tbody>
         </table>
         <dl class="spec-list">
-          ${text.specs.rows.map(([name, value]) => `<div><dt>${escapeHtml(name)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("\n          ")}
+          ${text.specs.rows.map(([name, value]) => `<div><dt>${escapeHtml(name)}</dt><dd>${escapeHtml(fill(value, madeOf(bed)))}</dd></div>`).join("\n          ")}
         </dl>
       </div>
       <p class="spec-note"><small>${escapeHtml(text.specs.note)}</small></p>
@@ -83,12 +87,12 @@ const faqHtml = `<section class="faq wrap" id="questions">
     </section>`;
 
 function compareHtml(current) {
-  const compare = text.compare, count = value => (value === 1 ? compare.one : compare.six);
+  const compare = text.compare;
   const column = bed => {
-    const line = beds.lines.find(each => each.id === bed.line), here = bed.slug === current.slug;
+    const line = lineOf(bed), here = bed.slug === current.slug, made = madeOf(bed);
     return { here, cells: [
-      `<th scope="col"${here ? ' class="is-here"' : ""}>${here ? `<span class="pill pill-honey">${escapeHtml(compare.here)}</span>` : ""}<strong>${escapeHtml(line.name)}</strong> ${modelTagHtml(bed.code, bed.layers)}</th>`,
-      ...bed.layers.map(value => count(value)), text.where[line.where], money(line.fromPrice),
+      `<th scope="col"${here ? ' class="is-here"' : ""}>${here ? `<span class="pill pill-honey">${escapeHtml(compare.here)}</span>` : ""}<strong>${escapeHtml(line.name)}</strong> ${modelTagHtml(bed.code, bed.line)}</th>`,
+      made.foam, made.top, compare.support, text.where[line.where], money(line.fromPrice),
       here ? "" : `<a href="../${bed.slug}/">${escapeHtml(compare.see)} ${escapeHtml(line.name)}</a>` ] };
   };
   const columns = pages.beds.map(column);
@@ -110,19 +114,17 @@ function compareHtml(current) {
 
 for (const bed of pages.beds) {
   const line = beds.lines.find(each => each.id === bed.line);
-  // Each bed opens on its own cover (Fit and Bespoke blue, Tailored natural); its first photo is the empty-room wide
-  const cover0 = bed.cover || COVERS[0], covers = [cover0, ...COVERS.filter(each => each !== cover0)];
-  const first = bed.gallery[cover0][0];
-  const photos = covers.flatMap(cover => bed.gallery[cover].map((key, index) => ({ cover, key, index, shown: cover === cover0 })));
+  // The bed's own photos; the first is its empty-room wide
+  const first = bed.gallery[0];
+  const photos = bed.gallery.map((key, index) => ({ key, index }));
 
   const photoItem = photo => ({
-    html: photoHtml(photo.key, toRoot, { sizes: "(min-width: 60rem) 52vw, 100vw", first: photo.shown && photo.index === 0, className: "sq" }),
+    html: photoHtml(photo.key, toRoot, { sizes: "(min-width: 60rem) 52vw, 100vw", first: photo.index === 0, className: "sq" }),
     thumb: photoFile(photo.key, toRoot, "800"),
-    alt: fill(text.photoOf, { n: photo.index + 1, total: bed.gallery[photo.cover].length }),
-    attrs: `data-cover="${photo.cover}"${photo.shown ? "" : " hidden"}`
+    alt: fill(text.photoOf, { n: photo.index + 1, total: bed.gallery.length })
   });
   /* The designed cards (tools/make-carousel.mjs) sit in the sticky gallery right next to the bed (Patrick 2026-11-29 10:28 PM):
-     the bed's first photo, then the cards, then the rest of its photos. Cards show on every cover, whole. */
+     the bed's first photo, then the cards, then the rest of its photos. */
   const cardItems = designedCards(bed).map(card => ({
     html: `<img class="sq" src="${toRoot}${card.image}-540.webp" srcset="${toRoot}${card.image}-540.webp 540w, ${toRoot}${card.image}-1080.webp 1080w" sizes="(min-width: 60rem) 40vw, 80vw" width="1080" height="1080" alt="${escapeHtml(`${card.title || ""} ${card.text || ""}`.trim())}" loading="lazy" decoding="async">`,
     thumb: `${toRoot}${card.image}-540.webp`, alt: card.title || "", attrs: 'class="is-card"'
@@ -132,18 +134,18 @@ for (const bed of pages.beds) {
   const TRUST_ICONS = ["in_store", "swap", "layers"];
   const buyBox = `<section class="buy" aria-label="${escapeHtml(line.name)}">
         <p class="pill pill-honey">${iconHtml(line.where === "online" ? "online" : "in_store", { line: true })}${escapeHtml(text.where[line.where])}</p>
-        <p class="buy-overline">${escapeHtml(text.overline)} ${modelTagHtml(bed.code, bed.layers)}</p>
+        <p class="buy-overline">${escapeHtml(text.overline)} ${modelTagHtml(bed.code, bed.line)}</p>
         <h1>${headlineHtml(bed.headline)}</h1>
         <p class="buy-promise">${escapeHtml(bed.promise)}</p>
         <p class="buy-price num"><strong id="bed-price" data-base="${line.fromPrice}">${money(line.fromPrice)}</strong> <span id="bed-size-name">${escapeHtml(beds.sizes[0].label)}</span><small>${escapeHtml(text.placeholder)}</small></p>
         <form class="buy-form" id="buy-form" action="${toRoot}fit/" method="get">
           <input type="hidden" name="bed" value="${bed.slug}">
-          ${pickerHtml("cover", text.cover, covers.map(cover => [cover, text.covers[cover]]))}
           ${pickerHtml("size", text.size, beds.sizes.map(size => [size.id, size.label, ` data-add="${size.priceAdd}" data-dims="${dimsText(size.id)}" data-label="${escapeHtml(size.label)}"`]))}
           <p class="buy-dims num" id="bed-dims">${dimsText(beds.sizes[0].id)} <a href="#specs">${escapeHtml(text.specs.headline.replace(/\*/g, ""))}</a></p>
           <button class="btn" type="submit" id="buy-button">${escapeHtml(text.cta)}</button>
           <div class="buy-saved mold sq" id="my-build" data-bed="${bed.slug}" data-title="${escapeHtml(copy.fit.saved.title)}" data-pattern="${escapeHtml(copy.fit.saved.pattern)}" data-review="${escapeHtml(copy.fit.saved.review)}" data-again="${escapeHtml(copy.fit.saved.again)}" data-href="${toRoot}fit/?review=${bed.slug}" hidden></div>
           <p class="buy-why">${escapeHtml(text.why)}</p>
+          <p class="buy-foam">${escapeHtml(text.foamNote)}</p>
         </form>
         <div class="buy-steps well">
           <h2>${escapeHtml(text.howHeadline)}</h2>
@@ -165,7 +167,7 @@ for (const bed of pages.beds) {
   const choose = `<section class="choose wrap">
       <h2>${headlineHtml(text.chooseHeadline)}</h2>
       <ol class="choose-list">
-        ${bed.choose.map(([title, body]) => `<li>${iconHtml(/support/i.test(title) ? "support" : /zones/i.test(title) ? "zones" : "comfort")}<h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></li>`).join("\n        ")}
+        ${bed.choose.map(([title, body]) => `<li>${iconHtml(/support/i.test(title) ? "support" : /foam/i.test(title) ? "swap" : "comfort")}<h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></li>`).join("\n        ")}
       </ol>
     </section>`;
 
@@ -186,7 +188,7 @@ for (const bed of pages.beds) {
     ${carouselHtml(six(bed.story), toRoot, { name: "story-carousel" })}
     ${choose}
     ${insideHtml(bed)}
-    ${specsHtml}
+    ${specsHtml(bed)}
     ${carouselHtml(six(text.craft), toRoot)}
     ${compareHtml(bed)}
     ${faqHtml}

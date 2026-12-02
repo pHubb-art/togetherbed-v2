@@ -24,13 +24,13 @@
         "id": "open",
         "eyebrow": "Meet together bed",
         "headline": "A bed that *opens up.*",
-        "body": "Unzip the top and look inside. A together bed is built from blocks that sit side by side, with nothing glued in place, so every part can be chosen for you."
+        "body": "Unzip the top and look inside. A together bed is built from blocks that sit side by side, with nothing glued in place, so every part can be chosen for you. One solid top goes over them, so it feels like one bed."
       },
       {
         "id": "zones",
         "eyebrow": "Zones and layers",
-        "headline": "Shoulders, hips and legs, *each tuned.*",
-        "body": "Each side has three zones. In every zone, a comfort block sits on a support block. Choose plush, medium or firm on top and the support you need underneath.",
+        "headline": "A bed for your *shoulders,* your *hips* and your *feet.*",
+        "body": "Each side has three zones, and each zone is a small bed of its own: a comfort block on a coil block. Choose plush, medium or firm on top, in latex, memory foam or hybrid foam, over the support your body needs.",
         "cta": {
           "label": "See how it's built",
           "href": "#zones"
@@ -66,7 +66,7 @@
   },
   "fit": {
     "headline": "Find the bed that fits you *both.*",
-    "intro": "A few quick questions about each of you, never about coils or foam. We recommend your support from one of twelve body types, and you choose your comfort, zone by zone.",
+    "intro": "A few quick questions about each of you, never about coils or foam specs. We recommend your support from one of twelve body types, and you choose your comfort, zone by zone: a bed for your shoulders, a bed for your hips, a bed for your feet.",
     "paths": {
       "quick": {
         "label": "Start the fitting",
@@ -82,27 +82,6 @@
         "again": "Start the fitting again"
       }
     },
-    "questions": {
-      "pose": {
-        "prompt": "How do you usually fall asleep?",
-        "options": {
-          "back": "On my back",
-          "side": "On my side",
-          "stomach": "On my stomach"
-        }
-      },
-      "pain": {
-        "prompt": "Where do you tend to wake up stiff or sore?",
-        "options": {
-          "neck": "Neck",
-          "shoulders": "Shoulders",
-          "back": "Lower back",
-          "hips": "Hips",
-          "knees": "Knees"
-        },
-        "none": "Nowhere in particular"
-      }
-    },
     "passThePhone": {
       "headline": "Now *pass* the phone.",
       "body": "Your side is ready. Hand this over so your partner can answer for their side. Their answers stay theirs, and you will see both sides together at the end.",
@@ -113,24 +92,7 @@
       "body": "One bed, two builds. Each side is shaped around the person sleeping on it, zone by zone, so you can see exactly where you match and where you differ."
     },
     "result": {
-      "headline": "Your together bed, built for both of you.",
-      "onlineLine": "Happy with one feel per side? Order the Fit line online.",
-      "storeLine": "Want each zone tuned? Tailored and Bespoke are built with you in store.",
-      "custom": {
-        "eyebrow": "Built for you",
-        "headline": "Your custom build",
-        "body": "Every zone tuned the way you see it above. Send it to a store and they build it with you."
-      },
-      "ready": {
-        "eyebrow": "Ready now",
-        "headline": "The closest ready-made bed",
-        "body": "One feel per side, the nearest match to your build, to order online.",
-        "both": "{left} on one side, {right} on the other.",
-        "same": "{name} on both sides.",
-        "soon": "Online ordering opens at launch.",
-        "differs": "It changes {count} of your {total} blocks to one feel per side."
-      },
-      "exact": "Your build is one of our ready-made beds, so you can order it online or see it in a store."
+      "headline": "Your together bed, built for both of you."
     },
     "tune": {
       "headline": "*Fine-tune* each zone.",
@@ -153,14 +115,17 @@
       "number": "No. {number}"
     },
     "explain": {
-      "feel": "{comfort} comfort on {support} support",
+      "feel": "{comfort} {foam} on {support} support",
       "shoulders": {
         "pose-side": "You sleep on your side, so your shoulder needs room to sink in and keep your spine straight.",
         "pose-back": "On your back your shoulders rest flat, so they need even, steady comfort.",
         "pose-stomach": "On your stomach, a flatter shoulder zone keeps your neck from bending back.",
         "pain-shoulders": "Sore shoulders need less pressure, so softer comfort helps here.",
         "pain-neck": "A sore neck needs your head and shoulders in one line. Your pillow height matters here too.",
-        "start": "A balanced starting point. Answer the questions and this zone is shaped to you."
+        "start": "A balanced starting point. Answer the questions and this zone is shaped to you.",
+        "care-shoulders": "You told us your shoulder feels pressure, so our builders go one step softer here.",
+        "care-neck": "With neck pain our builders keep this zone at medium or softer, so your shoulder settles and your neck stays in line.",
+        "care-joints": "For sore joints our builders go one step softer here."
       },
       "hips": {
         "pose-side": "On your side your hips carry the most weight. They sink a little while the support below keeps them level with your shoulders.",
@@ -170,12 +135,17 @@
         "build-heavier": "A heavier build presses deeper, so the support here does more of the work.",
         "pain-back": "A sore lower back needs firm support under the hips.",
         "pain-hips": "Sore hips need less pressure, so softer comfort helps here.",
-        "start": "A balanced starting point. Answer the questions and this zone is shaped to you."
+        "start": "A balanced starting point. Answer the questions and this zone is shaped to you.",
+        "care-hips": "You told us your hip feels pressure, so our builders go one step softer here.",
+        "care-back": "For lower back pain our builders firm up the support under your hips and keep the comfort at medium or firmer, so your back stays level.",
+        "care-joints": "For sore joints our builders go one step softer here."
       },
       "legs": {
         "steady": "Your legs carry the least weight, so this zone stays even and steady.",
         "pain-knees": "Sore knees do best when your legs stay level with your hips.",
-        "start": "A balanced starting point. Answer the questions and this zone is shaped to you."
+        "start": "A balanced starting point. Answer the questions and this zone is shaped to you.",
+        "care-legs": "For sore knees and legs our builders go one step softer here.",
+        "care-joints": "For sore joints our builders go one step softer here."
       }
     },
     "building": "Your bed so far",
@@ -183,28 +153,22 @@
       "cta": "See it on the real bed",
       "loading": "Loading your bed…",
       "failed": "The 3D view could not load on this device. Your build is saved, and a store can show you the real thing.",
-      "caption": "The top is off so you can see your comfort blocks, each in its own color."
+      "caption": "The top is off so you can see your blocks, each in its own color."
     },
     "model": {
-      "from": "Starting from {name} ({code}), {cover}, {size}.",
+      "from": "Starting from {name} ({code}), {size}.",
       "change": "Change bed",
       "eyebrow": "Your bed",
       "match": "{name} ({code}) fits what you told us.",
-      "more": "You started on {chosen}. Your answers ask for zones tuned to each of you, which {name} ({code}) does.",
-      "less": "You started on {chosen}. {name} ({code}) already covers what you told us, for less.",
       "see": "See {name}",
       "email": "Email it to myself",
       "emailSubject": "My together bed build",
-      "emailBody": "My together bed: {name} ({code}), {edition}, pattern {bedCode}.\n{sides}\nSee it again, or show it in a store: {link}",
+      "emailBody": "My together bed: {name} ({code}), pattern {bedCode}.\n{sides}\nSee it again, or show it in a store: {link}",
       "emailNote": "Email opens your own mail, addressed to you. Nothing is saved on our side.",
       "codes": {
-        "1": "zoned comfort",
-        "2": "zoned support",
-        "3": "fully zoned"
-      },
-      "covers": {
-        "performance": "Performance",
-        "naturals": "Naturals"
+        "1": "hybrid foam, smooth top",
+        "2": "memory foam, smooth top",
+        "3": "latex, quilted wool top"
       },
       "add": "Add this bed to cart",
       "customize": "Customize",
@@ -212,7 +176,7 @@
       "seeCart": "See cart",
       "codeLabel": "Your pattern",
       "cartName": "together bed {name} ({code})",
-      "cartOption": "{size}, {cover} top",
+      "cartOption": "{size}, {top}",
       "sizes": {
         "Q": "Queen",
         "K": "King",
@@ -222,7 +186,13 @@
       "keep": "Keep this bed.",
       "save": "Save as PDF",
       "copy": "Copy the link",
-      "copied": "Link copied"
+      "copied": "Link copied",
+      "other": "You are building {name} ({code}). Your answers lean toward {other}, and both work: the support underneath is the same, and any block's foam can be swapped.",
+      "swapped": "A mixed build: the {top}, over {foams}.",
+      "tops": {
+        "smooth": "smooth top",
+        "quilted": "quilted wool top"
+      }
     },
     "v2": {
       "who": {
@@ -242,14 +212,14 @@
       },
       "bed": {
         "prompt": "Which bed are we *building?*",
-        "body": "Pick one and it builds right beside you as you answer. Not sure? Let your answers choose.",
+        "body": "All three are built the same way: coil support and one comfort layer, zone by zone, under one solid top. What changes is the foam and the top. Not sure? Let your answers choose.",
         "lines": {
-          "1": "Comfort in six blocks, tuned zone by zone on each side, over one support sheet you share.",
-          "2": "Support in six blocks, tuned zone by zone on each side, under one comfort sheet you share.",
-          "3": "Comfort and support both in blocks, tuned zone by zone on each side."
+          "1": "Hybrid foam blocks under a smooth top. The feel between the other two, and where our beds start.",
+          "2": "Memory foam blocks under a smooth top. A slow, close hug that takes pressure off.",
+          "3": "Latex blocks under a quilted top with wool. Springy, lifted and breathable."
         },
         "from": "From {price}",
-        "online": "Order online",
+        "online": "Build it online or in a store",
         "store": "Built in store",
         "auto": [
           "Help me choose",
@@ -356,7 +326,64 @@
             "I like to lie on top"
           ]
         },
-        "note": "Your support is set by your body type. This is about comfort: how the top layers feel. You will still see what we recommend."
+        "note": "Your support is set by your body type. This is about comfort: how the blocks under you feel. You will still see what we recommend."
+      },
+      "care": {
+        "prompt": "Anything your bed should *go easy on?*",
+        "body": "Tell us where you feel pressure or pain. Our bed builders adjust those zones for you.",
+        "options": {
+          "shoulders": [
+            "Shoulder pressure",
+            "A sore shoulder, or an arm that falls asleep"
+          ],
+          "hips": [
+            "Hip pressure",
+            "Sore on the hip you lie on"
+          ],
+          "back": [
+            "Lower back pain",
+            "Stiff or sore, most of all in the morning"
+          ],
+          "neck": [
+            "Neck pain",
+            "A stiff neck, or a headache on waking"
+          ],
+          "joints": [
+            "Arthritis or sore joints",
+            "Aches in more than one place"
+          ],
+          "legs": [
+            "Knees and legs",
+            "Sore knees, or heavy, restless legs"
+          ]
+        },
+        "icons": {
+          "shoulders": "shoulders",
+          "hips": "hips",
+          "back": "sits_middle",
+          "neck": "pillow",
+          "joints": "body",
+          "legs": "legs"
+        },
+        "none": "Pick any that fit. Leave it empty if nothing bothers you.",
+        "note": "These are build recommendations from the people who build our beds. They are not medical advice. If pain is new, strong or does not go away, please see your doctor.",
+        "because": {
+          "shoulders": "One step softer, to take pressure off your shoulder.",
+          "hips": "One step softer, to take pressure off your hip.",
+          "back": "Medium or firmer here, over firmer support, to hold your lower back level.",
+          "neck": "Medium or softer here, so your shoulder settles and your neck stays in line.",
+          "joints": "One step softer, to cushion sore joints.",
+          "legs": "One step softer, to ease your knees and legs."
+        },
+        "pillow": "With neck pain the pillow matters as much as the bed. Match its height to how you sleep.",
+        "tryFoam": "Our builders would try {foam} on your side.",
+        "tryWhy": {
+          "memory": "It shapes around you slowly and spreads pressure, which sore shoulders, hips and joints usually like.",
+          "latex": "It pushes back gently and makes turning over easy.",
+          "hybrid": "It contours a little and bounces back, so turning over stays easy."
+        },
+        "tryCta": "Switch my side to {foam}",
+        "noted": "Bed adjusted for: {list}."
       },
       "allergy": {
         "prompt": "Anything we should keep *off* your side?",
@@ -370,62 +397,73 @@
       "matchChip": "Body type: {type}",
       "comboChip": "Combination sleeper",
       "materials": {
-        "prompt": "Naturals or *Performance?*",
-        "body": "Same bed and the same support, made two ways. Your pick sets the cover, the top layer and the foams we suggest next.",
+        "prompt": "Hybrid, Performance or *Natural?*",
+        "body": "The same build and the same support in all three. Your pick sets the top and the foam your comfort blocks start in.",
         "suggest": "We suggest",
         "facts": [
-          "Cover",
-          "Comfort layers",
+          "Top",
+          "Comfort blocks",
           "Feel"
         ],
-        "editions": {
-          "naturals": {
-            "line": "Natural materials, with a springy, lifted feel.",
+        "beds": {
+          "1": {
+            "line": "Where our beds start, with the feel in between.",
             "facts": [
-              "Quilted cotton and Tencel top",
-              "Hemp latex in every zone",
-              "Buoyant. You lie on it more than in it, and it springs back fast."
+              "Smooth: one solid piece with 2 inches of foam inside",
+              "Hybrid foam, in plush, medium or firm",
+              "Contours a little and bounces back, so turning over is easy."
             ]
           },
-          "performance": {
-            "line": "Engineered foams, with a closer, contouring feel.",
+          "2": {
+            "line": "High-end memory foam, with a close, contouring feel.",
             "facts": [
-              "Smooth, cool stretch cover",
-              "Hemp memory foam or hybrid foam, suggested zone by zone",
-              "Contouring. It shapes around you and takes pressure off."
+              "Smooth: one solid piece with 2 inches of foam inside",
+              "Memory foam, in plush, medium or firm",
+              "A slow, close hug. It shapes around you and takes pressure off."
+            ]
+          },
+          "3": {
+            "line": "Natural materials, with a springy, lifted feel.",
+            "facts": [
+              "Quilted with wool: one solid piece with a layer of foam inside",
+              "Latex, in plush, medium or firm",
+              "Buoyant. You lie on it more than in it, and it springs back fast."
             ]
           }
         },
         "why": {
-          "latex": "We suggest {name} because you asked us to keep latex off, and Naturals is latex throughout.",
+          "latex": "We suggest {name} because you asked us to keep latex off, and Natural is built on latex.",
+          "wool": "We suggest {name} because you asked us to keep wool off, and Natural's top is quilted with wool.",
+          "pressure": "We suggest {name} because you told us where you feel pressure, and memory foam is what our builders reach for first.",
           "firmer": "We suggest {name} because you like to lie on top of a bed, and latex keeps you there.",
           "softer": "We suggest {name} because you like to sink in, and memory foam does that best.",
           "started": "We suggest {name} because it is the one you started with, and your answers fit it.",
-          "between": "We suggest {name} because it suits most sleepers who like a bed in between."
+          "between": "We suggest {name} because it sits between the other two, and suits most sleepers who like a bed in between."
         },
-        "latexWarning": "Naturals is latex throughout, and you asked us to keep latex off.",
-        "note": "Not sure? Go with our suggestion. You can swap it again later, and trying both in a store is the best test.",
+        "latexWarning": "Natural starts on latex, and you asked us to keep latex off. We would swap your blocks to memory foam.",
+        "woolWarning": "Natural's top is quilted with wool, and you asked us to keep wool off.",
+        "swap": "You are not locked in. On the next step you can swap the foam in any zone: the Natural top over memory foam, for example.",
+        "note": "Not sure? Go with our suggestion. Lying on all three in a store is the best test.",
         "next": "Next"
       },
       "comfort": {
         "prompt": "Your support is set. *Now the comfort.*",
-        "body": "Support comes from your body, so it stays where it is. The top layers are yours. This is what we recommend in {edition}: keep it, or make any zone softer or firmer.",
+        "body": "Support comes from your body, so it stays where it is. The comfort blocks are yours. This is what we recommend in {name}, which starts on {foam}: keep it, make any zone softer or firmer, or swap its foam.",
         "support": "Support: {support}, set by your body",
         "recommend": "We recommend {comfort} on top",
         "reset": "Back to what we recommend",
         "note": "Next you review your bed. To change it after that, come back to this step.",
         "next": "See my bed",
-        "wholeSide": "The whole bed, one sheet",
         "foamMeans": {
-          "latex": "Hemp latex: springy and lifted. You lie on it more than in it, and it bounces back fast.",
+          "latex": "Latex: springy and lifted. You lie on it more than in it, and it bounces back fast.",
           "memory": "Memory foam: a slow, close hug. It shapes around you and takes pressure off shoulders and hips.",
-          "hybrid": "Hybrid foam: contours like memory foam, with a quicker bounce, so it is easier to turn over."
+          "hybrid": "Hybrid foam: in between. It contours a little and bounces back, so it is easy to turn over."
         },
         "wordsTitle": "What these words mean",
         "words": [
           [
             "Plush",
-            "The softest top. You sink in a little and it eases pressure."
+            "The softest block. You sink in a little and it eases pressure."
           ],
           [
             "Medium",
@@ -433,42 +471,46 @@
           ],
           [
             "Firm",
-            "The firmest top. You stay up on the bed."
+            "The firmest block. You stay up on the bed."
           ],
           [
             "Support",
-            "The coil layer under the comfort layer. It holds your spine straight and is set by your body type."
+            "The coil block under each comfort block. It holds your spine straight and is set by your body type."
           ],
           [
-            "Hemp latex",
-            "Natural and springy. Used in every zone of Naturals."
+            "Latex",
+            "Natural and springy. The Natural bed's own foam, and it can go in any bed."
           ],
           [
             "Memory foam",
-            "Slow and contouring. Good for sinking in a little."
+            "Slow and contouring. The Performance bed's own foam, and it can go in any bed."
           ],
           [
             "Hybrid foam",
-            "Contouring with more bounce. Good if you move around."
+            "In between the two, with more bounce. The Hybrid bed's own foam, and it can go in any bed."
           ],
           [
             "Zone",
-            "One third of your side: shoulders, hips or legs. A layer in blocks can be set zone by zone."
+            "One third of your side: shoulders, hips or legs. Each zone has its own comfort block and its own coil block."
           ],
           [
-            "Sheet",
-            "A layer in one piece across the whole bed. You share it, so it gets one setting: the best fit for both of you."
+            "Top",
+            "One solid piece that zips over the whole bed, so six blocks feel like one. It is the same on every build of a bed, so there is nothing to set on it."
           ]
-        ]
+        ],
+        "topNote": {
+          "smooth": "Over all of it goes the smooth top: one solid piece, so six blocks feel like one bed.",
+          "quilted": "Over all of it goes the quilted wool top: one solid piece, so six blocks feel like one bed."
+        }
       }
     },
     "config": {
       "eyebrow": "Your bed",
       "headline": "Built from your answers. *Make it yours.*",
-      "body": "Each side starts from its fit. Change any layer and watch the bed change. We'll tell you when a change goes somewhere your body won't like.",
+      "body": "Each side starts from its fit. Change any block and watch the bed change. We'll tell you when a change goes somewhere your body won't like.",
       "sideTab": "{name}'s side",
       "both": "Both sides",
-      "top": "Top layer",
+      "top": "Comfort",
       "support": "Support",
       "softer": "Softer",
       "firmer": "Firmer",
@@ -488,32 +530,27 @@
       },
       "flags": {
         "fit": "Matched to your body.",
-        "comfort-softer": "A softer top than your fit. Fine if you like to sink in.",
-        "comfort-firmer": "A firmer top than your fit. Fine if you like to lie on top.",
-        "comfort-much-softer": "Two steps softer on top. You may sink past the support and wake up stiff.",
-        "comfort-much-firmer": "Two steps firmer on top. Expect pressure where you press hardest.",
+        "comfort-softer": "Softer comfort than your fit. Fine if you like to sink in.",
+        "comfort-firmer": "Firmer comfort than your fit. Fine if you like to lie on top.",
+        "comfort-much-softer": "Two steps softer than your fit. You may sink past the support and wake up stiff.",
+        "comfort-much-firmer": "Two steps firmer than your fit. Expect pressure where you press hardest.",
         "support-firmer": "Firmer support than your body needs. It won't hurt your spine, but pressure builds here.",
         "support-much-firmer": "Much firmer support than your body needs. This zone will push back and leave gaps in your spine's line.",
         "support-softer": "Less support than your body needs. This zone can sag and pull your spine out of line."
       },
       "why": "Why each zone",
       "solo": "One side",
-      "edition": "Edition",
-      "editions": {
-        "naturals": "Naturals",
-        "performance": "Performance"
-      },
-      "editionNote": {
-        "naturals": "Hemp latex blocks under a quilted cotton and Tencel top.",
-        "performance": "Hemp memory or hybrid foam blocks under a smooth, cool stretch cover."
-      },
       "foam": "Foam",
       "foams": {
-        "latex": "Hemp latex",
-        "memory": "Memory",
-        "hybrid": "Hybrid"
+        "latex": "Latex",
+        "memory": "Memory foam",
+        "hybrid": "Hybrid foam"
       },
-      "latexOnly": "Naturals is all hemp latex. Switch to Performance for memory or hybrid foam."
+      "model": "Bed",
+      "topNote": {
+        "smooth": "The smooth top goes over all of it in one piece. It is the same on every build, so it is not shown.",
+        "quilted": "The quilted wool top goes over all of it in one piece. It is the same on every build, so it is not shown."
+      }
     },
     "elsewhere": {
       "presets": "Rather look around first?",
@@ -530,15 +567,15 @@
       "config": {
         "eyebrow": "Build it yourself",
         "headline": "Our standard bed. *Change any layer.*",
-        "body": "Both sides start on our standard build: Medium on top and Firm support, head to foot. Change any block and watch the bed change. For a bed set to your body, take Sleep Fit.",
+        "body": "Both sides start on our standard build: Medium comfort on Firm support, head to foot, in Performance. Change the bed, any block or its foam and watch it change. For a bed set to your body, take Sleep Fit.",
         "fit": "Standard: {comfort} on {support}",
         "reset": "Back to standard",
         "flags": {
           "fit": "Our standard build.",
-          "comfort-softer": "Softer on top than standard.",
-          "comfort-firmer": "Firmer on top than standard.",
-          "comfort-much-softer": "Two steps softer on top than standard. Sleep Fit can tell you if that suits your body.",
-          "comfort-much-firmer": "Two steps firmer on top than standard. Sleep Fit can tell you if that suits your body.",
+          "comfort-softer": "Softer comfort than standard.",
+          "comfort-firmer": "Firmer comfort than standard.",
+          "comfort-much-softer": "Two steps softer than standard. Sleep Fit can tell you if that suits your body.",
+          "comfort-much-firmer": "Two steps firmer than standard. Sleep Fit can tell you if that suits your body.",
           "support-firmer": "Firmer support than standard.",
           "support-much-firmer": "Much firmer support than standard. Sleep Fit can tell you if your body needs it.",
           "support-softer": "Softer support than standard. Sleep Fit can tell you if your body can take it."
@@ -564,30 +601,14 @@
     },
     "blockBed": {
       "layers": {
-        "top": "Top",
         "comfort": "Comfort",
         "support": "Support"
       },
-      "sheet": "one sheet, shared",
-      "zones": "six blocks, three per side"
-    },
-    "shared": {
-      "eyebrow": "Shared layer",
-      "support": "Support, one sheet for the whole bed",
-      "comfort": "Comfort, one sheet for the whole bed",
-      "both": "{a}: {levelA}. {b}: {levelB}. The best fit for you both: {level}.",
-      "bothSame": "You would each take {level} on your own, so that is the sheet.",
-      "solo": "Worked out from your shoulders, hips and legs together: {level}.",
-      "why": {
-        "support": "Support follows weight, so the heavier body counts for more.",
-        "comfort": "Comfort is preference, so you each count the same."
-      },
-      "byHand": "Changed by hand. We would pick {level}.",
-      "manual": "One sheet, so one choice for the whole bed.",
-      "set": "Set by your bodies.",
-      "setSolo": "Set by your body.",
-      "model": "Bed",
-      "blocks": "Your own blocks"
+      "coils": "Butterfly coils, firmer is darker",
+      "topNote": {
+        "smooth": "The smooth top is off, so you can see your blocks.",
+        "quilted": "The quilted wool top is off, so you can see your blocks."
+      }
     },
     "sheet": {
       "title": "Your bed build",
@@ -598,21 +619,21 @@
       },
       "models": {
         "1": [
-          "Fit",
-          "Zoned comfort"
+          "Hybrid",
+          "Hybrid foam, smooth top"
         ],
         "2": [
-          "Tailored",
-          "Zoned support"
+          "Performance",
+          "Memory foam, smooth top"
         ],
         "3": [
-          "Bespoke",
-          "Fully zoned"
+          "Natural",
+          "Latex, quilted wool top"
         ]
       },
-      "editions": {
-        "performance": "Performance",
-        "naturals": "Naturals"
+      "tops": {
+        "smooth": "Smooth top",
+        "quilted": "Quilted wool top"
       },
       "sizes": {
         "Q": "Queen",
@@ -640,7 +661,7 @@
       },
       "comfort": {
         "title": "Comfort is what you feel",
-        "body": "The layer closest to you is about how you like a bed to feel: sinking in, or lying on top. That one is yours to choose, and yours to change, in store or on Sleep Fit."
+        "body": "The comfort blocks are about how you like a bed to feel: sinking in, or lying on top. Their feel and their foam are yours to choose, and yours to change, in store or on Sleep Fit."
       },
       "suit": "Think of a good suit: it is cut to your body, and the lining is your pick.",
       "layersTitle": "Your build, layer by layer",
@@ -651,8 +672,8 @@
         "support": "Support"
       },
       "layerHow": {
-        "sheet": "One piece across the bed",
-        "shared": "One piece, shared by both of you",
+        "sheet": "One solid piece across the bed",
+        "shared": "One solid piece across the bed",
         "zones": "Three blocks per side"
       },
       "zones": [
@@ -662,19 +683,19 @@
       ],
       "materials": {
         "coil": "Butterfly coils",
-        "memory": "Hemp memory foam",
-        "hybrid": "Hemp hybrid foam",
-        "latex": "Hemp latex",
-        "performance": "Smooth, cool stretch cover",
-        "naturals": "Quilted cotton and Tencel top"
+        "memory": "Memory foam",
+        "hybrid": "Hybrid foam",
+        "latex": "Latex",
+        "smooth": "Smooth top",
+        "quilted": "Quilted top with wool"
       },
       "means": {
         "coil": "Pocketed springs that hold your spine straight. Set by your body type.",
         "memory": "A slow, close hug. It shapes around you and takes pressure off shoulders and hips.",
-        "hybrid": "Contours like memory foam, with a quicker bounce, so it is easier to turn over.",
+        "hybrid": "In between: it contours a little and bounces back, so it is easy to turn over.",
         "latex": "Springy and lifted. You lie on it more than in it, and it bounces back fast.",
-        "performance": "Performance top: smooth and cool to the touch, over memory or hybrid foam.",
-        "naturals": "Naturals top: quilted cotton and Tencel over hemp latex."
+        "smooth": "One solid piece with 2 inches of foam inside. It zips over the blocks, so six pieces feel like one bed.",
+        "quilted": "One solid piece, quilted with wool, with a layer of foam inside. It zips over the blocks, so six pieces feel like one bed."
       },
       "materialsTitle": "What each piece is",
       "nextTitle": "What happens next",
@@ -706,7 +727,7 @@
   },
   "swap": {
     "headline": "Change one block, not the bed.",
-    "body": "Every comfort and support block can be rotated, flipped or replaced on its own. When your body or your sleep changes, your bed changes with you.",
+    "body": "Every comfort and support block can be rotated, flipped or replaced on its own, and any comfort block can be swapped for another foam. When your body or your sleep changes, your bed changes with you.",
     "steps": [
       "Unzip the top panel.",
       "Lift out the block you want to change.",
@@ -725,7 +746,7 @@
     "emailBodyIntro": "Hello, I used Sleep Fit on the together bed site and would like to try this build in store. My result is below, side by side and zone by zone.",
     "skipLink": "Skip to the store finder",
     "noscript": "The store finder needs JavaScript. You can still visit any together bed store and the team will build your bed with you.",
-    "resultReady": "Your Sleep Fit result is ready to send: {left} on one side, {right} on the other, in the {line} line.",
+    "resultReady": "Your Sleep Fit result is ready to send: {left} on one side, {right} on the other, in the {line} bed.",
     "noResult": "You have not taken Sleep Fit yet. You can still pick a store and call them, or take Sleep Fit first so the team knows what to build.",
     "fitLink": "Take Sleep Fit",
     "sampleNote": "These are sample stores for the concept. The real list is on its way.",
@@ -738,7 +759,7 @@
     "chooseCta": "Send my result here",
     "chooseCtaNoResult": "See this store",
     "changeStore": "Choose a different store",
-    "lineNotListed": "This store does not list the {line} line. Ask about it when you call.",
+    "lineNotListed": "This store does not list the {line} bed. Ask about it when you call.",
     "previewHeading": "Your email to {store}",
     "previewHint": "This is the email that opens in your mail app. You can also copy it and paste it anywhere.",
     "copyCta": "Copy the email",
@@ -747,7 +768,7 @@
     "callLabel": "Call {store}",
     "emailStoreLine": "For the team at {store}, {city}",
     "emailPrebuild": "Closest pre-build",
-    "emailLine": "Product line",
+    "emailLine": "Bed",
     "emailSignoff": "I will call ahead before I visit. Thank you.",
     "hasLines": "Try {lines} here"
   },
@@ -778,7 +799,7 @@
   "seo": {
     "home": {
       "title": "together bed | One bed, each side your own",
-      "description": "A modular mattress for two. Each side has three zones with swappable comfort and support blocks, so each of you sleeps on a bed built for you."
+      "description": "A modular mattress for two. Each side has three zones, each with its own comfort block and coil block, in latex, memory foam or hybrid foam, so each of you sleeps on a bed built for you."
     },
     "fit": {
       "title": "Sleep Fit | Find your together bed build",
@@ -794,7 +815,7 @@
     },
     "inside": {
       "title": "Inside the bed | together bed",
-      "description": "A modular mattress for two. Each side has three zones with swappable comfort and support blocks, so each of you sleeps on a bed built for you."
+      "description": "A modular mattress for two. Each side has three zones, each with its own comfort block and coil block, in latex, memory foam or hybrid foam, so each of you sleeps on a bed built for you."
     }
   },
   "ui": {
@@ -819,9 +840,9 @@
     "build": "Build your bed",
     "logoLabel": "together bed home",
     "home": "Home",
-    "bed-fit": "Fit",
-    "bed-tailored": "Tailored",
-    "bed-bespoke": "Bespoke",
+    "bed-hybrid": "Hybrid",
+    "bed-performance": "Performance",
+    "bed-natural": "Natural",
     "fit": "Sleep Fit",
     "inside": "Inside the bed",
     "stores": "Stores",
@@ -847,7 +868,7 @@
       "help": "Trial, warranty, delivery and how to build it"
     },
     "where": {
-      "online": "Online",
+      "online": "Online or in store",
       "in store": "In store only"
     },
     "sheets": "Sheets",

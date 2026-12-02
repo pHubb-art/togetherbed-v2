@@ -13,20 +13,29 @@ const text = pages.comparePage, where = pages.bedPage.where, toRoot = "../";
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 const lineOf = bed => beds.lines.find(line => String(line.id) === String(bed.line));
 
-/** The bed's three layers as glass, seen from the side, bottom up: a shared layer is one wide piece,
- *  a zoned layer shows its three zones (shoulders, hips, legs), and the same three repeat on the other side. */
-const layersArt = bed => `<figure class="cmp-layers" aria-label="${escapeHtml(text.layersLabel)}: ${bed.code}">
-          ${[...bed.layers].map((count, index) => `<div class="cmp-layer${count === 1 ? " is-one" : ""}${index === 0 ? " is-support" : ""}" style="--c:var(--color-${["honey", "apricot", "lilac"][index]})">${
-            count === 1 ? `<i class="sq"></i>` : `<i class="sq"></i><i class="sq"></i><i class="sq"></i>`}<small>${escapeHtml(count === 1 ? text.layerShared : text.layerZoned)}</small></div>`).reverse().join("\n          ")}
+const made = bed => { const line = lineOf(bed); return { foam: pages.bedPage.foams[line.foam], top: pages.bedPage.tops[line.top] }; };
+
+/** The bed seen from the side, bottom up: three gray coil blocks, three comfort blocks in the bed's foam
+ *  color, and the one-piece top. The blocks repeat on the other side. */
+const layersArt = bed => {
+  const line = lineOf(bed), block = `<i class="sq"></i><i class="sq"></i><i class="sq"></i>`;
+  const layers = [
+    `<div class="cmp-layer is-support" style="--c:var(--color-coil-2)">${block}<small>${escapeHtml(text.layerNames[0])} · ${escapeHtml(text.layerZoned)}</small></div>`,
+    `<div class="cmp-layer" style="--c:var(--color-${line.foam})">${block}<small>${escapeHtml(made(bed).foam)} · ${escapeHtml(text.layerZoned)}</small></div>`,
+    `<div class="cmp-layer is-one is-top" style="--c:var(--color-top-${line.top})"><i class="sq"></i><small>${escapeHtml(text.layerNames[2])} · ${escapeHtml(text.layerShared)}</small></div>`
+  ];
+  return `<figure class="cmp-layers" aria-label="${escapeHtml(text.layersLabel)}: ${escapeHtml(bed.code)}">
+          ${layers.reverse().join("\n          ")}
           <figcaption>${escapeHtml(text.layersCaption)}</figcaption>
         </figure>`;
+};
 
 const card = bed => {
   const line = lineOf(bed);
   return `<li class="cmp-card mold">
         <a class="frame mold" href="${toRoot}beds/${bed.slug}/">${photoHtml(bed.tile, toRoot, { sizes: "(min-width: 60rem) 30vw, 100vw", className: "sq" })}</a>
         <div class="cmp-head">
-          <h2><strong>${escapeHtml(line.name)}</strong> ${modelTagHtml(bed.code, bed.layers)}</h2>
+          <h2><strong>${escapeHtml(line.name)}</strong> ${modelTagHtml(bed.code, bed.line)}</h2>
           <p class="pill${line.where === "online" ? " pill-honey" : ""}">${escapeHtml(where[line.where])}</p>
         </div>
         <p class="cmp-price num">${money(line.fromPrice)}</p>
@@ -40,16 +49,16 @@ const card = bed => {
 };
 
 const cell = (bed, key) => {
-  const line = lineOf(bed);
-  if (key.startsWith("layer")) return bed.layers[Number(key.slice(5))] === 1 ? text.one : text.six;
-  return { rule: line.rule, where: where[line.where], price: money(line.fromPrice), sizes: beds.sizes.map(size => size.label).join(", "), covers: text.coversValue }[key];
+  const line = lineOf(bed), material = beds.materials.find(each => each.id === line.foam);
+  return { foam: made(bed).foam, feel: material.feel, top: made(bed).top, support: text.support, choose: text.choose, swap: text.swap,
+    where: where[line.where], price: money(line.fromPrice), sizes: beds.sizes.map(size => size.label).join(", ") }[key];
 };
 
 const table = `<section class="cmp-table wrap" id="table">
       <h2>${headlineHtml(text.tableHeadline)}</h2>
       <div class="compare-scroll">
         <table class="compare-table">
-          <thead><tr><td></td>${pages.beds.map(bed => `<th scope="col"><strong>${escapeHtml(lineOf(bed).name)}</strong> ${modelTagHtml(bed.code, bed.layers)}</th>`).join("")}</tr></thead>
+          <thead><tr><td></td>${pages.beds.map(bed => `<th scope="col"><strong>${escapeHtml(lineOf(bed).name)}</strong> ${modelTagHtml(bed.code, bed.line)}</th>`).join("")}</tr></thead>
           <tbody>
             ${text.rows.map(([label, key]) => `<tr><th scope="row">${escapeHtml(label)}</th>${pages.beds.map(bed => `<td>${escapeHtml(cell(bed, key))}</td>`).join("")}</tr>`).join("\n            ")}
           </tbody>

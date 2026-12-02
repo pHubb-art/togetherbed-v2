@@ -8,7 +8,7 @@
 import fs from "node:fs";
 
 const NAMES = ["height", "weight", "scan", "sits_upper", "sits_middle", "sits_lower", "sits_full", "shoulders", "hips", "legs", "side", "back", "combo",
-  "plush", "medium", "firm", "cover_naturals", "cover_performance", "email", "minus", "plus"];
+  "plush", "medium", "firm", "cover_naturals", "cover_performance", "email", "minus", "plus", "pillow", "body"];
 const root = new URL("../", import.meta.url);
 const entries = NAMES.map(name => {
   const svg = fs.readFileSync(new URL(`img/icons/icon_${name}.svg`, root), "utf8").replace(/\s*\n\s*/g, "").trim();

@@ -14,10 +14,23 @@
   --color-rose: #eb86a6;           /* sleeper two */
   --color-mulberry: #8e2f5e;       /* where the two layers overlap */
   --color-honey: #f4c866;
-  --color-pearl: #f1e4ea;          /* material colors from the color glass tokens: coil */
-  --color-butter: #f7d774;         /* latex */
-  --color-orchid: #e3a6d6;         /* fiber */          /* highlight, badges */
-  --color-lilac: #b7a3d9;          /* quiet accent, night */
+  --color-pearl: #f1e4ea;          /* earlier material colors, still used in art and washes */
+  --color-butter: #f7d774;
+  --color-orchid: #e3a6d6;
+  --color-lilac: #b7a3d9;          /* quiet accent, night; also hybrid foam */
+
+  /* Material colors (Patrick, 2026-12-02; the same values as js/shared/lineup.js).
+     Gray is the base of every build: the shell, and the coils in three grays, one per support level.
+     Foam colors sit on the gray like glass, so they read lighter over soft support and deeper over firm. */
+  --color-base: #e6e2df;           /* the shell */
+  --color-coil-1: #d5d0cc;         /* medium support: light gray */
+  --color-coil-2: #afa9a5;         /* firm support: medium gray */
+  --color-coil-3: #878180;         /* extra firm support: heavier gray */
+  --color-hybrid: var(--color-lilac);   /* hybrid foam: purple */
+  --color-memory: #8db5e2;         /* memory foam (Performance): blue. New beside Warm Layers, name "Mist" */
+  --color-latex: #e3c792;          /* latex (Natural): a lighter, earthier honey, name "Oat" */
+  --color-top-smooth: #f4f1ee;     /* the smooth top of Hybrid and Performance */
+  --color-top-quilted: #f3e9d6;    /* the quilted wool top of Natural */
 
   /* Roles (components use these, never the raw brand colors) */
   --bg: #f3e8df;                  /* linen ground: every control is molded out of it (Foam, 2026-11-28) */

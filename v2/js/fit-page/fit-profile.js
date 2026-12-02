@@ -7,12 +7,15 @@
  *              so a combination sleeper lands between the two builds.
  *   Feel:      softer or firmer moves the top layer one step. Support stays with the body:
  *              support follows weight, comfort is preference.
+ *   Care:      where they feel pressure or pain. Our builders' rules (js/fit/care.js) then soften or firm
+ *              up single zones. Recommendations from the people who build the beds, not medical advice.
  *   Allergies: latex or wool are noted and kept off that side.
  *
  * Pure logic with no page code, so it can be tested on its own.
  * The presets are Patrick's own tune-up answers for now (2026-11-29); swap the JSON when the team's are settled.
  */
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
+import { applyCare } from "../fit/care.js";
 
 const POSES = ["side", "back", "stomach"];
 
@@ -52,7 +55,8 @@ const clamp = (value, top) => Math.max(0, Math.min(top, value));
 
 /**
  * One side of the bed from a sleeper's answers.
- * @returns { body, comfort: [3], support: [3], pillow, pose, combination, allergies }
+ * @returns { body, comfort: [3], support: [3], pillow, pose, combination, allergies, care }
+ *          care: { points, changed: [per zone, the care points that moved it], foam, pillow }
  */
 export function profileSide(bodies, answers = {}) {
   const body = matchBody(bodies, answers);
@@ -73,11 +77,15 @@ export function profileSide(bodies, answers = {}) {
     support.push(SUPPORT_LEVELS[clamp(Math.round(s / total), 2)]);
   }
   const pose = Object.entries(weights).sort((a, b) => b[1] - a[1])[0][0];
-  return { body, comfort, support, pillow: body.pillow[pose] || "Medium", pose, combination: Object.keys(weights).length > 1, allergies: [...(answers.allergies || [])] };
+  const cared = applyCare({ comfort, support }, answers.care);
+  return { body, comfort: cared.comfort, support: cared.support, care: { points: cared.points, changed: cared.changed, foam: cared.foam, pillow: cared.pillow }, pillow: body.pillow[pose] || "Medium", pose, combination: Object.keys(weights).length > 1, allergies: [...(answers.allergies || [])] };
 }
+
+/** Care points in the words the explanations use (fit.explain in the copy). */
+const PAIN_WORDS = care => (care || []).flatMap(point => ({ shoulders: ["shoulders"], hips: ["hips"], back: ["back"], neck: ["neck"], legs: ["knees"], joints: ["shoulders", "hips", "knees"] })[point] || []);
 
 /** The old engine's words for a sleeper, so its explanations and alignment check still read the same. */
 export function engineAnswers(answers = {}, side) {
   const weight = answers.weight || side.body.weight;
-  return { pose: side.pose, build: weight < 135 ? "lighter" : weight > 205 ? "heavier" : "average", pain: [] };
+  return { pose: side.pose, build: weight < 135 ? "lighter" : weight > 205 ? "heavier" : "average", pain: PAIN_WORDS(answers.care) };
 }

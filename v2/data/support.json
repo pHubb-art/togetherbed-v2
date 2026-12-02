@@ -66,9 +66,9 @@
       "facts": [["Warranty", "10 years", true], ["Covers", "Every piece", false], ["Fix", "One piece at a time", false]],
       "blocks": [
         { "type": "cards", "headline": "What's *covered.*", "items": [
-          { "icon": "support", "title": "Support layers", "body": "Coils that sag or break, and cores that dip more than an inch." },
-          { "icon": "comfort", "title": "Comfort layers", "body": "Foam or latex that splits or loses its shape before its time." },
-          { "icon": "zipper", "title": "Cover and zippers", "body": "Seams that open and zippers that fail with normal use." },
+          { "icon": "support", "title": "Coil blocks", "body": "Coils that sag or break, and blocks that dip more than an inch." },
+          { "icon": "comfort", "title": "Comfort blocks", "body": "Latex, memory foam or hybrid foam that splits or loses its shape before its time." },
+          { "icon": "zipper", "title": "Top and zippers", "body": "Seams that open and zippers that fail with normal use." },
           { "icon": "base", "title": "Base", "body": "The frame that holds the blocks together." }
         ] },
         { "type": "list", "headline": "What *isn't.*", "items": [
@@ -97,8 +97,8 @@
           { "icon": "setup", "title": "White glove", "price": "$199", "points": ["We carry it in", "We build it in the room you choose", "We take the boxes away", "Old bed removal on request"], "featured": true }
         ] },
         { "type": "boxes", "headline": "What's in *each box.*", "items": [
-          ["Box 1", "Top", "The cover and both comfort layers, both sides."],
-          ["Box 2", "Support", "The support blocks: three zones for each side."],
+          ["Box 1", "Top and comfort", "The one-piece top and the six comfort blocks, three for each side."],
+          ["Box 2", "Support", "The six butterfly coil blocks: three zones for each side."],
           ["Box 3", "Base", "The base and its zip-around wall."]
         ] },
         { "type": "faq", "headline": "Delivery *questions.*", "items": [
@@ -121,16 +121,17 @@
       "icon": "help",
       "blocks": [
         { "type": "faq", "headline": "The *bed.*", "items": [
-          ["What makes it two beds in one?", "Each side has its own layers in three zones: shoulders, hips and legs. Each zone is chosen for the person sleeping there."],
-          ["Will we feel a gap in the middle?", "No. One shared top layer runs across both sides, under one zip-around cover."],
-          ["Can I change it later?", "Yes. The cover unzips and every piece lifts out, so one zone can change without replacing the bed."],
-          ["Is there glue inside?", "No. The pieces are held by the base and the cover, so every one can come out."]
+          ["What makes it two beds in one?", "Each side has its own blocks in three zones: shoulders, hips and legs. Each zone gets a coil block and a comfort block chosen for the person sleeping there, so every part of your body gets a bed of its own."],
+          ["Will we feel a gap in the middle?", "No. The top is one solid piece across both sides, with foam inside, so the blocks underneath feel like one bed."],
+          ["What is the difference between the three beds?", "The foam and the top. Hybrid: hybrid foam under a smooth top. Performance: memory foam under a smooth top. Natural: latex under a top quilted with wool. All three are built the same way underneath, and any comfort block can be swapped for another foam."],
+          ["Can I change it later?", "Yes. The top unzips and every block lifts out, so one zone can change without replacing the bed."],
+          ["Is there glue inside?", "No. The pieces are held by the base and the top, so every one can come out."]
         ] },
         { "type": "faq", "headline": "Buying *it.*", "items": [
           ["Why is there no Add to cart on the bed pages?", "Every bed is built for the two people sleeping on it. Sleep Fit asks a few questions about each of you first, then shows your bed and its price."],
           ["Do I have to sign in?", "No. Your answers stay in your browser. You can email your results to yourself, or bring your pattern to a store."],
           ["What is a pattern?", "Nine characters that describe a bed, never a person. Anyone with the code sees the bed, never your answers."],
-          ["Can I buy the upper models online?", "Tailored and Bespoke are built with you in store. You pay there, after you lie on it."]
+          ["Are the pressure and pain questions medical advice?", "No. They are recommendations from the people who build our beds, to set a better starting point. They are not medical advice, and you can change any block afterwards."]
         ] },
         { "type": "faq", "headline": "Your *privacy.*", "items": [
           ["Do you keep my photo?", "No. The photo step runs on your phone and is never uploaded."],
@@ -174,9 +175,8 @@
     "steps": [
       { "icon": "base", "box": "Box 3", "title": "Set the base", "body": "Open box 3. Unfold the base where the bed will stand, with the head end against the wall. Stand the zip-around wall up on all four sides." },
       { "icon": "support", "box": "Box 2", "title": "Lay the support", "body": "Open box 2. Each block's label says its side and zone. Place your side's three blocks from the head end down: shoulders, hips, legs. Then your partner's." },
-      { "icon": "comfort", "box": "Box 1", "title": "Add the comfort layers", "body": "Open box 1. Lay comfort one on top of each block, matching the labels, then comfort two. Arrows point to the head end." },
-      { "icon": "layers", "box": "Box 1", "title": "Lay the shared top", "body": "Unroll the shared top layer across both sides. It covers the middle, so there's no gap." },
-      { "icon": "zipper", "box": "Box 1", "title": "Zip the cover", "body": "Lay the cover on top. The zippers meet at the head end and run down each long side. Zip both sides toward the foot." }
+      { "icon": "comfort", "box": "Box 1", "title": "Add the comfort blocks", "body": "Open box 1. Lay one comfort block on top of each coil block, matching the labels. Arrows point to the head end." },
+      { "icon": "zipper", "box": "Box 1", "title": "Zip the top on", "body": "Lay the one-piece top across both sides. It covers the middle, so there's no gap. The zippers meet at the head end and run down each long side. Zip both sides toward the foot." }
     ],
     "label": {
       "headline": "How to read a *label.*",

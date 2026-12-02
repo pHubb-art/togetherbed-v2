@@ -1,71 +1,95 @@
 # How the builder recommends: one table, three beds
 
-Last changed 2026-12-01. Code: `js/fit/model-fit.js` (the working out), `js/fit-page/build-bed.js` (where it is
-used), `js/shared/block-bed.js` (the block bed that shows it). Tests: `tests/model-fit.test.mjs`.
+Last changed 2026-12-02 (the lineup around the real foams). Code: `js/shared/lineup.js` (the three beds, foams,
+tops and colors), `js/fit/care.js` (care points), `js/fit-page/foams.js` (foam per block, which bed we suggest),
+`js/fit-page/build-bed.js` (where it comes together), `js/shared/block-bed.js` (the block bed that shows it).
+Tests: `tests/lineup.test.mjs`, `tests/fit-flow.test.mjs`.
 
 ## The rule
 
-Recommendations exist in one place only: the fully zoned table, `data/fit-presets.json`
-(twelve body types x three sleep positions x three zones, each with a comfort level and a support level).
-That is the Bespoke bed, "6.6.6". Fit and Tailored have no table of their own. They are worked out from the
-Bespoke recommendation every time a bed is built, so replacing the table changes all three beds at once.
+Every bed is built the same way, so there is one recommendation, not one per bed:
+`data/fit-presets.json` (twelve body types x three sleep positions x three zones, each with a comfort level and a
+support level). Replacing that table changes all three beds at once.
 
 ## What each bed is made of
 
-Bottom up. "Sheet" = one piece across the whole bed, shared by both sleepers. "Blocks" = six pieces, three per side.
+Bottom up. "Blocks" = six pieces, three per side (shoulders, hips, legs). "One piece" = across the whole bed.
 
-| Bed | Support (coils, 8 in) | Comfort (4 in) | Top (2 in) |
-| --- | --- | --- | --- |
-| Fit, zoned comfort | sheet | blocks | sheet |
-| Tailored, zoned support | blocks | sheet | sheet |
-| Bespoke, fully zoned | blocks | blocks | blocks |
+| Bed | Base | Support (butterfly coils) | Comfort (one layer) | Top (one piece) |
+| --- | --- | --- | --- | --- |
+| Hybrid | gray, fixed | six blocks | six blocks, start in hybrid foam | smooth, 2 in of foam inside |
+| Performance | gray, fixed | six blocks | six blocks, start in memory foam | smooth, 2 in of foam inside |
+| Natural | gray, fixed | six blocks | six blocks, start in latex | quilted with wool, 1 to 2 in of foam inside |
 
-This table is `MODEL_LAYERS` in `js/fit/model-fit.js`. The top has no softer or firmer setting today: it follows the
-edition (Naturals or Performance), which is already one choice for the whole bed.
+This table is `MODELS` in `js/shared/lineup.js`. Names and prices are in `data/beds.json` ("lines") and can be
+renamed without touching code.
+
+- Only two layers can be changed: the coil blocks (Medium, Firm, Extra Firm) and the comfort blocks
+  (Plush, Medium, Firm). The builder shows those two and never the top or the base.
+- The top is fixed by the bed. It is one solid piece, so six blocks feel like one bed. It has no softer or
+  firmer setting.
+- Foams can be swapped across beds: any comfort block can be latex, memory foam or hybrid foam under any top
+  (`flow.foams`, `withFoam` in `js/fit-page/foams.js`). The pattern code (version 3) carries the foam of every block.
 
 ## Working it out
 
-1. Every sleeper is first fitted as if the bed were Bespoke: a comfort level and a support level for shoulders,
-   hips and legs (body type, sleep positions, softer or firmer on top).
-2. A layer that is in blocks on the chosen bed keeps those levels, block for block.
-3. A layer that is a sheet gets one level, the weighted middle of everything it lies over:
-   - Levels are counted 0, 1, 2 from softest to firmest (support: Medium, Firm, Extra Firm; comfort: Plush, Medium, Firm).
-   - Each sleeper's three zones become one number. Zones count by `ZONE_WEIGHT`:
-     support: shoulders 0.25, hips 0.5, legs 0.25 (the hips carry the most weight);
-     comfort: shoulders 0.4, hips 0.4, legs 0.2 (pressure is felt most at shoulders and hips).
-   - Two sleepers become one number. For support each person counts by body weight, because support follows weight
-     and the heavier body loads the coils more. For comfort each person counts the same, because comfort is preference.
-   - The number is rounded to the nearest level. Exactly half way goes firmer for support (too soft is the risk)
-     and softer for comfort (too firm on top is the risk).
-4. A sleeper on their own skips the two-sleeper step. Their build fills both sides.
+1. Each sleeper is fitted from their body type and sleep positions: a comfort level and a support level for
+   shoulders, hips and legs. Support comes from the body and is close to locked. Comfort is their preference.
+2. "Softer or firmer on top" moves their comfort.
+3. Care points adjust it (next section).
+4. The comfort blocks start in the bed's own foam. A sleeper who asked for no latex never gets a latex block.
+5. A sleeper on their own gets the same build on both sides.
 
-### Worked example
+There is no shared sheet any more, so nothing is averaged between two sleepers: every block belongs to one side.
 
-Elena, 128 lb, Bespoke support Medium / Medium / Medium. Nico, 245 lb, Bespoke support Firm / Extra Firm / Firm.
+## Care points
 
-- Elena alone: 0. Nico alone: 0.25 x 1 + 0.5 x 2 + 0.25 x 1 = 1.5, half way, so Extra Firm.
-- Together on Fit: (0 x 128 + 1.5 x 245) / 373 = 0.99, so the shared support sheet is Firm.
-- On Tailored the same two keep their own support blocks, and their comfort becomes one sheet the same way,
-  each counting half.
+"Anything your bed should go easy on?" Answers adjust one side, zone by zone. They are recommendations from the
+people who build the beds, not medical advice, and the screen says so. `CARE_RULES` in `js/fit/care.js`:
+
+| Rule | Answer | What changes | Foam we would try first |
+| --- | --- | --- | --- |
+| CARE-01 | Pressure at the shoulders | shoulder comfort one step softer | memory foam |
+| CARE-02 | Pressure at the hips | hip comfort one step softer | memory foam |
+| CARE-03 | Lower back pain | hip coils one step firmer; hip comfort never softer than Medium | |
+| CARE-04 | Neck pain | shoulder comfort never firmer than Medium; the pillow matters as much | |
+| CARE-05 | Arthritis, sore joints all over | every comfort block one step softer | memory foam |
+| CARE-06 | Knees and legs | leg comfort one step softer | |
+
+Steps add up first, then floors and ceilings apply, so "never softer than Medium" always wins over a softer step.
+The foam is shown as a suggestion on the comfort screen and never applied for the sleeper.
+
+FIRST DRAFT, written from general bed-building practice. Every row is for the team's experts to confirm or change.
+The same rows are CARE-01 to CARE-06 in the Sleep Fit rule table.
+
+## Which bed we suggest
+
+`suggestedBed` in `js/fit-page/foams.js`. First match wins:
+
+1. Someone asked for no latex: Performance (Natural is latex).
+2. Someone asked for no wool: Performance (Natural's top is quilted with wool).
+3. Someone named pressure at the shoulders or hips, or sore joints: Performance (memory foam).
+4. Everyone likes it firmer: Natural (latex keeps you on top).
+5. Someone likes to sink in: Performance.
+6. The bed they came in on, when nothing above speaks against it.
+7. Otherwise Hybrid, the feel between the other two.
+
+Also a first draft for the team to confirm.
 
 ## Changes by hand
 
-- A block changed by hand belongs to its side (`flow.tuned`). What is kept is the sleeper's own levels, before any
-  shared sheet, so a sheet never leaks into one person's build.
-- A sheet changed by hand belongs to the whole bed (`flow.shared`). It wins over the worked-out level, both sides
-  follow it, and the screen keeps saying what we would have picked.
-- Switching bed keeps everything: blocks that become a sheet are worked out again from whatever each side holds.
+A block changed by hand belongs to its side (`flow.tuned`), level and foam both. Switching bed puts every comfort
+block back in the new bed's own foam (`withBedFoams`) and keeps the levels.
+
+## Colors
+
+`COLORS` in `js/shared/lineup.js`, mirrored as CSS tokens. Base and coils are gray (light, medium and heavier gray
+for Medium, Firm, Extra Firm). Foam colors sit over the gray: hybrid foam Lilac, memory foam Mist blue, latex Oat.
+Firmer comfort shows as fuller color (`FOAM_FULLNESS`).
 
 ## To tune it
 
-- New recommendations: replace `data/fit-presets.json`. Nothing else changes.
-- How much each zone or each person counts, or which way a tie goes: `ZONE_WEIGHT` and `HALF_WAY_GOES` at the top of
-  `js/fit/model-fit.js`.
-- A new bed, or a bed whose layers change: one row in `MODEL_LAYERS`.
-
-## Not decided here
-
-Which bed "Help me choose" points to still follows the older rule in `js/fit/bed-lines.js` (same support head to
-foot on each side = Fit). With the support sheet now shared across the whole bed, two sleepers who need different
-support get a middle on Fit and their own on Tailored or Bespoke. Whether the fitting should then point them to
-Tailored is a business choice, left as it was.
+- New recommendations: replace `data/fit-presets.json`.
+- Care rules: `CARE_RULES` in `js/fit/care.js`. Bed suggestion: `suggestedBed` in `js/fit-page/foams.js`.
+- A new bed, foam or top: `MODELS`, `FOAMS`, `TOPS` in `js/shared/lineup.js`. Never reorder `FOAMS`: the pattern
+  code counts them, and old codes would change.

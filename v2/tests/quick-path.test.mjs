@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { QUICK_QUESTIONS, sleeperFromQuickAnswers } from "../js/fit/quick-path.js";
 import { recommend } from "../js/fit/recommend.js";
-import { lineForSide, lineForBed, closestPrebuild } from "../js/fit/bed-lines.js";
+import { closestPrebuild } from "../js/fit/bed-lines.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../js/fit/constants.js";
 
 const beds = JSON.parse(fs.readFileSync(new URL("../data/beds.json", import.meta.url), "utf8"));
@@ -29,20 +29,6 @@ test("a heavier build never gets softer support than a lighter one", () => {
 
 test("skipping every question still works", () => {
   assert.ok(recommend(sleeperFromQuickAnswers()).pillow);
-});
-
-test("line rule: Fit zones comfort, Tailored zones support, Bespoke zones both", () => {
-  const even = { comfort: ["Medium", "Medium", "Medium"], support: ["Firm", "Firm", "Firm"] };
-  const comfortZoned = { comfort: ["Plush", "Medium", "Medium"], support: ["Firm", "Firm", "Firm"] };
-  const supportZoned = { comfort: ["Medium", "Medium", "Medium"], support: ["Medium", "Firm", "Firm"] };
-  const both = { comfort: ["Plush", "Medium", "Medium"], support: ["Medium", "Firm", "Firm"] };
-  assert.equal(lineForSide(even), 1);
-  assert.equal(lineForSide(comfortZoned), 1);
-  assert.equal(lineForSide(supportZoned), 2);
-  assert.equal(lineForSide(both), 3);
-  assert.equal(lineForBed([even, both]), 3);
-  assert.equal(lineForBed([comfortZoned, supportZoned]), 2);
-  assert.equal(lineForBed([even, even]), 1);
 });
 
 test("closest pre-build matches a uniform side exactly", () => {

@@ -3,9 +3,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import { MATERIALS, FEELS, mixPanes, buildCode } from "../js/fit/build-color.js";
-import { pairsSoFar, stacksSoFar, zoneColors, buildColor } from "../js/fit-page/build-panes.js";
+import { panesForSide, zoneColors, buildColor } from "../js/fit-page/build-panes.js";
 import { buildBed } from "../js/fit-page/build-bed.js";
-import { newFlow, nextScreen, withAnswer, skipToResult } from "../js/fit-page/flow.js";
+import { newFlow, withBedPick } from "../js/fit-page/flow.js";
+import { withFoam } from "../js/fit-page/foams.js";
 
 const beds = JSON.parse(fs.readFileSync(new URL("../data/beds.json", import.meta.url), "utf8"));
 
@@ -29,26 +30,21 @@ test("matches the design system library when it is available", t => {
   }
 });
 
-test("each answer colors that sleeper's shape in every zone, and the color changes as they answer", () => {
-  let flow = nextScreen(newFlow());
-  const pairs = () => pairsSoFar(flow, buildBed(flow, beds));
-  assert.deepEqual(pairs(), [0, 1, 2].map(() => ({ left: null, right: null })));
-  flow = withAnswer(flow, "sits", "Hips");
-  const afterPose = pairs();
-  assert.deepEqual(stacksSoFar(newFlow(), buildBed(newFlow(), beds)).map(zone => [zone.left.length, zone.right.length]), [[2, 2], [2, 2], [2, 2]]);
-  afterPose.forEach(pair => { assert.match(pair.left, /^#[0-9A-F]{6}$/); assert.equal(pair.right, null); });
-  flow = withAnswer(flow, "feel", "softer");
-  stacksSoFar(flow, buildBed(flow, beds)).forEach(zone => {
-    assert.equal(zone.left.length, 2); assert.equal(zone.left[0].color, MATERIALS.coil.color);
-    assert.deepEqual(zone.right.map(card => card.opacity), [0.38, 0.38], "the sleeper who has not answered keeps the generic bed");
-  });
-  flow = withAnswer({ ...flow, sleeper: 1 }, "sits", "Even");
-  pairs().forEach(pair => assert.match(pair.right, /^#[0-9A-F]{6}$/));
-
-  const bed = buildBed({ ...flow, screen: "result" }, beds);
-  assert.match(buildColor({ ...flow, screen: "result" }, bed).number, /^1\d·4\d \/ 1\d·5\d$/);
-  zoneColors(bed.sides[0], 0).forEach(hex => assert.match(hex, /^#[0-9A-F]{6}$/));
-  pairsSoFar({ ...skipToResult(newFlow()), solo: true }, bed).forEach(pair => assert.equal("right" in pair, false));
+test("a side is two panes, gray coils under the comfort foam, and the build number follows the foam", () => {
+  let flow = { ...withBedPick(newFlow(), "natural"), screen: "result" };
+  const bed = buildBed(flow, beds);
+  const panes = panesForSide(bed.sides[0], 0, ["latex", "latex", "latex"]);
+  assert.deepEqual(panes.map(pane => pane.material), ["coil", "latex"]);
+  const latex = buildColor(flow, bed);
+  assert.match(latex.number, /^1\d·3\d \/ 1\d·3\d$/);          // coil then latex, one number per side
+  assert.match(latex.hex, /^#[0-9A-F]{6}$/);
+  flow = withBedPick(flow, "performance");
+  assert.match(buildColor(flow, buildBed(flow, beds)).number, /^1\d·4\d \/ 1\d·4\d$/);
+  // swap one sleeper's hips to hybrid foam: two of three blocks are still memory foam, so the side stays memory
+  assert.equal(buildColor(withFoam(flow, 0, 1, "hybrid"), bed).number, buildColor(flow, bed).number);
+  zoneColors(bed.sides[0], ["latex", "memory", "hybrid"]).forEach(hex => assert.match(hex, /^#[0-9A-F]{6}$/));
+  assert.equal(new Set(zoneColors({ comfort: ["Medium", "Medium", "Medium"], support: ["Firm", "Firm", "Firm"] }, ["latex", "memory", "hybrid"])).size, 3, "each foam has its own color");
+  assert.equal(buildColor({ ...flow, solo: true }, bed).number.includes("/"), false, "one sleeper, one number");
 });
 
 test("every reason the explanation can give has a sentence in the copy", async () => {

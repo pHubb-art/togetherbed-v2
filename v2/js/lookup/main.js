@@ -1,7 +1,7 @@
 /**
  * Enter your pattern (build/index.html, written by tools/build-lookup.mjs).
  * Reads a pattern (or an older six-character code), turns it back into the bed (js/shared/bed-code.js)
- * and shows it: both sides in glass, a zone-by-zone table, the model with its layer icon, top, size
+ * and shows it: both sides in glass, a zone-by-zone table with each block's foam, the bed with its icon, top, size
  * and price, a QR code that opens the same bed, and Add to cart.
  * The address follows the code (?code=…), so a shared link or Back lands on the same bed.
  */
@@ -34,28 +34,29 @@ function render(bed, { animate = true } = {}) {
   const solo = bed.size === "X";
   const sides = solo ? [bed.sides[0]] : bed.sides;
   const line = data.lines.find(each => each.id === bed.line);
-  const pattern = bed.version === 1 ? encodeBed({ sides, cover: bed.cover, size: bed.size, line: bed.line }) : bed.code;
+  const pattern = bed.version < 3 ? encodeBed({ sides, size: bed.size, line: bed.line, foams: bed.foams }) : bed.code;   // an older code: the same bed's pattern today
   const size = data.sizes.find(each => each.id === bed.size) || data.sizes[0];
   const price = line.fromPrice + (size.priceAdd || 0);
-  const twin = !solo && same(bed.sides[0], bed.sides[1]);
+  const twin = !solo && same(bed.sides[0], bed.sides[1]) && same(bed.foams[0], bed.foams[1]);
   const names = solo ? [words.one] : words.sides;
-  const table = side => `<table class="lookup-zones">
+  const table = (side, foams) => `<table class="lookup-zones">
           <thead><tr><td></td><th scope="col">${escape(words.comfort)}</th><th scope="col">${escape(words.support)}</th></tr></thead>
-          <tbody>${words.zones.map((zone, index) => `<tr><th scope="row">${escape(zone)}</th><td>${escape(side.comfort[index])}</td><td>${escape(side.support[index])}</td></tr>`).join("")}</tbody>
+          <tbody>${words.zones.map((zone, index) => `<tr><th scope="row">${escape(zone)}</th><td>${escape(side.comfort[index])} <small>${escape(data.foams[foams[index]] || "")}</small></td><td>${escape(side.support[index])}</td></tr>`).join("")}</tbody>
         </table>`;
+  const swapped = bed.foams.flat().some(foam => foam !== line.foam);
   shownBed = { bed, line, size, price, pattern };
   result.innerHTML = `<div class="lookup-stage mold">
-        <div class="bed-art">${bedArtHtml({ sides, layers: 3, fresh: animate ? 0 : 3, baseNew: animate, names })}</div>
+        <div class="bed-art">${bedArtHtml({ sides: sides.map((side, index) => ({ ...side, foams: bed.foams[index] })), layers: 2, fresh: animate ? 0 : 2, baseNew: animate, names })}</div>
       </div>
       <div class="lookup-words">
         <p class="eyebrow num">${escape(fill(words.eyebrow, { code: pattern }))}</p>
         <h2 tabindex="-1">${headline(fill(words.headline, { line: line.name, size: size.label }))}</h2>
         <p class="lookup-model">${modelTagHtml(data.modelWords[line.id], line.id)}</p>
-        ${bed.version === 1 ? `<p class="field-hint">${escape(fill(words.older, { code: pattern }))}</p>` : ""}
-        <p>${escape(words.why[line.id])}</p>
-        <p class="lookup-facts"><span class="pill">${escape(fill(words.top, { cover: data.covers[bed.cover] || bed.cover }))}</span> <span class="pill">${escape(size.label)}</span> <strong class="num">${escape(fill(words.price, { price: money(price) }))}</strong></p>
+        ${bed.version < 3 ? `<p class="field-hint">${escape(fill(words.older, { code: pattern }))}</p>` : ""}
+        <p>${escape(words.why[line.id])}${swapped ? ` ${escape(words.swapped)}` : ""}</p>
+        <p class="lookup-facts"><span class="pill">${escape(data.tops[bed.top] || bed.top)}</span> <span class="pill">${escape(size.label)}</span> <strong class="num">${escape(fill(words.price, { price: money(price) }))}</strong></p>
         <div class="lookup-sides${twin || solo ? " is-one" : ""}">
-          ${(twin || solo ? [sides[0]] : sides).map((side, index) => `<div><h3>${escape(twin ? words.same : names[index])}</h3>${table(side)}</div>`).join("")}
+          ${(twin || solo ? [sides[0]] : sides).map((side, index) => `<div><h3>${escape(twin ? words.same : names[index])}</h3>${table(side, bed.foams[index])}</div>`).join("")}
         </div>
         <div class="btn-row">
           <button class="btn" type="button" data-add>${escape(words.add)}</button>
@@ -79,11 +80,11 @@ function render(bed, { animate = true } = {}) {
 async function savePdf(button) {
   if (!shownBed) return;
   const { bed, pattern } = shownBed, solo = bed.size === "X", sides = solo ? [bed.sides[0], bed.sides[0]] : bed.sides;
-  const foams = index => bed.foams?.[solo ? 0 : index] || [0, 1, 2].map(() => (bed.cover === "naturals" ? "latex" : index ? "hybrid" : "memory"));
+  const foams = index => bed.foams[solo ? 0 : index];
   button.disabled = true;
   try {
     const [{ printSheet }, copy] = await Promise.all([import("../shared/fit-sheet.js"), fetch(new URL(`${toRoot}data/copy.json`, location.href)).then(reply => reply.json())]);
-    await printSheet({ names: solo ? [words.one] : words.sides, anonymous: true, solo, model: bed.line, cover: bed.cover, size: bed.size, code: pattern, store: null,
+    await printSheet({ names: solo ? [words.one] : words.sides, anonymous: true, solo, model: bed.line, top: bed.top, size: bed.size, code: pattern, store: null,
       sides: sides.map((side, index) => ({ support: side.support, comfort: side.comfort, foams: foams(index) })) },
       { toRoot, words: copy.fit.sheet, qr: code => patternQrSvg(code, { toRoot }) });
   } catch (error) { window.print(); }
@@ -119,7 +120,7 @@ result.addEventListener("click", event => {
   addLine({
     key: `bed|${pattern}`, kind: "bed", code: pattern, where: line.where,
     name: fill(data.cart.name, { name: line.name, code: data.codes[line.id] }),
-    option: fill(data.cart.option, { size: size.label, cover: data.covers[bed.cover] || bed.cover }),
+    option: fill(data.cart.option, { size: size.label, top: data.tops[bed.top] || bed.top }),
     price, url: `beds/${line.slug}/`
   });
   let toast = document.querySelector(".toast");

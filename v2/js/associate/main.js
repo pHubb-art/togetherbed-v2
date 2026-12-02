@@ -54,7 +54,7 @@ function openTab(name) {
 document.querySelector(".desk-tabs").addEventListener("change", event => openTab(event.target.value));
 
 /* ---------- Beds, as the desk shows them ---------- */
-const bedHtml = bed => `<span class="desk-bed"><strong>${escapeHtml(words.lines[bed.line].name)}</strong>${modelTagHtml(words.lines[bed.line].words, bed.line)}<span class="muted">${escapeHtml(words.sizes[bed.size])} · ${escapeHtml(words.covers[bed.cover])}</span></span>`;
+const bedHtml = bed => `<span class="desk-bed"><strong>${escapeHtml(words.lines[bed.line].name)}</strong>${modelTagHtml(words.lines[bed.line].words, bed.line)}<span class="muted">${escapeHtml(words.sizes[bed.size])} · ${escapeHtml(words.tops[bed.top])}</span></span>`;
 const patternLink = bed => `<a class="desk-pattern num" href="../build/?code=${bed.code}">${bed.code}</a>`;
 const chip = (text, kind = "") => `<span class="desk-chip${kind ? ` is-${kind}` : ""}">${escapeHtml(text)}</span>`;
 const bump = (name, by = 1) => { const stat = document.querySelector(`[data-stat="${name}"]`); stat.textContent = Number(stat.textContent) + by; };

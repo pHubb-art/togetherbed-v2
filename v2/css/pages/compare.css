@@ -56,3 +56,14 @@
   background: var(--etch-coil) center / auto 86% repeat-x, linear-gradient(160deg, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0) 55%), color-mix(in srgb, var(--c) 70%, transparent);
   box-shadow: inset 1.5px 2px 1px rgb(255 255 255 / 0.85), inset -1.5px -2px 3px color-mix(in srgb, var(--c) 60%, rgb(110 40 60 / 0.3)), 0 4px 0 -1px color-mix(in srgb, var(--c) 75%, rgb(120 60 70 / 0.4)), 0 10px 14px -8px rgb(90 40 50 / 0.4);
 }
+/* Lineup of 2026-12-02: the bed's name, then what it is made of on its own smaller line ("Latex, quilted wool top").
+   The words may wrap, so a long name never pushes a card wider than its column. */
+.cmp-card { min-width: 0; }
+.cmp-head { flex-wrap: wrap; align-items: start; }
+.cmp-head h2 { display: grid; gap: 8px; min-width: 0; }
+.cmp-head h2 .model-tag { font-size: var(--step--1); font-weight: var(--weight-regular, 400); line-height: 1.25; white-space: normal; color: var(--text-muted); }
+.cmp-layer.is-top { height: 1.5rem; }
+.cmp-layer.is-top i { background: linear-gradient(160deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0) 60%), var(--c); }
+.compare-table th .model-tag { white-space: normal; font-weight: var(--weight-regular, 400); font-size: var(--step--1); }
+.compare-table th[scope="col"] strong { display: block; }
+.cmp-head h2 { flex-basis: 100%; }

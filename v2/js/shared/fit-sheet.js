@@ -17,10 +17,10 @@
  *   anonymous: true when the names are only side labels ("Left side"), as on Enter your pattern: no "Made for" line
  *   solo:    true when one sleeper has the whole bed
  *   sleeps:  ["side", "back"]          each sleeper's usual position (left out: not shown)
- *   model:   1 Fit, 2 Tailored, 3 Bespoke
- *   cover:   "performance" | "naturals"
+ *   model:   1 Hybrid, 2 Performance, 3 Natural
+ *   top:     "smooth" | "quilted"       the bed's one-piece top (it follows the model)
  *   size:    "Q" | "K" | "X"
- *   sides:   [{ support: [3 levels], comfort: [3 levels], foams: [3 foams] }, side two]   already fitted to the model
+ *   sides:   [{ support: [3 levels], comfort: [3 levels], foams: [3 foams] }, side two]   any block can carry any of the three foams
  *   code:    "K7M-4Q2-X9B"             from js/shared/bed-code.js
  *   qrSvg:   SVG markup of the QR for build/?code=…   (js/shared/pattern-qr.js)
  *   link:    the link inside the QR, printed small under it
@@ -30,14 +30,16 @@
  * }
  */
 
+import { COLORS as LINEUP } from "./lineup.js";
+
 /* ---------- Words (the same text as data/copy.json fit.sheet) ---------- */
 
 export const WORDS = {
   title: "Your bed build",
   kicker: "Sleep Fit",
   madeFor: { one: "Made for {a}", two: "Made for {a} and {b}" },
-  models: { 1: ["Fit", "Zoned comfort"], 2: ["Tailored", "Zoned support"], 3: ["Bespoke", "Fully zoned"] },
-  editions: { performance: "Performance", naturals: "Naturals" },
+  models: { 1: ["Hybrid", "Hybrid foam, smooth top"], 2: ["Performance", "Memory foam, smooth top"], 3: ["Natural", "Latex, quilted wool top"] },
+  tops: { smooth: "Smooth top", quilted: "Quilted wool top" },
   sizes: { Q: "Queen", K: "King", X: "Twin XL" },
   sleeps: { side: "Side sleeper", back: "Back sleeper", stomach: "Stomach sleeper", combo: "Moves around" },
   sidesLine: { one: "The whole bed is yours, both sides built for you", two: "Two sides, each built for one of you" },
@@ -52,29 +54,29 @@ export const WORDS = {
   },
   comfort: {
     title: "Comfort is what you feel",
-    body: "The layer closest to you is about how you like a bed to feel: sinking in, or lying on top. That one is yours to choose, and yours to change, in store or on Sleep Fit."
+    body: "The comfort blocks are about how you like a bed to feel: sinking in, or lying on top. Their feel and their foam are yours to choose, and yours to change, in store or on Sleep Fit."
   },
   suit: "Think of a good suit: it is cut to your body, and the lining is your pick.",
   layersTitle: "Your build, layer by layer",
   layersIntro: "Seen from above, head end at the top. The fuller the color, the firmer the piece.",
   layerNames: { top: "Top", comfort: "Comfort", support: "Support" },
-  layerHow: { sheet: "One piece across the bed", shared: "One piece, shared by both of you", zones: "Three blocks per side" },
+  layerHow: { sheet: "One solid piece across the bed", shared: "One solid piece across the bed", zones: "Three blocks per side" },
   zones: ["Shoulders", "Hips", "Legs"],
   materials: {
     coil: "Butterfly coils",
-    memory: "Hemp memory foam",
-    hybrid: "Hemp hybrid foam",
-    latex: "Hemp latex",
-    performance: "Smooth, cool stretch cover",
-    naturals: "Quilted cotton and Tencel top"
+    memory: "Memory foam",
+    hybrid: "Hybrid foam",
+    latex: "Latex",
+    smooth: "Smooth top",
+    quilted: "Quilted top with wool"
   },
   means: {
     coil: "Pocketed springs that hold your spine straight. Set by your body type.",
     memory: "A slow, close hug. It shapes around you and takes pressure off shoulders and hips.",
-    hybrid: "Contours like memory foam, with a quicker bounce, so it is easier to turn over.",
+    hybrid: "In between: it contours a little and bounces back, so it is easy to turn over.",
     latex: "Springy and lifted. You lie on it more than in it, and it bounces back fast.",
-    performance: "Performance top: smooth and cool to the touch, over memory or hybrid foam.",
-    naturals: "Naturals top: quilted cotton and Tencel over hemp latex."
+    smooth: "One solid piece with 2 inches of foam inside. It zips over the blocks, so six pieces feel like one bed.",
+    quilted: "One solid piece, quilted with wool, with a layer of foam inside. It zips over the blocks, so six pieces feel like one bed."
   },
   materialsTitle: "What each piece is",
   nextTitle: "What happens next",
@@ -95,20 +97,18 @@ export const WORDS = {
 /** The words in use. sheetHtml() swaps in the ones it is given, so the drawing and the maps read the same text. */
 let W = WORDS;
 
-/* ---------- Colors (design-system/color-glass.js, same as js/shared/block-bed.js) ---------- */
+/* ---------- Colors (js/shared/lineup.js: gray coils by support level, each foam in its bed's color) ---------- */
 
 export const COLORS = {
-  coil: "#E4C9D6", latex: "#F7D774", memory: "#F7A980", hybrid: "#F09BB8",
-  cover: { naturals: "#EBCB8B", performance: "#B9A6DE" },
-  base: "#BDB4AE", plum: "#5A2340", paper: "#FFF7F1"
+  coil: LINEUP.coil, latex: LINEUP.foam.latex, memory: LINEUP.foam.memory, hybrid: LINEUP.foam.hybrid,
+  cover: { smooth: "#C9C3D8", quilted: "#E0CFA6" },
+  base: "#BDB8B4", plum: "#3B3550", paper: "#FFF7F1"
 };
-export const FULLNESS = { Plush: 0.34, Medium: 0.6, Firm: 0.82, "Extra Firm": 0.98 };
-const TOP_FULLNESS = 0.16;
-export const MODEL_LAYERS = {
-  1: { support: "sheet", comfort: "zones", top: "sheet" },
-  2: { support: "zones", comfort: "sheet", top: "sheet" },
-  3: { support: "zones", comfort: "zones", top: "zones" }
-};
+export const FULLNESS = { Plush: 0.4, Medium: 0.66, Firm: 0.92 };
+const COIL_FULLNESS = 0.92, TOP_FULLNESS = 0.16;
+/** Every bed is built the same way: six coil blocks, six comfort blocks, one top piece. */
+const LAYER_FORM = { support: "zones", comfort: "zones", top: "sheet" };
+export const MODEL_LAYERS = { 1: LAYER_FORM, 2: LAYER_FORM, 3: LAYER_FORM };
 
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
@@ -116,17 +116,18 @@ const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
 const hex = c => "#" + c.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
 const mix = (a, b, t) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * t));
 
-/** A piece's solid color on paper: the material, deepened toward plum and filled in by how firm it is (as on the site). */
-export function pieceColor(material, fullness) {
-  const deep = mix(material, COLORS.plum, fullness * 0.26);
+/** A piece's solid color on paper: the material, deepened a little and filled in by how firm it is (as on the site).
+ *  A coil's gray already says how firm it is, so it is not deepened (deepen = 0). */
+export function pieceColor(material, fullness, deepen = 0.16) {
+  const deep = mix(material, COLORS.plum, fullness * deepen);
   return mix(COLORS.paper, deep, fullness * 0.9 + 0.06);
 }
 
 function pieceOf(build, layer, side, zone) {
   const s = build.sides[side] || build.sides[0];
-  if (layer === "support") return { material: "coil", level: s.support[zone], color: COLORS.coil, full: FULLNESS[s.support[zone]] };
+  if (layer === "support") return { material: "coil", level: s.support[zone], color: COLORS.coil[s.support[zone]] || COLORS.coil.Firm, full: COIL_FULLNESS, deepen: 0 };
   if (layer === "comfort") { const foam = s.foams?.[zone] || "memory"; return { material: foam, level: s.comfort[zone], color: COLORS[foam], full: FULLNESS[s.comfort[zone]] }; }
-  return { material: build.cover, level: "", color: COLORS.cover[build.cover], full: TOP_FULLNESS };
+  return { material: build.top, level: "", color: COLORS.cover[build.top] || COLORS.cover.smooth, full: TOP_FULLNESS };
 }
 
 /* ---------- The bed drawing: the block bed, as flat SVG for print ---------- */
@@ -156,11 +157,11 @@ export function blockBedSvg(build, { yaw = 32, pitch = 24, width = 620 } = {}) {
     const h = BED[layer];
     if (layers[layer] === "sheet") {
       const p = pieceOf(build, layer, 0, 1);
-      pieces.push({ layer, cx: 0, cz: 0, w: 60, d: 80, y, h, color: pieceColor(p.color, layer === "top" ? p.full : inkOf(p.full)), etch: layer === "support", glass: layer === "top", order: index + 1 });
+      pieces.push({ layer, cx: 0, cz: 0, w: 60, d: 80, y, h, color: pieceColor(p.color, layer === "top" ? p.full : inkOf(p.full), p.deepen), etch: layer === "support", glass: layer === "top", order: index + 1 });
     } else {
       for (const side of [0, 1]) for (const zone of [0, 1, 2]) {
         const p = pieceOf(build, layer, build.solo ? 0 : side, zone);
-        pieces.push({ layer, cx: (side ? 1 : -1) * 15, cz: (zone - 1) * 26.67, w: 29, d: 25.7, y, h, color: pieceColor(p.color, layer === "top" ? p.full : inkOf(p.full)), etch: layer === "support", glass: layer === "top", order: index + 1 });
+        pieces.push({ layer, cx: (side ? 1 : -1) * 15, cz: (zone - 1) * 26.67, w: 29, d: 25.7, y, h, color: pieceColor(p.color, layer === "top" ? p.full : inkOf(p.full), p.deepen), etch: layer === "support", glass: layer === "top", order: index + 1 });
       }
     }
     y += h + BED.gap;
@@ -243,7 +244,7 @@ function layerMap(build, layer) {
   const how = (MODEL_LAYERS[build.model] || MODEL_LAYERS[3])[layer];
   const cell = (side, zone, span) => {
     const p = pieceOf(build, layer, build.solo ? 0 : side, zone);
-    const bg = pieceColor(p.color, p.full), ink = p.full > 0.75 && layer !== "top" ? "#231F20" : "#231F20";
+    const bg = pieceColor(p.color, p.full, p.deepen), ink = p.full > 0.75 && layer !== "top" ? "#231F20" : "#231F20";
     const name = W.materials[p.material];
     const level = layer === "top" ? "" : `<b>${esc(p.level)}</b>`;
     return `<div class="cell sq${span ? " is-sheet" : ""}" style="background:${bg};color:${ink}${span ? ";grid-column:1 / -1;grid-row:1 / -1" : `;grid-column:${side + 1};grid-row:${zone + 1}`}">${level}<span>${esc(name)}</span></div>`;
@@ -280,8 +281,8 @@ export function sheetHtml(build, words) {
   const names = build.solo ? [build.names[0]] : build.names;
   const madeFor = build.anonymous ? W.title : build.solo ? fill(W.madeFor.one, { a: names[0] }) : fill(W.madeFor.two, { a: names[0], b: names[1] });
   const sleeps = (build.sleeps || []).slice(0, names.length).map((pose, i) => `<span><i class="dot" data-sleeper="${i}"></i>${esc(names[i])}, ${esc(W.sleeps[pose] || pose).toLowerCase()}</span>`).join("");
-  const usedFoams = [...new Set((build.solo ? [build.sides[0]] : build.sides).flatMap(s => (MODEL_LAYERS[build.model].comfort === "sheet" ? [s.foams[0]] : s.foams)))];
-  const glossary = ["coil", ...usedFoams, build.cover].map(key => `<li><i class="swatch sq" style="background:${pieceColor(key === build.cover ? COLORS.cover[key] : COLORS[key], key === build.cover ? 0.5 : 0.7)}"></i><div><strong>${esc(W.materials[key])}</strong><span>${esc(W.means[key])}</span></div></li>`).join("");
+  const usedFoams = [...new Set((build.solo ? [build.sides[0]] : build.sides).flatMap(s => s.foams))];
+  const glossary = ["coil", ...usedFoams, build.top].map(key => `<li><i class="swatch sq" style="background:${key === "coil" ? COLORS.coil.Firm : pieceColor(key === build.top ? COLORS.cover[key] : COLORS[key], key === build.top ? 0.5 : 0.7)}"></i><div><strong>${esc(W.materials[key])}</strong><span>${esc(W.means[key])}</span></div></li>`).join("");
   const store = build.store
     ? `<p class="store-name"><strong>${esc(build.store.name)}</strong></p><p>${esc(build.store.address)}<br>${esc(build.store.city)}, ${esc(build.store.region)} ${esc(build.store.zip)}<br>${esc(build.store.phone)}</p><p class="muted">${esc(W.walkIn)}</p>`
     : `<p>${esc(W.noStore)}</p>`;
@@ -297,7 +298,7 @@ export function sheetHtml(build, words) {
   <div class="hero">
     <p class="eyebrow">${esc(madeFor)}</p>
     <h1>${esc(modelName)} <span class="model-tag">${modelIcon(build.model)}<span>${esc(modelWords)}</span></span></h1>
-    <p class="facts"><span class="chip">${esc(W.editions[build.cover])}</span><span class="chip">${esc(W.sizes[build.size])}</span><span class="chip chip-quiet">${esc(build.solo ? W.sidesLine.one : W.sidesLine.two)}</span></p>
+    <p class="facts"><span class="chip">${esc(W.tops[build.top])}</span><span class="chip">${esc(W.sizes[build.size])}</span><span class="chip chip-quiet">${esc(build.solo ? W.sidesLine.one : W.sidesLine.two)}</span></p>
     ${sleeps ? `<p class="sleeps">${sleeps}</p>` : ""}
   </div>
 
@@ -326,7 +327,7 @@ export function sheetHtml(build, words) {
 <section class="page page-2">
   <header class="top top-small">
     <div class="logo logo-small">${build.assets?.logoSvg || "together bed"}</div>
-    <p class="kicker">${esc(modelName)} · ${esc(W.editions[build.cover])} · ${esc(W.sizes[build.size])} · ${esc(build.code)}</p>
+    <p class="kicker">${esc(modelName)} · ${esc(W.tops[build.top])} · ${esc(W.sizes[build.size])} · ${esc(build.code)}</p>
   </header>
 
   <section class="layers">

@@ -1,31 +1,12 @@
 /**
- * Bed lines and pre-builds.
- * A recommendation is per zone. A pre-build has one comfort feel and one
- * support feel for a whole side. These helpers connect the two and decide
- * which product line a bed belongs to.
+ * Pre-builds.
+ * A recommendation is per zone. A pre-build (a kit) has one comfort feel and one support feel for a
+ * whole side. These helpers connect the two.
  *
- * The three models (Patrick 2026-11-29, labels 2026-11-30):
- * Line 1 Fit, "zoned comfort": comfort by zone over one support sheet across the whole bed. Ordered online.
- * Line 2 Tailored, "zoned support": support by zone under one comfort sheet across the whole bed. Built in store.
- * Line 3 Bespoke, "fully zoned": comfort and support both by zone. Built in store.
+ * Which of the three beds a build is no longer depends on its levels (lineup of 2026-12-02): all three
+ * beds are built the same way, and a bed is named for its foam and its top. See js/shared/lineup.js.
  */
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "./constants.js";
-
-const allSame = values => values.every(value => value === values[0]);
-
-/** Product line (1, 2 or 3) for one side of the bed. */
-export function lineForSide(side) {
-  if (allSame(side.support)) return 1;
-  return allSame(side.comfort) ? 2 : 3;
-}
-
-/** A bed needs the highest line that either of its sides needs. */
-export function lineForBed(sides) {
-  return Math.max(...sides.map(lineForSide));
-}
-
-/** The layer a model makes in one piece per side: Fit's support, Tailored's comfort. Bespoke zones both. */
-export const wholeLayer = lineId => ({ 1: "support", 2: "comfort" })[lineId] || null;
 
 /** Middle value of a list of feels, on that feel's soft-to-firm scale. */
 export function typicalLevel(values, scale) {

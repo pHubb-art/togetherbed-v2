@@ -2,17 +2,16 @@
  * Explore our presets (presets/index.html, written by tools/build-presets.mjs): a character select.
  * - The picked sleeper stands large in their looping idle clip. Picking another slides the lineup
  *   left or right, like a game's player select. Arrows on the stage and arrow keys step through.
- * - Next to them: their side of the bed in glass (the other side is left for a partner), the bed line
- *   it makes and the price. Beside that: their stats as bars.
+ * - Next to them: their side of the bed in blocks (gray coils, comfort blocks in the foam's color), on any
+ *   of the three beds, with the price. Beside that: their stats as bars.
  * - Height and weight sliders find the closest of the twelve bodies (women or men), so the
  *   character, the stats and the bed all change as you drag. The pose switch re-lays the layers.
  * - "See their build": a tour where their side goes together piece by piece, base first,
- *   then support zone by zone, comfort, the cover, and last which of the three beds it is.
+ *   then support zone by zone, comfort zone by zone, the one solid top, and last the bed it makes.
  * The address carries who you're looking at (?who=3w) and the tour (&view=build), so Back and a
  * shared link both work. Nothing is saved.
  */
-import { typicalLevel } from "../fit/bed-lines.js";
-import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
+import { modelOf } from "../shared/lineup.js";
 import { cubeSideHtml, dropBlocks } from "../shared/cube-bed.js";
 import { encodeBed } from "../shared/bed-code.js";
 import { modelTagHtml } from "../shared/model-tag.js";
@@ -40,21 +39,14 @@ const clip = (who, kind) => data.clips?.[who.id]?.[kind] || `${toRoot}img/charac
 
 /* ---------- One side of the bed, as levels ---------- */
 const sideFor = (body, pose) => ({ comfort: body.levels[pose].map(([top]) => top), support: body.levels[pose].map(([, support]) => support) });
-/* The three models (Patrick 2026-11-29): Fit (zoned comfort) = one support under the side, comfort by zone;
-   Tailored (zoned support) = support by zone, one comfort layer; Bespoke (fully zoned) = every block by zone.
-   The best match is the simplest model that holds what this body needs. */
-const varies = levels => levels.some(level => level !== levels[0]);
-const bestLine = side => varies(side.support) ? (varies(side.comfort) ? 3 : 2) : 1;
-function shapeFor(side, lineId) {
-  if (lineId === 1) return { comfort: side.comfort, support: side.support.map(() => typicalLevel(side.support, SUPPORT_LEVELS)) };
-  if (lineId === 2) return { comfort: side.comfort.map(() => typicalLevel(side.comfort, COMFORT_LEVELS)), support: side.support };
-  return side;
-}
+/* The three beds (lineup of 2026-12-02) are built the same way, so a sleeper's levels are the same on each:
+   what changes is the foam in their comfort blocks and the top. Performance shows first. */
+const DEFAULT_LINE = 2;
 const lineById = id => data.lines.find(line => line.id === id);
-/** The model being shown (the one picked, else the best match) and their side shaped for it */
+/** The bed being shown (the one picked, else Performance) and their side on it */
 function onModel(body, pose, picked) {
-  const need = sideFor(body, pose), best = bestLine(need), line = lineById(picked || best);
-  return { need, best, line, side: shapeFor(need, line.id) };
+  const side = sideFor(body, pose), line = lineById(picked || DEFAULT_LINE);
+  return { line, side };
 }
 const STEP = { Plush: 1, Medium: 2, Firm: 3, "Extra Firm": 4 };
 const average = levels => levels.reduce((sum, level) => sum + STEP[level], 0) / levels.length;
@@ -63,7 +55,7 @@ const average = levels => levels.reduce((sum, level) => sum + STEP[level], 0) / 
 const address = (id, view) => `?who=${id}${state.line ? `&bed=${state.line}` : ""}${view ? `&view=${view}` : ""}`;
 
 /* ---------- The select screen ---------- */
-const state = { who: null, pose: null, height: 0, weight: 0, line: 0 };   // line 0 = best match
+const state = { who: null, pose: null, height: 0, weight: 0, line: 0 };   // line 0 = not picked yet (Performance shows)
 
 /* The cut-out clips on the stage, drawn every animation frame while they are on the page */
 const cutouts = new Set();
@@ -126,26 +118,24 @@ function renderStats() {
   ].join("");
 }
 
-/* Their side as the cube bed (Patrick, 2026-11-30): true-size glass blocks, firmer = darker, so every body type
-   and every model shows its own build. A layer that is one piece on this model is one long block. */
-const WHOLE = { 1: { support: true, top: true }, 2: { comfort: true, top: true }, 3: {} };
-function cubeFor(who, side, lineId, options = {}) {
-  const top = WHOLE[lineId].top ? side.comfort.map(() => typicalLevel(side.comfort, COMFORT_LEVELS)) : side.comfort;
-  return cubeSideHtml({ support: side.support, comfort: side.comfort, top }, { comfortColor: who.id.endsWith("w") ? "rose" : "apricot", blocks: true, whole: WHOLE[lineId], extra: "select-cube", ...options });
+/* Their side as the cube bed (Patrick, 2026-11-30): true-size blocks, gray coils and comfort blocks in the
+   bed's foam color, firmer = fuller. The select screen shows the two layers you can change; the tour adds the top. */
+function cubeFor(side, lineId, options = {}) {
+  return cubeSideHtml(side, { foam: modelOf(lineId).foam, blocks: true, extra: "select-cube", ...options });
 }
 function renderBuild({ fresh = true } = {}) {
-  const { who, pose } = state, body = bodyOf(who), { side, line, best } = onModel(body, pose, state.line);
+  const { who, pose } = state, body = bodyOf(who), { side, line } = onModel(body, pose, state.line);
   const code = encodeBed({ sides: [side, side], line: line.id });
-  build.innerHTML = `${cubeFor(who, side, line.id)}
+  build.innerHTML = `${cubeFor(side, line.id)}
     <p class="select-cube-name">${escape(fill(text.sideOf, { name: who.name }))}</p>
     <fieldset class="seg-group select-model">
       <legend>${escape(text.bedLabel)}</legend>
       <div class="seg-row well" style="--seg-count:3">${data.lines.map(each =>
-        `<label class="seg"><input type="radio" name="line" value="${each.id}"${each.id === line.id ? " checked" : ""}><span>${escape(each.name)}<small>${modelTagHtml(each.code, each.id)}</small>${each.id === best ? `<em class="seg-best">${escape(text.best)}</em>` : ""}</span></label>`).join("")}</div>
+        `<label class="seg"><input type="radio" name="line" value="${each.id}"${each.id === line.id ? " checked" : ""}><span>${escape(each.name)}<small>${modelTagHtml(each.code, each.id)}</small></span></label>`).join("")}</div>
     </fieldset>
     <div class="select-line">
       <p class="select-line-name"><a href="${toRoot}beds/${line.slug}/">${escape(line.name)} ${modelTagHtml(line.code, line.id)}</a> <span class="num">${escape(fill(text.from, { price: money(line.fromPrice) }))}</span></p>
-      <p class="select-line-shape">${escape(fill(text.shape[line.id], { support: side.support[0].toLowerCase(), comfort: side.comfort[0].toLowerCase() }))}</p>
+      <p class="select-line-shape">${escape(text.shape[line.id])}</p>
       <p class="select-line-code">${escape(text.codeLabel)} <a class="num" href="${toRoot}build/?code=${code}">${code}</a></p>
     </div>`;
   dropBlocks(build, { quiet: !fresh || still.matches, gap: 70 });
@@ -310,8 +300,8 @@ function levelsInWords(levels) {
 
 /** Their side (left) and the empty side for their partner (right), three zones head to foot. */
 function bedHtml() {
-  const { who, body, pose, step } = current, { side, line } = onModel(body, pose, state.line);
-  return cubeFor(who, side, line.id, { upTo: Math.min(step, 3) + 1, extra: "tour-cube" });
+  const { body, pose, step } = current, { side, line } = onModel(body, pose, state.line);
+  return cubeFor(side, line.id, { top: modelOf(line.id).top, upTo: Math.min(step, 3) + 1, extra: "tour-cube" });
 }
 
 function stepWords() {

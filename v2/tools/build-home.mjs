@@ -48,49 +48,14 @@ const words = (block, { level = 2, from = 0, to = 1, name = "" } = {}) => `<div 
           ${h(level, block.headline)}${block.body ? `\n          <p>${escapeHtml(block.body)}</p>` : ""}
         </div>`;
 
-/* ---------- Glass ----------
-   A zone of the bed is a small pile of three glass panes: support, comfort and top.
-   They sit off-center on purpose, so the layers underneath show at the edges.
-   Each pane drops in on its own as you scroll (its number is --n; the script turns scroll into --k). */
-const LAYER_COLORS = story.layers.colors;
-// A loose card deck: every pane is the same size (one zone, 30 by about 27 inches), and each one
-// is nudged a little off the one below so its edges peek out. [x %, y %, turn in degrees]
-const SCATTER = [[-2.5, 2, -1.5], [2.5, -1.5, 1.2], [-1, -2.5, -0.8], [2.5, 1.5, 1.8], [-2, -1, -1.2], [1.5, 2.5, 1], [-1.5, 1.5, 1.5], [2, -2, -1.8], [-2.5, -1.5, 0.8]];
-function zonesHtml(who, color, { dealt = true, notes = null } = {}) {
-  const fullness = story.layers[who];
-  const zones = [0, 1, 2].map(zone => {
-    const panes = [0, 1, 2].map(layer => {
-      const [x, y, turn] = SCATTER[(zone * 3 + layer + (who === "him" ? 4 : 0)) % SCATTER.length];
-      const paneColor = story.layers.materials?.[who]?.[layer]?.[zone] || (LAYER_COLORS[layer] === "SLEEPER" ? color : LAYER_COLORS[layer]);
-      return `<i class="pane sq${layer === 0 ? " is-coil" : ""}" style="--c:var(--color-${paneColor});--a:${(0.42 + fullness[layer][zone] * 0.55).toFixed(2)};--x:${x}%;--y:${y}%;--turn:${turn}deg;--n:${layer * 3 + zone}"></i>`;
-    }).join("");
-    const note = notes ? `<span class="zone-note" style="--i:${zone}">${escapeHtml(notes[zone])}</span>` : "";
-    return `<div class="zone">${panes}${note}</div>`;
-  }).join("");
-  return `<div class="zones zones-${who}${dealt ? " is-dealt" : ""}" aria-hidden="true">${zones}</div>`;
-}
 /**
- * A bed lying on the floor in perspective: you stand at its foot, eye level, looking down along it.
- * Each zone (30 by about 27) holds its three layers as loose glass cards stacked on top of each other,
- * support at the bottom. "cols" is one side (1) or both sides (2). The cards drop in one by one (--n).
- */
-function bedHtml(sides) {
-  const rows = [0, 1, 2].map(zone => sides.map(([who, color]) => {
-    const fullness = story.layers[who];
-    const panes = [0, 1, 2].map(layer => {
-      const [x, y, turn] = SCATTER[(zone * 3 + layer + (who === "him" ? 4 : 0)) % SCATTER.length];
-      const paneColor = story.layers.materials?.[who]?.[layer]?.[zone] || (LAYER_COLORS[layer] === "SLEEPER" ? color : LAYER_COLORS[layer]);
-      return `<i class="pane sq${layer === 0 ? " is-coil" : ""}" style="--c:var(--color-${paneColor});--a:${(0.42 + fullness[layer][zone] * 0.55).toFixed(2)};--x:${x / 2}%;--y:${y / 2}%;--turn:${turn / 2}deg;--z:${layer};--n:${layer * 3 + zone}"></i>`;
-    }).join("");
-    return `<span class="bed-cell side-${who}">${panes}</span>`;
-  }).join("")).join("");
-  return `<div class="bed3d" style="--cols:${sides.length}" aria-hidden="true"><div class="bed-plane">${rows}</div></div>`;
-}
-/**
- * One side of the bed built in the page beside its sleeper (Patrick, 2026-11-30): as they slide the four
- * controls on the glass in their clip, the four layers land one by one, bottom up. True to size: a side is
- * 30 inches wide and 80 long, three zones of 30 by 27, each zone its own near-square block. Bottom up: base
- * foam 1 inch, coil support 8, comfort 3, top 3 (js/shared/cube-bed.js). 1 inch = 0.85cqi (the box width).
+ * One side of the bed built in the page beside its sleeper (Patrick, 2026-11-30): as they slide the
+ * controls on the glass in their clip, the blocks land one by one, bottom up. True to size: a side is
+ * 30 inches wide and 80 long, three zones of 30 by 27, each zone its own near-square block. Bottom up: the
+ * gray base, three coil blocks, three comfort blocks (js/shared/cube-bed.js). These are the two layers a
+ * sleeper chooses, so the one-piece top is not here: it arrives in the build scene. 1 inch = 0.85cqi.
+ * This is where the story says "a bed for each part of your body" (Patrick, 2026-12-02): as each comfort
+ * block lands, its line lights up beside the bed: her shoulders, her hips, her feet.
  * While the camera is close it builds block by block on its own small frame, clear of the film; data-build
  * holds the clip second each block lands and, last, when the wide shot arrives: then the frame falls away,
  * the side rises big into the space where they look, and their build is named (js/story/main.js buildFrom).
@@ -98,26 +63,31 @@ function bedHtml(sides) {
 const FRONT_AT = 4.6;   // the camera has come round to the front
 const INCH = 0.85;   // cqi per inch
 /* Their builds come from the Sleep Fit body types (data/fit-presets.json): Elena is body 03 sleeping on her side,
-   Nico is body 08 sleeping on his back. Each zone is [top, support]; both comfort layers take the top level.
-   Firmer = fuller, darker glass, so his side reads as a different construction from hers at a glance. */
+   Nico is body 08 sleeping on his back. Each zone is [comfort, support]. Coils are gray, darker when firmer;
+   comfort blocks take their foam's color (data/pages.json herSide.foam, hisSide.foam), fuller when firmer,
+   so his side reads as a different construction from hers at a glance. */
 const fitBodies = readData("fit-presets").bodies;
 const SLEEPERS = { her: { body: 3, position: "side" }, him: { body: 8, position: "back" } };
 function sleeperSide(who) {
   const levels = fitBodies.find(body => body.id === SLEEPERS[who].body).levels[SLEEPERS[who].position];
-  const tops = levels.map(zone => zone[0]);
-  return { support: levels.map(zone => zone[1]), comfort: tops, top: tops };
+  return { support: levels.map(zone => zone[1]), comfort: levels.map(zone => zone[0]) };
 }
-// One block lands at a time, bottom up: the base, then support, comfort and top, head to foot.
-const BLOCK_TIMES = Array.from({ length: 10 }, (_, index) => (0.8 + index * 0.82).toFixed(2)).concat("9.0").join(",");
-const sideSlabs = (who, comfortColor, blocks = true) => cubeSlabsHtml(sleeperSide(who), { comfortColor, blocks });
-function sideBedHtml(who, comfortColor) {
+// One block lands at a time, bottom up: the base, then the coil blocks and the comfort blocks, head to foot.
+const BLOCKS = 7, FIRST_COMFORT = 4;
+const BLOCK_TIMES = Array.from({ length: BLOCKS }, (_, index) => (0.8 + index * 1.17).toFixed(2)).concat("9.0").join(",");
+const FOAM_OF = { her: story.herSide.foam, him: story.hisSide.foam };
+const sideSlabs = (who, blocks = true) => cubeSlabsHtml(sleeperSide(who), { foam: FOAM_OF[who], blocks });
+/** "Her shoulders: Plush" and so on: one line per zone, lit as that zone's comfort block lands. */
+const picksHtml = block => `<ol class="side-picks" data-first="${FIRST_COMFORT}">${block.zones.map((zone, index) =>
+  `<li style="--i:${index}"><b>${escapeHtml(zone)}</b><span>${escapeHtml(block.picks[index])}</span></li>`).join("")}</ol>`;
+function sideBedHtml(who) {
   const tag = story.layers.tags[who];
-  return `<div class="side3d cube3d side3d-${who}${who === "him" ? " is-mirrored" : ""}" aria-hidden="true" data-build="${BLOCK_TIMES}" data-front="${FRONT_AT}" style="--in:${INCH}cqi"><i class="side-frame mold"></i><div class="block-rig">${sideSlabs(who, comfortColor)}</div><p class="side-tag"><b>${escapeHtml(tag.title)}</b><span>${escapeHtml(tag.body)}</span></p></div>
+  return `<div class="side3d cube3d side3d-${who}${who === "him" ? " is-mirrored" : ""}" aria-hidden="true" data-build="${BLOCK_TIMES}" data-front="${FRONT_AT}" style="--in:${INCH}cqi"><i class="side-frame mold"></i><div class="block-rig">${sideSlabs(who)}</div><p class="side-tag"><b>${escapeHtml(tag.title)}</b><span>${escapeHtml(tag.body)}</span></p></div>
         <p class="look-tag look-tag-${who}" aria-hidden="true"><b>${escapeHtml(tag.title)}</b><span>${escapeHtml(tag.body)}</span></p>`;
 }
 /** Two people, two kinds of comfort (the gap scene): their two cube sides are there from the start, a little apart, each
     named in a glass tag above it; with "One bed, built for both" they slide together and line up. */
-const queenHtml = () => `<div class="cube3d queen3d" aria-hidden="true"><div class="block-rig"><div class="queen-half queen-her">${sideSlabs("her", "rose", false)}</div><div class="queen-half queen-him">${sideSlabs("him", "apricot", false)}</div></div><p class="queen-names"><span class="queen-name queen-name-her">${escapeHtml(story.layers.tags.her.name)}</span><span class="queen-name queen-name-him">${escapeHtml(story.layers.tags.him.name)}</span></p><p class="queen-people" style="--still:url('${media(story.gap.clip)}.webp')"><span class="gap-part gap-part-her"><canvas></canvas></span><span class="gap-part gap-part-him"><canvas></canvas></span></p></div>`;
+const queenHtml = () => `<div class="cube3d queen3d" aria-hidden="true"><div class="block-rig"><div class="queen-half queen-her">${sideSlabs("her", false)}</div><div class="queen-half queen-him">${sideSlabs("him", false)}</div></div><p class="queen-names"><span class="queen-name queen-name-her">${escapeHtml(story.layers.tags.her.name)}</span><span class="queen-name queen-name-him">${escapeHtml(story.layers.tags.him.name)}</span></p><p class="queen-people" style="--still:url('${media(story.gap.clip)}.webp')"><span class="gap-part gap-part-her"><canvas></canvas></span><span class="gap-part gap-part-him"><canvas></canvas></span></p></div>`;
 /** Callouts: a colored dot for each layer (or side) and what it does. They drop in under the words. */
 const calloutsHtml = (items, colors) => `<ol class="callouts">${items.map(([name, text], index) =>
   `<li style="--i:${index}"><i class="dot" style="--c:var(--color-${colors[index]})"></i><span><b>${escapeHtml(name)}</b> ${escapeHtml(text)}</span></li>`).join("")}</ol>`;
@@ -166,8 +136,8 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
         ${accents("rose", "lilac")}
         ${words(story.herClose)}`)}
       ${scene("her-side", "her", 1, story.herSide, `${clipHtml(story.herSide)}
-        ${sideBedHtml("her", "rose")}
-        ${words(story.herSide)}`, " scene-side scene-orbit")}
+        ${sideBedHtml("her")}
+        ${words2(story.herSide, picksHtml(story.herSide))}`, " scene-side scene-orbit")}
       ${scene("him", "him", 1, story.him, `${clipHtml(story.him)}
         ${accents("apricot", "honey")}
         ${words(story.him)}`, "", "sheet")}
@@ -175,12 +145,12 @@ const storyHtml = `<div class="story" id="story" data-acts="${escapeHtml(JSON.st
         ${accents("apricot", "lilac")}
         ${words(story.himClose)}`, " is-flipped")}
       ${scene("his-side", "him", 1, story.hisSide, `${clipHtml(story.hisSide)}
-        ${sideBedHtml("him", "apricot")}
-        ${words(story.hisSide)}`, " scene-side scene-orbit is-flipped")}
+        ${sideBedHtml("him")}
+        ${words2(story.hisSide, picksHtml(story.hisSide))}`, " scene-side scene-orbit is-flipped")}
       ${scene("gap", "both", 2, story.gap, `${clipHtml(story.gap)}
         ${queenHtml()}
         ${words(story.gap, { to: 0.42 })}
-        ${words2(story.overlap, calloutsHtml(story.overlap.callouts, ["rose", "apricot"]), { from: 0.56 })}`, "", "sheet")}
+        ${words2(story.overlap, calloutsHtml(story.overlap.callouts, [story.herSide.foam, story.hisSide.foam]), { from: 0.56 })}`, "", "sheet")}
       ${scene("build", "bed", story.build.steps.length - 0.5, {}, `<div class="build-bed" id="bed-stage">
           <img src="${toRoot}img/bed-poster.webp" width="1200" height="900" alt="The together bed" loading="lazy" decoding="async">
           <canvas id="bed-canvas" aria-hidden="true"></canvas>

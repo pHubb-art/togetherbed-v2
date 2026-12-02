@@ -1,9 +1,11 @@
-/* The cube bed (Patrick, 2026-11-30): one side of the bed, true to size, in glass. 30 inches wide, three
-   zones of 27 head to foot; bottom up a 1 inch base, 8 inch coils, a 3 inch comfort layer and a 3 inch top.
-   Firmer = fuller, darker glass, so a soft side and a firm side read as different builds at a glance.
-   A layer that is one piece for the whole side (the base always; support on Fit; the comfort layers on
-   Tailored; the top on Fit and Tailored) is drawn as one long block. Styles: css/components.css (.cube3d).
-   Runs in the browser and in the build tools (no DOM). */
+/* The cube bed (Patrick, 2026-11-30; lineup of 2026-12-02): one side of the bed, true to size, in glass.
+   30 inches wide, three zones of 27 head to foot. Bottom up: a 1 inch gray base, three 8 inch butterfly coil
+   blocks, three 4 inch comfort blocks and, when asked for, the one-piece top.
+   Color says what a block is made of: coils are gray (light, medium, heavier: one gray per support level),
+   comfort blocks take their foam's color (latex oat, memory foam blue, hybrid foam purple) and are fuller the
+   firmer they are. The top is one solid piece; builders leave it off, because it is not a choice.
+   Styles: css/components.css (.cube3d). Runs in the browser and in the build tools (no DOM). */
+import { COLORS, coilColor, foamColor } from "./lineup.js";
 export const FIRMNESS = { Plush: 0.2, Medium: 0.45, Firm: 0.72, "Extra Firm": 0.92 };
 const GAP = 0.8, MIN = 1.5;   // inches between layers; thinnest a layer is drawn
 /* Where each block flies in from (cqi, in the bed's own space) and how far it is turned: like a brick
@@ -15,23 +17,26 @@ const faces = coil => ["front", "back", "left", "right", "top", "bottom"].map(fa
   `<i class="face face-${face}${coil && face !== "top" && face !== "bottom" ? " is-coil" : ""}"></i>`).join("");
 
 /**
- * side: { support: [3 levels], comfort: [3 levels], top: [3 levels] } (levels are words: Plush ... Extra Firm)
- * options: comfortColor (a palette name), blocks (each block starts hidden and drops in with .is-in),
- *          upTo (how many layers, bottom up, are there yet: 1 base ... 4 top),
- *          whole: { support, comfort, top } (true = one piece for the side)
+ * side: { support: [3 levels], comfort: [3 levels] } (levels are words: Plush ... Extra Firm)
+ * options: foam (one foam for the side, or a list of three, head to foot), top ("smooth" or "quilted": draws
+ *          the one-piece top; leave out for a builder), blocks (each block starts hidden and drops in with
+ *          .is-in), upTo (how many layers, bottom up, are there yet: 1 base, 2 support, 3 comfort, 4 top)
  */
-export function cubeSlabsHtml(side, { comfortColor = "rose", blocks = false, whole = {}, upTo = 4 } = {}) {
+export function cubeSlabsHtml(side, { foam = "memory", top = null, blocks = false, upTo = 4 } = {}) {
+  const foams = Array.isArray(foam) ? foam : [foam, foam, foam];
   const layers = [
-    ["base", "#bdb4ae", [0.7, 0.7, 0.7], 1, true],
-    ["support", "var(--color-honey)", side.support.map(level => FIRMNESS[level] ?? 0.5), 8, Boolean(whole.support)],
-    ["comfort", `var(--color-${comfortColor})`, side.comfort.map(level => FIRMNESS[level] ?? 0.5), 3, Boolean(whole.comfort)],
-    ["top", "var(--color-lilac)", (side.top || side.comfort).map(level => FIRMNESS[level] ?? 0.5), 3, Boolean(whole.top)]
+    { name: "base", inches: 1, whole: true, colors: [COLORS.base], alphas: [0.8] },
+    { name: "support", inches: 8, colors: side.support.map(coilColor), alphas: side.support.map(level => 0.55 + (FIRMNESS[level] ?? 0.5) * 0.35) },
+    { name: "comfort", inches: 4, colors: foams.map(foamColor), alphas: side.comfort.map(level => FIRMNESS[level] ?? 0.5) },
+    ...(top ? [{ name: "top", inches: 2, whole: true, colors: [COLORS.top[top] || COLORS.top.smooth], alphas: [0.85] }] : [])
   ];
   let y = 0;
-  return layers.slice(0, upTo).map(([name, color, alphas, inches, isWhole], index) => {
-    const height = Math.max(MIN, inches), zones = isWhole ? [1] : [0, 1, 2];
-    const html = `<div class="slab slab-${name}${isWhole ? " is-whole" : ""}" style="--c:${color};--y:calc(${y.toFixed(2)} * var(--in));--sh:calc(${height.toFixed(2)} * var(--in));--z:${index}">${zones.map(zone =>
-      `<div class="zone${blocks ? " blk" : ""}" style="--i:${zone - 1};--a:${alphas[zone].toFixed(2)}${blocks ? `;${flight(index * 3 + zone)}` : ""}">${faces(name === "support")}</div>`).join("")}</div>`;
+  return layers.slice(0, upTo).map((layer, index) => {
+    const height = Math.max(MIN, layer.inches), zones = layer.whole ? [1] : [0, 1, 2];
+    const html = `<div class="slab slab-${layer.name}${layer.whole ? " is-whole" : ""}" style="--y:calc(${y.toFixed(2)} * var(--in));--sh:calc(${height.toFixed(2)} * var(--in));--z:${index}">${zones.map(zone => {
+      const at = layer.whole ? 0 : zone;
+      return `<div class="zone${blocks ? " blk" : ""}" style="--i:${zone - 1};--c:${layer.colors[at]};--a:${layer.alphas[at].toFixed(2)}${blocks ? `;${flight(index * 3 + zone)}` : ""}">${faces(layer.name === "support")}</div>`;
+    }).join("")}</div>`;
     y += height + GAP;
     return html;
   }).join("");

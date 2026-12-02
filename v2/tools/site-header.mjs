@@ -48,15 +48,15 @@ const lineOf = bed => beds.lines.find(each => each.id === bed.line);
 
 /* What search can find. Written once per build; the search panel fetches it the first time it opens. */
 const searchIndex = [
-  ...pages.beds.map(bed => { const line = lineOf(bed); return { t: `${line.name}, ${bed.code.toLowerCase()}`, d: bed.tagline, k: `bed mattress ${line.where} ${money(line.fromPrice)}`, u: `beds/${bed.slug}/`, i: photos[bed.tile].files["800"] }; }),
+  ...pages.beds.map(bed => { const line = lineOf(bed); return { t: `${line.name}, ${bed.code.toLowerCase()}`, d: bed.tagline, k: `bed mattress ${line.foam} foam ${line.top} top ${line.where} ${money(line.fromPrice)}`, u: `beds/${bed.slug}/`, i: photos[bed.tile].files["800"] }; }),
   ...["sheets", "pillows", "protectors"].flatMap(kind => pure[kind].products.map(product => ({ t: product.name, d: product.line, k: `${kind} purecare ${product.group} ${(product.colors || []).map(([name]) => name).join(" ")} ${(product.fills || []).join(" ")}`, u: `${kind}/${product.h}/`, i: pureImg(product.img[0], 400) }))),
   { t: "Sleep Fit", d: "Answer a few questions about each of you and get your build code.", k: "fitting quiz build your bed customize code", u: "fit/" },
-  { t: "Build it yourself", d: "Skip the questions and change every layer of our standard bed.", k: "configurator manual custom standard layers zones", u: "configure/" },
+  { t: "Build it yourself", d: "Skip the questions and change every layer of our standard bed.", k: "configurator manual custom standard layers zones blocks foam swap", u: "configure/" },
   { t: "Shop all", d: "Beds, sheets, pillows and mattress protectors in one place.", k: "shop all everything products store buy catalog", u: "shop/" },
   { t: "Explore our presets", d: "Twenty-four sleepers and the beds we'd build them, layer by layer.", k: "presets characters body types people examples sleepers builds tour", u: "presets/" },
   { t: "Enter your pattern", d: "See any bed from its nine-character pattern. No sign-in.", k: "pattern code build code bed code lookup look up receipt order see my bed", u: "build/" },
-  { t: "Compare the three beds", d: "Fit, Tailored and Bespoke side by side.", k: "compare models layers zones", u: "compare/" },
-  { t: "Inside the bed", d: "Every layer, piece by piece: coils, comfort, zipper, swap.", k: "inside layers butterfly coil latex foam zipper swap no glue support comfort", u: "inside/" },
+  { t: "Compare the three beds", d: "Hybrid, Performance and Natural side by side.", k: "compare models foam latex memory hybrid top quilted smooth", u: "compare/" },
+  { t: "Inside the bed", d: "Every layer, piece by piece: coils, comfort blocks, the solid top, zipper, swap.", k: "inside layers butterfly coil latex foam zipper swap no glue support comfort", u: "inside/" },
   { t: "Stores", d: "Lie on it before you decide.", k: "stores try in store near me showroom", u: "stores/" },
   { t: "Sheets", d: "PureCare sheets for both of you.", k: "sheets purecare bedding", u: "sheets/" },
   { t: "Pillows", d: "A pillow for each side.", k: "pillows purecare", u: "pillows/" },
@@ -82,7 +82,7 @@ const photoCard = ({ href, img, alt = "", title, line, meta = "", current = "" }
 
 /**
  * @param nav      labels from data/copy.json ("nav")
- * @param current  id of the page being built ("home", "bed-fit", "fit", "inside", "stores", "sheets" ...)
+ * @param current  id of the page being built ("home", "bed-natural", "fit", "inside", "stores", "sheets" ...)
  * @param toRoot   path from that page back to the site root: "./", "../" or "../../"
  */
 export function siteHeaderHtml(nav, current, toRoot) {
@@ -95,18 +95,15 @@ export function siteHeaderHtml(nav, current, toRoot) {
      each (photo on top, words underneath, never over the photo), then a strip of things to learn.
      Bedding: the three kinds with a line each, best sellers on soft tiles so white product shots stand out,
      and a tip that ties bedding back to each side of the bed. */
-  const layersLine = layers => layers.map((n, i) => {
-    const name = ["support", "comfort", "top"][i];
-    return n === 1 ? `one-piece ${name}` : `zoned ${name}`;
-  }).join(" · ").replace(/^./, first => first.toUpperCase());
+  const feelOf = line => beds.materials.find(material => material.id === line.foam)?.feel || "";
   const bedCards = pages.beds.map(bed => {
     const line = lineOf(bed), photo = photos[bed.tile];
     return `<a class="mega-bed" href="${toRoot}beds/${bed.slug}/"${here(`bed-${bed.slug}`)}>
               <span class="mega-bed-photo"><img src="${toRoot}${photo.files["800"]}" alt="" loading="lazy" decoding="async" width="600" height="400"></span>
               <span class="mega-bed-text">
                 <strong class="mega-bed-name">${escapeHtml(line.name)}</strong>
-                <span class="mega-bed-sub">${modelTagHtml(bed.code, bed.layers)}</span>
-                <span class="mega-bed-layers">${escapeHtml(layersLine(bed.layers))}</span>
+                <span class="mega-bed-sub">${modelTagHtml(bed.code, bed.line)}</span>
+                <span class="mega-bed-layers">${escapeHtml(feelOf(line))}</span>
                 <span class="mega-bed-tag">${escapeHtml(bed.tagline)}</span>
                 <span class="mega-bed-price num">${escapeHtml(nav.from)} ${money(line.fromPrice)}</span>
                 <span class="mega-bed-extra"><span class="pill">${escapeHtml(nav.where[line.where])}</span></span>
@@ -129,10 +126,10 @@ export function siteHeaderHtml(nav, current, toRoot) {
               <span>${escapeHtml(nav.fitBody)}</span>
               <span class="btn">Start Sleep Fit</span>
             </a>
-            ${quickLinks([[nav.manual, `${toRoot}configure/`, "setup", "Start from our standard bed"], [nav.presets, `${toRoot}presets/`, "body", "24 sleepers and their beds"], [nav.lookup, `${toRoot}build/`, "code", "See any bed from its code"]])}
+            ${quickLinks([[nav.manual, `${toRoot}configure/`, "setup", "Change any block or its foam"], [nav.presets, `${toRoot}presets/`, "body", "24 sleepers and their beds"], [nav.lookup, `${toRoot}build/`, "code", "See any bed from its code"]])}
           </div>
           <div class="mega-main">
-            <div class="mega-head"><p class="menu-label">Three beds, one idea: each side is built for who sleeps there</p><a class="mega-all" href="${toRoot}shop/?dept=beds">${escapeHtml(nav.allMattresses)} →</a></div>
+            <div class="mega-head"><p class="menu-label">Three beds, one build: pick your foam, each side is built for who sleeps there</p><a class="mega-all" href="${toRoot}shop/?dept=beds">${escapeHtml(nav.allMattresses)} →</a></div>
             <div class="mega-beds">${bedCards}</div>
             ${learnStrip([[nav.compare, `${toRoot}compare/`, "compare"], [nav.inside, `${toRoot}inside/`, "layers"], ["Your trial", `${toRoot}help/trial/`, "trial"], ["Delivery", `${toRoot}help/delivery/`, "truck"], [nav.stores, `${toRoot}stores/`, "store"]])}
           </div>`);
@@ -180,7 +177,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
     return `<li><a class="menu-bed" href="${toRoot}beds/${bed.slug}/"${here(`bed-${bed.slug}`)}>
             <span class="frame mold"><img class="sq" src="${toRoot}${photo.files["800"]}" width="${photo.width}" height="${photo.height}" alt="" loading="lazy" decoding="async"></span>
             <span class="menu-bed-text">
-              <strong>${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.layers)}</strong>
+              <strong>${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.line)}</strong>
               <span>${escapeHtml(bed.tagline)}</span>
               <span class="menu-bed-meta"><span class="num">${escapeHtml(nav.from)} ${money(line.fromPrice)}</span><span class="pill">${escapeHtml(nav.where[line.where])}</span></span>
             </span>

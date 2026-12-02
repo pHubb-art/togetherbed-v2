@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { encodeBed, decodeBed, tidyCode, MODEL_LAYERS } from "../js/shared/bed-code.js";
+import { encodeBed, decodeBed, tidyCode } from "../js/shared/bed-code.js";
+import { MODELS, MODEL_IDS } from "../js/shared/lineup.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../js/fit/constants.js";
 
 const side = (comfort, support) => ({ comfort, support });
@@ -9,30 +10,48 @@ const nico = side(["Medium", "Medium", "Firm"], ["Firm", "Extra Firm", "Firm"]);
 const alphabet = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
 test("a pattern is nine characters in three groups and reads back as the same bed", () => {
-  const code = encodeBed({ sides: [elena, nico], cover: "naturals", size: "K", line: 3 });
+  const code = encodeBed({ sides: [elena, nico], size: "K", line: 3 });
   assert.match(code, /^[0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3}$/);
   const bed = decodeBed(code);
   assert.deepEqual(bed.sides, [elena, nico]);
-  assert.equal(bed.cover, "naturals");
+  assert.equal(bed.top, "quilted");
   assert.equal(bed.size, "K");
   assert.equal(bed.line, 3);
-  assert.equal(bed.layers, "ZZZ");
-  assert.equal(bed.version, 2);
+  assert.equal(bed.version, 3);
   assert.deepEqual(bed.foams, [["latex", "latex", "latex"], ["latex", "latex", "latex"]]);
 });
 
-test("the model is in the code: which layers are one piece and which are zoned", () => {
-  assert.deepEqual(MODEL_LAYERS, { 1: "SZS", 2: "ZSS", 3: "ZZZ" });
-  for (const line of [1, 2, 3]) assert.equal(decodeBed(encodeBed({ sides: [elena, nico], line })).line, line);
-  // left out, the model is worked out from the levels
-  const fit = side(["Plush", "Medium", "Plush"], ["Firm", "Firm", "Firm"]);
-  assert.equal(decodeBed(encodeBed({ sides: [fit, fit] })).line, 1);
-  assert.equal(decodeBed(encodeBed({ sides: [elena, nico] })).line, 3);
+test("the bed is in the code: it sets the top and the foam the blocks start in", () => {
+  for (const line of MODEL_IDS) {
+    const bed = decodeBed(encodeBed({ sides: [elena, nico], line }));
+    assert.equal(bed.line, line);
+    assert.equal(bed.top, MODELS[line].top);
+    assert.deepEqual(bed.foams.flat(), Array(6).fill(MODELS[line].foam));
+  }
+  assert.equal(decodeBed(encodeBed({ sides: [elena, nico] })).line, 2, "left out, the bed is Performance");
 });
 
-test("each block's foam survives the trip", () => {
-  const foams = [["memory", "hybrid", "memory"], ["hybrid", "hybrid", "memory"]];
-  assert.deepEqual(decodeBed(encodeBed({ sides: [elena, nico], cover: "performance", foams })).foams, foams);
+test("any block can carry any foam under either top, and it survives the trip", () => {
+  const foams = [["memory", "hybrid", "latex"], ["latex", "latex", "memory"]];
+  for (const line of MODEL_IDS) {
+    const bed = decodeBed(encodeBed({ sides: [elena, nico], line, foams }));
+    assert.deepEqual(bed.foams, foams);
+    assert.equal(bed.top, MODELS[line].top, "swapping foams never changes the top");
+  }
+});
+
+test("patterns from the old lineup still open, as the bed they are closest to", () => {
+  // Made with the version 2 rules (2026-11-30): Bespoke Naturals king; Tailored Performance with memory and hybrid; Fit, all hybrid
+  const natural = decodeBed("BXC-MZH-CYF");
+  assert.equal(natural.version, 2);
+  assert.deepEqual(natural.sides, [elena, nico]);
+  assert.deepEqual([natural.line, natural.top, natural.size], [3, "quilted", "K"]);
+  assert.deepEqual(natural.foams.flat(), Array(6).fill("latex"));
+  const mixed = decodeBed("R8X-SGB-KTP");
+  assert.deepEqual([mixed.line, mixed.top], [2, "smooth"]);
+  assert.deepEqual(mixed.foams, [["memory", "hybrid", "memory"], ["hybrid", "hybrid", "memory"]]);
+  assert.deepEqual(mixed.sides, [elena, nico]);
+  assert.equal(decodeBed("9VJ-XYY-TTT").line, 1, "every block hybrid foam: the Hybrid");
 });
 
 test("every level on every zone survives the trip", () => {
@@ -89,7 +108,7 @@ test("old six-character codes still decode", () => {
   const old = body + ALPHA[[...body].reduce((sum, c, i) => sum + ALPHA.indexOf(c) * W[i], 0) % 31];
   const read = decodeBed(old);
   assert.deepEqual(read.sides, [elena, nico]);
-  assert.equal(read.cover, "naturals");
+  assert.equal(read.top, "quilted");
   assert.equal(read.size, "K");
   assert.equal(read.version, 1);
   assert.equal(read.line, 3);

@@ -3,7 +3,8 @@
  * finished graphic with the bed's name, a headline, a line of copy and its art (glass layers, a
  * character, or a photo), on a soft gradient in the brand colors ; or a full-bleed photo with the words on frosted glass. Written to img/carousel/<slug>-<n>.webp
  * (1080 and 540 wide). build-beds.mjs shows them when they exist.
- * Needs the local preview server (serve.cjs on :8766 serving the repo) and Playwright. Run by hand:
+ * Needs Playwright and ffmpeg, and no server: the browser is handed the site's files straight from disk
+ * (set PREVIEW to a running preview's address to use that instead). Run by hand:
  *   node tools/make-carousel.mjs
  */
 import fs from "node:fs";
@@ -16,7 +17,16 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const root = new URL("../", import.meta.url);
 const pages = readData("pages"), beds = readData("beds"), photos = readData("photos");
-const BASE = process.env.PREVIEW || "http://localhost:8766/v2/";
+const LOCAL = "http://together-bed.test/v2/";
+const BASE = process.env.PREVIEW || LOCAL;
+const TYPES = { html: "text/html", css: "text/css", js: "text/javascript", mjs: "text/javascript", json: "application/json", svg: "image/svg+xml", webp: "image/webp", png: "image/png", jpg: "image/jpeg", woff2: "font/woff2", mp4: "video/mp4" };
+/** Answer the browser's requests for the site from the files on disk. */
+const fromDisk = route => {
+  const file = new URL(decodeURIComponent(new URL(route.request().url()).pathname.replace(/^\/v2\//, "")) || "index.html", root);
+  const path = file.pathname.endsWith("/") ? new URL("index.html", file) : file;
+  if (!fs.existsSync(path)) return route.fulfill({ status: 404, body: "" });
+  return route.fulfill({ body: fs.readFileSync(path), contentType: TYPES[path.pathname.split(".").pop()] || "application/octet-stream" });
+};
 
 /* Each card's ground: a soft gradient from the page color into one brand color */
 const GROUNDS = ["#f9d9c6", "#f8e3b0", "#f6cfdc", "#e4dbf1", "#f9d9c6", "#f6cfdc"];
@@ -118,7 +128,7 @@ const fullPage = (bed, line, card, index, total, photoId) => `<!doctype html><ht
 <div class="c is-top${card.split ? " is-split" : ""}" style="--focus:${card.focus || "50% 50%"};--ground:${GROUNDS[index % GROUNDS.length]}">
   ${card.split ? `<div class="c-split">${card.split.map(half => `<figure style="--focus:${half.focus || "50% 50%"}"><img src="${photoSrc(half.photo)}" alt=""><figcaption>${escapeHtml(half.label)}</figcaption></figure>`).join("")}</div>`
                : `<i class="pane sq c-glass g1" style="--c:var(--color-${["rose", "honey", "lilac"][index % 3]});--a:.5"></i><i class="pane sq c-glass g2" style="--c:var(--color-${["apricot", "rose", "honey"][index % 3]});--a:.45"></i><img class="c-shot" src="${photoSrc(photoId)}" alt="">`}
-  <div class="c-top"><span>The ${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.layers)}</span><span class="num">${index + 1} / ${total}</span></div>
+  <div class="c-top"><span>The ${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.line)}</span><span class="num">${index + 1} / ${total}</span></div>
   <div class="c-panel frost">
     <i class="pane sq" style="--c:var(--color-${["rose", "honey", "lilac"][index % 3]});--a:.55"></i><i class="pane sq" style="--c:var(--color-${["apricot", "rose", "honey"][index % 3]});--a:.45"></i>
     <div class="c-row"><div><h2>${headlineHtml(card.title.replace(/^(\S+)/, "*$1*"))}</h2><p>${escapeHtml(card.text)}</p></div>${card.art ? `<div class="c-inart"><div>${artHtml(card.art)}</div></div>` : ""}</div>
@@ -173,7 +183,7 @@ const cardPage = (bed, line, card, index, total) => `<!doctype html><html><head>
   .c-foot { bottom: 48px; }
 </style></head><body>
 <div class="c">
-  <div class="c-top"><span>The ${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.layers)}</span><span class="num">${index + 1} / ${total}</span></div>
+  <div class="c-top"><span>The ${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.line)}</span><span class="num">${index + 1} / ${total}</span></div>
   <div class="c-stage">${art(card, bed.slug)}</div>
   <div class="c-words"><h2>${headlineHtml(card.title.replace(/^(\S+)/, "*$1*"))}</h2><p>${escapeHtml(card.text)}</p>${card.cta ? `<span class="c-cta">${escapeHtml(card.cta)} →</span>` : ""}</div>
   <div class="c-foot"><svg viewBox="0 0 492.3 120.56" role="img" aria-label="together bed"><use href="img/logo.svg#wordmark"></use></svg><span>Build yours at togetherbed.com</span></div>
@@ -184,6 +194,7 @@ fs.mkdirSync(out, { recursive: true });
 const tmpName = "_carousel-card.html";
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1080 } });
+if (BASE === LOCAL) await page.route(`${LOCAL}**`, fromDisk);
 for (const bed of pages.beds) {
   const line = beds.lines.find(each => each.id === bed.line);
   const cards = bed.designed;

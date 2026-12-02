@@ -8,12 +8,12 @@ import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { reasonsFor, EXPLAIN_ZONES } from "../fit/explain.js";
 import { zoneColors } from "./build-panes.js";
 import { pairMarkHtml } from "../shared/zone-pairs.js";
-import { blocksDifferent } from "../fit/bed-lines.js";
 import { zoneFlag, sideFlag } from "./guardrails.js";
 import { ICONS } from "./icon-data.js";
-import { EDITIONS, EDITION_FOAMS, coverOf, foamsFor, foamColor, suggestedEdition } from "./foams.js";
+import { FOAMS, lineIdOf, topOf, bedFoam, foamsFor, foamColor, hasSwappedFoam, careFoam } from "./foams.js";
 import { isSolo } from "./flow.js";
-import { layersOf } from "../fit/model-fit.js";
+import { coilColor, FOAM_FULLNESS, modelOf } from "../shared/lineup.js";
+import { CARE_POINTS } from "../fit/care.js";
 
 const escapeHtml = text => String(text ?? "").replace(/[&<>"']/g, char =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -24,16 +24,16 @@ const sleeperLabel = (copy, index) => copy.ui.sleepers[index];
 const headline = text => escapeHtml(text).replace(/\*(.+?)\*/g, "<strong>$1</strong>");
 
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
-const slugFor = line => line.name.toLowerCase();
+const slugFor = line => line.slug;
 
-/** "Starting from Fit (zoned comfort), Performance, Queen", when the visitor came from a bed page. */
+/** "Starting from Natural (latex, quilted wool top), Queen", when the visitor came from a bed page. */
 export function modelChip(copy, flow, bedData) {
   const model = flow.model, text = copy.fit.model;
   if (!model) return "";
   const line = bedData.lines.find(each => slugFor(each) === model.bed);
   if (!line) return "";
   const size = bedData.sizes.find(each => each.id === model.size)?.label || bedData.sizes[0].label;
-  return `<p class="fit-from pill">${escapeHtml(fill(text.from, { name: line.name, code: text.codes[line.id], cover: text.covers[model.cover] || "", size }))} <a href="../beds/${escapeHtml(model.bed)}/index.html">${escapeHtml(text.change)}</a></p>`;
+  return `<p class="fit-from pill">${escapeHtml(fill(text.from, { name: line.name, code: text.codes[line.id], size }))} <a href="../beds/${escapeHtml(model.bed)}/index.html">${escapeHtml(text.change)}</a></p>`;
 }
 
 export function introView(copy, flow, bedData) {
@@ -128,6 +128,11 @@ const QUESTION_BODIES = {
       `<label class="choice sq"><input type="radio" name="a-feel" value="${id}"${answers.feel === id ? " checked" : ""}>${icon(id === "softer" ? "plush" : id === "firmer" ? "firm" : "medium")}<strong>${escapeHtml(label)}</strong><span>${escapeHtml(hint)}</span></label>`).join("");
     return `<div class="choices choices-icons">${options}</div><p class="field-hint">${escapeHtml(text.note)}</p>`;
   },
+  care(text, answers) {
+    const options = CARE_POINTS.map(id => { const [label, hint] = text.options[id];
+      return `<label class="choice sq choice-care"><input type="checkbox" name="a-care" value="${id}"${(answers.care || []).includes(id) ? " checked" : ""}>${icon(text.icons[id])}<strong>${escapeHtml(label)}</strong><span>${escapeHtml(hint)}</span></label>`; }).join("");
+    return `<p class="fit-adjust-lede">${escapeHtml(text.body)}</p><div class="choices choices-icons choices-care">${options}</div><p class="field-hint">${escapeHtml(text.none)}</p><p class="field-hint fit-care-note">${escapeHtml(text.note)}</p>`;
+  },
   allergy(text, answers) {
     const options = Object.entries(text.options).map(([id, label]) =>
       `<label class="choice sq"><input type="checkbox" name="a-allergies" value="${id}"${(answers.allergies || []).includes(id) ? " checked" : ""}><strong>${escapeHtml(label)}</strong></label>`).join("");
@@ -155,7 +160,7 @@ export function whoView(copy, flow) {
     </div>`;
 }
 
-/** Which bed are we building? The three models (and "help me choose"); the glass bed beside it becomes that model. */
+/** Which bed are we building? Hybrid, Performance or Natural (and "help me choose"); the block bed beside it takes that bed's foam color. */
 export function bedView(copy, flow, bedData) {
   const text = copy.fit.v2.bed, codes = copy.fit.model.codes;
   const current = flow.picked || flow.model?.bed || null;
@@ -216,21 +221,25 @@ export function questionView(copy, flow, bedData, bed) {
 }
 
 /**
- * Naturals or Performance, asked once before the result: each edition defined (cover, comfort layers, feel),
- * the one the answers point to marked "We suggest", and in Performance each sleeper's foam to swap.
+ * The three beds, asked once after everyone's questions: each one defined (top, comfort blocks, feel), the
+ * one the answers point to marked "We suggest", and the one being built checked. Picking a bed sets the top
+ * and the foam every comfort block starts in; any block's foam can still be swapped on the next screen.
  */
-export function materialsView(copy, flow) {
-  const text = copy.fit.v2.materials, config = copy.fit.config, cover = coverOf(flow), suggested = suggestedEdition(flow);
-  const latexOff = suggested.reason === "latex";
-  const cards = EDITIONS.map(each => {
-    const info = text.editions[each];
+export function materialsView(copy, flow, bed, bedData) {
+  const text = copy.fit.v2.materials, current = lineIdOf(flow) || bed.line.id, suggested = bed.answersLine;
+  const answers = (isSolo(flow) ? flow.answers.slice(0, 1) : flow.answers).filter(Boolean);
+  const noLatex = answers.some(each => (each.allergies || []).includes("latex")), noWool = answers.some(each => (each.allergies || []).includes("wool"));
+  const cards = bedData.lines.map(line => {
+    const info = text.beds[line.id];
+    const warning = modelOf(line.id).foam === "latex" && noLatex ? text.latexWarning : modelOf(line.id).top === "quilted" && noWool ? text.woolWarning : "";
     return `
-      <label class="choice sq choice-edition"><input type="radio" name="m-cover" value="${each}"${each === cover ? " checked" : ""}>
-        <img class="icon" src="${iconSrc(`cover_${each}`)}" alt="" width="36" height="36">
-        <strong>${escapeHtml(config.editions[each])}${each === suggested.edition ? ` <em class="pill pill-honey">${escapeHtml(text.suggest)}</em>` : ""}</strong>
+      <label class="choice sq choice-edition"><input type="radio" name="m-bed" value="${line.slug}"${line.id === current ? " checked" : ""}>
+        ${modelTagHtml(copy.fit.model.codes[line.id].replace(/^./, first => first.toUpperCase()), line.id)}
+        <strong>${escapeHtml(line.name)}${line.id === suggested.id ? ` <em class="pill pill-honey">${escapeHtml(text.suggest)}</em>` : ""}</strong>
         <span>${escapeHtml(info.line)}</span>
         <ul class="edition-facts">${text.facts.map((label, index) => `<li><b>${escapeHtml(label)}</b> ${escapeHtml(info.facts[index])}</li>`).join("")}</ul>
-        ${each === "naturals" && latexOff ? `<p class="adjust-flag" data-level="caution">${escapeHtml(text.latexWarning)}</p>` : ""}
+        <span class="choice-meta">${escapeHtml(fill(copy.fit.v2.bed.from, { price: `$${line.fromPrice.toLocaleString("en-US")}` }))}</span>
+        ${warning ? `<p class="adjust-flag" data-level="caution">${escapeHtml(warning)}</p>` : ""}
       </label>`;
   }).join("");
   return `
@@ -239,7 +248,8 @@ export function materialsView(copy, flow) {
       <h1 tabindex="-1">${headline(text.prompt)}</h1>
       <p class="fit-adjust-lede">${escapeHtml(text.body)}</p>
       <div class="choices fit-editions">${cards}</div>
-      <p class="field-hint fit-suggest-why">${escapeHtml(fill(text.why[suggested.reason], { name: config.editions[suggested.edition] }))}</p>
+      <p class="field-hint fit-suggest-why">${escapeHtml(fill(text.why[bed.why], { name: suggested.name }))}</p>
+      <p class="field-hint">${escapeHtml(text.swap)}</p>
       <p class="field-hint">${escapeHtml(text.note)}</p>
     </div>
     <div class="btn-row">
@@ -262,9 +272,9 @@ export function partnerView(copy, bedData) {
 }
 
 /** One zone of one side in words: its color, its feel and why. */
-function zoneExplained(copy, side, zone, zoneIndex, pair, reasonIds) {
+function zoneExplained(copy, side, zone, zoneIndex, pair, reasonIds, foamName) {
   const text = copy.fit.explain, zoneKey = EXPLAIN_ZONES[zoneIndex];
-  const feel = text.feel.replace("{comfort}", side.comfort[zoneIndex]).replace("{support}", side.support[zoneIndex]);
+  const feel = text.feel.replace("{comfort}", side.comfort[zoneIndex]).replace("{support}", side.support[zoneIndex]).replace("{foam}", foamName);
   const why = reasonIds.map(id => text[zoneKey][id]).filter(Boolean).join(" ");
   return `
       <li class="zone-why">
@@ -279,6 +289,9 @@ function zoneExplained(copy, side, zone, zoneIndex, pair, reasonIds) {
 
 function sideExplained(copy, flow, bed, side, index, zones) {
   const reasons = reasonsFor(flow.skipped ? {} : side.profile ? { pose: side.profile.pose } : flow.answers[index]);
+  // Care points: say so on the zones they changed (the rules are js/fit/care.js)
+  const care = side.isTuned ? null : side.profile?.care;
+  for (const [zone, points] of (care?.changed || []).entries()) for (const point of points) reasons[EXPLAIN_ZONES[zone]].push(`care-${point}`);
   const v2 = copy.fit.v2, profile = side.profile;
   const who = profile ? `
       <div class="fit-side-who">
@@ -288,52 +301,18 @@ function sideExplained(copy, flow, bed, side, index, zones) {
           ${profile.allergies.length ? `<span class="muted">${escapeHtml(fill(v2.allergy.noted, { list: profile.allergies.map(id => v2.allergy.options[id]).join(", ") }))}</span>` : ""}</p>
       </div>` : "";
   // Each zone's small mark shows both sleepers' colors for that zone, never one flat swatch
-  const both = bed.sides.map((each, sideIndex) => zoneColors(each, sideIndex));
+  const both = bed.sides.map((each, sideIndex) => zoneColors(each, foamsFor(flow, sideIndex)));
   const pairs = [0, 1, 2].map(zone => flow.solo ? { left: both[0][zone] } : { left: both[0][zone], right: both[1][zone] });
   return `
     <section class="card fit-side" data-sleeper="${index}">
       <p class="fit-who" data-sleeper="${index}">${escapeHtml(sleeperLabel(copy, index))}</p>
       ${who}
       <ul class="zone-list">${zones.map((zone, zoneIndex) =>
-        zoneExplained(copy, side, zone, zoneIndex, pairs[zoneIndex], reasons[EXPLAIN_ZONES[zoneIndex]])).join("")}</ul>
+        zoneExplained(copy, side, zone, zoneIndex, pairs[zoneIndex], reasons[EXPLAIN_ZONES[zoneIndex]], copy.fit.config.foams[foamsFor(flow, index)[zoneIndex]].toLowerCase())).join("")}</ul>
       <p class="muted">${escapeHtml(copy.ui.pillow)}: ${escapeHtml(side.pillow)} · ${escapeHtml(copy.fit.tune.alignment)}: ${escapeHtml(side.alignment)}</p>
+      ${care?.pillow ? `<p class="muted">${escapeHtml(v2.care.pillow)}</p>` : ""}
+      ${care?.points.length ? `<p class="field-hint">${escapeHtml(v2.care.note)}</p>` : ""}
     </section>`;
-}
-
-/** The closest ready-made bed in words: one pre-build per side. */
-function readyMadeLine(text, sides) {
-  const [left, right = left] = sides.map(side => side.prebuild.name);
-  return left === right ? text.same.replace("{name}", left) : text.both.replace("{left}", left).replace("{right}", right);
-}
-
-/**
- * Two ways to buy, shown together: the custom build to take to a store,
- * and the closest ready-made bed to order online.
- */
-function buildChoices(copy, bed, sides, color) {
-  const text = copy.fit.result, alreadyReadyMade = bed.line.where === "online";
-  const changed = sides.reduce((count, side) => count + blocksDifferent(side, side.prebuild), 0);
-  const number = `<p class="build-number">${escapeHtml(copy.fit.color.label)} ${escapeHtml(copy.fit.color.number.replace("{number}", color.number))}</p>`;
-  const custom = alreadyReadyMade ? "" : `
-      <section class="card fit-choice">
-        <p class="eyebrow">${escapeHtml(text.custom.eyebrow)}</p>
-        <h2>${escapeHtml(text.custom.headline)} <span class="pill pill-honey">${escapeHtml(bed.line.name)}</span></h2>
-        <p>${escapeHtml(text.custom.body)}</p>
-        ${number}
-        <a class="btn sq" href="../stores/index.html">${escapeHtml(copy.ui.sendToStore)}</a>
-      </section>`;
-  const ready = `
-      <section class="card fit-choice">
-        <p class="eyebrow">${escapeHtml(text.ready.eyebrow)}</p>
-        <h2>${escapeHtml(text.ready.headline)}</h2>
-        <p>${escapeHtml(alreadyReadyMade ? text.exact : text.ready.body)}</p>
-        <p><strong>${escapeHtml(readyMadeLine(text.ready, sides))}</strong></p>
-        ${alreadyReadyMade ? "" : `<p class="muted">${escapeHtml(text.ready.differs.replace("{count}", changed).replace("{total}", sides.length * 6))}</p>`}
-        ${alreadyReadyMade ? number : ""}
-        <p class="field-hint">${escapeHtml(text.ready.soon)}</p>
-        ${alreadyReadyMade ? `<a class="btn sq" href="../stores/index.html">${escapeHtml(copy.ui.sendToStore)}</a>` : ""}
-      </section>`;
-  return `<div class="fit-choices">${custom}${ready}</div>`;
 }
 
 /**
@@ -341,21 +320,23 @@ function buildChoices(copy, bed, sides, color) {
  * with a way to keep the build: their own email, or a store.
  */
 function modelCard(copy, flow, bed, bedData, color) {
-  const text = copy.fit.model, line = bed.line, code = text.codes[line.id];
-  const chosen = flow.model && bedData.lines.find(each => slugFor(each) === flow.model.bed);
+  const text = copy.fit.model, line = bed.line, code = text.codes[line.id], foamNames = copy.fit.config.foams;
   const pointsTo = bed.answersLine || line;   // the bed the answers point to, against the one being built
-  const verdict = !chosen || chosen.id === pointsTo.id ? text.match : chosen.id < pointsTo.id ? text.more : text.less;
+  // by hand there are no answers to point anywhere; otherwise: it matches, or the answers lean to another bed (both work)
+  const verdict = flow.manual || flow.skipped ? "" : line.id === pointsTo.id ? text.match : text.other;
+  const swapped = hasSwappedFoam(flow) ? fill(text.swapped, { top: text.tops[topOf(flow)], foams: [...new Set([0, 1].flatMap(index => foamsFor(flow, index)))].map(foam => foamNames[foam].toLowerCase()).join(" and ") }) : "";
   const sides = (isSolo(flow) ? [bed.sides[0]] : bed.sides).map((side, index) =>
-    `${copy.ui.sleepers[index]}: ${["shoulders", "hips", "legs"].map((zone, z) => `${zone} ${side.comfort[z]} on ${side.support[z]}`).join(", ")}`).join("\n");
+    `${copy.ui.sleepers[index]}: ${["shoulders", "hips", "legs"].map((zone, z) => `${zone} ${side.comfort[z]} ${foamNames[foamsFor(flow, index)[z]].toLowerCase()} on ${side.support[z]}`).join(", ")}`).join("\n");
   const bedCode = bedCodeFor(flow, bed);
   const link = new URL(`../build/?code=${bedCode}`, location.href).href;
-  const edition = copy.fit.config.editions[coverOf(flow)];
+  const edition = text.tops[topOf(flow)];
   const mail = `mailto:?subject=${encodeURIComponent(text.emailSubject)}&body=${encodeURIComponent(fill(text.emailBody, { name: line.name, code, number: color.number, bedCode, sides, link, edition }))}`;
   return `
     <section class="card fit-model mold">
       <p class="eyebrow">${escapeHtml(text.eyebrow)}</p>
       <h2><strong>${escapeHtml(line.name)}</strong> ${modelTagHtml(code.replace(/^./, first => first.toUpperCase()), line.id)} <span class="pill">${escapeHtml(copy.fit.color.label)} ${escapeHtml(copy.fit.color.number.replace("{number}", color.number))}</span></h2>
-      <p>${escapeHtml(fill(verdict, { name: pointsTo.name, code: text.codes[pointsTo.id], chosen: chosen ? `${chosen.name} ${text.codes[chosen.id]}` : "" }))}</p>
+      ${verdict ? `<p>${escapeHtml(fill(verdict, { name: line.name, code, other: pointsTo.name, otherCode: text.codes[pointsTo.id] }))}</p>` : ""}
+      ${swapped ? `<p class="fit-swapped">${escapeHtml(swapped)}</p>` : ""}
       <div class="btn-row fit-buy-row">
         <button class="btn" type="button" data-action="add-bed">${escapeHtml(text.add)}</button>
         <button class="btn btn-quiet" type="button" data-action="${flow.manual ? "tune" : "back"}">${escapeHtml(flow.manual ? text.customize : copy.fit.review.change)}</button>
@@ -377,26 +358,23 @@ function modelCard(copy, flow, bed, bedData, color) {
     </section>`;
 }
 
-/** The pattern (js/shared/bed-code.js): the whole bed in nine characters: model, sides, foams, top and size. */
+/** The pattern (js/shared/bed-code.js): the whole bed in nine characters: which bed, both sides, every block's foam, and the size. */
 export function bedCodeFor(flow, bed) {
-  // a one-sheet comfort layer is one foam for the whole bed; just me: both sides carry the one build
-  const oneFoam = layersOf(bed.line?.id).comfort === "sheet" ? [0, 1, 2].map(() => foamsFor(flow, 0)[0]) : null;
-  return encodeBed({ sides: bed.sides, cover: coverOf(flow), size: flow.model?.size || "Q", line: bed.line?.id, foams: [oneFoam || foamsFor(flow, 0), oneFoam || foamsFor(flow, isSolo(flow) ? 0 : 1)] });
+  return encodeBed({ sides: bed.sides, size: flow.model?.size || "Q", line: bed.line?.id, foams: [foamsFor(flow, 0), foamsFor(flow, isSolo(flow) ? 0 : 1)] });   // just me: both sides carry the one build
 }
 
 /**
  * The finished bed as the build sheet draws it (js/shared/fit-sheet.js): names as typed, how each one sleeps,
- * the model, and each side's levels and foams, already fitted to the model. Nothing about a body goes in.
+ * the bed, and each side's levels and foams. Nothing about a body goes in.
  */
 export function sheetBuild(copy, flow, bed) {
-  const solo = isSolo(flow), sheet = layersOf(bed.line?.id).comfort === "sheet";
-  const foams = index => (sheet ? [0, 1, 2].map(() => foamsFor(flow, 0)[0]) : foamsFor(flow, solo ? 0 : index));
+  const solo = isSolo(flow);
   const sleeps = flow.answers.slice(0, solo ? 1 : 2).map(answers => (answers.usual ? ((answers.also || []).length ? "combo" : answers.usual) : null));
   return {
     names: (solo ? [0] : [0, 1]).map(index => flow.names?.[index] || sleeperLabel(copy, index)), solo,
     sleeps: sleeps.every(Boolean) ? sleeps : [],
-    model: bed.line?.id || 3, cover: coverOf(flow), size: flow.model?.size || "Q",
-    sides: [0, 1].map(index => { const side = bed.sides[solo ? 0 : index]; return { support: [...side.support], comfort: [...side.comfort], foams: foams(index) }; }),
+    model: bed.line?.id || 2, top: modelOf(bed.line?.id).top, size: flow.model?.size || "Q",
+    sides: [0, 1].map(index => { const side = bed.sides[solo ? 0 : index]; return { support: [...side.support], comfort: [...side.comfort], foams: foamsFor(flow, solo ? 0 : index) }; }),
     code: bedCodeFor(flow, bed), store: null
   };
 }
@@ -405,7 +383,7 @@ export function sheetBuild(copy, flow, bed) {
 function personCard(copy, flow, side, index, code, fit) {
   const v2 = copy.fit.v2, text = copy.fit.config, profile = side.profile;
   const flag = sideFlag(side, fit, flow.manual ? 0 : side.alignmentRank);   // by hand there is no body to check against
-  const stack = [0, 1, 2].map(zone => `<span class="mini-zone"><i class="pane sq is-coil" style="--c:#E4C9D6;--a:${{ Medium: 0.38, Firm: 0.7, "Extra Firm": 0.94 }[side.support[zone]]}"></i><i class="pane sq" style="--c:${foamColor(foamsFor(flow, index)[zone])};--a:${{ Plush: 0.12, Medium: 0.38, Firm: 0.7 }[side.comfort[zone]]}"></i></span>`).join("");
+  const stack = [0, 1, 2].map(zone => `<span class="mini-zone"><i class="pane sq is-coil" style="--c:${coilColor(side.support[zone])};--a:0.9"></i><i class="pane sq" style="--c:${foamColor(foamsFor(flow, index)[zone])};--a:${FOAM_FULLNESS[side.comfort[zone]]}"></i></span>`).join("");
   return `
       <button class="fit-person mold${(flow.focus ?? 0) === index ? " is-active" : ""}" type="button" data-action="focus" data-side="${index}" aria-pressed="${(flow.focus ?? 0) === index}">
         ${profile ? `<img src="../${escapeHtml(profile.character.img)}" alt="" width="80" height="160" loading="lazy">` : `<span class="fit-person-mark" aria-hidden="true"></span>`}
@@ -421,89 +399,50 @@ function personCard(copy, flow, side, index, code, fit) {
 }
 
 /** One layer of one zone: softer, the level now, firmer. */
-function stepper(text, layer, side, sideIndex, zone, levels, shared = false) {
+function stepper(text, layer, side, sideIndex, zone, levels) {
   const now = side[layer][zone], at = levels.indexOf(now);
   const label = layer === "comfort" ? text.top : text.support;
-  const mark = shared ? ' data-shared="1"' : "";
   return `<div class="stepper" role="group" aria-label="${escapeHtml(`${text.zones[zone]}, ${label}`)}">
           <span class="stepper-label">${escapeHtml(label)}</span>
-          <button class="step-btn mold" type="button" data-action="step" data-side="${sideIndex}" data-layer="${layer}" data-zone="${zone}" data-dir="-1"${mark} aria-label="${escapeHtml(text.softer)}"${at <= 0 ? " disabled" : ""}><img src="${iconSrc("minus")}" alt="" width="18" height="18"></button>
+          <button class="step-btn mold" type="button" data-action="step" data-side="${sideIndex}" data-layer="${layer}" data-zone="${zone}" data-dir="-1" aria-label="${escapeHtml(text.softer)}"${at <= 0 ? " disabled" : ""}><img src="${iconSrc("minus")}" alt="" width="18" height="18"></button>
           <strong class="step-value" aria-live="polite">${escapeHtml(now)}</strong>
-          <button class="step-btn mold" type="button" data-action="step" data-side="${sideIndex}" data-layer="${layer}" data-zone="${zone}" data-dir="1"${mark} aria-label="${escapeHtml(text.firmer)}"${at >= levels.length - 1 ? " disabled" : ""}><img src="${iconSrc("plus")}" alt="" width="18" height="18"></button>
+          <button class="step-btn mold" type="button" data-action="step" data-side="${sideIndex}" data-layer="${layer}" data-zone="${zone}" data-dir="1" aria-label="${escapeHtml(text.firmer)}"${at >= levels.length - 1 ? " disabled" : ""}><img src="${iconSrc("plus")}" alt="" width="18" height="18"></button>
         </div>`;
 }
 
-/** Naturals or Performance, for the whole bed */
-function editionSwitch(text, flow) {
-  const cover = coverOf(flow);
-  return `<div class="config-edition">
-      <p class="stepper-label" id="edition-label">${escapeHtml(text.edition)}</p>
-      <div class="seg-row sq config-tabs" role="group" aria-labelledby="edition-label">${EDITIONS.map(each =>
-        `<button class="seg-tab${each === cover ? " is-on" : ""}" type="button" aria-pressed="${each === cover}" data-action="edition" data-cover="${each}">${escapeHtml(text.editions[each])}</button>`).join("")}</div>
-      <p class="config-edition-note muted">${escapeHtml(text.editionNote[cover])}</p>
-    </div>`;
-}
-
-/** The comfort foam of one zone: memory or hybrid in Performance; Naturals is latex throughout */
+/**
+ * The comfort foam of one zone. All three foams, whichever bed is being built: the bed's own comes first,
+ * and either of the others can be swapped in (a Natural top over memory foam, and so on).
+ */
 function foamRow(text, flow, sideIndex, zone) {
-  const allowed = EDITION_FOAMS[coverOf(flow)], now = foamsFor(flow, sideIndex)[zone];
-  if (allowed.length < 2) return `<p class="config-foam is-fixed"><span class="stepper-label">${escapeHtml(text.foam)}</span> <strong>${escapeHtml(text.foams[now])}</strong></p>`;
+  const now = foamsFor(flow, sideIndex)[zone], own = bedFoam(flow);
+  const order = [own, ...FOAMS.filter(foam => foam !== own)];
   return `<div class="config-foam" role="group" aria-label="${escapeHtml(`${text.zones[zone]}, ${text.foam}`)}">
           <span class="stepper-label">${escapeHtml(text.foam)}</span>
-          <div class="seg-row sq config-tabs">${allowed.map(foam =>
+          <div class="seg-row sq config-tabs" style="--seg-count:3">${order.map(foam =>
             `<button class="seg-tab${foam === now ? " is-on" : ""}" type="button" aria-pressed="${foam === now}" data-action="foam" data-side="${sideIndex}" data-zone="${zone}" data-foam="${foam}"><i class="foam-chip" data-foam="${foam}" aria-hidden="true"></i>${escapeHtml(text.foams[foam])}</button>`).join("")}</div>
         </div>`;
 }
 
-/**
- * How a shared sheet came to its level, in a sentence or two: what each sleeper would take alone, the best fit
- * for both, and why one of them may count for more. By hand (no answers) it only says the sheet is shared.
- */
-function sharedWhy(copy, flow, bed, layer) {
-  const text = copy.fit.shared, info = bed.shared[layer];
-  if (flow.manual || flow.skipped) return text.manual;
-  const lines = [];
-  if (info.each.length < 2) lines.push(fill(text.solo, { level: info.recommended }));
-  else if (info.each[0] === info.each[1] && info.each[0] === info.recommended) lines.push(fill(text.bothSame, { level: info.recommended }));
-  else lines.push(fill(text.both, { a: sleeperLabel(copy, 0), b: sleeperLabel(copy, 1), levelA: info.each[0], levelB: info.each[1], level: info.recommended }), text.why[layer]);
-  if (info.byHand) lines.push(fill(text.byHand, { level: info.recommended }));
-  return lines.join(" ");
-}
-
-/** The model's three-bar icon with a layer's name: which layers are sheets and which are blocks, at a glance. */
-const sharedHead = (copy, bed, layer) =>
-  `<p class="shared-head"><span class="pill pill-honey">${escapeHtml(copy.fit.shared.eyebrow)}</span> <strong>${escapeHtml(copy.fit.shared[layer])}</strong></p>`;
-
-/** A one-sheet layer in the build-it-yourself configurator: one stepper for the whole bed (and one foam, for comfort). */
-function sharedCard(copy, flow, bed, layer) {
-  const text = copy.fit.config, side = bed.sides[0];
-  return `
-      <div class="config-zone config-shared is-open" data-layer="${layer}">
-        ${sharedHead(copy, bed, layer)}
-        <div class="config-steppers">${stepper(text, layer, side, 0, 0, layer === "comfort" ? COMFORT_LEVELS : SUPPORT_LEVELS, true)}</div>
-        ${layer === "comfort" ? foamRow(text, flow, 0, 0) : ""}
-        <p class="config-flag">${escapeHtml(sharedWhy(copy, flow, bed, layer))}</p>
-      </div>`;
-}
-
-/** Fit, Tailored or Bespoke: switching shows each layer close into one sheet or pull apart into blocks. */
+/** Hybrid, Performance or Natural: switching changes the top and puts every comfort block on that bed's foam. */
 function modelSwitch(copy, bed, bedData) {
   const codes = copy.fit.model.codes;
   return `<div class="config-edition config-model">
-      <p class="stepper-label" id="model-label">${escapeHtml(copy.fit.shared.model)}</p>
+      <p class="stepper-label" id="model-label">${escapeHtml(copy.fit.config.model)}</p>
       <div class="seg-row sq config-tabs" style="--seg-count:3" role="group" aria-labelledby="model-label">${bedData.lines.map(line =>
         `<button class="seg-tab${line.id === bed.line.id ? " is-on" : ""}" type="button" aria-pressed="${line.id === bed.line.id}" data-action="model" data-bed="${slugFor(line)}">${escapeHtml(line.name)}</button>`).join("")}</div>
       <p class="config-edition-note muted">${modelTagHtml(codes[bed.line.id].replace(/^./, first => first.toUpperCase()), bed.line.id)} ${escapeHtml(copy.fit.v2.bed.lines[bed.line.id])}</p>
+      <p class="config-edition-note muted">${escapeHtml(copy.fit.config.topNote[modelOf(bed.line.id).top])}</p>
     </div>`;
 }
 
 /**
- * The configurator: the bed to build, then its shared sheets (one choice for the whole bed), then the side in
- * focus zone by zone, with only the layers that are in blocks on this model. A guardrail sits under each zone.
+ * The configurator: the bed to build, then the side in focus zone by zone: the comfort block (softer, firmer
+ * and its foam) and the coil block under it. A guardrail sits under each zone. The top is not here: it is
+ * one fixed piece, so there is nothing to choose on it.
  */
 function configurator(copy, flow, bed, fits, bedData) {
   const text = copy.fit.config, sideIndex = flow.solo ? 0 : (flow.focus ?? 0), side = bed.sides[sideIndex], fit = fits[sideIndex];
-  const model = layersOf(bed.line.id), sheets = ["support", "comfort"].filter(layer => model[layer] === "sheet");
   const zones = [0, 1, 2].map(zone => {
     const flag = zoneFlag(side, fit, zone);
     return `
@@ -514,10 +453,10 @@ function configurator(copy, flow, bed, fits, bedData) {
           <span class="muted">${escapeHtml(fill(text.fit, { comfort: fit.comfort[zone], support: fit.support[zone] }))}</span>
         </button>
         <div class="config-steppers">
-          ${model.comfort === "zones" ? stepper(text, "comfort", side, sideIndex, zone, COMFORT_LEVELS) : ""}
-          ${model.support === "zones" ? stepper(text, "support", side, sideIndex, zone, SUPPORT_LEVELS) : ""}
+          ${stepper(text, "comfort", side, sideIndex, zone, COMFORT_LEVELS)}
+          ${stepper(text, "support", side, sideIndex, zone, SUPPORT_LEVELS)}
         </div>
-        ${model.comfort === "zones" ? foamRow(text, flow, sideIndex, zone) : ""}
+        ${foamRow(text, flow, sideIndex, zone)}
         <p class="config-flag" data-level="${flag.level}">${flag.level === "danger" ? `<strong>${escapeHtml(text.status.danger)}</strong> ` : ""}${escapeHtml(text.flags[flag.reason])}</p>
       </li>`;
   }).join("");
@@ -529,9 +468,6 @@ function configurator(copy, flow, bed, fits, bedData) {
     <section class="fit-config" id="fit-config" aria-labelledby="config-heading">
       <h2 id="config-heading" class="visually-hidden">${escapeHtml(text.eyebrow)}</h2>
       ${modelSwitch(copy, bed, bedData)}
-      ${editionSwitch(text, flow)}
-      ${sheets.map(layer => sharedCard(copy, flow, bed, layer)).join("")}
-      <p class="stepper-label config-blocks-label">${escapeHtml(copy.fit.shared.blocks)}</p>
       ${tabs}
       <ol class="config-zones">${zones}</ol>
       ${side.isTuned ? `<button class="btn btn-quiet" type="button" data-action="reset" data-side="${sideIndex}">${escapeHtml(text.reset)}</button>` : ""}
@@ -559,7 +495,6 @@ export function resultView(copy, flow, bed, bedData, color, fits) {
     <details class="fit-why">
       <summary>${escapeHtml(text.why)}</summary>
       <div class="fit-sides" data-count="${sides.length}">${sides.map((side, index) => sideExplained(copy, flow, bed, side, index, bedData.zones)).join("")}</div>
-      ${buildChoices(copy, bed, sides, color)}
     </details>
     <div class="btn-row">
       ${flow.manual ? `<a class="btn" href="../fit/">${escapeHtml(copy.fit.manual.toFit)}</a>
@@ -640,57 +575,52 @@ export function tuneView(copy, flow, bed, bedData) {
 }
 
 /**
- * The comfort step, after the edition is picked and before the result. Support is shown as set (it comes from
- * the body type). The top layer we recommend is shown zone by zone, with Softer and Firmer, and the foam to swap.
+ * The comfort step, after the bed is picked and before the result. Support is shown as set (it comes from the
+ * body type). The comfort block we recommend is shown zone by zone, with Softer and Firmer and the foam to swap.
+ * A zone a care point changed says so, and a foam our builders would try first is offered, never applied.
  * @param fits  each side's fit before any hand changes: [{ comfort, support }]
  */
 export function comfortView(copy, flow, bed, fits) {
-  const text = copy.fit.v2.comfort, config = copy.fit.config;
+  const text = copy.fit.v2.comfort, config = copy.fit.config, care = copy.fit.v2.care;
   const solo = isSolo(flow), sideIndex = solo ? 0 : (flow.focus ?? 0), side = bed.sides[sideIndex], fit = fits[sideIndex];
   const tabs = solo ? "" : `<div class="seg-row sq config-tabs" role="tablist">${bed.sides.map((each, index) =>
     `<button class="seg-tab${index === sideIndex ? " is-on" : ""}" type="button" role="tab" aria-selected="${index === sideIndex}" data-action="focus" data-side="${index}">${escapeHtml(sleeperLabel(copy, index))}</button>`).join("")}</div>`;
-  // Tailored: the comfort layer is one sheet for the whole bed, so one card and no sides. Fit: the support is the shared sheet.
-  const onePiece = Boolean(bed.shared.comfort), sharedSupport = bed.shared.support;
-  const rows = (onePiece ? [0] : [0, 1, 2]).map(zone => {
+  const cared = fits[sideIndex].profile?.care, tryFoam = careFoam(flow, sideIndex);
+  const rows = [0, 1, 2].map(zone => {
     const now = side.comfort[zone], at = COMFORT_LEVELS.indexOf(now), flag = zoneFlag(side, fit, zone), same = now === fit.comfort[zone];
-    const button = (dir, label) => `<button class="adjust-btn mold sq" type="button" data-action="step" data-side="${sideIndex}" data-layer="comfort" data-zone="${zone}" data-dir="${dir}"${onePiece ? ' data-shared="1"' : ""}${(dir < 0 ? at <= 0 : at >= COMFORT_LEVELS.length - 1) ? " disabled" : ""}>${escapeHtml(label)}</button>`;
+    const button = (dir, label) => `<button class="adjust-btn mold sq" type="button" data-action="step" data-side="${sideIndex}" data-layer="comfort" data-zone="${zone}" data-dir="${dir}"${(dir < 0 ? at <= 0 : at >= COMFORT_LEVELS.length - 1) ? " disabled" : ""}>${escapeHtml(label)}</button>`;
+    const because = (cared?.changed[zone] || []).map(point => care.because[point]).filter(Boolean);
     return `
-      <li class="adjust-zone mold sq${same ? "" : " is-changed"}${onePiece ? " is-shared" : ""}">
-        ${onePiece ? sharedHead(copy, bed, "comfort") : ""}
-        <p class="adjust-head"><img class="icon" src="${iconSrc(onePiece ? "sits_full" : ["shoulders", "hips", "legs"][zone])}" alt="" width="28" height="28"><strong>${escapeHtml(onePiece ? text.wholeSide : config.zones[zone])}</strong>
-          ${sharedSupport ? "" : `<span class="adjust-support">${escapeHtml(fill(text.support, { support: onePiece ? [...new Set(bed.sides.flatMap(each => each.support))].join(" · ") : side.support[zone] }))}</span>`}</p>
-        <p class="adjust-rec muted">${escapeHtml(onePiece ? sharedWhy(copy, flow, bed, "comfort") : fill(text.recommend, { comfort: fit.comfort[zone] }))}</p>
-        <div class="adjust-row" role="group" aria-label="${escapeHtml(`${onePiece ? text.wholeSide : config.zones[zone]}, ${config.top}`)}">
+      <li class="adjust-zone mold sq${same ? "" : " is-changed"}">
+        <p class="adjust-head"><img class="icon" src="${iconSrc(["shoulders", "hips", "legs"][zone])}" alt="" width="28" height="28"><strong>${escapeHtml(config.zones[zone])}</strong>
+          <span class="adjust-support"><i class="foam-chip" style="background:${coilColor(side.support[zone])}" aria-hidden="true"></i>${escapeHtml(fill(text.support, { support: side.support[zone] }))}</span></p>
+        <p class="adjust-rec muted">${escapeHtml(fill(text.recommend, { comfort: fit.comfort[zone] }))}${because.length ? ` <span class="adjust-care">${escapeHtml(because.join(" "))}</span>` : ""}</p>
+        <div class="adjust-row" role="group" aria-label="${escapeHtml(`${config.zones[zone]}, ${config.top}`)}">
           ${button(-1, config.softer)}
           <strong class="adjust-value" aria-live="polite">${escapeHtml(now)}</strong>
           ${button(1, config.firmer)}
         </div>
         ${foamRow(config, flow, sideIndex, zone)}
         <p class="field-hint foam-def">${escapeHtml(text.foamMeans[foamsFor(flow, sideIndex)[zone]] || "")}</p>
-        ${same || onePiece ? "" : `<p class="adjust-flag" data-level="${flag.level}">${escapeHtml(config.flags[flag.reason] || "")}</p>`}
+        ${same ? "" : `<p class="adjust-flag" data-level="${flag.level}">${escapeHtml(config.flags[flag.reason] || "")}</p>`}
       </li>`;
   }).join("");
-  // Fit: the one support sheet under both of you, shown as set, with how it was worked out
-  const supportCard = sharedSupport ? `
-      <div class="adjust-zone mold sq is-shared is-set">
-        ${sharedHead(copy, bed, "support")}
-        <p class="adjust-head"><strong class="adjust-value">${escapeHtml(sharedSupport.level)}</strong> <span class="adjust-support">${escapeHtml(solo ? copy.fit.shared.setSolo : copy.fit.shared.set)}</span></p>
-        <p class="adjust-rec muted">${escapeHtml(sharedWhy(copy, flow, bed, "support"))}</p>
-      </div>` : "";
   return `
     <p class="eyebrow fit-name">${escapeHtml(copy.fit.name)}</p>
     <div class="fit-question fit-q-comfort">
       <h1 tabindex="-1">${headline(text.prompt)}</h1>
-      <p class="fit-adjust-lede">${escapeHtml(fill(text.body, { edition: config.editions[coverOf(flow)] }))}</p>
-      ${supportCard}
-      ${onePiece ? "" : tabs}
+      <p class="fit-adjust-lede">${escapeHtml(fill(text.body, { name: bed.line.name, foam: config.foams[bedFoam(flow)].toLowerCase() }))}</p>
+      ${tabs}
+      ${tryFoam ? `<div class="adjust-try mold sq"><p><strong>${escapeHtml(fill(care.tryFoam, { foam: config.foams[tryFoam].toLowerCase() }))}</strong> ${escapeHtml(care.tryWhy[tryFoam] || "")}</p>
+        <button class="btn btn-quiet" type="button" data-action="side-foam" data-side="${sideIndex}" data-foam="${tryFoam}">${escapeHtml(fill(care.tryCta, { foam: config.foams[tryFoam].toLowerCase() }))}</button></div>` : ""}
       <ol class="adjust-zones">${rows}</ol>
+      <p class="field-hint fit-top-note">${escapeHtml(text.topNote[topOf(flow)])}</p>
       <details class="fit-words">
         <summary>${escapeHtml(text.wordsTitle)}</summary>
         <dl>${text.words.map(([term, meaning]) => `<dt>${escapeHtml(term)}</dt><dd>${escapeHtml(meaning)}</dd>`).join("")}</dl>
       </details>
       ${side.isTuned ? `<button class="btn btn-quiet" type="button" data-action="reset" data-side="${sideIndex}">${escapeHtml(text.reset)}</button>` : ""}
-      <p class="field-hint">${escapeHtml(text.note)}</p>
+      <p class="field-hint">${escapeHtml(cared?.points.length ? care.note : text.note)}</p>
     </div>
     <div class="btn-row">
       <button class="btn btn-quiet" type="button" data-action="back">${escapeHtml(copy.ui.back)}</button>

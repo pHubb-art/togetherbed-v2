@@ -1,5 +1,5 @@
 {
-  "_cms": "Wix collection: Beds. Editors can rename pre-builds, change copy and prices without code. Prices and zone layouts are SAMPLES until the product team confirms them.",
+  "_cms": "Wix collection: Beds. Editors can rename pre-builds, change copy and prices without code. Names, prices and zone layouts are SAMPLES until the product team confirms them.",
   "feels": [
     { "id": "plush",  "label": "Plush",  "shape": "plush",  "digit": 3, "note": "Sink in" },
     { "id": "medium", "label": "Medium", "shape": "medium", "digit": 2, "note": "Balanced" },
@@ -11,9 +11,9 @@
     { "id": "XF", "label": "Extra-firm support",  "digit": 1 }
   ],
   "materials": [
-    { "id": "latex",  "label": "Hemp latex",          "digit": 3, "edition": "naturals" },
-    { "id": "memory", "label": "Hemp memory foam",    "digit": 4, "edition": "performance" },
-    { "id": "hybrid", "label": "Hemp hybrid foam",    "digit": 5, "edition": "performance" }
+    { "id": "latex",  "label": "Latex",       "line": 3, "feel": "Springy and lifted" },
+    { "id": "memory", "label": "Memory foam", "line": 2, "feel": "A slow, close hug" },
+    { "id": "hybrid", "label": "Hybrid foam", "line": 1, "feel": "In between: contouring, with bounce" }
   ],
   "zones": [
     { "id": "head", "label": "Head & shoulders" },
@@ -21,10 +21,8 @@
     { "id": "legs", "label": "Legs & feet" }
   ],
   "tops": [
-    { "id": "P1", "label": "Performance, smooth",       "edition": "performance" },
-    { "id": "P2", "label": "Performance, quilted",      "edition": "performance" },
-    { "id": "N1", "label": "Naturals, medium-firm quilt", "edition": "naturals" },
-    { "id": "N2", "label": "Naturals, plush quilt",     "edition": "naturals" }
+    { "id": "smooth",  "label": "Smooth top",            "note": "One solid piece with 2 inches of foam inside. Hybrid and Performance." },
+    { "id": "quilted", "label": "Quilted top with wool", "note": "One solid piece, quilted with wool, with 1 to 2 inches of foam inside. Natural." }
   ],
   "prebuilds": [
     { "id": "ex-plush", "name": "Together Ex-Plush", "score": 1, "contour": "plush",  "support": "M",  "blurb": "Deep, cradling sink for lighter side sleepers." },
@@ -34,10 +32,11 @@
     { "id": "firm",     "name": "Together Firm",     "score": 5, "contour": "firm",   "support": "F",  "blurb": "Sleep on top of the bed, not in it." },
     { "id": "ex-firm",  "name": "Together Ex-Firm",  "score": 6, "contour": "firm",   "support": "XF", "blurb": "Flat, solid and quiet for back and stomach sleepers." }
   ],
+  "_lines": "The three beds (2026-12-02). Same build in all three: six coil blocks, six comfort blocks, one top piece. A bed is named for the foam its comfort blocks start in and its top; any block's foam can be swapped. Names are working names and prices are SAMPLES: change them here and every page follows. 'where' is 'online' for all three until the team says which beds are store only.",
   "lines": [
-    { "id": 1, "name": "Fit",      "where": "online",   "rule": "Comfort tuned zone by zone on each side, over one support sheet across the whole bed.", "fromPrice": 1499 },
-    { "id": 2, "name": "Tailored", "where": "in store", "rule": "Support tuned zone by zone on each side, under one comfort sheet across the whole bed.", "fromPrice": 2499 },
-    { "id": 3, "name": "Bespoke",  "where": "in store", "rule": "Every comfort and support block chosen, zone by zone.", "fromPrice": 2999 }
+    { "id": 1, "slug": "hybrid",      "name": "Hybrid",      "foam": "hybrid", "top": "smooth",  "where": "online", "rule": "Hybrid foam comfort blocks under a smooth top. Our entry bed, and the feel between the other two.", "fromPrice": 1499 },
+    { "id": 2, "slug": "performance", "name": "Performance", "foam": "memory", "top": "smooth",  "where": "online", "rule": "Memory foam comfort blocks under a smooth top. A slow, close hug that takes pressure off.", "fromPrice": 2499 },
+    { "id": 3, "slug": "natural",     "name": "Natural",     "foam": "latex",  "top": "quilted", "where": "online", "rule": "Latex comfort blocks under a quilted top with wool. Springy, lifted and breathable.", "fromPrice": 2999 }
   ],
   "sizes": [
     { "id": "Q", "label": "Queen",    "sides": 2, "priceAdd": 0 },

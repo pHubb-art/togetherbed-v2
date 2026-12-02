@@ -70,22 +70,25 @@ export function clipHtml(clip, toRoot) {
 /* ---------- Carousel cards ----------
    Every card is molded out of the page (raised, soft UI), with its picture set into it.
    A card is a photo, a person from the story, or a glass drawing of the bed's layers:
-     stack  the three layers side on, bottom up (code: [1, 6, 1]); a zoned layer shows its three zones
+     stack  the bed side on, bottom up (model: 1, 2 or 3): gray coil blocks, comfort blocks in the bed's foam color, the one-piece top
      one    one shared piece, seen from above
      six    two sides by three zones, seen from above (color: her side, second: his side)
      swap   the six zones with one block lifted out */
 const PEOPLE = { elena: "elena-beside-her-side", nico: "nico-beside-his-side" };
-const LAYER_COLORS = ["honey", "rose", "lilac"];
+const STACK = { 1: ["hybrid", "smooth"], 2: ["memory", "smooth"], 3: ["latex", "quilted"] };   // model -> foam, top
 const glassPane = (color, alpha, extra = "") => `<i class="pane sq" style="--c:var(--color-${color});--a:${alpha}${extra}"></i>`;
 export function artHtml(card) {
   const color = card.color || "rose", second = card.second || color;
   const grid = lifted => [0, 1, 2].flatMap(zone => [color, second].map((each, side) =>
     `<span class="art-cell${lifted && zone === 1 && side === 0 ? " is-lifted" : ""}">${glassPane(each, zone === 1 ? 0.75 : 0.5)}</span>`)).join("");
   if (card.kind === "stack") {
-    const tiers = card.code.map((count, index) => `<span class="art-tier" style="--n:${index}"><span class="art-row">${
-      count === 1 ? `<span class="art-cell is-wide">${glassPane(LAYER_COLORS[index], 0.6)}</span>`
-                  : [0, 1, 2].map(zone => `<span class="art-cell">${glassPane(LAYER_COLORS[index], zone === 1 ? 0.8 : 0.55)}</span>`).join("")
-    }</span><b>${count === 1 ? "one piece" : "zoned"}</b></span>`).reverse().join("");
+    const [foam, top] = STACK[card.model] || STACK[2];
+    const zoned = (colors, alphas) => [0, 1, 2].map(zone => `<span class="art-cell">${glassPane(colors[zone], alphas[zone])}</span>`).join("");
+    const tiers = [
+      [zoned(["coil-1", "coil-3", "coil-2"], [0.9, 0.9, 0.9]), "blocks"],
+      [zoned([foam, foam, foam], [0.5, 0.85, 0.65]), "blocks"],
+      [`<span class="art-cell is-wide">${glassPane(`top-${top}`, 0.9)}</span>`, "one piece"]
+    ].map(([row, label], index) => `<span class="art-tier" style="--n:${index}"><span class="art-row">${row}</span><b>${label}</b></span>`).reverse().join("");
     return `<span class="art art-stack" aria-hidden="true">${tiers}</span>`;
   }
   if (card.kind === "one") return `<span class="art art-bed" aria-hidden="true"><span class="art-cell is-whole">${glassPane(color, 0.6)}</span></span>`;
@@ -142,7 +145,7 @@ function partnerHtml(toRoot) {
 /* The footer: a closing band (the promise, Build your bed, find a store), then the links in columns by
    what people come for, then PureCare and the small print. Phones: two columns; wide screens: five. */
 const FOOTER_COLUMNS = [
-  ["Shop", [["Shop all", "shop/"], ["The Fit", "beds/fit/"], ["The Tailored", "beds/tailored/"], ["The Bespoke", "beds/bespoke/"], ["Sheets", "sheets/"], ["Pillows", "pillows/"], ["Mattress protectors", "protectors/"]]],
+  ["Shop", [["Shop all", "shop/"], ["The Hybrid", "beds/hybrid/"], ["The Performance", "beds/performance/"], ["The Natural", "beds/natural/"], ["Sheets", "sheets/"], ["Pillows", "pillows/"], ["Mattress protectors", "protectors/"]]],
   ["Find your bed", [["Sleep Fit", "fit/"], ["Build it yourself", "configure/"], ["Explore our presets", "presets/"], ["Enter your pattern", "build/"], ["Compare the beds", "compare/"], ["Inside the bed", "inside/"]]],
   ["Our promise", [["Your trial", "help/trial/"], ["Warranty", "help/warranty/"], ["Delivery and white glove", "help/delivery/"], ["Questions", "help/faq/"]]],
   ["How to", [["How to build your bed", "how-to-build/"], ["Help", "help/"], ["Find a store", "stores/"]]],

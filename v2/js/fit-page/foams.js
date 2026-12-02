@@ -1,25 +1,32 @@
 /**
- * Edition and foams for the configurator (Patrick 2026-11-29 9:09 PM: switch between Naturals and
- * Performance, and change the foams).
- * - Naturals: every comfort block is hemp latex, under the quilted top.
- * - Performance: each comfort block is hemp memory foam or hemp hybrid foam, under the smooth cover.
- * The edition a visitor picks here (flow.cover) wins over the cover they arrived with from a bed page.
- * Foams are kept per side and zone (flow.foams); a foam the edition doesn't offer falls back to its default.
+ * The bed and its foams in the fitting and the configurator (lineup of 2026-12-02).
+ * - The bed picked (Hybrid, Performance or Natural) sets the top and the foam every comfort block starts in.
+ * - Any block's foam can then be swapped for either of the other two: a Natural bed can carry memory foam
+ *   under its quilted wool top, a Performance bed can carry latex. Nobody is kept on one track.
+ * Foams are kept per side and zone (flow.foams); a block nobody has swapped follows the bed.
  */
-import { MATERIALS } from "../fit/build-color.js";
+import { FOAMS, modelOf, modelIdOfSlug, MODELS } from "../shared/lineup.js";
+import { knownCare, CARE_RULES } from "../fit/care.js";
 import { isSolo } from "./flow.js";
 
-export const EDITIONS = ["naturals", "performance"];
-export const EDITION_FOAMS = { naturals: ["latex"], performance: ["memory", "hybrid"] };
+export { FOAMS };
+export { foamColor } from "../shared/lineup.js";
 
-/** "naturals" or "performance" */
-export const coverOf = flow => EDITIONS.includes(flow.cover) ? flow.cover : (EDITIONS.includes(flow.model?.cover) ? flow.model.cover : "performance");
+/** The number of the bed being built (1 Hybrid, 2 Performance, 3 Natural), or null when none is picked yet. */
+export const lineIdOf = flow => modelIdOfSlug(flow.model?.bed);
+/** "smooth" or "quilted": the top follows the bed. */
+export const topOf = flow => modelOf(lineIdOf(flow)).top;
+/** The foam this bed's comfort blocks start in. */
+export const bedFoam = flow => modelOf(lineIdOf(flow)).foam;
 
-/** The three comfort foams of one side, head to foot. Performance starts sleeper one on memory, sleeper two on hybrid. */
+const answersOf = (flow, sideIndex) => flow.answers?.[isSolo(flow) ? 0 : sideIndex] || {};
+const noLatex = (flow, sideIndex) => (answersOf(flow, sideIndex).allergies || []).includes("latex");
+
+/** The three comfort foams of one side, head to foot. A sleeper who asked for no latex never starts on it. */
 export function foamsFor(flow, sideIndex) {
-  const allowed = EDITION_FOAMS[coverOf(flow)], chosen = flow.foams?.[sideIndex] || [];
-  const fallback = allowed[sideIndex % allowed.length];
-  return [0, 1, 2].map(zone => allowed.includes(chosen[zone]) ? chosen[zone] : fallback);
+  const chosen = flow.foams?.[sideIndex] || [], own = bedFoam(flow);
+  const fallback = own === "latex" && noLatex(flow, sideIndex) ? "memory" : own;
+  return [0, 1, 2].map(zone => FOAMS.includes(chosen[zone]) ? chosen[zone] : fallback);
 }
 
 /** The flow with one zone's foam changed */
@@ -29,33 +36,49 @@ export function withFoam(flow, sideIndex, zone, foam) {
   return { ...flow, foams };
 }
 
-/** One sleeper's three comfort blocks all set to one foam (the materials card: "memory" or "hybrid" for a whole side). */
+/** One sleeper's three comfort blocks all set to one foam. */
 export function withSideFoam(flow, sideIndex, foam) {
   return [0, 1, 2].reduce((next, zone) => withFoam(next, sideIndex, zone, foam), flow);
 }
 
-/** The foams we suggest once an edition is picked: in Performance, memory foam for a sleeper who likes to sink in
- *  or sits in between, hybrid for one who likes it firmer. Naturals is latex throughout. */
-export function withSuggestedFoams(flow) {
-  if (coverOf(flow) !== "performance") return { ...flow, foams: null };
-  return [0, 1].reduce((next, index) => withSideFoam(next, index, flow.answers[isSolo(flow) ? 0 : index]?.feel === "firmer" ? "hybrid" : "memory"), flow);
+/** A bed was picked (or changed): every block goes back to that bed's own foam. */
+export const withBedFoams = flow => ({ ...flow, foams: null });
+
+/** True when any block carries a foam other than the bed's own. */
+export const hasSwappedFoam = flow => [0, 1].some(side => foamsFor(flow, side).some(foam => foam !== bedFoam(flow)));
+
+/**
+ * The foam our builders would try first for this sleeper, when their care points name one that is not
+ * already in their blocks (js/fit/care.js). Shown as a suggestion on the comfort screen, never applied for them.
+ */
+export function careFoam(flow, sideIndex) {
+  const answers = answersOf(flow, sideIndex);
+  const foam = knownCare(answers.care).map(point => CARE_RULES[point].foam).find(Boolean) || null;
+  if (!foam || (foam === "latex" && noLatex(flow, sideIndex))) return null;
+  return foamsFor(flow, sideIndex).every(each => each === foam) ? null : foam;
 }
 
 /**
- * Which edition we would pick from the answers, and why (the reason is a key into the copy):
- * a latex allergy rules Naturals out (it is latex throughout); everyone liking it firmer points to
- * the springier Naturals; liking it softer points to Performance; otherwise the bed they started
- * from, or Performance.
+ * Which bed we would pick from the answers, and why (the reason is a key into the copy). First match wins:
+ *   latex     someone asked for no latex: Natural is latex, so Performance
+ *   wool      someone asked for no wool: Natural's top is quilted with wool, so Performance
+ *   pressure  someone named pressure at the shoulders or hips, or sore joints: memory foam, so Performance
+ *   firmer    everyone likes it firmer: latex keeps you on top, so Natural
+ *   softer    someone likes to sink in: memory foam, so Performance
+ *   started   the bed they came in on, when nothing above speaks against it
+ *   between   otherwise Hybrid, the feel between the other two
+ * A FIRST DRAFT for the team to confirm, like the care rules.
  */
-export function suggestedEdition(flow) {
+export function suggestedBed(flow) {
   const answers = (isSolo(flow) ? flow.answers.slice(0, 1) : flow.answers).filter(Boolean);
-  if (answers.some(each => (each.allergies || []).includes("latex"))) return { edition: "performance", reason: "latex" };
+  const pick = (line, reason) => ({ line, bed: MODELS[line].slug, reason });
+  if (answers.some(each => (each.allergies || []).includes("latex"))) return pick(2, "latex");
+  if (answers.some(each => (each.allergies || []).includes("wool"))) return pick(2, "wool");
+  if (answers.some(each => knownCare(each.care).some(point => CARE_RULES[point].foam === "memory"))) return pick(2, "pressure");
   const feels = answers.map(each => each.feel).filter(Boolean);
-  if (feels.length && feels.every(feel => feel === "firmer")) return { edition: "naturals", reason: "firmer" };
-  if (feels.includes("softer")) return { edition: "performance", reason: "softer" };
-  if (EDITIONS.includes(flow.model?.cover)) return { edition: flow.model.cover, reason: "started" };
-  return { edition: "performance", reason: "between" };
+  if (feels.length && feels.every(feel => feel === "firmer")) return pick(3, "firmer");
+  if (feels.includes("softer")) return pick(2, "softer");
+  const started = flow.fromBedPage && lineIdOf(flow);
+  if (started) return pick(started, "started");
+  return pick(1, "between");
 }
-
-/** The color of a foam, for the glass and the 3D bed */
-export const foamColor = foam => MATERIALS[foam]?.color || MATERIALS.memory.color;

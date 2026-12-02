@@ -3,26 +3,28 @@
  * Pure logic with no page code, so it can be tested on its own.
  *
  * Screens, in order:
- *   intro -> who -> bed -> (how, body, shape, match, sleep, feel, allergy) for sleeper 1 -> partner -> the same for sleeper 2 -> materials -> comfort -> result
- *   materials: Naturals or Performance for the whole bed, both defined, one suggested; asked once, after everyone's questions.
- *              It sets the cover, the top layer and which foams the next screen suggests.
- *   comfort:   support is shown as set (it comes from the body type); the top layers we recommend, zone by zone,
- *              each with "softer" and "firmer" and, in Performance, the foam to swap.
- *   bed: which of the three beds to build (or "help me choose"). The glass bed beside the questions is that model:
- *        a one-piece layer is drawn as one sheet, a zoned layer as three blocks (Patrick, 2026-12-01).
+ *   intro -> who -> bed -> (how, body, shape, match, sleep, feel, care, allergy) for sleeper 1 -> partner -> the same for sleeper 2 -> materials -> comfort -> result
+ *   materials: the three beds again, each defined (top, foam, feel), with the one the answers point to marked
+ *              "We suggest". Asked once, after everyone's questions. It sets the top and the foam every block starts in.
+ *   comfort:   support is shown as set (it comes from the body type); the comfort blocks we recommend, zone by zone,
+ *              each with "softer" and "firmer" and the foam to swap, whichever bed was picked.
+ *   bed: which of the three beds to build (or "help me choose"): Hybrid, Performance or Natural. The block bed
+ *        beside the questions takes that bed's foam color (lineup of 2026-12-02).
  *   who: your first name, and whether the fitting is for you alone or for you and a partner (then their name too).
  *        "Just me" there means no partner screen later: the questions end on the result, both sides matching.
  *   how: three ways in (Patrick, 2026-12-01): a photo (best results, never uploaded), typing your details in, or
  *        "Pick someone like me": choose one of the twelve characters, which skips body and shape and lands on the match.
  *   body: figure, height, weight. shape: where the weight sits (or a photo). match: the closest body type, shown
- *   as its character. sleep: usual position and any others. feel: softer, in between or firmer. allergy: latex, wool.
+ *   as its character. sleep: usual position and any others. feel: softer, in between or firmer.
+ *   care: where they feel pressure or pain (shoulders, hips, lower back, neck, joints, legs). Our builders' rules
+ *   for each (js/fit/care.js) adjust the recommendation. Not medical advice. allergy: latex, wool.
  * "Skip" on the intro and "Just me" on the partner screen jump ahead.
  *
  * The engineer path adds one more screen, "tune", where each zone can be
  * changed by hand. It is reached from the result, or straight after the
  * questions when the visitor chose "Fine-tune it" on the intro.
  */
-export const QUESTION_ORDER = ["how", "body", "shape", "match", "sleep", "feel", "allergy"];
+export const QUESTION_ORDER = ["how", "body", "shape", "match", "sleep", "feel", "care", "allergy"];
 
 export function newFlow() {
   return {
@@ -36,7 +38,7 @@ export function newFlow() {
 }
 
 function emptyAnswers() {
-  return { how: null, pick: null, figure: null, height: null, weight: null, sits: null, usual: null, also: [], feel: null, allergies: [] };
+  return { how: null, pick: null, figure: null, height: null, weight: null, sits: null, usual: null, also: [], feel: null, care: [], allergies: [] };
 }
 
 /** One sleeper: said "Just me" up front, or "Just me" on the partner screen. Their build fills both sides of the bed. */
@@ -161,12 +163,13 @@ export function withWho(flow, { names, together }) {
 }
 
 /**
- * The bed being built: "fit", "tailored", "bespoke", or "auto" (let the answers choose).
- * Kept on flow.model with the size and top a bed page may have sent along.
+ * The bed being built: "hybrid", "performance", "natural", or "auto" (let the answers choose).
+ * Kept on flow.model with the size a bed page may have sent along. A new bed puts every block back on its own foam.
  */
 export function withBedPick(flow, pick) {
   const model = flow.model || { size: "Q" };
-  return { ...flow, picked: pick, model: pick === "auto" ? (flow.model ? { ...model, bed: null } : undefined) : { ...model, bed: pick, size: model.size || "Q" } };
+  const changed = pick !== (flow.model?.bed || null);
+  return { ...flow, picked: pick, foams: changed ? null : flow.foams, model: pick === "auto" ? (flow.model ? { ...model, bed: null } : undefined) : { ...model, bed: pick, size: model.size || "Q" } };
 }
 
 /** Record height and weight for one sleeper. Either can be null when left empty. */

@@ -185,7 +185,7 @@
   .tour-bed { gap: var(--space-6); }
 }
 
-/* Model picker: Fit 1.6.1 / Tailored 6.1.1 / Bespoke 6.6.6, the best match tagged */
+/* Bed picker: Hybrid, Performance, Natural */
 .select-model .seg > span { flex-wrap: wrap; column-gap: 4px; row-gap: 0; padding-block: 6px; line-height: 1.2; }
 .select-model .seg small, .select-model .seg em { flex-basis: 100%; }
 .select-model .seg small { font-size: var(--step--2, 0.72rem); font-weight: 500; color: var(--text-muted); }

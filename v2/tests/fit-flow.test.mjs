@@ -9,8 +9,8 @@ const beds = JSON.parse(fs.readFileSync(new URL("../data/beds.json", import.meta
 test("the full two-person path visits every screen in order", () => {
   let flow = newFlow();
   const seen = [];
-  for (let step = 0; step < 30 && flow.screen !== "result"; step++) { seen.push(`${flow.screen}${flow.sleeper}`); flow = nextScreen(flow); }
-  const each = ["how", "body", "shape", "match", "sleep", "feel", "allergy"];
+  for (let step = 0; step < 40 && flow.screen !== "result"; step++) { seen.push(`${flow.screen}${flow.sleeper}`); flow = nextScreen(flow); }
+  const each = ["how", "body", "shape", "match", "sleep", "feel", "care", "allergy"];
   assert.deepEqual(seen, ["intro0", "who0", "bed0", ...each.map(screen => screen + 0), "partner0", ...each.map(screen => screen + 1), "materials1", "comfort1"]);
   assert.equal(flow.screen, "result");
 });
@@ -56,7 +56,7 @@ test("engineer path: questions end on the tuning screen, then the result", async
   const { startEngineer } = await import("../js/fit-page/flow.js");
   let flow = startEngineer(newFlow());
   assert.equal(flow.screen, "who");
-  for (let step = 0; step < 20 && flow.screen !== "tune"; step++) flow = nextScreen(flow);
+  for (let step = 0; step < 40 && flow.screen !== "tune"; step++) flow = nextScreen(flow);
   assert.equal(flow.screen, "tune");
   assert.equal(nextScreen(flow).screen, "result");
   assert.equal(previousScreen(flow).screen, "result");
@@ -80,12 +80,14 @@ test("changing one block by hand changes only that block and can be undone", asy
   assert.deepEqual(buildBed(resetTuning(flow, 0), beds).sides[0].comfort, before.sides[0].comfort);
 });
 
-test("a hand-tuned zone moves the bed to an in-store line", async () => {
-  const { withZoneLevel } = await import("../js/fit-page/flow.js");
-  let flow = skipToResult(newFlow());
+test("changing a block by hand never changes which bed it is", async () => {
+  const { withZoneLevel, withBedPick } = await import("../js/fit-page/flow.js");
+  let flow = withBedPick(skipToResult(newFlow()), "natural");
   const side = buildBed(flow, beds).sides[0];
-  flow = withZoneLevel(flow, 0, "support", 0, side.support[0] === "Medium" ? "Extra Firm" : "Medium", { comfort: ["Medium", "Medium", "Medium"], support: [side.support[0], side.support[0], side.support[0]] });
-  assert.equal(buildBed(flow, beds).line.where, "in store");
+  flow = withZoneLevel(flow, 0, "support", 0, side.support[0] === "Medium" ? "Extra Firm" : "Medium", side);
+  const bed = buildBed(flow, beds);
+  assert.equal(bed.line.slug, "natural");
+  assert.equal(bed.sides[0].isTuned, true);
 });
 
 test("height and weight sharpen the sleeper, and old saved flows still build", async () => {
@@ -157,22 +159,55 @@ test("'Just me' on the first card skips the partner screen and mirrors the bed",
   assert.equal(buildBed(flow, beds).sameBothSides, true);
 });
 
-test("the edition we suggest follows the answers", async () => {
-  const { suggestedEdition, withSideFoam, withSuggestedFoams, foamsFor } = await import("../js/fit-page/foams.js");
+test("the bed we suggest follows the answers", async () => {
+  const { suggestedBed } = await import("../js/fit-page/foams.js");
   const flow = newFlow();
-  assert.equal(suggestedEdition(flow).edition, "performance");
+  assert.deepEqual(suggestedBed(flow), { line: 1, bed: "hybrid", reason: "between" });
+  flow.answers[0].feel = "softer";
+  assert.deepEqual(suggestedBed(flow), { line: 2, bed: "performance", reason: "softer" });
   flow.answers[0].feel = "firmer"; flow.answers[1].feel = "firmer";
-  assert.equal(suggestedEdition(flow).edition, "naturals");
+  assert.deepEqual(suggestedBed(flow), { line: 3, bed: "natural", reason: "firmer" });
+  flow.answers[1].care = ["hips"];
+  assert.equal(suggestedBed(flow).reason, "pressure");
+  assert.deepEqual(suggestedBed({ ...flow, solo: true }), { line: 3, bed: "natural", reason: "firmer" });   // just me: the partner's answers do not count
+  flow.answers[1].allergies = ["wool"];
+  assert.deepEqual(suggestedBed(flow), { line: 2, bed: "performance", reason: "wool" });
   flow.answers[1].allergies = ["latex"];
-  assert.deepEqual(suggestedEdition(flow), { edition: "performance", reason: "latex" });
-  assert.deepEqual(suggestedEdition({ ...flow, solo: true }), { edition: "naturals", reason: "firmer" });   // just me: the partner's answers do not count
-  const suggested = withSuggestedFoams({ ...flow, cover: "performance" });
-  assert.deepEqual([foamsFor(suggested, 0)[0], foamsFor(suggested, 1)[0]], ["hybrid", "hybrid"]);   // both like it firmer
-  assert.equal(withSuggestedFoams({ ...flow, cover: "naturals" }).foams, null);
-  assert.deepEqual(foamsFor(withSideFoam({ ...flow, cover: "performance" }, 0, "hybrid"), 0), ["hybrid", "hybrid", "hybrid"]);
+  assert.deepEqual(suggestedBed(flow), { line: 2, bed: "performance", reason: "latex" });
+  // arriving from a bed page keeps that bed unless an answer speaks against it
+  const fromPage = { ...newFlow(), fromBedPage: true, model: { bed: "natural", size: "Q" } };
+  assert.deepEqual(suggestedBed(fromPage), { line: 3, bed: "natural", reason: "started" });
 });
 
-test("a picked bed is built as that model: Fit's support and Tailored's comfort are one piece per side", async () => {
+test("foams can be swapped across beds, and a new bed puts every block back on its own foam", async () => {
+  const { withBedPick } = await import("../js/fit-page/flow.js");
+  const { foamsFor, withFoam, withSideFoam, hasSwappedFoam, topOf, careFoam } = await import("../js/fit-page/foams.js");
+  let flow = withBedPick(newFlow(), "natural");
+  assert.deepEqual(foamsFor(flow, 0), ["latex", "latex", "latex"]);
+  assert.equal(topOf(flow), "quilted");
+  assert.equal(hasSwappedFoam(flow), false);
+  flow = withFoam(flow, 0, 0, "memory");                       // memory foam at her shoulders, under the quilted wool top
+  assert.deepEqual(foamsFor(flow, 0), ["memory", "latex", "latex"]);
+  assert.deepEqual(foamsFor(flow, 1), ["latex", "latex", "latex"]);
+  assert.equal(topOf(flow), "quilted");
+  assert.equal(hasSwappedFoam(flow), true);
+  assert.deepEqual(foamsFor(withSideFoam(flow, 1, "hybrid"), 1), ["hybrid", "hybrid", "hybrid"]);
+  assert.equal(withBedPick(flow, "natural").foams, flow.foams, "picking the same bed again keeps the swaps");
+  assert.deepEqual(foamsFor(withBedPick(flow, "hybrid"), 0), ["hybrid", "hybrid", "hybrid"]);
+  // a sleeper who asked for no latex never starts on it, even on the Natural
+  const allergic = withBedPick(newFlow(), "natural");
+  allergic.answers[1].allergies = ["latex"];
+  assert.deepEqual(foamsFor(allergic, 1), ["memory", "memory", "memory"]);
+  assert.deepEqual(foamsFor(allergic, 0), ["latex", "latex", "latex"]);
+  // a care point suggests a foam only when the sleeper is not already on it
+  const sore = withBedPick(newFlow(), "natural");
+  sore.answers[0].care = ["shoulders"];
+  assert.equal(careFoam(sore, 0), "memory");
+  assert.equal(careFoam(sore, 1), null);
+  assert.equal(careFoam(withBedPick(sore, "performance"), 0), null);
+});
+
+test("every bed is built the same way: picking one never changes a level", async () => {
   const { withBedPick } = await import("../js/fit-page/flow.js");
   const presets = JSON.parse(fs.readFileSync(new URL("../data/fit-presets.json", import.meta.url), "utf8"));
   const data = { ...beds, bodies: presets.bodies };
@@ -181,26 +216,31 @@ test("a picked bed is built as that model: Fit's support and Tailored's comfort 
   flow.answers[1] = { ...flow.answers[1], figure: "m", height: 70, weight: 150, sits: "Shoulders", usual: "back", feel: "firmer" };
   const free = buildBed(flow, data);
   assert.equal(free.picked, false);
-  for (const [pick, layer, id] of [["fit", "support", 1], ["tailored", "comfort", 2]]) {
-    const bed = buildBed(withBedPick(flow, pick), data);
-    assert.equal(bed.line.id, id);
+  assert.equal(free.line.id, free.answersLine.id);
+  for (const line of beds.lines) {
+    const bed = buildBed(withBedPick(flow, line.slug), data);
+    assert.equal(bed.picked, true);
+    assert.equal(bed.line.id, line.id);
     assert.equal(bed.answersLine.id, free.line.id);
-    for (const side of bed.sides) assert.equal(new Set(side[layer]).size, 1);
+    bed.sides.forEach((side, index) => { assert.deepEqual(side.comfort, free.sides[index].comfort); assert.deepEqual(side.support, free.sides[index].support); });
   }
-  const auto = withBedPick(withBedPick(flow, "fit"), "auto");
-  assert.equal(buildBed(auto, data).line.id, free.line.id);
+  assert.equal(buildBed(withBedPick(withBedPick(flow, "hybrid"), "auto"), data).line.id, free.line.id);
+  assert.equal(buildBed(withBedPick(flow, "tailored"), data).picked, false, "an old bed name is no bed");
 });
 
-test("'Just me' fills both sides while the questions are still going", async () => {
-  const { withWho } = await import("../js/fit-page/flow.js");
-  const { glassBedHtml, resetGlassBed } = await import("../js/fit-page/glass-bed.js");
-  let flow = withWho(newFlow(), { names: ["Sam", ""], together: false });
-  flow = { ...flow, screen: "feel" };
-  flow.answers[0] = { ...flow.answers[0], sits: "Even", usual: "side", feel: "firmer" };
-  resetGlassBed();
-  const html = glassBedHtml(flow, buildBed(flow, beds), "performance", ["Sam", "Partner"]);
-  assert.equal((html.match(/bed-cell is-empty/g) || []).length, 0);
-  assert.equal((html.match(/glass-bed-name"/g) || []).length, 1);
+test("care points adjust one sleeper's side and are remembered on the profile", async () => {
+  const presets = JSON.parse(fs.readFileSync(new URL("../data/fit-presets.json", import.meta.url), "utf8"));
+  const data = { ...beds, bodies: presets.bodies };
+  const answers = { figure: "m", height: 69, weight: 202, sits: "Middle", usual: "back", feel: "between" };
+  let flow = { ...newFlow(), screen: "result" };
+  flow.answers = [{ ...flow.answers[0], ...answers }, { ...flow.answers[1], ...answers, care: ["back"] }];
+  const bed = buildBed(flow, data), [plain, sore] = bed.sides;
+  assert.deepEqual(sore.profile.care.points, ["back"]);
+  assert.deepEqual(plain.profile.care.points, []);
+  const rank = level => ["Medium", "Firm", "Extra Firm"].indexOf(level);
+  assert.ok(rank(sore.support[1]) >= rank(plain.support[1]), "a sore lower back never gets softer support under the hips");
+  assert.notEqual(sore.comfort[1], "Plush");
+  assert.deepEqual([sore.support[0], sore.support[2]], [plain.support[0], plain.support[2]]);
 });
 
 test("'Evenly' and 'All over' are one answer", async () => {

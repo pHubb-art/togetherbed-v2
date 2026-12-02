@@ -1,7 +1,7 @@
 /**
  * Writes build/index.html: "Enter your pattern, see your bed". Type a nine-character pattern
  * (js/shared/bed-code.js; older six-character codes still work) and the page shows the bed it
- * describes: both sides in glass, zone by zone, which of the three beds it is with its layer icon,
+ * describes: both sides in glass, zone by zone with each block's foam, which of the three beds it is,
  * its top and size, a QR code that opens the same bed, and a way to put it in the cart.
  * No sign-in and nothing stored: the pattern itself carries the bed. ?code=Q2A-8G1-2TD opens one
  * directly, which is the link Sleep Fit, its email and Explore our presets hand out.
@@ -14,9 +14,10 @@ const pages = readData("pages"), beds = readData("beds"), copy = readData("copy"
 const text = pages.lookupPage, toRoot = "../";
 
 const data = {
-  lines: beds.lines.map(({ id, name, fromPrice, where }) => ({ id, name, fromPrice, where, slug: pages.beds.find(bed => bed.line === id)?.slug })),
+  lines: beds.lines.map(({ id, name, fromPrice, where, foam, slug }) => ({ id, name, fromPrice, where, foam, slug })),
   sizes: beds.sizes,
-  codes: copy.fit.model.codes, covers: copy.fit.model.covers,
+  codes: copy.fit.model.codes, tops: copy.fit.model.tops,
+  foams: Object.fromEntries(beds.materials.map(material => [material.id, material.label])),
   modelWords: Object.fromEntries(pages.beds.map(bed => [bed.line, bed.code])),
   cart: { name: copy.fit.model.cartName, option: copy.fit.model.cartOption },
   text

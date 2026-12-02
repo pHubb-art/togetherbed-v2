@@ -7,14 +7,18 @@
  * checked against it in the tests. Change them there first, then here.
  */
 
-/** Material colors, with the digit each one adds to the build number. */
+/**
+ * Material colors, with the digit each one adds to the build number (changed 2026-12-02 with the lineup).
+ * The coil is gray, the base of every build; each foam has the color of its bed. Latex core and fiber are
+ * not in the lineup today, and keep their numbers.
+ */
 export const MATERIALS = {
-  coil:      { color: "#F1E4EA", name: "Pearl",   digit: 1 },
-  latexcore: { color: "#F2C14E", name: "Honey",   digit: 2 },
-  latex:     { color: "#F7D774", name: "Butter",  digit: 3 },
-  memory:    { color: "#F7A980", name: "Apricot", digit: 4 },
-  hybrid:    { color: "#F09BB8", name: "Rose",    digit: 5 },
-  fiber:     { color: "#E3A6D6", name: "Orchid",  digit: 6 }
+  coil:      { color: "#AFA9A5", name: "Gray",   digit: 1 },
+  latexcore: { color: "#F2C14E", name: "Honey",  digit: 2 },
+  latex:     { color: "#E3C792", name: "Oat",    digit: 3 },
+  memory:    { color: "#8DB5E2", name: "Mist",   digit: 4 },
+  hybrid:    { color: "#B7A3D9", name: "Lilac",  digit: 5 },
+  fiber:     { color: "#E3A6D6", name: "Orchid", digit: 6 }
 };
 
 /** How see-through a pane is: firmer means fuller color. The digit runs from 1 (firmest) to 4. */

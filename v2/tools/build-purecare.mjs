@@ -206,7 +206,7 @@ function bedTile(bed, toRoot, index) {
             <span class="pc-photos">${photoHtml(bed.tile, toRoot, { sizes: "(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw", first: index === 0, className: "pc-main" })}</span>
             <span class="pc-text">
               <span class="pc-brand">${escapeHtml(text.bedBrand)}</span>
-              <strong class="pc-name">${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.layers)}</strong>
+              <strong class="pc-name">${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.line)}</strong>
               <span class="pc-line">${escapeHtml(bed.tagline)}</span>
               <span class="pc-price"><span>${escapeHtml(ui.from)}</span> <b class="num">${price(line.fromPrice)}</b></span>
               <span class="pc-sizes">${escapeHtml(text.bedNote)}</span>

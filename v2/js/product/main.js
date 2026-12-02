@@ -1,7 +1,6 @@
 /**
  * A bed page.
  * - Photos: js/shared/gallery.js (swipe, a thumbnail strip with arrows, full screen).
- * - Cover: shows that cover's photos and hides the others.
  * - Size: updates the price and the dimensions.
  * - On phones, a bar with the price and the button slides up once the main button is off screen.
  * The form itself is plain HTML: "Build your bed" opens Sleep Fit with the choices in the address.
@@ -12,14 +11,8 @@ import { readState } from "../shared/storage.js";
 const form = document.getElementById("buy-form");
 const gallery = document.getElementById("gallery");
 const price = document.getElementById("bed-price");
-const photos = setupGallery(gallery);
+setupGallery(gallery);
 const money = amount => `$${amount.toLocaleString("en-US")}`;
-
-/* ---------- Photos: js/shared/gallery.js; a cover shows its own photos and hides the others ---------- */
-function showCover(cover) {
-  for (const item of gallery.querySelectorAll("li[data-cover]")) item.hidden = item.dataset.cover !== cover;
-  photos.refresh();
-}
 
 /* ---------- Price and dimensions ---------- */
 function showSize() {
@@ -32,10 +25,8 @@ function showSize() {
 }
 
 form.addEventListener("change", event => {
-  if (event.target.name === "cover") showCover(event.target.value);
   if (event.target.name === "size") showSize();
 });
-showCover(form.querySelector("input[name='cover']:checked").value);
 showSize();
 
 /* ---------- The bar that follows on phones ---------- */

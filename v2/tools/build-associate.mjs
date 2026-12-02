@@ -28,11 +28,12 @@ const fill = (text, values) => text.replace(/\{(\w+)\}/g, (whole, key) => escape
 /* ---------- Beds: every sample build gets its real Pattern ---------- */
 const SIZES = Object.fromEntries(bedData.sizes.map(size => [size.id, size.label || size.name || size.id]));
 const lineName = id => bedData.lines.find(line => line.id === id)?.name || "";
+const topWords = id => copy.fit.model.tops[bedData.lines.find(line => line.id === id)?.top] || "";
 const codeWords = id => copy.fit.model.codes[id].replace(/^./, first => first.toUpperCase());
 const builds = Object.fromEntries(Object.entries(desk.builds).map(([key, build]) => [key, { ...build, pattern: encodeBed(build) }]));
 for (const [key, build] of Object.entries(builds)) if (!build.pattern) throw new Error(`store-desk.json: build "${key}" has a level we don't make`);
 
-const bedHtml = build => `<span class="desk-bed"><strong>${escapeHtml(lineName(build.line))}</strong>${modelTagHtml(codeWords(build.line), build.line)}<span class="muted">${escapeHtml(SIZES[build.size])} · ${escapeHtml(copy.fit.model.covers[build.cover]?.name || copy.fit.model.covers[build.cover] || build.cover)}</span></span>`;
+const bedHtml = build => `<span class="desk-bed"><strong>${escapeHtml(lineName(build.line))}</strong>${modelTagHtml(codeWords(build.line), build.line)}<span class="muted">${escapeHtml(SIZES[build.size])} · ${escapeHtml(topWords(build.line))}</span></span>`;
 const patternLink = build => `<a class="desk-pattern num" href="${toRoot}build/?code=${build.pattern}" data-pattern="${build.pattern}">${build.pattern}</a>`;
 const chip = (text, kind = "") => `<span class="desk-chip${kind ? ` is-${kind}` : ""}">${escapeHtml(text)}</span>`;
 const head = (text, extra = "") => `<div class="desk-panel-head"><h2>${headlineHtml(text.headline)}</h2><p>${escapeHtml(text.body)}</p>${extra}</div>`;
@@ -226,7 +227,7 @@ const forScript = {
   leads: { noPhone: leads.noPhone, mark: leads.mark, undo: leads.undo },
   patterns: { bad: patterns.bad, open: patterns.open, ring: patterns.ring, ringNote: patterns.ringNote, sides: patterns.sides, zones: patterns.zones, on: patterns.on, tag: support.placeholderTag },
   lines: Object.fromEntries(bedData.lines.map(line => [line.id, { name: line.name, words: codeWords(line.id) }])),
-  sizes: SIZES, covers: Object.fromEntries(["naturals", "performance"].map(cover => [cover, copy.fit.model.covers[cover]?.name || copy.fit.model.covers[cover] || cover]))
+  sizes: SIZES, tops: copy.fit.model.tops
 };
 
 writePage("associate/index.html", pageHtml({
