@@ -100,8 +100,8 @@ test("a saved build is only reused if it has today's shape", () => {
 test("the page's words are customer words: both ways in are named, nothing internal shows", () => {
   const text = JSON.stringify(pages.customizePage), html = read("configure/index.html"), copy = JSON.parse(read("data/copy.json"));
   assert.equal(copy.nav.manual, "Customize your own");
-  assert.equal(copy.nav.build, "Get fitted for your bed");
-  assert.match(html, /Get fitted for your bed/);
+  assert.equal(copy.nav.build, "Get fitted");
+  assert.match(html, /Get fitted/);
   for (const banned of [/compromise/i, /\bsettle\b/i, /\b(666|161|611)\b/, /Build it yourself/, /Build your bed/]) { assert.doesNotMatch(text, banned); assert.doesNotMatch(html, banned); }
   for (const id of [1, 2, 3]) assert.ok(pages.customizePage.top.options[id], `top ${id} has its words`);
 });
