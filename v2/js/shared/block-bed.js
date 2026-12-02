@@ -55,7 +55,7 @@ const listed = values => [...new Set(values)];
  *   earned   [n, n] how many layers each side has so far, bottom up (0 to 2); left out = both
  *   shown    { support: [bool, bool], comfort: [bool, bool] } instead of earned, when the layers do not
  *            arrive bottom up (Customize your own sets the feel before the support)
- *   topColor a color for the top instead of its own; etched: true draws the mirrored lightning lines on it
+ *   topColor a color for the top instead of its own; etched: true draws the lightning lines across it, side to side
  *   waiting  true: a piece not earned yet sits in its place as a clear block, so the whole bed always shows
  *            (the fitting). Left out, it waits out of sight above the bed.
  *   solo     one sleeper: both sides are theirs

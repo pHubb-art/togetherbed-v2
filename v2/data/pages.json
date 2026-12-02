@@ -1848,7 +1848,7 @@
     },
     "top": {
       "headline": "Pick *your top.*",
-      "body": "One smooth piece that zips over the whole bed, so six blocks feel like one bed. Each top has its own color.",
+      "body": "One piece that zips over the whole bed: about an inch of foam under a cover, so six blocks feel like one bed. Each top has its own color.",
       "options": {
         "1": {
           "title": "Hybrid top",
@@ -1860,7 +1860,7 @@
         },
         "3": {
           "title": "Natural top",
-          "body": "Green. Smooth, with wool and foam inside. Our finest top."
+          "body": "Green. Quilted, with wool and foam inside. Our finest top."
         }
       },
       "size": "Size",

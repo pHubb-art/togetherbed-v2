@@ -858,7 +858,8 @@ html.viewer-open { overflow: hidden; }
 
 /* ---------- A finished bed in glass, both sides (js/shared/bed-art.js) ----------
    Used by Explore our presets and Enter your code. A soft base plate under both sides, then per zone
-   the support (etched with coils), the comfort and the clear cover. Firmer = fuller color. */
+   the support (etched with coils) and the comfort. The top is one sheet over the whole bed, never a piece per
+   zone, so this art leaves it off. */
 .bed-art { display: grid; justify-items: center; gap: var(--space-3); }
 .bed-art .bed3d { width: min(46vw, 15rem); --turn3: -28deg; --lift: 20px; }
 .bed-art .bed-plane { gap: 6px; transform-origin: 50% 55%; position: relative; }
@@ -872,8 +873,6 @@ html.viewer-open { overflow: hidden; }
 .bed-art .pane.is-new { animation: pane-drop 0.85s var(--ease) both; animation-delay: calc(var(--z) * 0.05s + var(--n) * 0.12s); }
 @keyframes pane-drop { from { opacity: 0; transform: translateZ(calc(var(--z) * var(--lift) + 240px)); } }
 .bed-art .pane { transition: background 0.4s var(--ease); }
-.bed-art .pane.is-cover { background: linear-gradient(150deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.1) 60%); }
-.bed-art .pane.is-cover::before, .bed-art .pane.is-cover::after { display: none; }
 .bed-art .bed-cell.is-empty::before { content: ""; position: absolute; inset: 0; border-radius: 18%; corner-shape: squircle; background: rgb(255 255 255 / 0.3); box-shadow: inset 2px 2px 5px var(--soft-lo), inset -2px -2px 5px var(--soft-hi); }
 .bed-art-names { position: relative; z-index: 1; margin-top: var(--space-4) !important; display: flex; gap: var(--space-4); margin: 0; font-size: var(--step--1); font-weight: var(--weight-bold); }
 .bed-art-names span::before { content: ""; display: inline-block; width: 0.75em; height: 0.75em; margin-right: 0.4em; border-radius: 28%; corner-shape: squircle; background: #F7A980; vertical-align: -0.05em; }
