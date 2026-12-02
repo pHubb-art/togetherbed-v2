@@ -90,7 +90,7 @@ function drawBed(bed) {
   const solo = isSolo(flow), from = index => (solo ? 0 : index);
   const changing = flow.screen === "comfort" || (flow.screen === "result" && flow.manual);
   showBlockBed(art, {
-    model: bed.line.id, solo,
+    model: bed.line.id, solo, size: bedData.sizes.find(each => each.id === (flow.model?.size || flow.size)),
     sides: [0, 1].map(index => ({ support: bed.sides[from(index)].support, comfort: bed.sides[from(index)].comfort, foams: foamsFor(showing(bed), from(index)) })),
     earned: [0, 1].map(index => (WHOLE_BED.includes(flow.screen) || flow.skipped ? 2 : layersEarned(flow, from(index)))),
     focus: changing && !solo ? (flow.focus ?? 0) : null, zone: changing ? flow.zone ?? null : null, pop: popZone,
