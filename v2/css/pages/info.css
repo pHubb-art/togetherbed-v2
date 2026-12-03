@@ -1,7 +1,7 @@
 /* Help pages, About, How to build your bed and store associate mode (tools/build-support.mjs).
    Molded cards on linen, glass panes as art, squircles only. Blocks rise in as they scroll in (.reveal). */
 .info-hero { display: grid; gap: var(--space-6); padding-block: var(--space-5) var(--space-6); align-items: center; }
-.info-hero .eyebrow { margin: 0 0 var(--space-3); font-size: var(--step--1); font-weight: var(--weight-bold); letter-spacing: 0.04em; text-transform: uppercase; }
+.info-hero .eyebrow { margin: 0 0 var(--space-3); font-size: var(--step--1); font-weight: var(--weight-bold); }
 .info-hero h1 { font-size: clamp(2.5rem, 1.8rem + 3.4vw, 4.5rem); font-weight: var(--weight-light); line-height: 1; letter-spacing: -0.02em; max-width: 13ch; }
 .info-hero .lede { margin-top: var(--space-4); max-width: 44ch; font-size: var(--step-0); line-height: 1.5; }
 .info-hero-art { position: relative; width: min(62vw, 300px); aspect-ratio: 1; justify-self: center; }
@@ -149,7 +149,7 @@ a.info-card:hover .info-go { translate: 4px -50%; }
 .associate-start .btn .icon, .desk-go .btn .icon, .associate-bar .btn .icon { width: 22px; height: 22px; }
 .link-button { border: 0; padding: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .desk-head { display: grid; gap: var(--space-5); padding-block: var(--space-5) var(--space-5); align-items: end; }
-.desk-head .eyebrow { margin: 0 0 var(--space-3); font-size: var(--step--1); letter-spacing: 0.04em; text-transform: uppercase; }
+.desk-head .eyebrow { margin: 0 0 var(--space-3); font-size: var(--step--1); }
 .desk-head h1 { font-size: clamp(2.3rem, 1.7rem + 2.8vw, 4rem); font-weight: var(--weight-light); line-height: 1; letter-spacing: -0.02em; }
 .desk-preview, .desk-confirm { margin: var(--space-3) 0 0; font-size: var(--step--1); line-height: 1.5; }
 .desk-preview .ph-tag, .desk-confirm .ph-tag { margin: 0 6px 0 0; }
@@ -298,7 +298,7 @@ a.info-card:hover .info-go { translate: 4px -50%; }
 .train-say, .train-check { margin: 0; display: grid; gap: 4px; padding: var(--space-3) var(--space-4); border-radius: 14px; corner-shape: squircle; }
 .train-say { background: color-mix(in srgb, var(--color-honey) 40%, white); font-size: var(--step-0); font-weight: var(--weight-bold); line-height: 1.35; }
 .train-check { background: rgb(255 255 255 / 0.6); }
-.train-say > span, .train-check > span { font-size: 0.72rem; font-weight: var(--weight-bold); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.train-say > span, .train-check > span { font-size: 0.82rem; font-weight: var(--weight-bold); color: var(--text-muted); }
 .train-check summary { text-decoration: underline; text-underline-offset: 3px; min-height: 36px; display: flex; align-items: center; }
 .train-check p { margin: 0; }
 .train > .desk-confirm { margin-top: var(--space-6); color: var(--text-muted); }
@@ -307,7 +307,7 @@ a.info-card:hover .info-go { translate: 4px -50%; }
 .stage-welcome { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: var(--space-4); background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(14px); overflow: auto; }
 .stage-welcome[hidden] { display: none; }
 .stage-welcome-card { --sq-r: 34px; display: grid; gap: var(--space-4); width: min(100%, 36rem); padding: var(--space-6); background: var(--bg); }
-.stage-welcome-card .eyebrow { margin: 0; font-size: var(--step--1); letter-spacing: 0.04em; text-transform: uppercase; }
+.stage-welcome-card .eyebrow { margin: 0; font-size: var(--step--1); }
 .stage-welcome-card h2 { font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem); font-weight: var(--weight-light); line-height: 1; }
 .stage-welcome-card p { margin: 0; line-height: 1.5; }
 .stage-welcome-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }

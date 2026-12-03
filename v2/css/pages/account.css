@@ -35,7 +35,7 @@
 /* ---------- The customer's account ---------- */
 .link-button { border: 0; padding: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .portal-head { display: grid; gap: var(--space-4); padding-block: var(--space-4) var(--space-5); align-items: end; }
-.portal-head .eyebrow { margin: 0 0 var(--space-3); font-size: var(--step--1); letter-spacing: 0.04em; text-transform: uppercase; }
+.portal-head .eyebrow { margin: 0 0 var(--space-3); font-size: var(--step--1); }
 .portal-preview, .portal-signed { margin: var(--space-3) 0 0; font-size: var(--step--1); line-height: 1.5; }
 .portal-preview .ph-tag { margin: 0 6px 0 0; }
 .portal-grid { display: grid; gap: var(--space-4); padding-bottom: var(--space-8); align-items: start; }

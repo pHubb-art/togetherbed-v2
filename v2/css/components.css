@@ -80,9 +80,10 @@
 .menu-grid, .menu-side { display: grid; gap: var(--space-6); }
 .menu-label { margin-bottom: var(--space-3); font-size: var(--step--1); font-weight: var(--weight-bold); }
 .menu-beds ul { gap: var(--space-2); }
-.menu-bed { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: var(--space-4); align-items: center; padding: var(--space-2) 0; }
+.menu-bed { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: var(--space-4); align-items: center; padding: var(--space-2) 0; }
 .menu-bed .frame { --sq-r: 20px; display: block; padding: 6px; }
-.menu-bed img { --sq-r: 15px; display: block; width: 80px; height: 80px; object-fit: cover; }
+/* whole photo, never a square crop: the lineup stills have a person at the edge */
+.menu-bed img { --sq-r: 15px; display: block; width: 116px; height: 66px; object-fit: cover; }
 .menu-bed-text { display: grid; gap: 2px; font-size: var(--step--1); }
 .menu-bed-text strong { font-size: var(--step-2); font-weight: var(--weight-light); letter-spacing: -0.02em; line-height: 1.05; }
 .menu-bed-text strong .num { font-size: var(--step--1); font-weight: var(--weight-bold); letter-spacing: 0; margin-left: 0.3em; }
@@ -136,7 +137,7 @@
 .footer-glass .pane:nth-child(2) { inset: 13% 13% 13% 13%; --c: var(--color-orchid); --a: 0.34; --turn: 4deg; }
 .footer-glass .pane:nth-child(3) { inset: 26% 0 0 26%; --c: var(--color-sky); --a: 0.34; --turn: 10deg; }
 .footer-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
-.footer-col h2 { margin: 0 0 var(--space-2); font-size: var(--step--1); font-weight: var(--weight-bold); letter-spacing: 0.06em; text-transform: uppercase; }
+.footer-col h2 { margin: 0 0 var(--space-2); font-size: var(--step--1); font-weight: var(--weight-bold); }
 .footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; }
 .footer-col a { display: inline-flex; align-items: center; min-height: 40px; color: var(--text-muted); text-decoration: none; transition: color 0.2s, translate 0.25s var(--ease); }
 .footer-col a:hover, .footer-col a:focus-visible { color: var(--text); translate: 3px 0; }
@@ -183,10 +184,8 @@
   padding: 0.15rem 0.6rem;
   border-radius: 8px;
   background: var(--bg);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: var(--weight-bold);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 /* ---------- Answer rows (Sleep Fit answers, shop options) ----------
@@ -288,7 +287,7 @@ input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-o
 .bed-block[data-side="right"] { --side-color: var(--sleeper-b); }
 button.bed-block { cursor: pointer; }
 button.bed-block:hover { background: color-mix(in srgb, var(--side-color) 45%, var(--surface)); }
-.bed-block .zone { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.bed-block .zone { font-size: 0.78rem; color: var(--text-muted); }
 .bed-block .feel { font-size: var(--step--1); font-weight: var(--weight-bold); line-height: 1.2; }
 .bed-block .support { font-size: 0.72rem; color: var(--text-muted); }
 .bed-block.is-changed::after {
@@ -886,7 +885,7 @@ html.viewer-open { overflow: hidden; }
    of things to learn. Bedding photos sit on soft tiles so white product shots read. */
 @media (min-width: 60rem) {
   .mega-inner { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: var(--space-7); align-items: start; padding-block: var(--space-2) var(--space-6); }
-  .mega .menu-label { margin: 0 0 var(--space-3); font-size: 0.72rem; font-weight: var(--weight-bold); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+  .mega .menu-label { margin: 0 0 var(--space-3); font-size: 0.82rem; font-weight: var(--weight-bold); color: var(--text-muted); }
   .mega-start { display: grid; gap: var(--space-3); align-content: start; }
   .mega-fit { --sq-r: 24px; position: relative; overflow: hidden; display: grid; gap: 6px; justify-items: start; padding: var(--space-5); border-radius: 24px; corner-shape: squircle; background: #fff; color: var(--text); text-decoration: none; box-shadow: 0 16px 30px -22px rgb(90 40 50 / 0.45); }
   .mega-fit strong { position: relative; font-size: var(--step-1); }

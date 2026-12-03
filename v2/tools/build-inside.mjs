@@ -11,39 +11,42 @@ import { pageHtml, writePage, readData, photoHtml, photoFile, headlineHtml, esca
 const pages = readData("pages");
 const text = pages.insidePage, toRoot = "../";
 
-/* Glass colors, bottom up: base, coil cores, comfort (one color per side), the top */
-const BASE = "#D8CFCB", COIL = "#E4C9D6", TOP = "var(--color-lilac)";   // coil: Pearl, a shade deeper so it reads on linen
-const COMFORT = ["var(--color-apricot)", "var(--color-rose)"];
-const pane = (color, alpha, z, extra = "") => `<i class="pane sq${color === COIL ? " is-coil" : ""}" style="--c:${color};--a:${alpha};--z:${z}${extra}"></i>`;
+/* Glass colors, bottom up (approved color system, 2026-12-02): gray base, coil blocks in three neutral grays,
+   comfort blocks in the foam's color. Firmness is the tint (lighter = softer), not how see-through the glass is,
+   and no color stands for one side of the bed. */
+const BASE = "#E4E2E2", TOP = "#FFFFFF";
+const COILS = { medium: "#E4E2E2", firm: "#9F9E9E", xfirm: "#595959" };
+const FOAM = { plush: "#F7DBB7", medium: "#E8A875", firm: "#D16F6C" };   // natural latex foam
+const pane = (color, alpha, z, extra = "", coil = false) => `<i class="pane sq${coil ? " is-coil" : ""}" style="--c:${color};--cd:${color};--a:${alpha};--z:${z}${extra}"></i>`;
 
 /** The bed in perspective: two sides by three zones, each zone a stack of glass layers. */
 function bedArt(layers, label, className = "") {
   const cells = [0, 1, 2].map(zone => [0, 1].map(side =>
-    `<span class="bed-cell">${layers.map((layer, z) => pane(layer.color(side), layer.alpha(side, zone), z)).join("")}</span>`
+    `<span class="bed-cell">${layers.map((layer, z) => pane(layer.color(side, zone), layer.alpha ?? 0.86, z, "", Boolean(layer.coil))).join("")}</span>`
   ).join("")).join("");
   return `<div class="bed3d ${className}" role="img" aria-label="${escapeHtml(label)}"><div class="bed-plane" style="--cols:2">${cells}</div></div>`;
 }
 
-/* Firmness by side and zone: one side softer at the shoulders and hips, the other firmer all through */
-const SOFT_FIRM = [[0.42, 0.22, 0.42], [0.64, 0.64, 0.82]];
-const zonesArt = () => bedArt([
-  { color: () => COIL, alpha: (side, zone) => [[0.42, 0.64, 0.42], [0.64, 0.82, 0.64]][side][zone] },
-  { color: side => COMFORT[side], alpha: (side, zone) => SOFT_FIRM[side][zone] }
-], text.artLabels.zones, "art-zones");
+/* Feel by side and zone (shoulders, hips, legs): one side softer on top, the other firmer all through */
+const COMFORT_FEEL = [["plush", "plush", "medium"], ["medium", "firm", "firm"]];
+const COIL_FEEL = [["medium", "firm", "medium"], ["firm", "xfirm", "firm"]];
+const coilLayer = { coil: true, color: (side, zone) => COILS[COIL_FEEL[side][zone]] };
+const comfortLayer = { color: (side, zone) => FOAM[COMFORT_FEEL[side][zone]] };
+const zonesArt = () => bedArt([coilLayer, comfortLayer], text.artLabels.zones, "art-zones");
 
 const sectionArt = () => bedArt([
-  { color: () => BASE, alpha: () => 0.7 },
-  { color: () => COIL, alpha: (side, zone) => [[0.42, 0.64, 0.42], [0.64, 0.82, 0.64]][side][zone] },
-  { color: side => COMFORT[side], alpha: (side, zone) => SOFT_FIRM[side][zone] },
-  { color: () => TOP, alpha: () => 0.02 }
+  { color: () => BASE, alpha: 0.7 },
+  coilLayer,
+  comfortLayer,
+  { color: () => TOP, alpha: 0.02 }
 ], text.artLabels.section, "art-section");
 
 /** Small glass drawings that sit in a gallery like a photo */
 const ART = {
-  coils: () => `<div class="art-coils" role="img" aria-label="${escapeHtml(text.artLabels.coils)}">${[0.42, 0.64, 0.82].map((alpha, index) =>
-    `<span class="coil"><i class="coil-block">${pane(COIL, alpha, 0)}${pane(COIL, alpha, 1, ";--y:-14%")}${pane(COIL, alpha, 2, ";--y:-28%")}</i><small>${escapeHtml(text.coilLevels[index])}</small></span>`).join("")}</div>`,
+  coils: () => `<div class="art-coils" role="img" aria-label="${escapeHtml(text.artLabels.coils)}">${["medium", "firm", "xfirm"].map((feel, index) =>
+    `<span class="coil"><i class="coil-block">${pane(COILS[feel], 0.86, 0, "", true)}${pane(COILS[feel], 0.86, 1, ";--y:-14%", true)}${pane(COILS[feel], 0.86, 2, ";--y:-28%", true)}</i><small>${escapeHtml(text.coilLevels[index])}</small></span>`).join("")}</div>`,
   lift: () => `<div class="art-lift" role="img" aria-label="${escapeHtml(text.artLabels.lift)}">${Array.from({ length: 6 }, (_, index) =>
-    `<span class="lift-cell${index === 2 ? " is-lifted" : ""}">${pane(COMFORT[index % 2], index === 2 ? 0.64 : 0.42, 0)}</span>`).join("")}</div>`
+    `<span class="lift-cell${index === 2 ? " is-lifted" : ""}">${pane(index === 2 ? FOAM.firm : FOAM.medium, 0.86, 0)}</span>`).join("")}</div>`
 };
 
 /** One card in a floating gallery: a photo or a glass drawing, molded out of the page. */
