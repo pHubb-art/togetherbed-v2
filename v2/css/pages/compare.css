@@ -8,7 +8,7 @@
 .cmp-cards { list-style: none; margin-block: 0; padding-block: 0 var(--space-6); display: grid; gap: var(--space-7); }
 .cmp-card { display: grid; gap: var(--space-4); align-content: start; padding: var(--space-4) var(--space-4) var(--space-6); --sq-r: 28px; }
 .cmp-card .frame { display: block; padding: 6px; }
-.cmp-card .frame img { --sq-r: 22px; display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.cmp-card .frame img { --sq-r: 22px; display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .cmp-card > :not(.frame) { margin-inline: var(--space-2); }
 .cmp-head { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .cmp-head h2 { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem); font-weight: var(--weight-light); line-height: 1; }

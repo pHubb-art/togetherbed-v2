@@ -203,7 +203,7 @@ function bedTile(bed, toRoot, index) {
   const text = pages.shopAllPage, line = beds.lines.find(each => each.id === bed.line);
   return `<li class="pc-card pc-bed mold" data-group="beds" data-sizes="${escapeHtml(beds.sizes.map(size => size.label).join("|"))}" data-price="${line.fromPrice}" data-order="${index}">
           <a class="pc-tile" href="${toRoot}beds/${bed.slug}/">
-            <span class="pc-photos">${photoHtml(bed.tile, toRoot, { sizes: "(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw", first: index === 0, className: "pc-main" })}</span>
+            <span class="pc-photos">${photoHtml(`${bed.slug}-exploded`, toRoot, { sizes: "(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw", first: index === 0, className: "pc-main" })}</span>
             <span class="pc-text">
               <span class="pc-brand">${escapeHtml(text.bedBrand)}</span>
               <strong class="pc-name">${escapeHtml(line.name)} ${modelTagHtml(bed.code, bed.line)}</strong>

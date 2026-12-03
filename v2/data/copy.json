@@ -124,7 +124,7 @@
         "pain-neck": "A sore neck needs your head and shoulders in one line. Your pillow height matters here too.",
         "start": "A balanced starting point. Answer the questions and this zone is shaped to you.",
         "care-shoulders": "You told us your shoulder feels pressure, so our builders go one step softer here.",
-        "care-neck": "With neck pain our builders keep this zone at medium or softer, so your shoulder settles and your neck stays in line.",
+        "care-neck": "With neck pain our builders keep this zone at medium or softer, so your shoulder sinks in and your neck stays in line.",
         "care-joints": "For sore joints our builders go one step softer here."
       },
       "hips": {
@@ -409,7 +409,7 @@
           "shoulders": "One step softer, to take pressure off your shoulder.",
           "hips": "One step softer, to take pressure off your hip.",
           "back": "Medium or firmer here, over firmer support, to hold your lower back level.",
-          "neck": "Medium or softer here, so your shoulder settles and your neck stays in line.",
+          "neck": "Medium or softer here, so your shoulder sinks in and your neck stays in line.",
           "joints": "One step softer, to cushion sore joints.",
           "legs": "One step softer, to ease your knees and legs."
         },

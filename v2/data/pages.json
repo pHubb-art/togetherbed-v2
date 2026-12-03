@@ -86,7 +86,7 @@
       },
       "gap": {
         "headline": "Two people. *Two* kinds of comfort.",
-        "body": "Usually, someone settles.",
+        "body": "Usually, one of them gives in.",
         "clip": "elena-and-nico-across-the-gap",
         "cutout": true,
         "ground": "#fcf2ec",
@@ -183,7 +183,7 @@
         }
       },
       "together": {
-        "headline": "Nobody *settles.*",
+        "headline": "Nobody *gives in.*",
         "body": "Her side stays soft. His stays firm.",
         "clip": "elena-and-nico-together",
         "ground": "#fbefe8",
@@ -230,12 +230,12 @@
           "title": "Forty years in."
         },
         {
-          "photo": "a06-p",
-          "title": "Making the bed."
+          "photo": "l14-p",
+          "title": "Laundry day."
         },
         {
-          "photo": "l11-p",
-          "title": "Breakfast in bed."
+          "photo": "l12-p",
+          "title": "Working from bed."
         },
         {
           "photo": "a03-p",
@@ -643,7 +643,7 @@
         "top-wool",
         "lineup-side",
         "dbw-n",
-        "dbm-n",
+        "l23-n",
         "dbc-n"
       ],
       "code": "Natural latex foam, quilted wool top",
@@ -858,12 +858,12 @@
           "title": "Forty years in."
         },
         {
-          "photo": "a06-p",
-          "title": "Making the bed."
+          "photo": "l14-p",
+          "title": "Laundry day."
         },
         {
-          "photo": "l11-p",
-          "title": "Breakfast in bed."
+          "photo": "l12-p",
+          "title": "Working from bed."
         },
         {
           "photo": "a03-p",
@@ -1048,8 +1048,8 @@
     "close": "Close photos",
     "foamNote": "Want a different foam in this bed? Any comfort block can be swapped in Sleep Fit.",
     "tops": {
-      "smooth": "One smooth top with 2 in of foam inside",
-      "quilted": "One top quilted with wool, with 1 to 2 in of foam inside"
+      "smooth": "One smooth top with about an inch of foam inside",
+      "quilted": "One top quilted with wool, with about an inch of foam inside"
     },
     "foams": {
       "hybrid": "Hybrid foam",
@@ -1135,7 +1135,7 @@
         "body": "Lift the top and you find two layers of six near-square blocks: two sides, three zones. Each one comes out.",
         "gallery": [
           "b01-p",
-          "nat-exploded",
+          "natural-exploded",
           "a12-p"
         ],
         "color": "lilac"
@@ -1174,7 +1174,7 @@
         "gallery": [
           "art:coils",
           "k07b-p",
-          "nat-exploded"
+          "performance-exploded"
         ],
         "color": "pearl",
         "icon": "support"

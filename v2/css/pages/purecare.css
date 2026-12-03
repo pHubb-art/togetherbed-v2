@@ -140,3 +140,7 @@
   .pc-sizes { grid-row: 7; align-self: end; }
   @media (max-width: 39.99rem) { .pc-card { margin-bottom: var(--space-3); row-gap: 3px; } .pc-tile { row-gap: 3px; } .pc-text > * { margin-inline: 6px; } }
 }
+
+/* Beds on Shop all: the whole bed, layers apart, never a cropped person (2026-12-03) */
+.pc-bed .pc-photos { background: #f2e6df; }
+.pc-bed .pc-photos img { object-fit: contain; }

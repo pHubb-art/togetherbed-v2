@@ -30,7 +30,7 @@ export function photoHtml(key, toRoot, { sizes = "100vw", first = false, classNa
   if (!photo) throw new Error(`No photo "${key}" in data/photos.json`);
   const files = Object.entries(photo.files);
   const srcset = files.map(([width, file]) => `${toRoot}${file} ${width}w`).join(", ");
-  return `<img${className ? ` class="${className}"` : ""} src="${toRoot}${files[0][1]}" srcset="${srcset}" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${escapeHtml(photo.alt)}" decoding="async"${first ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+  return `<img${className ? ` class="${className}"` : ""}${photo.focus ? ` style="--focus:${photo.focus}"` : ""} src="${toRoot}${files[0][1]}" srcset="${srcset}" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${escapeHtml(photo.alt)}" decoding="async"${first ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 }
 export const photoFile = (key, toRoot, width = "1600") => toRoot + (photos[key].files[width] || photos[key].files["800"]);
 
@@ -74,7 +74,9 @@ export function clipHtml(clip, toRoot) {
      one    one shared piece, seen from above
      six    two sides by three zones, seen from above (color: her side, second: his side)
      swap   the six zones with one block lifted out */
-const PEOPLE = { elena: "elena-beside-her-side", nico: "nico-beside-his-side" };
+// Whole figures only: the "nico-beside-his-side" still cuts him off at the waist (2026-12-03)
+const PEOPLE = { elena: "elena-beside-her-side", nico: "nico-noticing" };
+const PEOPLE_SIZE = { elena: [1120, 840], nico: [720, 960] };
 const STACK = { 1: ["hybrid", "smooth"], 2: ["memory", "smooth"], 3: ["latex", "quilted"] };   // model -> foam, top
 const glassPane = (color, alpha, extra = "") => `<i class="pane sq" style="--c:var(--color-${color});--a:${alpha}${extra}"></i>`;
 export function artHtml(card) {
@@ -106,7 +108,7 @@ function cardHtml(card, toRoot) {
         </li>`;
   let picture;
   if (kind === "photo") picture = photoHtml(card.photo, toRoot, { sizes: "(min-width: 60rem) 26rem, 78vw", className: "sq" });
-  else if (kind === "person") picture = `<img class="sq card-person" src="${toRoot}media/story/together_bed_story_clip_${PEOPLE[card.who]}.webp" width="1120" height="840" alt="" loading="lazy" decoding="async">`;
+  else if (kind === "person") picture = `<img class="sq card-person" src="${toRoot}media/story/together_bed_story_clip_${PEOPLE[card.who]}.webp" width="${PEOPLE_SIZE[card.who][0]}" height="${PEOPLE_SIZE[card.who][1]}" alt="" loading="lazy" decoding="async">`;
   else picture = artHtml(card);
   return `
         <li class="photo-card mold card-${kind}">
@@ -149,7 +151,7 @@ const FOOTER_COLUMNS = [
   ["Find your bed", [["Mattress fitting", "fit/"], ["Customize your own", "configure/"], ["Explore our presets", "presets/"], ["Enter your pattern", "build/"], ["Compare the beds", "compare/"], ["Inside the bed", "inside/"]]],
   ["Our promise", [["Your trial", "help/trial/"], ["Warranty", "help/warranty/"], ["Delivery and white glove", "help/delivery/"], ["Questions", "help/faq/"]]],
   ["How to", [["How to build your bed", "how-to-build/"], ["Help", "help/"], ["Find a store", "stores/"]]],
-  ["together bed", [["Our story", ""], ["About us", "about/"], ["Cart", "cart/"], ["Customer sign in", "account/"], ["Associate sign in", "account/?who=staff"], ["Store associate mode", "associate/"]]]
+  ["Company", [["Our story", ""], ["About us", "about/"], ["Cart", "cart/"], ["Customer sign in", "account/"], ["Associate sign in", "account/?who=staff"], ["Store associate mode", "associate/"]]]
 ];
 function footerHtml(copy, toRoot) {
   const columns = FOOTER_COLUMNS.map(([title, links], index) => `<nav class="footer-col" aria-labelledby="footer-col-${index}">

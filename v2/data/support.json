@@ -40,7 +40,7 @@
       "facts": [["Trial", "100 nights", true], ["First swap", "Free", true], ["Settling in", "About 3 weeks", false]],
       "blocks": [
         { "type": "steps", "headline": "How the *trial works.*", "items": [
-          { "icon": "trial", "title": "Give it three weeks", "body": "Your body is used to your old bed. Most people settle in by week three." },
+          { "icon": "trial", "title": "Give it three weeks", "body": "Your body is used to your old bed. Most people feel at home by week three." },
           { "icon": "tune", "title": "Tell us what you feel", "body": "Too firm at the shoulder? Too soft at the hip? Say which side and where." },
           { "icon": "swap", "title": "We swap the zone", "body": "We send the new piece. It zips in where the old one was. The old piece comes back in the same box." },
           { "icon": "check", "title": "Still not right?", "body": "Return the bed within the trial. We pick it up." }
@@ -146,7 +146,7 @@
       "title": "About | together bed",
       "description": "together bed is a modular bed with two sides, each built in zones for the person sleeping there.",
       "crumb": "About",
-      "eyebrow": "About together bed",
+      "eyebrow": "About us",
       "headline": "A bed built for *both of you.*",
       "lede": "Most couples sleep on a bed that was made for an average person who isn't either of them. We split the bed in two, then into zones, so each of you gets your own.",
       "icon": "sides",
@@ -181,8 +181,8 @@
     "label": {
       "headline": "How to read a *label.*",
       "body": "Every piece carries one. Read it in your language.",
-      "rows": [["Layer", "Comfort one"], ["Zone", "Hips"], ["Side", "Left"], ["Head end", "→"]],
-      "languages": [["EN", "Comfort one · Hips · Left side"], ["ES", "Confort uno · Caderas · Lado izquierdo"], ["FR", "Confort un · Hanches · Côté gauche"]],
+      "rows": [["Layer", "Comfort"], ["Zone", "Hips"], ["Side", "Left"], ["Head end", "→"]],
+      "languages": [["EN", "Comfort · Hips · Left side"], ["ES", "Confort · Caderas · Lado izquierdo"], ["FR", "Confort · Hanches · Côté gauche"]],
       "code": "Pattern Q2A-8G1-2TD"
     },
     "help": { "headline": "Rather we *build it?*", "body": "White glove delivery brings it in, builds it and takes the boxes away.", "buttons": [["Delivery options", "help/delivery/"], ["Ask a store", "stores/", "quiet"]] }
