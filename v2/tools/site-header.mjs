@@ -54,7 +54,7 @@ const searchIndex = [
   { t: "Sleep Fit", d: "Answer a few questions about each of you and get your build code.", k: "fitting quiz build your bed customize code", u: "fit/" },
   { t: "Customize your own", d: "Pick your top, your foam, your support and your firmness, and watch the price follow.", k: "customize configurator manual custom build it yourself layers zones blocks foam swap price top", u: "configure/" },
   { t: "Shop all", d: "Beds, sheets, pillows and mattress protectors in one place.", k: "shop all everything products store buy catalog", u: "shop/" },
-  { t: "Explore our presets", d: "Twenty-four sleepers and the beds we'd build them, layer by layer.", k: "presets characters body types people examples sleepers builds tour", u: "presets/" },
+  { t: "Explore our presets", d: "Twenty-six sleepers and the beds we'd build them, layer by layer.", k: "presets characters body types people examples sleepers builds tour", u: "presets/" },
   { t: "Enter your pattern", d: "See any bed from its nine-character pattern. No sign-in.", k: "pattern code build code bed code lookup look up receipt order see my bed", u: "build/" },
   { t: "Compare the three beds", d: "Hybrid, Performance and Natural side by side.", k: "compare models foam latex memory hybrid top quilted smooth", u: "compare/" },
   { t: "Inside the bed", d: "Every layer, piece by piece: coils, comfort blocks, the solid top, zipper, swap.", k: "inside layers butterfly coil latex foam zipper swap no glue support comfort", u: "inside/" },
@@ -127,7 +127,7 @@ export function siteHeaderHtml(nav, current, toRoot) {
               <span>${escapeHtml(nav.fitBody)}</span>
               <span class="btn">Start Sleep Fit</span>
             </a>
-            ${quickLinks([[nav.presets, `${toRoot}presets/`, "body", "24 sleepers and their beds"], [nav.lookup, `${toRoot}build/`, "code", "See any bed from its code"], [nav.manual, `${toRoot}configure/`, "setup", "Already fitted? Fine-tune every layer yourself"]])}
+            ${quickLinks([[nav.presets, `${toRoot}presets/`, "body", "26 sleepers and their beds"], [nav.lookup, `${toRoot}build/`, "code", "See any bed from its code"], [nav.manual, `${toRoot}configure/`, "setup", "Already fitted? Fine-tune every layer yourself"]])}
           </div>
           <div class="mega-main">
             <div class="mega-head"><p class="menu-label">Three beds, one build: pick your foam, each side is built for who sleeps there</p><a class="mega-all" href="${toRoot}shop/?dept=beds">${escapeHtml(nav.allMattresses)} →</a></div>

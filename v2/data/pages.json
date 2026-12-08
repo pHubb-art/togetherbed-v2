@@ -1557,7 +1557,7 @@
         "Men"
       ]
     ],
-    "match": "Closest of our twelve bodies: {name}, {type}.",
+    "match": "Closest of our thirteen bodies: {name}, {type}.",
     "matchExact": "{name}'s own height and weight.",
     "bars": {
       "support": "Support",

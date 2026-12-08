@@ -2,7 +2,7 @@
  * Customize your own (configure/): the bed built by hand, one card at a time (Patrick, 2026-12-02).
  *
  *   Start      Start fresh, start from your fitting (if this browser tab has one), or start from someone
- *              like you (the twelve body types). No fitting yet: a link to get fitted.
+ *              like you (the thirteen body types). No fitting yet: a link to get fitted.
  *   The cards  Top, the feel zone by zone, the support zone by zone, then each zone with its picks and a
  *              foam swap. The card flips to the next one and back. Everything stays on this one page.
  *   The bed    Nothing is built before a path is picked. Then glass cubes: the layers stay lifted apart while

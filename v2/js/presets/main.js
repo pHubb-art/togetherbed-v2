@@ -4,7 +4,7 @@
  *   left or right, like a game's player select. Arrows on the stage and arrow keys step through.
  * - Next to them: their side of the bed in blocks (gray coils, comfort blocks in the foam's color), on any
  *   of the three beds, with the price. Beside that: their stats as bars.
- * - Height and weight sliders find the closest of the twelve bodies (women or men), so the
+ * - Height and weight sliders find the closest of the thirteen bodies (women or men), so the
  *   character, the stats and the bed all change as you drag. The pose switch re-lays the layers.
  * - "See their build": a tour where their side goes together piece by piece, base first,
  *   then support zone by zone, comfort zone by zone, the one solid top, and last the bed it makes.

@@ -220,7 +220,7 @@ const bedsSection = `<section class="beds-row wrap" id="beds">
       </ul>
     </section>`;
 
-/* Explore our presets and Enter your pattern: six of the twenty-four, then the pattern boxes (three groups of three) */
+/* Explore our presets and Enter your pattern: six of the twenty-six, then the pattern boxes (three groups of three) */
 const presetPeople = readData("fit-presets").bodies.flatMap(body => ["w", "m"].map(figure => ({ id: `${body.id}${figure}`, body, ...body.people[figure] })));
 const presetsSection = (() => {
   const block = home.presets;

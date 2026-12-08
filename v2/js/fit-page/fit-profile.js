@@ -1,5 +1,5 @@
 /**
- * Sleep Fit, the body-type way: a sleeper's answers find the closest of the twelve body types,
+ * Sleep Fit, the body-type way: a sleeper's answers find the closest of the thirteen body types,
  * and that body type's settled builds (data/fit-presets.json) give the bed, zone by zone.
  *
  *   Body:      where the weight sits comes first, then weight, then height: together they pick the body type
@@ -38,7 +38,7 @@ function distance(body, answers) {
 /** "Evenly" and "All over" are one answer now (Patrick, 2026-12-01): height and weight tell a slim even build from a broad one. */
 const sitsGroup = sits => (sits === "All over" ? "Even" : sits);
 
-/** The closest of the twelve body types to these answers. */
+/** The closest of the thirteen body types to these answers. */
 export function matchBody(bodies, answers = {}) {
   const flipped = answers.shape && bodies.find(body => String(body.id) === String(answers.shape));
   if (flipped) return flipped;   // the sleeper picked this body type themselves
