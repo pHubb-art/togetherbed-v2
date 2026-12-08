@@ -109,7 +109,7 @@ export function matchWords(copy, profile) {
 const QUESTION_BODIES = {
   how(text, answers, side, more) {
     const used = answers.how === "photo", picking = answers.how === "character", figure = answers.figure === "m" ? "m" : "w";
-    // "Pick someone like me": the twelve body types as their characters, women or men
+    // "Pick someone like me": the thirteen body types as their characters, women or men
     const pickHtml = !picking ? "" : `
       <fieldset class="fit-sub fit-pick"><legend>${escapeHtml(text.pickPrompt)}</legend>
         <div class="seg-row well fit-pick-figure" style="--seg-count:2" role="group" aria-label="${escapeHtml(text.pickFigure)}">${Object.entries(text.figures).map(([id, label]) =>

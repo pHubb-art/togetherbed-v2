@@ -1,8 +1,8 @@
 /**
  * Writes presets/index.html: "Explore our presets", a character select.
- * Twenty-four sleepers (twelve body types, a woman and a man each, from data/fit-presets.json).
+ * Twenty-six sleepers (thirteen body types, a woman and a man each, from data/fit-presets.json).
  * The one you pick stands large in their looping idle clip, their side of the bed next to them and
- * their stats beside it. Height and weight sliders find the closest of the twelve bodies, so the
+ * their stats beside it. Height and weight sliders find the closest of the thirteen bodies, so the
  * character, the stats and the bed change as you drag. "See their build" plays the tour where their
  * side goes together piece by piece: base, support zone by zone, comfort, cover, then which bed it is.
  * The roster below is plain links (?who=3w), so it reads and works without scripts.

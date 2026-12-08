@@ -24,7 +24,7 @@ const data = {
   pricing: { ...beds.pricing, base: beds.lines.find(line => line.id === 1).fromPrice },   // every build is priced up from the Hybrid bed
   codes: copy.fit.model.codes, tops: copy.fit.model.tops,
   cart: { name: copy.fit.model.cartName, option: copy.fit.model.cartOption },
-  // The twelve body types as starting points: who they are and the bed we would build them in their usual position
+  // The thirteen body types as starting points: who they are and the bed we would build them in their usual position
   bodies: presets.bodies.map(body => ({
     id: body.id, type: body.type,
     people: Object.fromEntries(Object.entries(body.people).map(([figure, person]) => [figure, { name: person.name, img: person.img }])),
