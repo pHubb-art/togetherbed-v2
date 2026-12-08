@@ -12,6 +12,7 @@ import { zoneFlag, sideFlag } from "./guardrails.js";
 import { ICONS } from "./icon-data.js";
 import { FOAMS, lineIdOf, topOf, bedFoam, foamsFor, foamColor, hasSwappedFoam, careFoams } from "./foams.js";
 import { isSolo } from "./flow.js";
+import { posesOf, splitOf, evenSplit } from "./fit-profile.js";
 import { coilColor, FOAM_FULLNESS, modelOf, bedPrice } from "../shared/lineup.js";
 import { CARE_POINTS } from "../fit/care.js";
 
@@ -57,6 +58,53 @@ const iconSrc = name => ICONS[name] || `../img/icons/icon_${name}.svg`;
 const icon = name => `<img class="icon" src="${iconSrc(name)}" alt="" width="28" height="28">`;
 const feetAndInchesShort = inches => `${Math.floor(inches / 12)} ft ${inches % 12} in`;
 
+
+/* ---------- The stand-in: one of the finished characters, never redrawn ---------- */
+
+/** The top of the height scale, in inches (6 ft 10 in is the tallest height offered). */
+const SCALE_TOP = 84;
+const SITS_GROUP = sits => (sits === "All over" ? "Even" : sits || "Even");
+
+/**
+ * What the stand-in shows for one sleeper: which character (shape and weight pick them), how tall they stand
+ * (the sleeper's own height, the whole figure simply shown taller or shorter) and where the glow sits
+ * (where they carry their weight). main.js updates the figure in place from this as answers change.
+ */
+export function standInState(copy, profile) {
+  if (!profile) return null;
+  const text = copy.fit.v2.match, height = profile.height || profile.body.height;
+  const sits = profile.sits ? SITS_GROUP(profile.sits) : "";   // no glow until they have said where their weight sits
+  const type = text.shapes[profile.bodyId] || profile.type;
+  return {
+    src: `../${profile.character.img}`, name: profile.character.name, type, sits,
+    inches: height, top: 0, foot: 1,   // the cut-outs run from the top of the head to the soles
+    mark: fill(text.mark, { feet: Math.floor(height / 12), inches: height % 12 }), glow: !sits || text.glow[sits].toLowerCase() === type.toLowerCase() ? "" : text.glow[sits]
+  };
+}
+
+/** The stand-in figure: a height scale, a soft glow where the weight sits, and the character standing at their height. */
+export function standInHtml(copy, profile, { hidden = false } = {}) {
+  const state = standInState(copy, profile);
+  const ticks = [4, 5, 6].map(feet => `<li style="--at:${feet * 12}"><span>${feet} ft</span></li>`).join("");
+  return `
+      <figure class="fit-standin mold" data-standin data-sits="${state ? state.sits : ""}"${hidden || !state ? " hidden" : ""} style="--inches:${state?.inches ?? 66};--top:${state?.top ?? 0};--foot:${state?.foot ?? 1};--scale-top:${SCALE_TOP}">
+        <div class="standin-stage">
+          <ol class="standin-ruler" aria-hidden="true">${ticks}</ol>
+          <i class="standin-glow" aria-hidden="true"></i>
+          <img class="standin-img" data-standin-img src="${escapeHtml(state?.src ?? "")}" alt="${escapeHtml(state?.name ?? "")}" width="348" height="900">
+          <span class="standin-mark num" data-standin-mark>${escapeHtml(state?.mark ?? "")}</span>
+        </div>
+        <figcaption class="glass-caption"><strong data-standin-name>${escapeHtml(state?.name ?? "")}</strong><span data-standin-type>${escapeHtml(state?.type ?? "")}</span><span class="standin-sits" data-standin-glow>${escapeHtml(state?.glow ?? "")}</span></figcaption>
+      </figure>`;
+}
+
+/** The words on the match screen that follow the character: the headline and the line under the figure. */
+export function matchWords(copy, profile) {
+  const text = copy.fit.v2.match, name = profile.character.name;
+  const notes = [profile.flipped ? fill(text.flipped, { name }) : "", profile.supportMoved ? fill(text.supportMoved, { name }) : ""].filter(Boolean).join(" ");
+  return { h1: headline(fill(text.prompt, { name })), lede: fill(text.body, { name, shape: (text.shapes[profile.bodyId] || profile.type).toLowerCase() }), notes };
+}
+
 /** The question screens. Each draws its own controls; main.js reads them back by their names (a-figure, a-height ...). */
 const QUESTION_BODIES = {
   how(text, answers, side, more) {
@@ -80,7 +128,7 @@ const QUESTION_BODIES = {
       </div>${pickHtml}
       <p class="field-hint">${escapeHtml(text.note)}</p>`;
   },
-  body(text, answers) {
+  body(text, answers, side, more) {
     const figures = Object.entries(text.figures).map(([id, label]) =>
       `<label class="choice choice-figure sq"><input type="radio" name="a-figure" value="${id}"${answers.figure === id ? " checked" : ""}><img src="../img/characters/${id === "w" ? "03w" : "08m"}.webp" alt="" width="120" height="240" loading="lazy"><strong>${escapeHtml(label)}</strong></label>`).join("");
     const heights = HEIGHTS.map(inches => `<option value="${inches}"${answers.height === inches ? " selected" : ""}>${feetAndInchesShort(inches)}</option>`).join("");
@@ -93,35 +141,69 @@ const QUESTION_BODIES = {
           <span class="unit-input"><input type="number" name="a-weight" inputmode="numeric" min="80" max="450" step="1" value="${answers.weight ?? ""}" placeholder="165"><span>${escapeHtml(text.weightUnit)}</span></span></label>
       </div>
       <p class="field-hint fit-weight-note" data-weight-note role="status"${weightOutOfRange(answers.weight) ? "" : " hidden"}>${escapeHtml(text.weightRange)}</p>
+      ${standInHtml(more.copy, side?.profile, { hidden: !(answers.figure && (answers.height || answers.weight)) })}
+      <p class="field-hint">${escapeHtml(text.standin)}</p>
       <p class="field-hint">${escapeHtml(text.note)}</p>`;
   },
-  shape(text, answers) {
+  shape(text, answers, side, more) {
     const options = Object.entries(text.options).map(([id, [label, hint]]) =>
       `<label class="choice sq"><input type="radio" name="a-sits" value="${escapeHtml(id)}"${answers.sits === id ? " checked" : ""}>${icon(text.icons[id])}<strong>${escapeHtml(label)}</strong><span>${escapeHtml(hint)}</span></label>`).join("");
     return `
       ${answers.how === "photo" ? `<p class="field-hint fit-photo-note">${escapeHtml(text.photoDone)}</p>` : ""}
-      <div class="choices choices-icons">${options}</div>`;
+      <div class="fit-with-standin">
+        <div class="choices choices-icons">${options}</div>
+        ${standInHtml(more.copy, side?.profile)}
+      </div>`;
   },
-  match(text, answers, side) {
+  match(text, answers, side, more) {
     const profile = side?.profile;
     if (!profile) return "";
-    const size = fill(text.size, { feet: Math.floor(profile.body.height / 12), inches: profile.body.height % 12, weight: profile.body.weight });
+    const words = matchWords(more.copy, profile), figure = answers.figure === "m" ? "m" : "w", bodyText = more.copy.fit.v2.body;
+    const height = answers.height || profile.body.height, sits = SITS_GROUP(answers.sits || profile.body.sits);
+    const heights = HEIGHTS.map(inches => `<option value="${inches}"${height === inches ? " selected" : ""}>${feetAndInchesShort(inches)}</option>`).join("");
+    const sitsRow = Object.entries(text.sitsShort).map(([id, label]) =>
+      `<label class="seg"><input type="radio" name="a-sits" value="${id}"${sits === id ? " checked" : ""}><span>${escapeHtml(label)}</span></label>`).join("");
+    // the flip: every body type as its character. Only a shape the sleeper picked themselves is checked; the closest one is marked.
+    const flips = more.bodies.map(body => { const person = body.people[figure], on = profile.flipped && String(answers.shape) === String(body.id);
+      return `<label class="choice choice-flip sq${!profile.flipped && body.id === profile.bodyId ? " is-closest" : ""}"><input type="radio" name="a-shape" value="${body.id}"${on ? " checked" : ""}><img src="../${escapeHtml(person.img)}" alt="" width="58" height="150" loading="lazy"><strong>${escapeHtml(person.name)}</strong></label>`; }).join("");
     return `
-      <figure class="fit-match mold">
-        <img src="../${escapeHtml(profile.character.img)}" alt="${escapeHtml(profile.character.name)}" width="300" height="600">
-        <figcaption class="glass-caption"><strong>${escapeHtml(profile.character.name)}</strong><span>${escapeHtml(profile.type)}</span></figcaption>
-      </figure>
-      <p class="lede">${escapeHtml(fill(text.body, { name: profile.character.name, type: profile.type, size }))}</p>
-      <p class="field-hint">${escapeHtml(text.not)}</p>`;
+      <div class="fit-with-standin is-match">
+        ${standInHtml(more.copy, profile)}
+        <div>
+          <p class="lede" data-match-lede>${escapeHtml(words.lede)}</p>
+          <p class="field-hint" data-match-notes${words.notes ? "" : " hidden"}>${escapeHtml(words.notes)}</p>
+          <fieldset class="fit-sub fit-adjust-you"><legend>${escapeHtml(text.adjust)}</legend>
+            <div class="fit-measures">
+              <label class="field">${icon("height")}<span>${escapeHtml(bodyText.height)}</span><select name="a-height">${heights}</select></label>
+              <label class="field">${icon("weight")}<span>${escapeHtml(bodyText.weight)}</span>
+                <span class="unit-input"><input type="number" name="a-weight" inputmode="numeric" min="80" max="450" step="1" value="${answers.weight ?? profile.body.weight}"><span>${escapeHtml(bodyText.weightUnit)}</span></span></label>
+            </div>
+            <p class="field-hint fit-weight-note" data-weight-note role="status"${weightOutOfRange(answers.weight) ? "" : " hidden"}>${escapeHtml(bodyText.weightRange)}</p>
+            <div class="seg-row well fit-sits-row" style="--seg-count:4" role="group" aria-label="${escapeHtml(text.sits)}">${sitsRow}</div>
+          </fieldset>
+        </div>
+      </div>
+      <fieldset class="fit-sub fit-flip"><legend>${escapeHtml(text.flip)}</legend>
+        <div class="fit-flip-row">${flips}</div>
+        <p class="field-hint">${escapeHtml(text.flipNote)}</p>
+      </fieldset>`;
   },
   sleep(text, answers) {
-    const usual = Object.entries(text.options).map(([id, label]) =>
-      `<label class="choice sq"><input type="radio" name="a-usual" value="${id}"${answers.usual === id ? " checked" : ""}>${icon(id)}<strong>${escapeHtml(label)}</strong></label>`).join("");
-    const also = Object.entries(text.options).filter(([id]) => id !== answers.usual).map(([id, label]) =>
-      `<label class="pill-check"><input type="checkbox" name="a-also" value="${id}"${(answers.also || []).includes(id) ? " checked" : ""}><span class="pill">${escapeHtml(label)}</span></label>`).join("");
+    const poses = posesOf(answers), split = splitOf(answers) || (poses.length > 1 ? evenSplit(poses) : null);
+    const cards = Object.entries(text.options).map(([id, label]) =>
+      `<label class="choice sq"><input type="checkbox" name="a-poses" value="${id}"${poses.includes(id) ? " checked" : ""}>${icon(id)}<strong>${escapeHtml(label)}</strong></label>`).join("");
+    // more than one position: how much of the night in each, and the one they would keep
+    const rows = !split ? "" : poses.map(pose => `
+          <label class="split-row" data-pose="${pose}"><span>${escapeHtml(text.options[pose])}</span>
+            <input type="range" name="s-split" data-pose="${pose}" min="5" max="${100 - 5 * (poses.length - 1)}" step="5" value="${split[pose]}">
+            <output class="num" data-split-out="${pose}">${split[pose]}%</output></label>`).join("");
+    const bar = !split ? "" : `<div class="split-bar sq" aria-hidden="true">${poses.map(pose => `<i data-split-bar="${pose}" data-pose="${pose}" style="flex-grow:${split[pose]}"></i>`).join("")}</div>`;
+    const one = poses.map(pose => `<label class="pill-check"><input type="radio" name="a-one" value="${pose}"${answers.one === pose ? " checked" : ""}><span class="pill">${escapeHtml(text.options[pose])}</span></label>`).join("");
     return `
-      <div class="choices choices-icons">${usual}</div>
-      ${answers.usual ? `<fieldset class="fit-sub"><legend>${escapeHtml(text.also)}</legend><div class="pill-row">${also}</div><p class="field-hint">${escapeHtml((answers.also || []).length ? text.combo : text.alsoNone)}</p></fieldset>` : ""}`;
+      <p class="fit-adjust-lede">${escapeHtml(text.hint)}</p>
+      <div class="choices choices-icons">${cards}</div>
+      ${split ? `<fieldset class="fit-sub fit-split"><legend>${escapeHtml(text.split)}</legend>${bar}${rows}<p class="field-hint">${escapeHtml(text.splitNote)}</p></fieldset>
+      <fieldset class="fit-sub fit-one"><legend>${escapeHtml(text.one)}</legend><div class="pill-row">${one}</div></fieldset>` : ""}`;
   },
   feel(text, answers) {
     const options = Object.entries(text.options).map(([id, [label, hint]]) =>
@@ -205,7 +287,7 @@ export function screenReady(screen, answers) {
   if (screen === "how") return answers.how === "character" ? Boolean(answers.pick) : Boolean(answers.how);
   if (screen === "body") return Boolean(answers.figure && answers.height && answers.weight >= 80 && answers.weight <= 450);
   if (screen === "shape") return Boolean(answers.sits);
-  if (screen === "sleep") return Boolean(answers.usual);
+  if (screen === "sleep") return answers.poses?.length ? answers.poses.length === 1 || Boolean(answers.one) : Boolean(answers.usual);
   if (screen === "feel") return Boolean(answers.feel);
   return true;
 }
@@ -219,8 +301,8 @@ export function questionView(copy, flow, bedData, bed) {
   return `
     <p class="fit-who" data-sleeper="${flow.sleeper}">${escapeHtml(sleeperLabel(copy, flow.sleeper))}${flow.screen === "match" ? ` · <span class="muted">${escapeHtml(text.eyebrow)}</span>` : ""}</p>
     <div class="fit-question fit-q-${flow.screen}">
-      <h1 tabindex="-1">${headline(prompt)}</h1>
-      ${QUESTION_BODIES[flow.screen](text, answers, side, { bodies: bedData.bodies, figures: copy.fit.v2.body.figures })}
+      <h1 tabindex="-1"${flow.screen === "match" ? " data-match-h1" : ""}>${headline(prompt)}</h1>
+      ${QUESTION_BODIES[flow.screen](text, answers, side, { bodies: bedData.bodies, figures: copy.fit.v2.body.figures, copy })}
     </div>
     <div class="btn-row">
       <button class="btn btn-quiet" type="button" data-action="back">${escapeHtml(copy.ui.back)}</button>
@@ -306,6 +388,8 @@ function sideExplained(copy, flow, bed, side, index, zones) {
         <img src="../${escapeHtml(profile.character.img)}" alt="" width="64" height="128" loading="lazy">
         <p><strong>${escapeHtml(profile.character.name)}</strong><span class="muted">${escapeHtml(profile.type)}</span>
           ${profile.combination ? `<span class="pill">${escapeHtml(v2.comboChip)}</span>` : ""}
+          ${profile.split ? `<span class="muted num">${escapeHtml(Object.entries(profile.split).map(([pose, percent]) => fill(v2.sleep.share, { pose: v2.sleep.short[pose], percent })).join(" · "))}</span>` : ""}
+          ${profile.supportMoved ? `<span class="muted">${escapeHtml(fill(v2.match.supportMoved, { name: profile.character.name }))}</span>` : ""}
           ${profile.allergies.length ? `<span class="muted">${escapeHtml(fill(v2.allergy.noted, { list: profile.allergies.map(id => v2.allergy.options[id]).join(", ") }))}</span>` : ""}</p>
       </div>` : "";
   // Each zone's small mark shows both sleepers' colors for that zone, never one flat swatch

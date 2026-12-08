@@ -984,6 +984,89 @@
     "back": "ppp",
     "stomach": "ppp"
    }
+  },
+  {
+   "id": 13,
+   "type": "Big build, weight around the middle",
+   "height": 70,
+   "weight": 255,
+   "sits": "Middle",
+   "usual": "back",
+   "people": {
+    "w": {
+     "name": "Leila",
+     "img": "img/characters/13w.webp",
+     "shape": 0.44,
+     "clip": {
+      "top": 0.0719,
+      "foot": 0.9135
+     }
+    },
+    "m": {
+     "name": "Ben",
+     "img": "img/characters/13m.webp",
+     "shape": 0.453,
+     "clip": {
+      "top": 0.0792,
+      "foot": 0.9292
+     }
+    }
+   },
+   "levels": {
+    "side": [
+     [
+      "Plush",
+      "Extra Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ]
+    ],
+    "back": [
+     [
+      "Firm",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ]
+    ],
+    "stomach": [
+     [
+      "Firm",
+      "Extra Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ]
+    ]
+   },
+   "pillow": {
+    "side": "Medium",
+    "back": "Medium",
+    "stomach": "Thin"
+   },
+   "source": {
+    "side": "est",
+    "back": "est",
+    "stomach": "est"
+   },
+   "provisional": "Added 2026-12-08. Builds are Nico's (same shape) with support one step firmer for the weight, until the team's tune-up answers replace them."
   }
  ]
 }

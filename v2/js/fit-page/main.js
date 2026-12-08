@@ -19,7 +19,8 @@ import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { addLine } from "../shared/cart-store.js";
 import { openCamera } from "./camera.js";
 import { patternQrSvg } from "../shared/pattern-qr.js";
-import { bedView, introView, whoView, materialsView, comfortView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange, bedCodeFor, sheetBuild } from "./views.js";
+import { bedView, introView, whoView, materialsView, comfortView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange, bedCodeFor, sheetBuild, standInState, matchWords } from "./views.js";
+import { sleepAnswers, rebalance, splitOf, posesOf, evenSplit } from "./fit-profile.js";
 
 const app = document.getElementById("fit-app");
 const bar = document.getElementById("fit-progress");
@@ -265,28 +266,100 @@ function redrawInPlace(usedControl) {
   const scroll = window.scrollY;
   render({ moveFocus: false });
   window.scrollTo({ top: scroll });
-  app.querySelector(`[name="${usedControl.name}"][value="${CSS.escape(usedControl.value)}"]`)?.focus({ preventScroll: true });
+  const pick = usedControl.type === "radio" || usedControl.type === "checkbox" ? `[value="${CSS.escape(usedControl.value)}"]` : "";
+  app.querySelector(`[name="${usedControl.name}"]${pick}`)?.focus({ preventScroll: true });
+}
+
+/**
+ * The stand-in follows the answers without being redrawn: the character cross-fades to the closest one,
+ * the whole figure grows or shrinks to the sleeper's height, and the glow moves to where the weight sits.
+ * The art itself is never changed. On the match screen the headline and the line under it follow too.
+ */
+function refreshStandIn() {
+  const figure = app.querySelector("[data-standin]");
+  if (!figure) return;
+  const answers = flow.answers[flow.sleeper];
+  const profile = buildBed(flow, bedData).sides[isSolo(flow) ? 0 : flow.sleeper]?.profile, state = standInState(words(), profile);
+  const show = Boolean(state) && (flow.screen !== "body" || Boolean(answers.figure && (answers.height || answers.weight)));
+  figure.hidden = !show;
+  if (!show) return;
+  const image = figure.querySelector("[data-standin-img]");
+  if (image.getAttribute("src") !== state.src) {
+    if (image.getAttribute("src")) {   // the one leaving fades out over the one arriving
+      const leaving = image.cloneNode();
+      leaving.removeAttribute("data-standin-img");
+      leaving.classList.add("is-leaving");
+      leaving.style.cssText = `--inches:${figure.style.getPropertyValue("--inches")};--top:${figure.style.getPropertyValue("--top")};--foot:${figure.style.getPropertyValue("--foot")}`;
+      image.after(leaving);
+      setTimeout(() => leaving.remove(), 420);
+    }
+    image.src = state.src;
+    image.alt = state.name;
+    image.classList.remove("is-arriving");
+    void image.offsetWidth;
+    image.classList.add("is-arriving");
+  }
+  figure.dataset.sits = state.sits;
+  for (const [name, value] of [["--inches", state.inches], ["--top", state.top], ["--foot", state.foot]]) figure.style.setProperty(name, value);
+  figure.querySelector("[data-standin-mark]").textContent = state.mark;
+  figure.querySelector("[data-standin-name]").textContent = state.name;
+  figure.querySelector("[data-standin-type]").textContent = state.type;
+  figure.querySelector("[data-standin-glow]").textContent = state.glow;
+  if (flow.screen !== "match") return;
+  const text = matchWords(words(), profile);
+  const h1 = app.querySelector("[data-match-h1]"), lede = app.querySelector("[data-match-lede]"), notes = app.querySelector("[data-match-notes]");
+  if (h1) h1.innerHTML = text.h1;
+  if (lede) lede.textContent = text.lede;
+  if (notes) { notes.textContent = text.notes; notes.hidden = !text.notes; }
+  // the flip row: only a shape the sleeper picked is checked; the closest one is marked
+  for (const input of app.querySelectorAll("[name='a-shape']")) {
+    input.checked = profile.flipped && String(answers.shape) === input.value;
+    input.closest(".choice")?.classList.toggle("is-closest", !profile.flipped && input.value === String(profile.bodyId));
+  }
+  for (const input of app.querySelectorAll("[name='a-sits']")) input.checked = input.value === state.sits;
+}
+
+let splitBefore = null;   // the position whose share was set just before this one: it gives way last
+/** One position's share of the night was dragged: the others make room, and the bed follows. */
+function onSplit(control, settled) {
+  const answers = flow.answers[flow.sleeper], poses = posesOf(answers);
+  if (splitBefore?.now !== control.dataset.pose) splitBefore = { now: control.dataset.pose, keep: splitBefore?.now ?? null };
+  const split = rebalance(splitOf(answers) || evenSplit(poses), control.dataset.pose, Number(control.value), splitBefore.keep);
+  flow = withAnswer(flow, "split", split);
+  if (settled) flow = { ...flow, answers: flow.answers.map((each, index) => index === flow.sleeper ? sleepAnswers(each) : each) };
+  if (flow.tuned?.[flow.sleeper]) flow = resetTuning(flow, flow.sleeper);
+  saveState(STORE, flow);
+  for (const pose of poses) {
+    const range = app.querySelector(`[name="s-split"][data-pose="${pose}"]`), out = app.querySelector(`[data-split-out="${pose}"]`), bar = app.querySelector(`[data-split-bar="${pose}"]`);
+    if (range && range !== control) range.value = split[pose];
+    if (range === control && settled) range.value = split[pose];
+    if (out) out.textContent = `${split[pose]}%`;
+    if (bar) bar.style.flexGrow = split[pose];
+  }
+  drawBed(buildBed(flow, bedData));
 }
 
 function onAnswer(event) {
   if (!event.target.name?.startsWith("a-") || !QUESTION_ORDER.includes(flow.screen)) return;
   flow = readAnswers();
   if (flow.tuned?.[flow.sleeper]) flow = resetTuning(flow, flow.sleeper);   // a changed answer changes the fit: "softer / firmer" starts again from it
-  if (flow.screen === "sleep" && event.target.name === "a-usual") {
-    const answers = flow.answers[flow.sleeper];
-    flow = withAnswer(flow, "also", (answers.also || []).filter(pose => pose !== answers.usual));
-  }
+  // the positions picked, their split and "only one" are kept in step; usual and also follow from them
+  if (flow.screen === "sleep") flow = { ...flow, answers: flow.answers.map((each, index) => index === flow.sleeper ? sleepAnswers(each) : each) };
+  // a new weight or a new answer to "where it sits" looks for the closest character again; a new height never does
+  if (["a-weight", "a-sits"].includes(event.target.name)) flow = withAnswer(flow, "shape", null);
   saveState(STORE, flow);
   if (flow.screen === "how") {
     // "Pick someone like me": the chosen character's body type answers body and shape, so the match lands on them
     const answers = flow.answers[flow.sleeper], body = answers.how === "character" && bedData.bodies.find(each => String(each.id) === String(answers.pick));
-    if (answers.how !== "character") flow = withAnswer(flow, "pick", null);
-    else { flow = withAnswer(flow, "figure", answers.figure === "m" ? "m" : "w"); if (body) for (const [field, value] of [["height", body.height], ["weight", body.weight], ["sits", body.sits]]) flow = withAnswer(flow, field, value); }
+    if (answers.how !== "character") { if (answers.pick) flow = withAnswer(flow, "shape", null); flow = withAnswer(flow, "pick", null); }
+    // the picked character is their shape; their height and weight start as that character's and can be made their own on the next screen
+    else { flow = withAnswer(flow, "figure", answers.figure === "m" ? "m" : "w"); if (body) for (const [field, value] of [["height", body.height], ["weight", body.weight], ["sits", body.sits], ["shape", body.id]]) flow = withAnswer(flow, field, value); }
     saveState(STORE, flow);
     if (event.type === "change") return redrawInPlace(event.target);
   }
-  if (flow.screen === "sleep" && event.type === "change") redrawInPlace(event.target);   // the "also" row follows the usual position
+  if (flow.screen === "sleep" && event.type === "change") redrawInPlace(event.target);   // the split and "only one" follow the positions picked
   else drawBed(buildBed(flow, bedData));   // the block bed follows every answer
+  refreshStandIn();
   const next = app.querySelector("[data-action=next]");
   if (next) next.disabled = !screenReady(flow.screen, flow.answers[flow.sleeper]);
   const weightNote = app.querySelector("[data-weight-note]");
@@ -326,6 +399,7 @@ ACTIONS.camera = () => openCamera({ words: copy.fit.v2.camera, onPhoto: usePhoto
 app.addEventListener("change", event => {
   if (flow.screen === "tune") return onTuneChange(event.target);
   if (event.target.name?.startsWith("w-")) return onWho(event);
+  if (event.target.name === "s-split") return onSplit(event.target, true);
   if (event.target.name === "b-size") { flow = withSize(flow, event.target.value); saveState(STORE, flow); render({ moveFocus: false }); return refocus(`[name="b-size"][value="${event.target.value}"]`); }
   if (event.target.name === "b-bed") { retune(withBedPick(flow, event.target.value)); return refocus(`[name="b-bed"][value="${event.target.value}"]`); }
   if (event.target.name === "m-bed") { retune(withBedFoams(withBedPick(flow, event.target.value))); return refocus(`[name="m-bed"][value="${event.target.value}"]`); }
@@ -333,6 +407,7 @@ app.addEventListener("change", event => {
 });
 app.addEventListener("input", event => {
   if (event.target.name === "a-weight") onAnswer(event);
+  if (event.target.name === "s-split") onSplit(event.target, false);
   if (event.target.name?.startsWith("w-name")) onWho(event);
 });
 

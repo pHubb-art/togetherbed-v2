@@ -559,3 +559,67 @@ button.choice { width: 100%; font: inherit; color: inherit; text-align: left; }
 .block-bed.has-etched-top .bb-top .is-in .bb-f-top { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80' preserveAspectRatio='none' fill='none' stroke='white' stroke-opacity='.75' stroke-width='.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M3.75 9.3l12.75 6.7 2.25 -5.3 13.5 8.0 2.25 -5.3 13.5 8.0 2.25 -4.0 6 4.0'/%3E%3Cpath d='M3 20.0l12 6.7 2.25 -5.3 13.5 8.0 2.25 -5.3 13.5 8.0 2.25 -4.0 6 4.0'/%3E%3Cpath d='M3.75 30.7l11.25 5.3 2.25 -5.3 13.5 6.7 2.25 -5.3 13.5 6.7 2.25 -4.0 6 2.7'/%3E%3C/g%3E%3Cg transform='translate(0 80) scale(1 -1)'%3E%3Cpath d='M3.75 9.3l12.75 6.7 2.25 -5.3 13.5 8.0 2.25 -5.3 13.5 8.0 2.25 -4.0 6 4.0'/%3E%3Cpath d='M3 20.0l12 6.7 2.25 -5.3 13.5 8.0 2.25 -5.3 13.5 8.0 2.25 -4.0 6 4.0'/%3E%3Cpath d='M3.75 30.7l11.25 5.3 2.25 -5.3 13.5 6.7 2.25 -5.3 13.5 6.7 2.25 -4.0 6 2.7'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(90% 100% at 30% 30%, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 70%); background-size: 100% 100%; }
 .block-bed.has-etched-top .bb-top .bb-sheet.is-in { --show: 0.36; }   /* thin enough that each zone's own mix of colors reads through it */
 .block-bed.has-etched-top[data-open] .bb-top .bb-sheet.is-in { --show: 0.4; }
+
+/* ---------- The stand-in (2026-12-08): a finished character on a height scale, never redrawn ----------
+   --inches is the sleeper's height; the whole figure is shown taller or shorter, same proportions.
+   --top and --foot say where the head and the feet sit inside the picture (data/fit-presets.json, clip). */
+.fit-standin { --sq-r: 30px; --pad: 8px; --cap-r: 22px; --stage: 300px; --floor: 16px; --unit: calc((var(--stage) - var(--floor) - 26px) / var(--scale-top, 84)); --px: calc(var(--inches) * var(--unit)); position: relative; margin: 0 0 var(--space-4); padding: var(--pad); width: min(100%, 280px); }
+.fit-standin[hidden] { display: none; }
+.standin-stage { position: relative; height: var(--stage); overflow: hidden; border-radius: 22px; corner-shape: squircle; background: linear-gradient(170deg, color-mix(in srgb, var(--color-apricot) 20%, #fff), color-mix(in srgb, var(--color-rose) 16%, #fff)); }
+.standin-ruler { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.standin-ruler li { position: absolute; left: 0; right: 0; bottom: calc(var(--floor) + var(--at) * var(--unit)); border-top: 1px solid rgb(35 31 32 / 0.12); }
+.standin-ruler span { position: absolute; left: 10px; bottom: 2px; font-size: 0.68rem; color: var(--text-muted); }
+.standin-img { --h: calc(var(--px) / (var(--foot) - var(--top))); position: absolute; left: 50%; bottom: calc(var(--floor) - (1 - var(--foot)) * var(--h)); height: var(--h); width: auto; max-width: none; translate: -50% 0; transition: height 0.4s var(--ease, ease), bottom 0.4s var(--ease, ease); }
+.standin-img.is-arriving { animation: standin-in 0.4s var(--ease, ease) both; }
+.standin-img.is-leaving { animation: standin-out 0.4s var(--ease, ease) both; }
+@keyframes standin-in { from { opacity: 0; } }
+@keyframes standin-out { to { opacity: 0; } }
+/* where the height lands on the scale */
+.standin-mark { position: absolute; right: 0; left: 0; bottom: calc(var(--floor) + var(--px)); padding: 0 10px 2px 0; border-bottom: 1.5px solid var(--color-ink); text-align: right; font-size: 0.78rem; font-weight: var(--weight-bold); transition: bottom 0.4s var(--ease, ease); }
+/* where the weight sits: a soft glass squircle behind the figure, never on the art */
+.standin-glow { --at: 0.5; --tall: 0.7; --wide: 0.4; position: absolute; left: 50%; bottom: calc(var(--floor) + var(--px) * (var(--at) - var(--tall) / 2)); width: calc(var(--px) * var(--wide)); height: calc(var(--px) * var(--tall)); translate: -50% 0; border-radius: 34%; corner-shape: squircle; background: color-mix(in srgb, var(--color-rose) 62%, transparent); filter: blur(9px); opacity: 0.85; transition: bottom 0.45s var(--ease, ease), height 0.45s var(--ease, ease), width 0.45s var(--ease, ease), background-color 0.45s; }
+.fit-standin[data-sits=""] .standin-glow { opacity: 0; }
+.fit-standin[data-sits="Shoulders"] .standin-glow { --at: 0.77; --tall: 0.2; --wide: 0.58; background: color-mix(in srgb, var(--color-sky) 70%, transparent); }
+.fit-standin[data-sits="Middle"] .standin-glow { --at: 0.6; --tall: 0.22; --wide: 0.54; background: color-mix(in srgb, var(--color-apricot) 78%, transparent); }
+.fit-standin[data-sits="Hips"] .standin-glow { --at: 0.47; --tall: 0.22; --wide: 0.56; background: color-mix(in srgb, var(--color-rose) 70%, transparent); }
+.fit-standin[data-sits="Even"] .standin-glow { --at: 0.5; --tall: 0.8; --wide: 0.46; background: color-mix(in srgb, var(--color-orchid) 52%, transparent); }
+.fit-standin .glass-caption { position: static; inset: auto; margin-top: var(--pad); }
+.fit-standin .glass-caption .standin-sits { font-size: 0.78rem; }
+@media (prefers-reduced-motion: reduce) { .standin-img, .standin-mark, .standin-glow { transition: none; animation: none !important; } }
+
+/* The stand-in beside the answers on wider screens, above or below them on a phone */
+.fit-with-standin { display: grid; gap: var(--space-4); margin-bottom: var(--space-4); }
+.fit-with-standin .fit-standin { justify-self: start; margin-bottom: 0; }
+.fit-standin .standin-sits:empty { display: none; }
+.fit-with-standin.is-match .fit-standin { --stage: 340px; width: min(100%, 300px); }
+.fit-adjust-you { margin-top: var(--space-4); }
+.fit-sits-row .seg span { font-size: 0.8rem; padding-inline: 2px; }
+
+/* The flip: every body type as a small character; tap one to make it your shape */
+.fit-flip-row { display: grid; grid-auto-flow: column; grid-auto-columns: 76px; gap: var(--space-2); overflow-x: auto; padding: 10px 6px 14px; margin: 0 -6px; scroll-snap-type: x proximity; }
+.fit-flip-row .choice-flip { display: grid; grid-template-columns: 1fr; justify-items: center; gap: 2px; padding: 8px 4px 10px; text-align: center; scroll-snap-align: start; }
+.choice-flip img { width: auto; height: 96px; object-fit: contain; }
+.choice-flip strong { grid-column: 1; font-size: 0.78rem; }
+.choice-flip::after { position: absolute; top: 6px; right: 6px; scale: 0.8; }
+.choice-flip.is-closest::before { content: ""; position: absolute; left: 50%; bottom: 4px; width: 16px; height: 3px; translate: -50% 0; border-radius: 2px; background: var(--color-ink); }
+@media (min-width: 46rem) { .fit-flip-row { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); overflow: visible; } }
+
+/* How much of the night in each position */
+.fit-split { margin-top: var(--space-5); }
+.split-bar { --sq-r: 10px; display: flex; height: 18px; overflow: hidden; margin-bottom: var(--space-3); border-radius: 9px; }
+.split-bar i { flex: 1 1 0; min-width: 0; transition: flex-grow 0.25s var(--ease, ease); }
+.split-bar i[data-pose="side"], .split-row[data-pose="side"] { --pose: var(--color-apricot); }
+.split-bar i[data-pose="back"], .split-row[data-pose="back"] { --pose: var(--color-sky); }
+.split-bar i[data-pose="stomach"], .split-row[data-pose="stomach"] { --pose: var(--color-orchid); }
+.split-bar i { background: var(--pose); }
+.split-row { display: grid; grid-template-columns: minmax(6.5rem, auto) minmax(0, 1fr) 3.2rem; align-items: center; gap: var(--space-3); min-height: 48px; }
+.split-row > span { font-size: var(--step--1); }
+.split-row > span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 3px; background: var(--pose); }
+.split-row output { text-align: right; font-weight: var(--weight-bold); }
+.split-row input[type="range"] { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; }
+.split-row input[type="range"]::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: var(--surface-sunk); box-shadow: var(--pressed); }
+.split-row input[type="range"]::-moz-range-track { height: 10px; border-radius: 5px; background: var(--surface-sunk); box-shadow: var(--pressed); }
+.split-row input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -10px; border: 0; border-radius: 9px; background: var(--linen); box-shadow: var(--raised-small); }
+.split-row input[type="range"]::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 9px; background: var(--linen); box-shadow: var(--raised-small); }
+.split-row input[type="range"]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+.fit-one { margin-top: var(--space-4); }

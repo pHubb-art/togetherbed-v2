@@ -284,7 +284,7 @@
     },
     "presets": {
       "headline": "Find someone *built like you*.",
-      "body": "Twenty-four sleepers across the twelve most common body types. Pick the one closest to you and watch their bed go together, block by block.",
+      "body": "Twenty-six sleepers across the thirteen most common body types. Pick the one closest to you and watch their bed go together, block by block.",
       "cta": "Explore all 24",
       "who": [
         "3w",
@@ -1466,12 +1466,12 @@
     }
   },
   "presetsPage": {
-    "title": "Explore our presets: twenty-four sleepers and their beds | together bed",
-    "description": "Twelve body types, two people each. Pick the one closest to you and watch the bed we would build for them go together, layer by layer.",
+    "title": "Explore our presets: twenty-six sleepers and their beds | together bed",
+    "description": "Thirteen body types, two people each. Pick the one closest to you and watch the bed we would build for them go together, layer by layer.",
     "crumb": "Explore our presets",
     "headline": "Pick someone *built like you*.",
-    "lede": "Twenty-four sleepers, twelve body types. Pick one, or slide the height and weight to yours, and see the bed we'd build for them.",
-    "gridLabel": "Twenty-four sleepers",
+    "lede": "Twenty-six sleepers, thirteen body types. Pick one, or slide the height and weight to yours, and see the bed we'd build for them.",
+    "gridLabel": "Twenty-six sleepers",
     "stats": {
       "height": "Height",
       "weight": "Weight",
@@ -1572,7 +1572,7 @@
       "2": "Memory foam comfort blocks, smooth top.",
       "3": "Natural latex foam comfort blocks, quilted wool top."
     },
-    "lineupHint": "Twelve body types. Hover to bring someone forward, click to see their bed.",
+    "lineupHint": "Thirteen body types. Hover to bring someone forward, click to see their bed.",
     "lineupShow": [
       [
         "mix",
