@@ -66,7 +66,9 @@ test("site paths land on their Shopify addresses", () => {
     "#beds": "/#beds"
   };
   for (const [path, url] of Object.entries(cases)) assert.equal(mapPath(path).value, url, path);
-  assert.deepEqual(mapPath("img/characters/idle/"), { kind: "file", value: "characters-idle-" });
-  assert.deepEqual(mapPath("models/bed.glb"), { kind: "file", value: "bed.glb" });
+  assert.deepEqual(mapPath("img/characters/03w.webp"), { kind: "file", value: "characters-03w.webp" });
+  // clips and 3D models can't be found in Shopify Files by name: they are theme assets
+  assert.deepEqual(mapPath("img/characters/idle/08m.mp4"), { kind: "media", value: "tb-media-characters-idle-08m.mp4" });
+  assert.deepEqual(mapPath("models/base.glb"), { kind: "media", value: "tb-media-base.glb" });
   assert.deepEqual(mapPath("data/beds.json"), { kind: "data", value: "tb-data-beds.json" });
 });

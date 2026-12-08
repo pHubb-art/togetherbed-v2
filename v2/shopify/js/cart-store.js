@@ -11,6 +11,7 @@
  */
 import { saveState, readState } from "../../js/shared/storage.js";
 import { bedCartItems } from "./bed-cart.js";
+import { siteUrl } from "./paths.js";
 
 const NAME = "shopify-cart";
 const root = () => (window.Shopify?.routes?.root || "/");
@@ -33,7 +34,8 @@ export function linesFrom(cart) {
   });
   const others = items.filter(item => !item.properties?.Pattern && !codes.has(item.properties?._for_pattern)).map(item => ({
     key: item.key, keys: [item.key], kind: "purecare", name: item.product_title, option: item.variant_title || "",
-    quantity: item.quantity, price: item.final_price / 100, url: item.url, image: item.image
+    quantity: item.quantity, price: item.final_price / 100, url: item.url,
+    image: item.image || (item.handle ? siteUrl(`img/purecare/${item.handle}-01-400.webp`) : "")   // until the product has its own photo in Shopify
   }));
   return [...bedLines, ...others];
 }
@@ -53,24 +55,43 @@ async function call(path, body) {
 
 export const refreshCart = () => call("cart.js").then(remember);
 
+/** Tell the visitor in the page's own toast when something did not reach the cart (pages say "Added" at once). */
+function sayFailed(error, line) {
+  console.error(error);
+  document.dispatchEvent(new CustomEvent("cart:error", { detail: { error, line } }));
+  setTimeout(() => {
+    let toast = document.querySelector(".toast");
+    if (!toast) { toast = document.createElement("div"); toast.className = "toast"; toast.setAttribute("role", "status"); document.body.append(toast); }
+    toast.textContent = "Sorry, that did not reach your cart. Please try again.";
+    toast.hidden = false;
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => { toast.hidden = true; }, 6000);
+  }, 0);
+}
+
+let adding = Promise.resolve();   // one add at a time, so a double tap can't put the same bed in twice
+
 /** Add a line. A bed is added from its pattern alone; one bed per pattern. A PureCare line by its product and options. */
-export async function addLine(line, quantity = 1) {
-  try {
-    if (line.kind === "bed") {
-      if (readCart().some(each => each.kind === "bed" && each.code === line.code)) return readCart();
-      await call("cart/add.js", { items: bedCartItems(line.code, window.tbTheme?.catalog || {}) });
-    } else {
-      const handle = String(line.key).split("|")[0];
-      const product = await call(`products/${handle}.js`);
-      const wanted = String(line.option).split(", ").filter(Boolean);
-      const variant = product.variants.find(each => wanted.every(value => each.options.includes(value))) || product.variants[0];
-      await call("cart/add.js", { items: [{ id: variant.id, quantity: Math.max(1, Math.floor(quantity) || 1) }] });
-    }
-  } catch (error) {
-    console.error(error);
-    document.dispatchEvent(new CustomEvent("cart:error", { detail: { error, line } }));
-  }
-  return refreshCart();
+export function addLine(line, quantity = 1) {
+  adding = adding.then(async () => {
+    try {
+      if (line.kind === "bed") {
+        const now = await refreshCart();   // ask Shopify, not this tab's memory: the bed may be in the cart from another tab
+        if (now.some(each => each.kind === "bed" && each.code === line.code)) return;
+        await call("cart/add.js", { items: bedCartItems(line.code, window.tbTheme?.catalog || {}) });
+      } else {
+        const handle = String(line.key).split("|")[0];
+        const product = await call(`products/${handle}.js`);
+        const wanted = String(line.option).split(", ").filter(Boolean);
+        const variant = product.variants.find(each => wanted.length === each.options.length && wanted.every(value => each.options.includes(value)));
+        if (!variant) throw new Error(`No variant of ${handle} for ${line.option}`);   // never a different size or color than the one picked
+        if (!variant.available) throw new Error(`${handle} ${line.option} is sold out`);
+        await call("cart/add.js", { items: [{ id: variant.id, quantity: Math.max(1, Math.floor(quantity) || 1) }] });
+      }
+    } catch (error) { sayFailed(error, line); }
+    return refreshCart().catch(() => readCart());
+  });
+  return adding;
 }
 
 /** Set a line's quantity; zero removes it (a bed together with its foam lines). */

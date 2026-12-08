@@ -1,0 +1,15 @@
+{%- comment -%} Written by tools/build-shopify-theme.mjs: exact addresses for content files (versioned) and moved clips. {%- endcomment -%}
+<script>
+  window.tbTheme.urls = {
+    "tb-data-beds.json": {{ 'tb-data-beds.json' | asset_url | json }},
+    "tb-data-copy.json": {{ 'tb-data-copy.json' | asset_url | json }},
+    "tb-data-fit-presets.json": {{ 'tb-data-fit-presets.json' | asset_url | json }},
+    "tb-data-pages.json": {{ 'tb-data-pages.json' | asset_url | json }},
+    "tb-data-photos.json": {{ 'tb-data-photos.json' | asset_url | json }},
+    "tb-data-purecare.json": {{ 'tb-data-purecare.json' | asset_url | json }},
+    "tb-data-store-desk.json": {{ 'tb-data-store-desk.json' | asset_url | json }},
+    "tb-data-stores.json": {{ 'tb-data-stores.json' | asset_url | json }},
+    "tb-data-support.json": {{ 'tb-data-support.json' | asset_url | json }},
+    "tb-search-index.json": {{ 'tb-search-index.json' | asset_url | json }}
+  };
+</script>

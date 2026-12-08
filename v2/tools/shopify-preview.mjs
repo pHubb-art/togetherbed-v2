@@ -30,9 +30,9 @@ for (const row of await productRows()) {
   const product = products[row.Handle] ||= { id: nextId++, handle: row.Handle, title: row.Title, vendor: row.Vendor, description: row["Body (HTML)"], tags: (row.Tags || "").split(", "),
     options: [row["Option1 Name"], row["Option2 Name"]].filter(Boolean), variants: [], url: `/products/${row.Handle}`, media: [] };
   const options = [row["Option1 Value"], row["Option2 Value"]].filter(Boolean);
-  product.variants.push({ id: nextId++, sku: row["Variant SKU"], price: Math.round(Number(row["Variant Price"]) * 100), title: options.join(" / "), options, available: true });
+  product.variants.push({ id: nextId++, sku: row["Variant SKU"], price: Math.round(Number(row["Variant Price"]) * 100), title: options.join(" / "), options, option1: options[0], option2: options[1], available: true });
 }
-for (const product of Object.values(products)) Object.assign(product, { price: Math.min(...product.variants.map(variant => variant.price)), available: true,
+for (const product of Object.values(products)) Object.assign(product, { price: Math.min(...product.variants.map(variant => variant.price)), price_min: Math.min(...product.variants.map(variant => variant.price)), price_max: Math.max(...product.variants.map(variant => variant.price)), available: true,
   selected_or_first_available_variant: product.variants[0], has_only_default_variant: false, featured_media: null });
 const variantById = new Map(Object.values(products).flatMap(product => product.variants.map(variant => [variant.id, { variant, product }])));
 
@@ -47,7 +47,7 @@ function addItems(items) {
     const key = `${id}:${JSON.stringify(properties)}`;
     const line = cart.find(item => item.key === key);
     if (line) line.quantity += quantity;
-    else cart.push({ key, id: Number(id), quantity, properties, product_title: found.product.title, variant_title: found.variant.title, final_price: found.variant.price, url: `${found.product.url}?variant=${id}`, image: null, sku: found.variant.sku });
+    else cart.push({ key, id: Number(id), quantity, properties, product_title: found.product.title, handle: found.product.handle, variant_title: found.variant.title, final_price: found.variant.price, url: `${found.product.url}?variant=${id}`, image: null, sku: found.variant.sku });
   }
 }
 

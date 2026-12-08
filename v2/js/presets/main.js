@@ -36,7 +36,7 @@ const feet = inches => `${Math.floor(inches / 12)}′${inches % 12}″`;
 const money = dollars => "$" + Number(dollars).toLocaleString("en-US");
 /* The idle loop and its first frame: img/characters/idle/08m.mp4 (+ .webp). A host that serves the
    clips from elsewhere puts their addresses in data.clips ({ "8m": { mp4, webp } }). */
-const clip = (who, kind) => data.clips?.[who.id]?.[kind] || `${siteUrl("img/characters/idle/")}${who.id.padStart(3, "0")}.${kind}`;
+const clip = (who, kind) => data.clips?.[who.id]?.[kind] || siteUrl(`img/characters/idle/${who.id.padStart(3, "0")}.${kind}`);
 
 /* ---------- One side of the bed, as levels ---------- */
 const sideFor = (body, pose) => ({ comfort: body.levels[pose].map(([top]) => top), support: body.levels[pose].map(([, support]) => support) });

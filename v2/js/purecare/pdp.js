@@ -8,6 +8,7 @@ import { siteUrl } from "../shared/paths.js";
 
 const form = document.querySelector(".pdp-buy");
 const product = JSON.parse(form.dataset.product);
+if (window.tbVariantPrices) product.prices = window.tbVariantPrices;   // the Shopify theme: prices from the store, not from this page
 const priceOut = form.querySelector("[data-price]");
 const toast = document.querySelector(".toast");
 const money = value => "$" + value.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(value) ? 0 : 2, maximumFractionDigits: 2 });
@@ -22,6 +23,7 @@ function update() {
   priceOut.textContent = money(product.prices[priceKey()]);
 }
 form.addEventListener("change", update);
+if (window.tbVariantPrices) update();
 
 form.addEventListener("submit", event => {
   event.preventDefault();

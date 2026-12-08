@@ -20,7 +20,7 @@ import { readFile, writeFile, mkdir, rm, cp, readdir, copyFile } from "node:fs/p
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { mapPath, fileName, dataAsset } from "../shopify/js/routes.js";
+import { mapPath, fileName, dataAsset, isMedia, mediaAsset } from "../shopify/js/routes.js";
 
 const V2 = fileURLToPath(new URL("../", import.meta.url));
 const OUT = path.join(V2, "..", "shopify-theme");
@@ -61,12 +61,16 @@ function address(value, from) {
   if (resolved.startsWith("..")) { warnings.add(`outside the site: ${value} in ${from}`); return value; }
   const target = mapPath(resolved === "." ? "" : resolved.replace(/^\.\//, ""));
   if (target.kind === "file") { usedFiles.add(target.value.replace(/[?#].*$/, "")); return `{{ tb_files }}${target.value}`; }
-  if (target.kind === "data") return `{{ tb_assets }}${target.value}`;
+  if (target.kind === "media") return mediaUrls[target.value] || `{{ '${target.value}' | asset_url }}`;
+  if (target.kind === "data") return `{{ '${target.value}' | asset_url }}`;
   if (target.kind === "page") return routeLiquid(target.value);
   warnings.add(`no Shopify address for ${resolved} (in ${from})`);
   return value;
 }
 const usedFiles = new Set();
+/** Clips or models served from somewhere other than the theme: { "tb-media-<name>": "https://..." } (optional file). */
+const mediaUrlsFile = path.join(SETUP, "media-urls.json");
+const mediaUrls = existsSync(mediaUrlsFile) ? JSON.parse(await readFile(mediaUrlsFile, "utf8")) : {};
 
 /** Shopify's routes object for the addresses it has one for, so the theme follows the store's language and market. */
 const ROUTES = [["/collections/all", "all_products_collection_url"], ["/collections", "collections_url"], ["/cart", "cart_url"], ["/account", "account_url"], ["/search", "search_url"]];
@@ -133,7 +137,6 @@ function pageMarkup(page) {
 function bases(markup) {
   const lines = [];
   if (markup.includes("{{ tb_files }}")) lines.push("  assign tb_files = 'tb-base' | file_url | split: 'tb-base' | first");
-  if (markup.includes("{{ tb_assets }}")) lines.push("  assign tb_assets = 'tb-base.txt' | asset_url | split: 'tb-base.txt' | first");
   return lines.length ? ["{%- liquid", ...lines, "-%}"].join("\n") : "";
 }
 const schema = name => `\n{% schema %}\n${JSON.stringify({ name: name.length > 25 ? name.slice(0, 25).replace(/[\s:,]+\S*$/, "") : name, tag: "div", class: "tb-section" }, null, 2)}\n{% endschema %}\n`;
@@ -151,6 +154,13 @@ function bedPrices(markup, slug) {
   const ld = `<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ product.title | json }},"description":{{ product.description | strip_html | json }},"brand":{"@type":"Brand","name":"together bed"},"url":{{ canonical_url | json }},"offers":{"@type":"AggregateOffer","priceCurrency":{{ cart.currency.iso_code | json }},"lowPrice":{{ tb_std_x | divided_by: 100.0 | json }},"highPrice":{{ tb_std_k | divided_by: 100.0 | json }},"availability":"https://schema.org/InStock"}}</script>`;
   return `${captures}\n${patched}\n${ld}`;
 }
+
+/**
+ * Sheets, pillows and protectors: the page's prices come from the store's variants (keyed the way
+ * js/purecare/pdp.js looks them up: the size, or "size|fill"), and so does the product data for search engines.
+ */
+const STORE_PRICES = `<script>window.tbVariantPrices = { {%- for variant in product.variants -%}{%- assign tb_key = variant.option1 -%}{%- if product.options[1] == 'Fill' -%}{%- assign tb_key = variant.option1 | append: '|' | append: variant.option2 -%}{%- endif -%}{{ tb_key | json }}: {{ variant.price | divided_by: 100.0 }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} };</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ product.title | json }},"description":{{ product.description | strip_html | json }},"brand":{"@type":"Brand","name":{{ product.vendor | json }}},"url":{{ canonical_url | json }},"offers":{"@type":"AggregateOffer","priceCurrency":{{ cart.currency.iso_code | json }},"lowPrice":{{ product.price_min | divided_by: 100.0 | json }},"highPrice":{{ product.price_max | divided_by: 100.0 | json }},"availability":"https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"}}</script>`;
 
 /* ---------- Build ---------- */
 await rm(OUT, { recursive: true, force: true });
@@ -176,6 +186,7 @@ for (const folder of PRODUCT_FOLDERS) {
     const handle = folder === "beds" ? `${entry.name}-bed` : entry.name;
     let markup = pageMarkup(page);
     if (folder === "beds") markup = bedPrices(markup, entry.name);
+    else markup += "\n" + STORE_PRICES;
     await write(`snippets/tb-product-${handle}.liquid`, markup + "\n");
     productCases.push(handle);
   }
@@ -253,7 +264,15 @@ const walk = async dir => { for (const entry of await readdir(path.join(V2, dir)
 } };
 for (const dir of ["img", "media", "models"]) await walk(dir);
 const byName = new Map();
-for (const file of allFiles) {
+const media = allFiles.filter(isMedia);
+for (const file of media) if (!mediaUrls[mediaAsset(file)]) await copyFile(path.join(V2, file), path.join(OUT, "assets", mediaAsset(file)));
+const dataAssets = (await readdir(path.join(OUT, "assets"))).filter(name => /^tb-(data-.*|search-index)\.json$/.test(name));
+await write("snippets/tb-asset-urls.liquid", [
+  "{%- comment -%} Written by tools/build-shopify-theme.mjs: exact addresses for content files (versioned) and moved clips. {%- endcomment -%}",
+  "<script>", "  window.tbTheme.urls = {",
+  [...dataAssets.map(name => `    ${JSON.stringify(name)}: {{ '${name}' | asset_url | json }}`), ...Object.entries(mediaUrls).map(([name, url]) => `    ${JSON.stringify(name)}: ${JSON.stringify(url)}`)].join(",\n"),
+  "  };", "</script>"].join("\n") + "\n");
+for (const file of allFiles.filter(each => !isMedia(each))) {
   const name = fileName(file);
   if (byName.has(name)) throw new Error(`Two files flatten to ${name}: ${byName.get(name)} and ${file}`);
   byName.set(name, file);
@@ -270,5 +289,5 @@ if (outAt > 0) {
   console.log(`copied ${byName.size} files to ${target}`);
 }
 
-console.log(`shopify-theme/: ${PAGE_TEMPLATES.length} page templates, ${productCases.length} products, ${collectionCases.length} collections, ${entries.size} script bundles; ${byName.size} files for Shopify Files`);
+console.log(`shopify-theme/: ${PAGE_TEMPLATES.length} page templates, ${productCases.length} products, ${collectionCases.length} collections, ${entries.size} script bundles; ${media.length} clips and models in the theme; ${byName.size} pictures for Shopify Files`);
 for (const warning of warnings) console.warn(`  note: ${warning}`);

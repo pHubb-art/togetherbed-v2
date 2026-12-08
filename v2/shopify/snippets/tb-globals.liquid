@@ -2,6 +2,7 @@
   window.tbTheme for the site's scripts (shopify/js/paths.js, cart-store.js):
   files   Shopify Files base, where the pictures, clips and 3D models are uploaded (flattened names, see README)
   assets  this theme's assets base (content files tb-data-*.json)
+  urls    exact addresses by name (snippets/tb-asset-urls.liquid, written by the build)
   catalog the bed and comfort foam variants by SKU, so a pattern becomes cart lines (shopify/js/bed-cart.js)
 {%- endcomment -%}
 {%- liquid
@@ -25,3 +26,4 @@
     }
   };
 </script>
+{%- render 'tb-asset-urls' -%}

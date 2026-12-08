@@ -22,7 +22,7 @@ function lineHtml(line) {
     : `<label class="field cart-qty"><span class="visually-hidden">${escapeHtml(text.qty)}</span>
         <select data-key="${escapeHtml(line.key)}">${Array.from({ length: Math.max(6, line.quantity) }, (_, index) => `<option${index + 1 === line.quantity ? " selected" : ""}>${index + 1}</option>`).join("")}</select></label>`;
   const bedNotes = line.kind !== "bed" ? "" : `
-        <p class="cart-code"><span>${escapeHtml(text.code)}</span> ${/^[0-9A-Z]{3}-[0-9A-Z]{3}$/.test(line.code) ? `<a class="num" href="${siteUrl("build/?code=")}${escapeHtml(line.code)}"><strong>${escapeHtml(line.code)}</strong></a>` : `<strong class="num">${escapeHtml(line.code)}</strong>`}</p>
+        <p class="cart-code"><span>${escapeHtml(text.code)}</span> ${/^[0-9A-Z]{3}-[0-9A-Z]{3}(-[0-9A-Z]{3})?$/.test(line.code) ? `<a class="num" href="${siteUrl("build/?code=")}${escapeHtml(line.code)}"><strong>${escapeHtml(line.code)}</strong></a>` : `<strong class="num">${escapeHtml(line.code)}</strong>`}</p>
         ${line.where === "in store" ? `<p class="cart-instore">${escapeHtml(text.inStore)} <a href="${siteUrl("stores/")}">${escapeHtml(text.pickStore)}</a></p>` : `<p class="cart-instore">${escapeHtml(text.bedNote)}</p>`}
         <a class="cart-edit" href="${siteUrl("fit/")}">${escapeHtml(text.edit)}</a>`;
   return `<li class="cart-line mold">

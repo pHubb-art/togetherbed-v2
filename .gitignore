@@ -1,0 +1,2 @@
+# Clips and 3D models are copied into the theme by the build (cd v2 && npm run shopify); too heavy to keep twice.
+shopify-theme/assets/tb-media-*

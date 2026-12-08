@@ -1,5 +1,7 @@
 # together bed on Shopify: setup
 
+Versions: 2.1 was the first Shopify build, 2.2 the Fable pass (clips moved into the theme, store prices on PureCare pages, cart failure handling). The number lives in `v2/shopify/config/settings_schema.json`.
+
 The Shopify theme in `../shopify-theme/` is built from the concept site in `../v2/`. The concept site stays the source: change a page there, then rebuild the theme.
 
 ```
@@ -31,7 +33,8 @@ Bed prices on the bed pages come from the store's variants (`snippets/tb-bed-pri
 2. **Products.** Import `products.csv` (Products > Import). It holds the three beds, the hidden "Comfort foam" product and the twelve PureCare products. SKUs matter: the cart finds bed and foam variants by SKU (`TB-<bed>-<size>`, `TB-FOAM-<foam>-<size>`).
 3. **Hide Comfort foam** from search and collections: Search & Discovery or the `seo.hidden` metafield set to 1. It is only ever added by the fitting.
 4. **Collections.** Create `sheets`, `pillows`, `protectors` and `beds` (automated by product type or tag).
-5. **Files.** Upload every file listed in `files-manifest.txt` to Content > Files, under the flattened name on the left. `node tools/build-shopify-theme.mjs --files-out <folder>` copies them, already renamed, into one folder for upload. About 550 files.
+5. **Files.** Upload every picture listed in `files-manifest.txt` to Content > Files, under the flattened name on the left. `node tools/build-shopify-theme.mjs --files-out <folder>` copies them, already renamed, into one folder for upload. About 500 pictures.
+   **Clips and 3D models are not in Files.** Shopify gives an uploaded video its own hashed address, so a clip can't be found there by name. The build copies the 52 clips and models into the theme as `assets/tb-media-*` (about 58 MB; they are not kept in git, so run the build before uploading the theme). To serve one from elsewhere, list its address in `shopify-setup/media-urls.json` as `{ "tb-media-<name>.mp4": "https://..." }` and rebuild. Not yet tried on a real store: whether Shopify accepts a theme this large. If it does not, the media-urls file is the way out.
 6. **Theme.** Upload `shopify-theme/` as a theme (zip it, or `shopify theme push --path shopify-theme`).
 7. **Redirects** from the old site's addresses go in Online Store > Navigation > URL redirects at launch.
 

@@ -3,7 +3,10 @@
  * and the theme generator (tools/build-shopify-theme.mjs), so a link written in a page and a link
  * made by a script always land in the same place.
  *
- *   pictures, clips, 3D models   img/a/b.webp  -> Shopify Files, flattened:  a-b.webp
+ *   pictures                     img/a/b.webp  -> Shopify Files, flattened:  a-b.webp
+ *   clips and 3D models          media/a/b.mp4 -> theme asset tb-media-a-b.mp4 (Shopify Files gives a video its own
+ *                                address, not its name, so a clip can't be found there by name; an address from
+ *                                shopify-setup/media-urls.json wins when one is given)
  *   content files                data/beds.json -> theme asset              tb-data-beds.json
  *   pages                        fit/?bed=natural -> /pages/sleep-fit?bed=natural
  *
@@ -34,16 +37,19 @@ export const PAGES = {
 
 /** The Shopify Files name for a picture, clip or model: its path under img/, media/ or models/, with dashes. */
 export const fileName = path => path.replace(/^(img|media|models)\//, "").replace(/\//g, "-");
+/** Clips and 3D models: served as theme assets (or from an address in media-urls.json). */
+export const isMedia = path => /\.(mp4|webm|glb)$/i.test(path);
+export const mediaAsset = path => `tb-media-${fileName(path)}`;
 /** The theme asset name for a content file. */
 export const dataAsset = path => path === "js/shared/search-index.json" ? "tb-search-index.json" : `tb-data-${path.replace(/^data\//, "").replace(/\//g, "-")}`;
 
 /**
  * @param path a path written from the v2 folder ("fit/", "beds/natural/index.html#specs", "img/x.webp")
- * @returns { kind: "file" | "data" | "page" | "other", value } where value is a file name, asset name or URL path
+ * @returns { kind: "file" | "media" | "data" | "page" | "other", value } where value is a file name, asset name or URL path
  */
 export function mapPath(path) {
   const cut = path.search(/[?#]/), bare = cut < 0 ? path : path.slice(0, cut), tail = cut < 0 ? "" : path.slice(cut);
-  if (/^(img|media|models)\//.test(bare)) return { kind: "file", value: fileName(bare) + tail };
+  if (/^(img|media|models)\//.test(bare)) return isMedia(bare) ? { kind: "media", value: mediaAsset(bare) + tail } : { kind: "file", value: fileName(bare) + tail };
   if (/^data\/|^js\/shared\/search-index\.json$/.test(bare)) return { kind: "data", value: dataAsset(bare) + tail };
   const parts = bare.replace(/index\.html$/, "").split("/").filter(Boolean);
   const [first = "", second] = parts;
