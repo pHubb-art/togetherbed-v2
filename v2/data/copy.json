@@ -66,7 +66,7 @@
   },
   "fit": {
     "headline": "Find the bed that fits you *both.*",
-    "intro": "A few quick questions about each of you, never about coils or foam specs. We recommend your support from one of twelve body types, and you choose your comfort, zone by zone: a bed for your shoulders, a bed for your hips, a bed for your feet.",
+    "intro": "A few quick questions about each of you, never about coils or foam specs. We recommend your support from one of thirteen body types, and you choose your comfort, zone by zone: a bed for your shoulders, a bed for your hips, a bed for your feet.",
     "paths": {
       "quick": {
         "label": "Start the fitting",
@@ -274,7 +274,7 @@
         "photoDone": "Photo read. Next, a few details to go with it.",
         "photoRemove": "Remove photo",
         "character": "Pick someone like me",
-        "characterBlurb": "Explore our presets: twelve body types. Choose the one closest to you.",
+        "characterBlurb": "Explore our presets: thirteen body types. Choose the one closest to you.",
         "pickPrompt": "Who is closest to you?",
         "pickFigure": "Show me",
         "figures": {
@@ -294,14 +294,15 @@
         "heightPick": "Pick your height",
         "weightUnit": "lb",
         "weightRange": "Enter a weight between 80 and 450 lb.",
-        "note": "Only used on this page to find your body type. Nothing is stored."
+        "note": "Only used on this page to find your body type. Nothing is stored.",
+        "standin": "Your stand-in changes as you fill this in."
       },
       "shape": {
         "prompt": "Where does your weight *sit?*",
         "options": {
           "Shoulders": [
             "Shoulders and chest",
-            "Broad up top, narrower hips"
+            "A fuller chest or broad shoulders, narrower hips"
           ],
           "Middle": [
             "Around the middle",
@@ -328,12 +329,48 @@
         "eyebrow": "Your body type",
         "prompt": "You sleep most like *{name}.*",
         "partner": "Sleeps most like {name}.",
-        "body": "{type}. {size}. Your side starts from {name}'s builds, then your answers shape it.",
+        "body": "{name} has the closest shape to yours: {shape}. Shown here at your height. Your side starts from {name}'s builds, then your answers shape it.",
         "size": "{feet} ft {inches} in, {weight} lb",
-        "not": "Not quite you? Go back and change your answers."
+        "not": "Not quite you? Go back and change your answers.",
+        "mark": "{feet} ft {inches} in",
+        "adjust": "Make it more you",
+        "sits": "Where your weight sits",
+        "sitsShort": {
+          "Shoulders": "Shoulders",
+          "Middle": "Middle",
+          "Hips": "Hips",
+          "Even": "Evenly"
+        },
+        "flip": "Not quite you? Pick the shape that looks most like you.",
+        "flipNote": "Your height and weight stay yours. Only the shape changes.",
+        "flipped": "You picked {name}'s shape.",
+        "closest": "Closest",
+        "supportMoved": "Support is set for your weight, not {name}'s.",
+        "soFar": "Closest so far: {name}",
+        "glow": {
+          "Shoulders": "Weight in the chest and shoulders",
+          "Middle": "Weight around the middle",
+          "Hips": "Weight in the hips and seat",
+          "Even": "Weight evenly, all over"
+        },
+        "shapes": {
+          "1": "Light build",
+          "2": "Slim build",
+          "3": "Fuller hips",
+          "4": "Heavy, weight around the middle",
+          "5": "Fuller figure, weight in the hips",
+          "6": "Lean, long legs",
+          "7": "Athletic, broad shoulders",
+          "8": "Weight around the middle",
+          "9": "Muscular, very broad shoulders",
+          "10": "Big build, weight all over",
+          "11": "Medium build",
+          "12": "Stocky, broad all over",
+          "13": "Big build, weight around the middle"
+        }
       },
       "sleep": {
-        "prompt": "How do you usually fall *asleep?*",
+        "prompt": "Which positions do you *sleep in?*",
         "options": {
           "side": "On my side",
           "back": "On my back",
@@ -341,7 +378,17 @@
         },
         "also": "Where else do you end up during the night?",
         "alsoNone": "Leave these empty if you stay put.",
-        "combo": "Combination sleeper: your bed sits between those positions."
+        "combo": "Combination sleeper: your bed sits between those positions.",
+        "hint": "Pick every one you spend real time in.",
+        "split": "About how much of the night in each?",
+        "splitNote": "A rough guess is fine. Your bed is blended in the same proportions.",
+        "one": "If you could pick only one, which would it be?",
+        "short": {
+          "side": "Side",
+          "back": "Back",
+          "stomach": "Stomach"
+        },
+        "share": "{pose} {percent}%"
       },
       "feel": {
         "prompt": "Softer or *firmer?*",

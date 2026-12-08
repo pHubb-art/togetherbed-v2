@@ -113,7 +113,7 @@ test("counts how many blocks the ready-made bed changes", async () => {
 test("body-type answers pick the closest body type and its builds, blend positions and move only the top layer for feel", async () => {
   const { profileSide, matchBody, positionWeights } = await import("../js/fit-page/fit-profile.js");
   const { bodies } = JSON.parse(fs.readFileSync(new URL("../data/fit-presets.json", import.meta.url), "utf8"));
-  assert.equal(bodies.length, 12);
+  assert.equal(bodies.length, 13);   // 13 (Leila and Ben) joined on 2026-12-08
   for (const body of bodies) for (const pose of ["side", "back", "stomach"]) assert.equal(body.levels[pose].length, 3);
   assert.equal(matchBody(bodies, { height: 64, weight: 166, sits: "Hips" }).people.w.name, "Elena");
   assert.equal(matchBody(bodies, { height: 69, weight: 202, sits: "Middle" }).people.m.name, "Nico");
@@ -262,4 +262,49 @@ test("picking a character skips body and shape and lands on the match", async ()
   const typed = withAnswer({ ...newFlow(), screen: "how" }, "how", "details");
   assert.equal(nextScreen(typed).screen, "body");
   assert.equal(previousScreen({ ...typed, screen: "match" }).screen, "shape");
+});
+
+test("shape comes first, then weight; height never changes the shape; a flipped shape keeps the sleeper's own weight", async () => {
+  const { profileSide, matchBody, supportShift } = await import("../js/fit-page/fit-profile.js");
+  const { bodies } = JSON.parse(fs.readFileSync(new URL("../data/fit-presets.json", import.meta.url), "utf8"));
+  const name = answers => matchBody(bodies, answers).people.m.name;
+  assert.equal(name({ height: 74, weight: 215, sits: "Middle" }), "Nico", "6 ft 2 in with Nico's shape is Nico");
+  assert.equal(name({ height: 70, weight: 255, sits: "Middle" }), "Ben");
+  assert.equal(name({ height: 70, weight: 185, sits: "Shoulders" }), "Jun");
+  assert.equal(name({ height: 64, weight: 250, sits: "Shoulders", shape: 8 }), "Nico", "a flipped shape wins");
+  for (const body of bodies) assert.equal(matchBody(bodies, { height: body.height, weight: body.weight, sits: body.sits }).id, body.id, `${body.type} matches itself`);
+  const nico = bodies.find(body => body.id === 8);
+  assert.equal(supportShift(nico, { weight: 210 }), 0, "a few pounds over a band's edge changes nothing");
+  assert.equal(supportShift(nico, { weight: 260 }), 1);
+  assert.equal(supportShift(nico, { weight: 120 }), -1);
+  const rank = level => ["Medium", "Firm", "Extra Firm"].indexOf(level);
+  const own = profileSide(bodies, { height: 69, weight: 200, sits: "Middle", usual: "side" });
+  const heavier = profileSide(bodies, { height: 69, weight: 260, sits: "Middle", usual: "side", shape: 8 });
+  assert.equal(heavier.body.id, 8);
+  assert.deepEqual(heavier.comfort, own.comfort, "comfort stays with the shape");
+  heavier.support.forEach((level, zone) => assert.equal(rank(level), Math.min(2, rank(own.support[zone]) + 1), "support follows the real weight"));
+});
+
+test("time spent in each position weights the blend; 'only one' settles a tie", async () => {
+  const { profileSide, positionWeights, sleepAnswers, rebalance, evenSplit } = await import("../js/fit-page/fit-profile.js");
+  const { bodies } = JSON.parse(fs.readFileSync(new URL("../data/fit-presets.json", import.meta.url), "utf8"));
+  assert.deepEqual(evenSplit(["side", "back", "stomach"]), { side: 40, back: 30, stomach: 30 });
+  let split = rebalance(evenSplit(["side", "back", "stomach"]), "side", 50);
+  split = rebalance(split, "back", 20, "side");
+  assert.deepEqual(split, { side: 50, back: 20, stomach: 30 });
+  for (const value of [0, 5, 35, 90, 100]) assert.equal(Object.values(rebalance(split, "stomach", value, "back")).reduce((sum, each) => sum + each, 0), 100);
+  assert.deepEqual(positionWeights({ poses: ["side", "back", "stomach"], split }), { side: 0.5, back: 0.2, stomach: 0.3 });
+  const one = sleepAnswers({ poses: ["back"] });
+  assert.deepEqual([one.usual, one.also, one.split], ["back", [], null]);
+  const tie = sleepAnswers({ poses: ["side", "back"], one: "back" });
+  assert.deepEqual([tie.split, tie.usual, tie.also], [{ side: 50, back: 50 }, "back", ["side"]]);
+  assert.equal(sleepAnswers({ poses: ["side", "back"], split: { side: 70, back: 30 }, one: "back" }).usual, "side", "the most time wins over 'only one'");
+  const body = { height: 64, weight: 165, sits: "Hips" };
+  const allSide = profileSide(bodies, { ...body, usual: "side" }), allStomach = profileSide(bodies, { ...body, usual: "stomach" });
+  const mostlySide = profileSide(bodies, { ...body, ...sleepAnswers({ poses: ["side", "stomach"], split: { side: 95, stomach: 5 }, one: "side" }) });
+  const mostlyStomach = profileSide(bodies, { ...body, ...sleepAnswers({ poses: ["side", "stomach"], split: { side: 5, stomach: 95 }, one: "side" }) });
+  assert.deepEqual(mostlySide.comfort, allSide.comfort);
+  assert.deepEqual(mostlyStomach.comfort, allStomach.comfort);
+  assert.deepEqual(mostlySide.split, { side: 95, stomach: 5 });
+  assert.equal(mostlyStomach.pose, "stomach");
 });

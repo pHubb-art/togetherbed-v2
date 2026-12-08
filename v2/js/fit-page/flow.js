@@ -15,7 +15,9 @@
  *   how: three ways in (Patrick, 2026-12-01): a photo (best results, never uploaded), typing your details in, or
  *        "Pick someone like me": choose one of the twelve characters, which skips body and shape and lands on the match.
  *   body: figure, height, weight. shape: where the weight sits (or a photo). match: the closest body type, shown
- *   as its character. sleep: usual position and any others. feel: softer, in between or firmer.
+ *   as its character, standing at the sleeper's own height; they can adjust height, weight and where it sits there,
+ *   or flip to another body type (answers.shape). sleep: every position they sleep in, how much of the night in
+ *   each (answers.split) and "if you could pick only one" (answers.one). feel: softer, in between or firmer.
  *   care: where they feel pressure or pain (shoulders, hips, lower back, neck, joints, legs). Our builders' rules
  *   for each (js/fit/care.js) adjust the recommendation. Not medical advice. allergy: latex, wool.
  * "Skip" on the intro and "Just me" on the partner screen jump ahead.
@@ -38,7 +40,7 @@ export function newFlow() {
 }
 
 function emptyAnswers() {
-  return { how: null, pick: null, figure: null, height: null, weight: null, sits: null, usual: null, also: [], feel: null, care: [], allergies: [] };
+  return { how: null, pick: null, figure: null, height: null, weight: null, sits: null, shape: null, usual: null, also: [], poses: [], split: null, one: null, feel: null, care: [], allergies: [] };
 }
 
 /** One sleeper: said "Just me" up front, or "Just me" on the partner screen. Their build fills both sides of the bed. */

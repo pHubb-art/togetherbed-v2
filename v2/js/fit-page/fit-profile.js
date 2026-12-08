@@ -2,9 +2,14 @@
  * Sleep Fit, the body-type way: a sleeper's answers find the closest of the twelve body types,
  * and that body type's settled builds (data/fit-presets.json) give the bed, zone by zone.
  *
- *   Body:      height, weight and where the weight sits pick the body type (and its character).
- *   Positions: the usual position counts fully; any other position they also sleep in counts half,
- *              so a combination sleeper lands between the two builds.
+ *   Body:      where the weight sits comes first, then weight, then height: together they pick the body type
+ *              (and its character). The sleeper can also flip to another body type themselves (answers.shape);
+ *              their height and weight stay their own (Patrick, 2026-12-08).
+ *   Support:   follows the sleeper's real weight. When their weight sits in another support band than the
+ *              character's (under 135 lb, 135 to 205, over 205), the support moves with their weight.
+ *   Positions: the share of the night spent in each position (answers.split, in percent) weights the blend.
+ *              Without a split, the usual position counts fully and any other counts half.
+ *              "If you could pick only one" (answers.one) settles a tie for the main position.
  *   Feel:      softer or firmer moves the top layer one step. Support stays with the body:
  *              support follows weight, comfort is preference.
  *   Care:      where they feel pressure or pain. Our builders' rules (js/fit/care.js) then soften or firm
@@ -22,10 +27,11 @@ const POSES = ["side", "back", "stomach"];
 /** How far one body is from the answers. A missing answer simply doesn't count. */
 function distance(body, answers) {
   let total = 0;
-  if (answers.height) total += ((answers.height - body.height) / 3) ** 2;           // 3 inches is one step
-  if (answers.weight) total += ((answers.weight - body.weight) / 22) ** 2;          // 22 pounds is one step
+  // Shape first: a different shape costs as much as about 44 pounds (half that between "around the middle" and "evenly")
   const asked = sitsGroup(answers.sits), theirs = sitsGroup(body.sits);
-  if (asked && asked !== theirs) total += [asked, theirs].includes("Middle") && [asked, theirs].includes("Even") ? 0.8 : 1.6;
+  if (asked && asked !== theirs) total += [asked, theirs].includes("Middle") && [asked, theirs].includes("Even") ? 2 : 4;
+  if (answers.weight) total += ((answers.weight - body.weight) / 22) ** 2;          // then weight: 22 pounds is one step
+  if (answers.height) total += ((answers.height - body.height) / 5) ** 2;           // height last: 5 inches is one step
   return total;
 }
 
@@ -34,6 +40,8 @@ const sitsGroup = sits => (sits === "All over" ? "Even" : sits);
 
 /** The closest of the twelve body types to these answers. */
 export function matchBody(bodies, answers = {}) {
+  const flipped = answers.shape && bodies.find(body => String(body.id) === String(answers.shape));
+  if (flipped) return flipped;   // the sleeper picked this body type themselves
   return bodies.reduce((best, body) => (distance(body, answers) < distance(best, answers) ? body : best), bodies[0]);
 }
 
@@ -42,8 +50,82 @@ export function characterFor(body, figure) {
   return body.people[figure === "m" ? "m" : "w"];
 }
 
-/** Positions and how much each one counts: the usual one fully, the others they also sleep in by half. */
+/** The three support bands: under 135 lb, 135 to 205, over 205. Support follows weight. */
+export const weightBand = weight => (weight < 135 ? 0 : weight > 205 ? 2 : 1);
+
+/**
+ * How many steps the support moves because the sleeper's own weight is in another band than their character's.
+ * Only when the two are at least 25 lb apart, so a pound either side of a band's edge changes nothing.
+ */
+export function supportShift(body, answers = {}) {
+  if (!answers.weight || Math.abs(answers.weight - body.weight) < 25) return 0;
+  return weightBand(answers.weight) - weightBand(body.weight);
+}
+
+/** The positions a sleeper picked, in a fixed order. Older answers (usual + also) count too. */
+export function posesOf(answers = {}) {
+  const picked = answers.poses?.length ? answers.poses : [answers.usual, ...(answers.also || [])];
+  return POSES.filter(pose => picked.includes(pose));
+}
+
+/** An even split of the night between positions, in steps of 5 that add up to 100. */
+export function evenSplit(poses) {
+  const split = {}, each = Math.floor(100 / poses.length / 5) * 5;
+  poses.forEach((pose, index) => { split[pose] = each + (index === 0 ? 100 - each * poses.length : 0); });
+  return split;
+}
+
+/** The split for these positions, or null when it does not cover exactly them and add up to 100. */
+export function splitOf(answers = {}) {
+  const poses = posesOf(answers), split = answers.split;
+  if (!split || poses.length < 2) return null;
+  if (Object.keys(split).length !== poses.length || !poses.every(pose => split[pose] > 0)) return null;
+  return poses.reduce((sum, pose) => sum + split[pose], 0) === 100 ? split : null;
+}
+
+/**
+ * One position's share moved to a new value. The others make room in steps of 5 and nobody drops under 5,
+ * so the result always adds up to 100. The position in `keep` (the one set just before) gives way last,
+ * so setting side to 50 and then back to 20 leaves stomach at 30.
+ */
+export function rebalance(split, pose, value, keep = null) {
+  const others = Object.keys(split).filter(each => each !== pose);
+  if (!others.length) return { [pose]: 100 };
+  const mine = Math.max(5, Math.min(100 - 5 * others.length, Math.round(value / 5) * 5));
+  const next = { ...split, [pose]: mine };
+  let owed = mine - split[pose];   // more for this one: the others give it up; less: they take it
+  for (const each of [...others.filter(other => other !== keep), ...others.filter(other => other === keep)]) {
+    const change = Math.max(5 - next[each], -owed);
+    next[each] += change;
+    owed += change;
+  }
+  return next;
+}
+
+/**
+ * The sleep answers made whole after a change: the positions picked, their split and the "only one" answer
+ * agree with each other, and usual / also (which the rest of the site reads) follow from them.
+ * usual is where they spend the most time; "only one" settles a tie.
+ */
+export function sleepAnswers(answers = {}) {
+  const poses = POSES.filter(pose => (answers.poses || []).includes(pose));
+  if (!poses.length) return { ...answers, poses: [], split: null, one: null, usual: null, also: [] };
+  if (poses.length === 1) return { ...answers, poses, split: null, one: null, usual: poses[0], also: [] };   // nothing to choose between: "only one" is asked once there are two
+  const split = splitOf({ poses, split: answers.split }) || evenSplit(poses);
+  const one = poses.includes(answers.one) ? answers.one : null;
+  const most = Math.max(...poses.map(pose => split[pose]));
+  const leaders = poses.filter(pose => split[pose] === most);
+  const usual = leaders.includes(one) ? one : leaders[0];
+  return { ...answers, poses, split, one, usual, also: poses.filter(pose => pose !== usual) };
+}
+
+/**
+ * Positions and how much each one counts. With a split: the share of the night in each. Without one:
+ * the usual one fully, the others they also sleep in by half.
+ */
 export function positionWeights(answers = {}) {
+  const split = splitOf(answers);
+  if (split) return Object.fromEntries(Object.entries(split).map(([pose, share]) => [pose, share / 100]));
   const usual = POSES.includes(answers.usual) ? answers.usual : null;
   const weights = {};
   if (usual) weights[usual] = 1;
@@ -65,6 +147,8 @@ export function profileSide(bodies, answers = {}) {
   const total = Object.values(weights).reduce((sum, each) => sum + each, 0);
   const shift = answers.feel === "softer" ? -1 : answers.feel === "firmer" ? 1 : 0;
 
+  const moved = supportShift(body, answers);   // support follows the sleeper's own weight, not the character's
+
   const comfort = [], support = [];
   for (let zone = 0; zone < 3; zone += 1) {
     let c = 0, s = 0;
@@ -74,11 +158,14 @@ export function profileSide(bodies, answers = {}) {
       s += SUPPORT_LEVELS.indexOf(base) * weight;
     }
     comfort.push(COMFORT_LEVELS[clamp(Math.round(c / total) + shift, 2)]);
-    support.push(SUPPORT_LEVELS[clamp(Math.round(s / total), 2)]);
+    support.push(SUPPORT_LEVELS[clamp(Math.round(s / total) + moved, 2)]);
   }
-  const pose = Object.entries(weights).sort((a, b) => b[1] - a[1])[0][0];
+  const ranked = Object.entries(weights).sort((a, b) => b[1] - a[1]);
+  // the main position: where the most time goes; "if you could pick only one" settles a tie
+  const pose = weights[answers.one] === ranked[0][1] ? answers.one : weights[answers.usual] === ranked[0][1] ? answers.usual : ranked[0][0];
+  const split = Object.keys(weights).length > 1 ? Object.fromEntries(ranked.map(([each, weight]) => [each, Math.round((weight / total) * 100)])) : null;
   const cared = applyCare({ comfort, support }, answers.care);
-  return { body, comfort: cared.comfort, support: cared.support, care: { points: cared.points, changed: cared.changed, foams: cared.foams, pillow: cared.pillow, flag: cared.flag }, pillow: body.pillow[pose] || "Medium", pose, combination: Object.keys(weights).length > 1, allergies: [...(answers.allergies || [])] };
+  return { body, comfort: cared.comfort, support: cared.support, care: { points: cared.points, changed: cared.changed, foams: cared.foams, pillow: cared.pillow, flag: cared.flag }, pillow: body.pillow[pose] || "Medium", pose, combination: Object.keys(weights).length > 1, split, supportMoved: moved, flipped: Boolean(answers.shape && String(answers.shape) === String(body.id)), allergies: [...(answers.allergies || [])] };
 }
 
 /** Care points in the words the explanations use (fit.explain in the copy). */

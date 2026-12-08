@@ -13,7 +13,7 @@ import { profileSide, engineAnswers, characterFor } from "./fit-profile.js";
 import { isSolo } from "./flow.js";
 
 /** True for answers from the body-type questions (height, shape, positions), not the first prototype's three. */
-const bodyTypeAnswers = answers => Boolean(answers && (answers.height || answers.weight || answers.sits || answers.usual));
+const bodyTypeAnswers = answers => Boolean(answers && (answers.height || answers.weight || answers.sits || answers.usual || answers.shape));
 
 /** Quick answers plus any height and weight the sleeper gave on the tuning screen. */
 function sleeperFor(answers, body) {
@@ -48,7 +48,7 @@ function buildSide(answers, body, tuned, prebuilds, bodies) {
     own,                         // this sleeper's zone-by-zone levels
     isTuned: Boolean(tuned),
     sleeper: { height: sleeper.height, weight: sleeper.weight },
-    profile: profile && { type: profile.body.type, bodyId: profile.body.id, body: { height: profile.body.height, weight: profile.body.weight }, character: characterFor(profile.body, answers.figure), pose: profile.pose, combination: profile.combination, allergies: profile.allergies, care: profile.care },
+    profile: profile && { type: profile.body.type, bodyId: profile.body.id, body: { height: profile.body.height, weight: profile.body.weight }, character: characterFor(profile.body, answers.figure), pose: profile.pose, combination: profile.combination, split: profile.split, supportMoved: profile.supportMoved, flipped: profile.flipped, height: answers.height || profile.body.height, weight: answers.weight || profile.body.weight, sits: answers.sits || null, allergies: profile.allergies, care: profile.care },
     prebuild: closestPrebuild(levels, prebuilds)
   };
 }
