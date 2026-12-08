@@ -1,0 +1,745 @@
+{
+ "_note": "Written by tools/make-photos.py. Pages pick a photo by its key. To swap a photo, change the key a page uses, or rerun the tool with new files. \"focus\" (added by hand, 2026-12-03) says which part of a photo to keep when a frame crops it, as a CSS object-position; keep it when the tool is rerun.",
+ "l03-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_overhead_couple_holding_hands_own_sides_l03-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_overhead_couple_holding_hands_own_sides_l03-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Overhead couple holding hands own sides, together bed with the smooth top"
+ },
+ "l02-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_sunday_morning_coffee_brownstone_l02-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_sunday_morning_coffee_brownstone_l02-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Couple sunday morning coffee brownstone, together bed with the smooth top",
+  "focus": "70% 50%"
+ },
+ "daw-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_depth_range_wide_performance_daw-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_depth_range_wide_performance_daw-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Wide, together bed with the smooth top"
+ },
+ "dam-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_depth_range_medium_foot_corner_performance_dam-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_depth_range_medium_foot_corner_performance_dam-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Medium foot corner, together bed with the smooth top"
+ },
+ "dac-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_depth_range_close_up_corner_performance_dac-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_depth_range_close_up_corner_performance_dac-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Close up corner, together bed with the smooth top"
+ },
+ "daxc-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_depth_range_macro_top_and_piping_performance_daxc-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_depth_range_macro_top_and_piping_performance_daxc-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Macro top and piping, together bed with the smooth top"
+ },
+ "daxw-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_depth_range_extreme_wide_room_performance_daxw-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_depth_range_extreme_wide_room_performance_daxw-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Extreme wide room, together bed with the smooth top"
+ },
+ "b01-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_studio_product_photo_three_quarter_view_4k_seedream_test_b01-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_studio_product_photo_three_quarter_view_4k_seedream_test_b01-1600.webp"
+  },
+  "width": 4608,
+  "height": 3456,
+  "alt": "Three quarter view 4k seedream test, together bed with the smooth top"
+ },
+ "a08-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_overhead_view_oak_platform_bed_throw_pillows_a08-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_overhead_view_oak_platform_bed_throw_pillows_a08-1600.webp"
+  },
+  "width": 2336,
+  "height": 1744,
+  "alt": "Overhead view oak platform bed throw pillows, together bed with the smooth top"
+ },
+ "a13-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_top_panel_unzipped_comfort_inserts_visible_a13-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_top_panel_unzipped_comfort_inserts_visible_a13-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Top panel unzipped comfort inserts visible, together bed with the smooth top"
+ },
+ "a12-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_top_panel_detail_raking_sunlight_loft_bedroom_a12-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_top_panel_detail_raking_sunlight_loft_bedroom_a12-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Top panel detail raking sunlight loft bedroom, together bed with the smooth top"
+ },
+ "l07-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_pillow_talk_face_to_face_attic_l07-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_pillow_talk_face_to_face_attic_l07-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Couple pillow talk face to face attic, together bed with the smooth top"
+ },
+ "a09-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_lying_on_own_sides_city_apartment_bedroom_a09-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_lying_on_own_sides_city_apartment_bedroom_a09-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Couple lying on own sides city apartment bedroom, together bed with the smooth top"
+ },
+ "l16-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_kids_jumping_on_bed_weekend_morning_l16-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_kids_jumping_on_bed_weekend_morning_l16-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Kids jumping on bed weekend morning, together bed with the smooth top",
+  "focus": "38% 50%"
+ },
+ "a06-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_making_the_bed_cabin_bedroom_a06-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_making_the_bed_cabin_bedroom_a06-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Couple making the bed cabin bedroom, together bed with the smooth top"
+ },
+ "l11-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_breakfast_tray_on_bed_morning_l11-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_breakfast_tray_on_bed_morning_l11-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Breakfast tray on bed morning, together bed with the smooth top"
+ },
+ "a03-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_coastal_bedroom_rattan_bed_frame_throw_blanket_a03-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_coastal_bedroom_rattan_bed_frame_throw_blanket_a03-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Coastal bedroom rattan bed frame throw blanket, together bed with the smooth top"
+ },
+ "l26-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_store_staff_showing_sleep_profile_tablet_l26-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_store_staff_showing_sleep_profile_tablet_l26-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Store staff showing sleep profile tablet, together bed with the smooth top",
+  "focus": "0% 50%"
+ },
+ "a18-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_store_showroom_corner_pillow_shelves_sample_block_a18-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_store_showroom_corner_pillow_shelves_sample_block_a18-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Store showroom corner pillow shelves sample block, together bed with the smooth top"
+ },
+ "k02b-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_couple_choosing_different_blocks_each_side_k02b-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_couple_choosing_different_blocks_each_side_k02b-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Couple choosing different blocks each side, together bed with the smooth top",
+  "focus": "50% 50%"
+ },
+ "k07b-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_layers_side_view_block_set_down_k07b-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_layers_side_view_block_set_down_k07b-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Layers side view block set down, together bed with the smooth top",
+  "focus": "50% 0%"
+ },
+ "k01-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_man_placing_coil_core_into_base_k01-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_man_placing_coil_core_into_base_k01-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Man placing coil core into base, together bed with the smooth top"
+ },
+ "k05b-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_man_swapping_hip_zone_block_k05b-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_man_swapping_hip_zone_block_k05b-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Man swapping hip zone block, together bed with the smooth top",
+  "focus": "88% 50%"
+ },
+ "k04-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_woman_folding_back_top_panel_reveal_blocks_k04-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_woman_folding_back_top_panel_reveal_blocks_k04-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Woman folding back top panel reveal blocks, together bed with the smooth top",
+  "focus": "28% 50%"
+ },
+ "k12b-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_hand_sliding_coil_core_out_no_glue_k12b-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_hand_sliding_coil_core_out_no_glue_k12b-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Hand sliding coil core out no glue, together bed with the smooth top"
+ },
+ "k06-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_woman_flipping_comfort_block_k06-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_woman_flipping_comfort_block_k06-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Woman flipping comfort block, together bed with the smooth top",
+  "focus": "78% 50%"
+ },
+ "k09-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_workshop_checking_latex_block_firmness_k09-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_workshop_checking_latex_block_firmness_k09-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Workshop checking natural latex foam block firmness, together bed with the smooth top",
+  "focus": "12% 50%"
+ },
+ "k10-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_workshop_sewing_piping_on_top_panel_k10-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_workshop_sewing_piping_on_top_panel_k10-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Workshop sewing piping on top panel, together bed with the smooth top",
+  "focus": "25% 50%"
+ },
+ "k08-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_workshop_stitching_boucle_channels_k08-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_workshop_stitching_boucle_channels_k08-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Workshop stitching boucle channels, together bed with the smooth top"
+ },
+ "k11-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_packing_blocks_into_flat_pack_boxes_k11-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_packing_blocks_into_flat_pack_boxes_k11-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Packing blocks into flat pack boxes, together bed with the smooth top",
+  "focus": "8% 50%"
+ },
+ "k03-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_craft_photo_hands_unzipping_under_piping_close_up_k03-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_craft_photo_hands_unzipping_under_piping_close_up_k03-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Hands unzipping under piping close up, together bed with the smooth top",
+  "focus": "50% 90%"
+ },
+ "a22-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_woman_side_sleeping_back_view_spine_alignment_a22-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_woman_side_sleeping_back_view_spine_alignment_a22-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Woman side sleeping back view spine alignment, together bed with the smooth top"
+ },
+ "l22-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_pregnant_woman_side_sleeping_pillow_between_knees_l22-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_pregnant_woman_side_sleeping_pillow_between_knees_l22-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Pregnant woman side sleeping pillow between knees, together bed with the smooth top"
+ },
+ "l20-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_stomach_sleeper_woman_hips_level_side_view_l20-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_stomach_sleeper_woman_hips_level_side_view_l20-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Stomach sleeper woman hips level side view, together bed with the smooth top"
+ },
+ "a15-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_delivery_day_boxes_in_hallway_bed_set_up_a15-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_delivery_day_boxes_in_hallway_bed_set_up_a15-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Delivery day boxes in hallway bed set up, together bed with the smooth top"
+ },
+ "l30b-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_building_bed_six_blocks_l30b-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_couple_building_bed_six_blocks_l30b-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Couple building bed six blocks, together bed with the smooth top"
+ },
+ "l18-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_empty_bed_at_dusk_penthouse_lamp_l18-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_empty_bed_at_dusk_penthouse_lamp_l18-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Empty bed at dusk penthouse lamp, together bed with the smooth top"
+ },
+ "l40-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_desert_home_bed_facing_window_dusk_l40-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_desert_home_bed_facing_window_dusk_l40-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Desert home bed facing window dusk, together bed with the smooth top"
+ },
+ "l36-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_guest_room_ready_towels_on_foot_l36-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_guest_room_ready_towels_on_foot_l36-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Guest room ready towels on foot, together bed with the smooth top"
+ },
+ "l38-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_bed_in_small_studio_apartment_l38-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_bed_in_small_studio_apartment_l38-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Bed in small studio apartment, together bed with the smooth top"
+ },
+ "l34-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_low_angle_along_boucle_side_morning_sun_l34-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_low_angle_along_boucle_side_morning_sun_l34-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Low angle along boucle side morning sun, together bed with the smooth top"
+ },
+ "l28-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_store_window_bed_on_plinth_golden_hour_l28-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_store_window_bed_on_plinth_golden_hour_l28-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Store window bed on plinth golden hour, together bed with the smooth top"
+ },
+ "l13-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_man_stretching_on_bed_edge_japanese_bedroom_l13-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_man_stretching_on_bed_edge_japanese_bedroom_l13-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Man stretching on bed edge japanese bedroom, together bed with the smooth top"
+ },
+ "l14-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_man_folding_laundry_on_bed_lake_cabin_l14-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_man_folding_laundry_on_bed_lake_cabin_l14-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Man folding laundry on bed lake cabin, together bed with the smooth top",
+  "focus": "18% 50%"
+ },
+ "l12-p": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_woman_working_on_laptop_sitting_on_bed_l12-800.webp",
+   "1600": "img/photos/together_bed_mattress_performance_cover_lifestyle_photo_woman_working_on_laptop_sitting_on_bed_l12-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Woman working on laptop sitting on bed, together bed with the smooth top"
+ },
+ "dbw-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_depth_range_wide_naturals_dbw-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_depth_range_wide_naturals_dbw-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Wide, together bed with the quilted wool top"
+ },
+ "dbm-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_depth_range_medium_foot_corner_naturals_dbm-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_depth_range_medium_foot_corner_naturals_dbm-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Medium foot corner, together bed with the quilted wool top"
+ },
+ "dbc-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_depth_range_close_up_corner_naturals_dbc-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_depth_range_close_up_corner_naturals_dbc-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Close up corner, together bed with the quilted wool top"
+ },
+ "dbxc-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_depth_range_macro_top_and_piping_naturals_dbxc-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_depth_range_macro_top_and_piping_naturals_dbxc-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Macro top and piping, together bed with the quilted wool top"
+ },
+ "dbxw-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_depth_range_extreme_wide_room_naturals_dbxw-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_depth_range_extreme_wide_room_naturals_dbxw-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Extreme wide room, together bed with the quilted wool top"
+ },
+ "l29-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_woman_swapping_one_comfort_block_at_home_l29-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_woman_swapping_one_comfort_block_at_home_l29-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Woman swapping one comfort block at home, together bed with the quilted wool top",
+  "focus": "60% 50%"
+ },
+ "l27-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_customer_looking_inside_bed_in_store_l27-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_customer_looking_inside_bed_in_store_l27-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Customer looking inside bed in store, together bed with the quilted wool top",
+  "focus": "100% 50%"
+ },
+ "l10n-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_woman_lazy_morning_diagonal_across_bed_l10n-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_woman_lazy_morning_diagonal_across_bed_l10n-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Woman lazy morning diagonal across bed, together bed with the quilted wool top"
+ },
+ "l08nb-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_older_couple_getting_into_bed_farmhouse_l08nb-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_older_couple_getting_into_bed_farmhouse_l08nb-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Older couple getting into bed farmhouse, together bed with the quilted wool top",
+  "focus": "82% 50%"
+ },
+ "l02n-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_couple_sunday_morning_coffee_brownstone_l02n-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_couple_sunday_morning_coffee_brownstone_l02n-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Couple sunday morning coffee brownstone, together bed with the quilted wool top",
+  "focus": "100% 50%"
+ },
+ "l31b-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_hands_unzipping_top_from_head_end_l31b-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_hands_unzipping_top_from_head_end_l31b-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Hands unzipping top from head end, together bed with the quilted wool top"
+ },
+ "l39-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_two_different_pillows_one_per_side_l39-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_two_different_pillows_one_per_side_l39-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Two different pillows one per side, together bed with the quilted wool top"
+ },
+ "l25-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_couple_trying_bed_in_store_staff_with_tablet_l25-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_couple_trying_bed_in_store_staff_with_tablet_l25-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Couple trying bed in store staff with tablet, together bed with the quilted wool top",
+  "focus": "100% 50%"
+ },
+ "l37-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_rainy_afternoon_empty_bed_tea_book_l37-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_rainy_afternoon_empty_bed_tea_book_l37-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Rainy afternoon empty bed tea book, together bed with the quilted wool top"
+ },
+ "l21-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_broad_shoulder_side_sleeper_aligned_l21-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_broad_shoulder_side_sleeper_aligned_l21-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Broad shoulder side sleeper aligned, together bed with the quilted wool top"
+ },
+ "l19-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_back_sleeper_man_natural_alignment_side_view_l19-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_back_sleeper_man_natural_alignment_side_view_l19-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Back sleeper man natural alignment side view, together bed with the quilted wool top"
+ },
+ "l23-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_woman_sitting_on_edge_pressing_mattress_l23-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_woman_sitting_on_edge_pressing_mattress_l23-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Woman sitting on edge pressing mattress, together bed with the quilted wool top",
+  "focus": "85% 50%"
+ },
+ "l33-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_foot_corner_detail_boucle_tag_logo_l33-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_foot_corner_detail_boucle_tag_logo_l33-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Foot corner detail boucle tag logo, together bed with the quilted wool top"
+ },
+ "l35-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_overhead_flat_lay_sheets_book_sleep_mask_l35-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_overhead_flat_lay_sheets_book_sleep_mask_l35-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Overhead flat lay sheets book sleep mask, together bed with the quilted wool top"
+ },
+ "l06nb-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_tall_and_short_partner_lying_side_by_side_l06nb-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_tall_and_short_partner_lying_side_by_side_l06nb-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Tall and short partner lying side by side, together bed with the quilted wool top"
+ },
+ "l03n-n": {
+  "files": {
+   "800": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_overhead_couple_holding_hands_own_sides_l03n-800.webp",
+   "1600": "img/photos/together_bed_mattress_naturals_cover_lifestyle_photo_overhead_couple_holding_hands_own_sides_l03n-1600.webp"
+  },
+  "width": 1744,
+  "height": 2336,
+  "alt": "Overhead couple holding hands own sides, together bed with the quilted wool top"
+ },
+ "perf-exploded": {
+  "files": {
+   "800": "img/photos/together_bed_render_perf_exploded-800.webp",
+   "1600": "img/photos/together_bed_render_perf_exploded-1600.webp"
+  },
+  "width": 1600,
+  "height": 1200,
+  "alt": "The bed opened up: cover, comfort blocks, coil cores and base"
+ },
+ "nat-exploded": {
+  "files": {
+   "800": "img/photos/together_bed_render_nat_exploded-800.webp",
+   "1600": "img/photos/together_bed_render_nat_exploded-1600.webp"
+  },
+  "width": 1600,
+  "height": 1200,
+  "alt": "The Natural bed opened up, layer by layer"
+ },
+ "inside": {
+  "files": {
+   "800": "img/photos/together_bed_render_inside-800.webp",
+   "1600": "img/photos/together_bed_render_inside-1600.webp"
+  },
+  "width": 1600,
+  "height": 1200,
+  "alt": "Inside the bed: six comfort blocks over six coil cores"
+ },
+ "perf-top": {
+  "files": {
+   "800": "img/photos/together_bed_render_perf_top-800.webp",
+   "1600": "img/photos/together_bed_render_perf_top-1600.webp"
+  },
+  "width": 1600,
+  "height": 1200,
+  "alt": "The Performance top panel from above"
+ },
+ "hybrid-reveal": {
+  "files": {
+   "800": "img/photos/together_bed_hybrid_lilac_comfort_blocks_reveal_lnhr-800.webp",
+   "1600": "img/photos/together_bed_hybrid_lilac_comfort_blocks_reveal_lnhr-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "The Hybrid bed with its top folded back over the lilac hybrid foam comfort blocks",
+  "focus": "28% 50%"
+ },
+ "performance-reveal": {
+  "files": {
+   "800": "img/photos/together_bed_performance_mist_comfort_blocks_reveal_lnpr-800.webp",
+   "1600": "img/photos/together_bed_performance_mist_comfort_blocks_reveal_lnpr-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "The Performance bed with its top folded back over the mist blue memory foam comfort blocks",
+  "focus": "28% 50%"
+ },
+ "natural-reveal": {
+  "files": {
+   "800": "img/photos/together_bed_natural_oat_latex_blocks_reveal_lnnr-800.webp",
+   "1600": "img/photos/together_bed_natural_oat_latex_blocks_reveal_lnnr-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "The Natural bed with its quilted wool top folded back over the oat natural latex foam comfort blocks",
+  "focus": "28% 50%"
+ },
+ "hybrid-exploded": {
+  "files": {
+   "800": "img/photos/together_bed_hybrid_layers_exploded_lnhx-800.webp",
+   "1600": "img/photos/together_bed_hybrid_layers_exploded_lnhx-1600.webp"
+  },
+  "width": 2336,
+  "height": 1744,
+  "alt": "The Hybrid bed opened up: smooth top, lilac comfort blocks, coil blocks and base"
+ },
+ "performance-exploded": {
+  "files": {
+   "800": "img/photos/together_bed_performance_layers_exploded_lnpx-800.webp",
+   "1600": "img/photos/together_bed_performance_layers_exploded_lnpx-1600.webp"
+  },
+  "width": 2336,
+  "height": 1744,
+  "alt": "The Performance bed opened up: smooth top, mist blue comfort blocks, coil blocks and base"
+ },
+ "natural-exploded": {
+  "files": {
+   "800": "img/photos/together_bed_natural_layers_exploded_lnnx-800.webp",
+   "1600": "img/photos/together_bed_natural_layers_exploded_lnnx-1600.webp"
+  },
+  "width": 2336,
+  "height": 1744,
+  "alt": "The Natural bed opened up: quilted wool top, natural latex foam comfort blocks, coil blocks and base"
+ },
+ "lineup-side": {
+  "files": {
+   "800": "img/photos/together_bed_lineup_three_beds_side_by_side_lnls-800.webp",
+   "1600": "img/photos/together_bed_lineup_three_beds_side_by_side_lnls-1600.webp"
+  },
+  "width": 2688,
+  "height": 1152,
+  "alt": "The three beds side by side: Hybrid, Performance and Natural, each with its top folded back"
+ },
+ "lineup-stagger": {
+  "files": {
+   "800": "img/photos/together_bed_lineup_three_beds_staggered_lnlg-800.webp",
+   "1600": "img/photos/together_bed_lineup_three_beds_staggered_lnlg-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Hybrid, Performance and Natural, staggered, tops folded back over their comfort blocks"
+ },
+ "top-smooth": {
+  "files": {
+   "800": "img/photos/together_bed_smooth_top_corner_close_up_lnts-800.webp",
+   "1600": "img/photos/together_bed_smooth_top_corner_close_up_lnts-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "Close-up of the smooth top's corner and zipper"
+ },
+ "top-wool": {
+  "files": {
+   "800": "img/photos/together_bed_quilted_wool_top_corner_close_up_lntw-800.webp",
+   "1600": "img/photos/together_bed_quilted_wool_top_corner_close_up_lntw-1600.webp"
+  },
+  "width": 2688,
+  "height": 1520,
+  "alt": "A hand on the quilted wool top"
+ }
+}

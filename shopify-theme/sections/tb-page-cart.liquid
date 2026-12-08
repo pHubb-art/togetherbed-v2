@@ -1,0 +1,17 @@
+{{ 'tb-page-cart.css' | asset_url | stylesheet_tag }}
+<script>document.body.className += " cart-page";</script>
+<a class="skip-link" href="#main">Skip to the page</a>
+  
+  <main id="main" class="wrap cart-shell">
+    <h1>Your cart</h1>
+    <div id="cart-app" data-copy='{&quot;empty&quot;:&quot;Your cart is empty.&quot;,&quot;emptyBody&quot;:&quot;Get fitted first. Once Sleep Fit gives you a pattern, you can add the bed here. Sheets, pillows and protectors can go in any time.&quot;,&quot;build&quot;:&quot;Get fitted&quot;,&quot;sheets&quot;:&quot;Shop sheets&quot;,&quot;pillows&quot;:&quot;Shop pillows&quot;,&quot;code&quot;:&quot;Pattern&quot;,&quot;remove&quot;:&quot;Remove&quot;,&quot;qty&quot;:&quot;Quantity&quot;,&quot;subtotal&quot;:&quot;Subtotal&quot;,&quot;shipping&quot;:&quot;Delivery and tax are worked out at checkout.&quot;,&quot;checkout&quot;:&quot;Check out&quot;,&quot;checkoutNote&quot;:&quot;This is a concept site, so checkout is not open yet. Nothing has been charged or saved.&quot;,&quot;inStore&quot;:&quot;In store only: we send your pattern to the store you choose, and you finish your order there.&quot;,&quot;pickStore&quot;:&quot;Choose a store&quot;,&quot;bedNote&quot;:&quot;Your bed is made to your pattern.&quot;,&quot;edit&quot;:&quot;Change the build&quot;,&quot;noscript&quot;:&quot;The cart needs JavaScript.&quot;}'></div>
+    <noscript><p>The cart needs JavaScript.</p></noscript>
+  </main>
+<script type="module" src="{{ 'tb-cart-main.js' | asset_url }}"></script>
+{% schema %}
+{
+  "name": "Your cart",
+  "tag": "div",
+  "class": "tb-section"
+}
+{% endschema %}

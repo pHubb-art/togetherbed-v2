@@ -1,0 +1,989 @@
+{
+ "_note": "Sleep Fit body types: twelve bodies x three positions x three zones (shoulders, hips, legs), each [top layer, support]. 'source' per zone: p = Patrick's own answer in the tune-up game (2026-11-29, 94 of 108), d = the rule table's draft preset. Replace with the settled team answers once the game database is final.",
+ "bodies": [
+  {
+   "id": 1,
+   "type": "Petite and light",
+   "height": 61,
+   "weight": 110,
+   "sits": "Even",
+   "usual": "side",
+   "people": {
+    "w": {
+     "name": "Mei",
+     "img": "img/characters/01w.webp",
+     "shape": 0.331,
+     "clip": {
+      "top": 0.099,
+      "foot": 0.9062
+     }
+    },
+    "m": {
+     "name": "Paolo",
+     "img": "img/characters/01m.webp",
+     "shape": 0.318,
+     "clip": {
+      "top": 0.1281,
+      "foot": 0.874
+     }
+    }
+   },
+   "levels": {
+    "side": [
+     [
+      "Plush",
+      "Medium"
+     ],
+     [
+      "Plush",
+      "Medium"
+     ],
+     [
+      "Plush",
+      "Medium"
+     ]
+    ],
+    "back": [
+     [
+      "Medium",
+      "Medium"
+     ],
+     [
+      "Plush",
+      "Firm"
+     ],
+     [
+      "Plush",
+      "Medium"
+     ]
+    ],
+    "stomach": [
+     [
+      "Plush",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Firm"
+     ],
+     [
+      "Firm",
+      "Medium"
+     ]
+    ]
+   },
+   "pillow": {
+    "side": "Thick",
+    "back": "Medium",
+    "stomach": "Medium"
+   },
+   "source": {
+    "side": "ppp",
+    "back": "dpp",
+    "stomach": "ppd"
+   }
+  },
+  {
+   "id": 2,
+   "type": "Slim, average height",
+   "height": 66,
+   "weight": 130,
+   "sits": "Even",
+   "usual": "back",
+   "people": {
+    "w": {
+     "name": "Imani",
+     "img": "img/characters/02w.webp",
+     "shape": 0.324,
+     "clip": {
+      "top": 0.1031,
+      "foot": 0.8979
+     }
+    },
+    "m": {
+     "name": "Theo",
+     "img": "img/characters/02m.webp",
+     "shape": 0.29,
+     "clip": {
+      "top": 0.1198,
+      "foot": 0.8875
+     }
+    }
+   },
+   "levels": {
+    "side": [
+     [
+      "Plush",
+      "Medium"
+     ],
+     [
+      "Plush",
+      "Medium"
+     ],
+     [
+      "Plush",
+      "Medium"
+     ]
+    ],
+    "back": [
+     [
+      "Plush",
+      "Medium"
+     ],
+     [
+      "Plush",
+      "Firm"
+     ],
+     [
+      "Plush",
+      "Medium"
+     ]
+    ],
+    "stomach": [
+     [
+      "Plush",
+      "Firm"
+     ],
+     [
+      "Firm",
+      "Medium"
+     ],
+     [
+      "Firm",
+      "Firm"
+     ]
+    ]
+   },
+   "pillow": {
+    "side": "Medium",
+    "back": "Medium",
+    "stomach": "Medium"
+   },
+   "source": {
+    "side": "ppp",
+    "back": "ppp",
+    "stomach": "ppp"
+   }
+  },
+  {
+   "id": 3,
+   "type": "Average height, fuller hips",
+   "height": 64,
+   "weight": 165,
+   "sits": "Hips",
+   "usual": "side",
+   "people": {
+    "w": {
+     "name": "Elena",
+     "img": "img/characters/03w.webp",
+     "shape": 0.381,
+     "clip": {
+      "top": 0.1729,
+      "foot": 0.9396
+     }
+    },
+    "m": {
+     "name": "Marcus",
+     "img": "img/characters/03m.webp",
+     "shape": 0.391,
+     "clip": {
+      "top": 0.0979,
+      "foot": 0.9094
+     }
+    }
+   },
+   "levels": {
+    "side": [
+     [
+      "Plush",
+      "Medium"
+     ],
+     [
+      "Medium",
+      "Firm"
+     ],
+     [
+      "Plush",
+      "Medium"
+     ]
+    ],
+    "back": [
+     [
+      "Medium",
+      "Extra Firm"
+     ],
+     [
+      "Medium",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Firm"
+     ]
+    ],
+    "stomach": [
+     [
+      "Firm",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Firm"
+     ],
+     [
+      "Firm",
+      "Firm"
+     ]
+    ]
+   },
+   "pillow": {
+    "side": "Medium",
+    "back": "Medium",
+    "stomach": "Medium"
+   },
+   "source": {
+    "side": "ppp",
+    "back": "ppp",
+    "stomach": "ppp"
+   }
+  },
+  {
+   "id": 4,
+   "type": "Short and heavy, weight around the middle",
+   "height": 62,
+   "weight": 200,
+   "sits": "Middle",
+   "usual": "side",
+   "people": {
+    "w": {
+     "name": "Dana",
+     "img": "img/characters/04w.webp",
+     "shape": 0.423,
+     "clip": {
+      "top": 0.1333,
+      "foot": 0.851
+     }
+    },
+    "m": {
+     "name": "Luis",
+     "img": "img/characters/04m.webp",
+     "shape": 0.468,
+     "clip": {
+      "top": 0.1062,
+      "foot": 0.8938
+     }
+    }
+   },
+   "levels": {
+    "side": [
+     [
+      "Medium",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ],
+     [
+      "Medium",
+      "Firm"
+     ]
+    ],
+    "back": [
+     [
+      "Medium",
+      "Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ]
+    ],
+    "stomach": [
+     [
+      "Firm",
+      "Firm"
+     ],
+     [
+      "Firm",
+      "Firm"
+     ],
+     [
+      "Firm",
+      "Firm"
+     ]
+    ]
+   },
+   "pillow": {
+    "side": "Medium",
+    "back": "Medium",
+    "stomach": "Thin"
+   },
+   "source": {
+    "side": "ppp",
+    "back": "pdp",
+    "stomach": "ppd"
+   }
+  },
+  {
+   "id": 5,
+   "type": "Fuller figure, weight carried in the hips",
+   "height": 66,
+   "weight": 250,
+   "sits": "Hips",
+   "usual": "side",
+   "people": {
+    "w": {
+     "name": "Nia",
+     "img": "img/characters/05w.webp",
+     "shape": 0.412,
+     "clip": {
+      "top": 0.1146,
+      "foot": 0.975
+     }
+    },
+    "m": {
+     "name": "Remy",
+     "img": "img/characters/05m.webp",
+     "shape": 0.427,
+     "clip": {
+      "top": 0.076,
+      "foot": 0.9594
+     }
+    }
+   },
+   "levels": {
+    "side": [
+     [
+      "Plush",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ],
+     [
+      "Plush",
+      "Firm"
+     ]
+    ],
+    "back": [
+     [
+      "Medium",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ]
+    ],
+    "stomach": [
+     [
+      "Plush",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Firm"
+     ]
+    ]
+   },
+   "pillow": {
+    "side": "Medium",
+    "back": "Medium",
+    "stomach": "Thin"
+   },
+   "source": {
+    "side": "ppp",
+    "back": "pdp",
+    "stomach": "dpp"
+   }
+  },
+  {
+   "id": 6,
+   "type": "Tall and lean, long legs",
+   "height": 75,
+   "weight": 175,
+   "sits": "Even",
+   "usual": "side",
+   "people": {
+    "w": {
+     "name": "Zuri",
+     "img": "img/characters/06w.webp",
+     "shape": 0.288,
+     "clip": {
+      "top": 0.0823,
+      "foot": 0.9583
+     }
+    },
+    "m": {
+     "name": "Sam",
+     "img": "img/characters/06m.webp",
+     "shape": 0.291,
+     "clip": {
+      "top": 0.1281,
+      "foot": 0.9375
+     }
+    }
+   },
+   "levels": {
+    "side": [
+     [
+      "Plush",
+      "Firm"
+     ],
+     [
+      "Plush",
+      "Firm"
+     ],
+     [
+      "Plush",
+      "Firm"
+     ]
+    ],
+    "back": [
+     [
+      "Medium",
+      "Firm"
+     ],
+     [
+      "Firm",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Firm"
+     ]
+    ],
+    "stomach": [
+     [
+      "Firm",
+      "Firm"
+     ],
+     [
+      "Firm",
+      "Firm"
+     ],
+     [
+      "Firm",
+      "Firm"
+     ]
+    ]
+   },
+   "pillow": {
+    "side": "Medium",
+    "back": "Medium",
+    "stomach": "Thin"
+   },
+   "source": {
+    "side": "ppp",
+    "back": "ddp",
+    "stomach": "ppd"
+   }
+  },
+  {
+   "id": 7,
+   "type": "Athletic, broad shoulders, narrow hips",
+   "height": 70,
+   "weight": 180,
+   "sits": "Shoulders",
+   "usual": "stomach",
+   "people": {
+    "w": {
+     "name": "Maya",
+     "img": "img/characters/07w.webp",
+     "shape": 0.36,
+     "clip": {
+      "top": 0.1083,
+      "foot": 0.8969
+     }
+    },
+    "m": {
+     "name": "Jun",
+     "img": "img/characters/07m.webp",
+     "shape": 0.367,
+     "clip": {
+      "top": 0.1083,
+      "foot": 0.9406
+     }
+    }
+   },
+   "levels": {
+    "side": [
+     [
+      "Plush",
+      "Extra Firm"
+     ],
+     [
+      "Plush",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Firm"
+     ]
+    ],
+    "back": [
+     [
+      "Medium",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Firm"
+     ],
+     [
+      "Firm",
+      "Firm"
+     ]
+    ],
+    "stomach": [
+     [
+      "Plush",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Firm"
+     ]
+    ]
+   },
+   "pillow": {
+    "side": "Medium",
+    "back": "Medium",
+    "stomach": "Medium"
+   },
+   "source": {
+    "side": "dpp",
+    "back": "ppp",
+    "stomach": "ppp"
+   }
+  },
+  {
+   "id": 8,
+   "type": "Average height, weight around the middle",
+   "height": 69,
+   "weight": 200,
+   "sits": "Middle",
+   "usual": "back",
+   "people": {
+    "w": {
+     "name": "Sofia",
+     "img": "img/characters/08w.webp",
+     "shape": 0.399,
+     "clip": {
+      "top": 0.1031,
+      "foot": 0.9542
+     }
+    },
+    "m": {
+     "name": "Nico",
+     "img": "img/characters/08m.webp",
+     "shape": 0.385,
+     "clip": {
+      "top": 0.0917,
+      "foot": 0.9135
+     }
+    }
+   },
+   "levels": {
+    "side": [
+     [
+      "Plush",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ],
+     [
+      "Medium",
+      "Firm"
+     ]
+    ],
+    "back": [
+     [
+      "Firm",
+      "Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Firm"
+     ]
+    ],
+    "stomach": [
+     [
+      "Firm",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ]
+    ]
+   },
+   "pillow": {
+    "side": "Medium",
+    "back": "Medium",
+    "stomach": "Thin"
+   },
+   "source": {
+    "side": "ppp",
+    "back": "ppp",
+    "stomach": "ppp"
+   }
+  },
+  {
+   "id": 9,
+   "type": "Muscular, very broad shoulders",
+   "height": 72,
+   "weight": 235,
+   "sits": "Shoulders",
+   "usual": "side",
+   "people": {
+    "w": {
+     "name": "Kate",
+     "img": "img/characters/09w.webp",
+     "shape": 0.398,
+     "clip": {
+      "top": 0.0917,
+      "foot": 0.9135
+     }
+    },
+    "m": {
+     "name": "Mateo",
+     "img": "img/characters/09m.webp",
+     "shape": 0.414,
+     "clip": {
+      "top": 0.0938,
+      "foot": 0.9052
+     }
+    }
+   },
+   "levels": {
+    "side": [
+     [
+      "Plush",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Firm"
+     ]
+    ],
+    "back": [
+     [
+      "Plush",
+      "Firm"
+     ],
+     [
+      "Firm",
+      "Firm"
+     ],
+     [
+      "Firm",
+      "Firm"
+     ]
+    ],
+    "stomach": [
+     [
+      "Medium",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ]
+    ]
+   },
+   "pillow": {
+    "side": "Medium",
+    "back": "Medium",
+    "stomach": "Thin"
+   },
+   "source": {
+    "side": "ppp",
+    "back": "pdp",
+    "stomach": "pdp"
+   }
+  },
+  {
+   "id": 10,
+   "type": "Big and tall, weight carried all over",
+   "height": 75,
+   "weight": 300,
+   "sits": "All over",
+   "usual": "back",
+   "people": {
+    "w": {
+     "name": "Simone",
+     "img": "img/characters/10w.webp",
+     "shape": 0.46,
+     "clip": {
+      "top": 0.1094,
+      "foot": 0.951
+     }
+    },
+    "m": {
+     "name": "Andre",
+     "img": "img/characters/10m.webp",
+     "shape": 0.475,
+     "clip": {
+      "top": 0.0896,
+      "foot": 0.9281
+     }
+    }
+   },
+   "levels": {
+    "side": [
+     [
+      "Medium",
+      "Extra Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ]
+    ],
+    "back": [
+     [
+      "Firm",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ]
+    ],
+    "stomach": [
+     [
+      "Firm",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ]
+    ]
+   },
+   "pillow": {
+    "side": "Medium",
+    "back": "Thin",
+    "stomach": "Thin"
+   },
+   "source": {
+    "side": "ppp",
+    "back": "ppp",
+    "stomach": "ppp"
+   }
+  },
+  {
+   "id": 11,
+   "type": "Tall, medium build",
+   "height": 69,
+   "weight": 160,
+   "sits": "Even",
+   "usual": "side",
+   "people": {
+    "w": {
+     "name": "Hana",
+     "img": "img/characters/11w.webp",
+     "shape": 0.372,
+     "clip": {
+      "top": 0.125,
+      "foot": 0.9354
+     }
+    },
+    "m": {
+     "name": "Arjun",
+     "img": "img/characters/11m.webp",
+     "shape": 0.362,
+     "clip": {
+      "top": 0.1062,
+      "foot": 0.95
+     }
+    }
+   },
+   "levels": {
+    "side": [
+     [
+      "Plush",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Firm"
+     ],
+     [
+      "Plush",
+      "Firm"
+     ]
+    ],
+    "back": [
+     [
+      "Firm",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Firm"
+     ]
+    ],
+    "stomach": [
+     [
+      "Firm",
+      "Firm"
+     ],
+     [
+      "Firm",
+      "Firm"
+     ],
+     [
+      "Firm",
+      "Firm"
+     ]
+    ]
+   },
+   "pillow": {
+    "side": "Medium",
+    "back": "Medium",
+    "stomach": "Medium"
+   },
+   "source": {
+    "side": "ppp",
+    "back": "pdp",
+    "stomach": "ppp"
+   }
+  },
+  {
+   "id": 12,
+   "type": "Stocky, broad all over",
+   "height": 66,
+   "weight": 230,
+   "sits": "All over",
+   "usual": "back",
+   "people": {
+    "w": {
+     "name": "Priya",
+     "img": "img/characters/12w.webp",
+     "shape": 0.449,
+     "clip": {
+      "top": 0.0938,
+      "foot": 0.8771
+     }
+    },
+    "m": {
+     "name": "Kai",
+     "img": "img/characters/12m.webp",
+     "shape": 0.464,
+     "clip": {
+      "top": 0.0865,
+      "foot": 0.9187
+     }
+    }
+   },
+   "levels": {
+    "side": [
+     [
+      "Plush",
+      "Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ]
+    ],
+    "back": [
+     [
+      "Medium",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ],
+     [
+      "Medium",
+      "Extra Firm"
+     ]
+    ],
+    "stomach": [
+     [
+      "Firm",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ],
+     [
+      "Firm",
+      "Extra Firm"
+     ]
+    ]
+   },
+   "pillow": {
+    "side": "Medium",
+    "back": "Medium",
+    "stomach": "Thin"
+   },
+   "source": {
+    "side": "dpp",
+    "back": "ppp",
+    "stomach": "ppp"
+   }
+  }
+ ]
+}

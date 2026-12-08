@@ -1,0 +1,31 @@
+{%- comment -%} A product with no concept-site page yet: photos, options, price and Add to cart, in the site's look. {%- endcomment -%}
+{{ 'tb-page-purecare.css' | asset_url | stylesheet_tag }}
+<main id="main">
+  <section class="pdp wrap">
+    <div class="pdp-gallery">
+      {%- for media in product.media limit: 6 -%}
+        <span class="frame mold">{{ media | image_url: width: 1200 | image_tag: class: 'sq', loading: 'lazy', widths: '400, 800, 1200', sizes: '(min-width: 60rem) 50vw, 100vw' }}</span>
+      {%- endfor -%}
+    </div>
+    {%- form 'product', product, class: 'pdp-buy' -%}
+      <p class="pc-brand">{{ product.vendor }}</p>
+      <h1>{{ product.title }}</h1>
+      <p class="pdp-price num">{{ product.selected_or_first_available_variant.price | money }}</p>
+      {%- unless product.has_only_default_variant -%}
+        <label class="field">
+          <span class="visually-hidden">{{ product.options | join: ', ' }}</span>
+          <select name="id">
+            {%- for variant in product.variants -%}
+              <option value="{{ variant.id }}"{% if variant == product.selected_or_first_available_variant %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title }} · {{ variant.price | money }}</option>
+            {%- endfor -%}
+          </select>
+        </label>
+      {%- else -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      {%- endunless -%}
+      <button class="btn" type="submit"{% unless product.available %} disabled{% endunless %}>{% if product.available %}{{ 'products.add' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</button>
+      <div class="pdp-details rte">{{ product.description }}</div>
+    {%- endform -%}
+  </section>
+</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":{{ product.title | json }},"description":{{ product.description | strip_html | json }},"brand":{"@type":"Brand","name":{{ product.vendor | json }}},"offers":{"@type":"Offer","price":{{ product.price | divided_by: 100.0 | json }},"priceCurrency":{{ cart.currency.iso_code | json }},"availability":"https://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"}}</script>

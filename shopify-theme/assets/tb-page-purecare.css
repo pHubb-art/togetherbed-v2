@@ -1,0 +1,146 @@
+/* PureCare sheets and pillows (tools/build-purecare.mjs): a molded card per product with PureCare's
+   own photos, grouped by feel. The second photo fades in on hover. Squares and squircles only. */
+.pc-intro { display: grid; gap: var(--space-6); padding-block: var(--space-5) var(--space-6); align-items: center; }
+.pc-intro h1 { font-size: clamp(2.5rem, 1.8rem + 3.4vw, 4.5rem); font-weight: var(--weight-light); line-height: 1; letter-spacing: -0.02em; max-width: 12ch; margin-top: var(--space-2); }
+.pc-intro .lede { margin-top: var(--space-4); max-width: 42ch; font-size: var(--step-0); line-height: 1.5; }
+.pc-jump { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.pc-jump .pill { text-decoration: none; }
+
+/* Three photos fanned like cards */
+.pc-hero { position: relative; aspect-ratio: 5 / 4; width: 100%; max-width: 36rem; justify-self: center; }
+.pc-hero-card { --sq-r: 24px; position: absolute; padding: 7px; width: 52%; }
+.pc-hero-card img { border-radius: 16.5px; corner-shape: squircle; display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.pc-hero-card:nth-child(1) { left: 22%; top: 8%; z-index: 2; width: 58%; }
+.pc-hero-card:nth-child(2) { left: 0; top: 0; width: 40%; rotate: -4deg; }
+.pc-hero-card:nth-child(3) { right: 0; bottom: 0; width: 40%; rotate: 4deg; z-index: 3; }
+
+.pc-bysleep { padding-block: var(--space-4) var(--space-6); }
+.pc-bysleep .well { --sq-r: 30px; display: grid; gap: var(--space-4); padding: var(--space-6) var(--space-5); }
+.pc-bysleep h2 { font-size: var(--step-2); font-weight: var(--weight-light); line-height: 1.05; }
+.pc-bysleep ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.pc-bysleep li { display: grid; grid-template-columns: 36px 1fr; gap: var(--space-3); align-items: start; font-size: var(--step--1); line-height: 1.5; }
+.pc-bysleep li .icon { width: 36px; height: 36px; }
+.pc-bysleep li strong { display: block; font-size: var(--step-0); }
+.pc-bysleep a { font-weight: var(--weight-bold); }
+
+/* ---------- Filters ---------- */
+.pc-filters { display: grid; gap: var(--space-3); padding-block: var(--space-5) var(--space-3); }
+.pc-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); border: 0; margin: 0; padding: 0; }
+.pc-chips .pill { position: relative; cursor: pointer; padding: 8px 16px; font-weight: var(--weight-bold); }
+.pc-chips input { position: absolute; opacity: 0; pointer-events: none; }
+.pc-chips .pill:has(input:checked) { background: var(--text); color: var(--bg); border-image: none; border-radius: 12px; corner-shape: squircle; }
+.pc-chips .pill:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+.pc-selects { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.pc-selects .field { display: grid; gap: 4px; font-size: var(--step--1); font-weight: var(--weight-bold); }
+.pc-selects select { min-height: 44px; padding-inline: 12px 28px; }
+.pc-count { margin: 0; font-size: var(--step--1); color: var(--text-muted); }
+
+/* ---------- Product tiles ---------- */
+.pc-grid { list-style: none; margin-block: var(--space-4) 0; padding-block: 0; display: grid; gap: var(--space-6); }
+.pc-card { --sq-r: 28px; padding: 10px 10px var(--space-5); }
+.pc-card[hidden] { display: none; }
+.pc-tile { display: grid; gap: var(--space-4); text-decoration: none; color: inherit; }
+.pc-photos { --sq-r: 18px; position: relative; display: block; overflow: hidden; border-radius: var(--sq-r); corner-shape: squircle; background: #fff; aspect-ratio: 1; }
+.pc-photos img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pc-alt { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s var(--ease); }
+@media (hover: hover) { .pc-tile:hover .pc-alt { opacity: 1; } }
+.pc-text { display: grid; gap: 6px; padding-inline: var(--space-3); justify-items: start; }
+.pc-brand { margin: 0; font-size: 0.82rem; font-weight: var(--weight-bold); color: var(--text-muted); }
+.pc-name { font-size: var(--step-1); line-height: 1.15; }
+.pc-price { font-size: var(--step-0); }
+.pc-price span { color: var(--text-muted); font-size: var(--step--1); }
+.pc-line { color: var(--text-muted); font-size: var(--step--1); line-height: 1.5; max-width: 36ch; }
+.pc-dots { display: flex; gap: 6px; margin: 0; }
+.pc-dots i { display: block; width: 18px; height: 18px; background: var(--dot); border-radius: 6px; corner-shape: squircle; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), 0 2px 4px -2px rgb(90 40 50 / 0.35); }
+.pc-sizes { font-size: var(--step--1); font-weight: var(--weight-bold); }
+.pc-none { padding-block: var(--space-5); }
+.pc-more { padding-block: var(--space-7) var(--space-4); }
+.pc-more > h2 { font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem); font-weight: var(--weight-light); line-height: 1.05; }
+
+/* ---------- Product page (photos: css/components.css, .gallery) ---------- */
+.pdp { display: grid; gap: var(--space-6); padding-block: var(--space-4) var(--space-6); align-items: start; }
+.pdp-buy { display: grid; gap: var(--space-4); }
+.pdp-buy h1 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: var(--weight-light); line-height: 1.05; letter-spacing: -0.01em; }
+.pdp-price { margin: 0; font-size: var(--step-2); font-weight: var(--weight-bold); }
+.pdp-line { margin: 0; max-width: 40ch; line-height: 1.5; }
+.pdp-choice { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.pdp-choice legend { padding: 0; margin-bottom: var(--space-2); font-size: var(--step--1); font-weight: var(--weight-bold); }
+.pdp-choice legend span { font-weight: var(--weight-regular); }
+.pdp-options { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pdp-options .choice { position: relative; min-height: 44px; padding: 10px 16px; cursor: pointer; font-size: var(--step--1); font-weight: var(--weight-bold); }
+.pdp-options input { position: absolute; opacity: 0; pointer-events: none; }
+.pdp-swatch { position: relative; width: 38px; height: 38px; border-radius: 12px; corner-shape: squircle; background: var(--dot); cursor: pointer; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14), 0 3px 6px -3px rgb(90 40 50 / 0.4); }
+.pdp-swatch:has(input:checked) { outline: 2px solid var(--text); outline-offset: 3px; }
+.pdp-options label:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 3px; }
+.pdp-add { display: flex; gap: var(--space-3); align-items: center; }
+.pdp-add .btn { flex: 1; max-width: 22rem; }
+.pdp-qty select { min-height: 48px; width: 4.5rem; padding-inline: 14px; }
+.pdp-details { display: grid; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid rgb(0 0 0 / 0.1); }
+.pdp-details h2 { font-size: var(--step-1); font-weight: var(--weight-bold); }
+.pdp-details ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); font-size: var(--step--1); }
+.toast a { color: inherit; margin-left: 0.4em; }
+
+.pc-close { padding-block: var(--space-7) var(--space-8); }
+.pc-close .well { --sq-r: 32px; display: grid; gap: var(--space-4); padding: var(--space-7) var(--space-6); justify-items: start; }
+.pc-close h2 { font-size: var(--step-2); font-weight: var(--weight-light); line-height: 1.05; }
+.pc-close p { margin: 0; max-width: 46ch; }
+.pc-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.pc-note { font-size: var(--step--1); color: var(--text-muted); }
+
+/* Phones: two products per row, so a listing is half as long. The describing line waits for the product page. */
+@media (max-width: 39.99rem) {
+  .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .pc-card { --sq-r: 20px; padding: 6px 6px var(--space-3); }
+  .pc-photos { --sq-r: 15px; }
+  .pc-tile { gap: var(--space-2); }
+  .pc-text { gap: 3px; padding-inline: 6px; }
+  .pc-brand { font-size: 0.62rem; }
+  .pc-name { font-size: 0.95rem; overflow-wrap: anywhere; }
+  .pc-price { font-size: var(--step--1); }
+  .pc-line { display: none; }
+  .pc-dots i { width: 14px; height: 14px; border-radius: 5px; }
+  .pc-sizes { font-size: 0.72rem; font-weight: 500; color: var(--text-muted); }
+}
+@media (min-width: 40rem) { .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pc-filters { grid-template-columns: 1fr auto; align-items: end; } .pc-count { grid-column: 1 / -1; } }
+@media (min-width: 60rem) {
+  .pc-intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-8); padding-block: var(--space-7); }
+  .pc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+  .pdp { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); column-gap: var(--space-8); padding-block: var(--space-5) var(--space-7); }
+  .pdp-gallery { position: sticky; top: calc(var(--header-h) + var(--space-4)); }
+  .pc-bysleep .well { grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); column-gap: var(--space-8); padding: var(--space-7); }
+  .pc-bysleep ol { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-column: 2; grid-row: 1 / span 2; }
+  .pc-bysleep .pc-note { grid-column: 1; }
+}
+
+/* Our partner's own logo beside ours: an association, not a takeover. */
+.pc-partner { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-4); }
+.pc-partner svg { width: 118px; height: auto; }
+.pc-partner span { font-size: var(--step-1); font-weight: var(--weight-light); color: var(--text-muted); }
+.pc-partner .partner-logo { width: 112px; height: auto; }
+.pc-by { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-4) 0 0; font-size: var(--step--1); color: var(--text-muted); }
+.pc-by .partner-logo { width: 92px; height: auto; }
+.shop-all .pc-bed .pc-brand { text-transform: none; letter-spacing: 0; font-size: var(--step-0); font-weight: var(--weight-bold); }
+
+
+/* ---------- Product cards, lined up (Patrick 2026-12-01) ----------
+   The cards in a row share rows (subgrid): names, descriptions and colors sit level, and the price with
+   the sizes under it sticks to the bottom of every card. */
+@supports (grid-template-rows: subgrid) {
+  .pc-grid { row-gap: 0; }
+  .pc-card { display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 6px; margin-bottom: var(--space-6); }
+  .pc-tile { grid-row: 1 / -1; grid-template-rows: subgrid; row-gap: 6px; }
+  .pc-text { display: contents; }
+  .pc-text > * { margin-inline: var(--space-3); justify-self: start; }
+  .pc-photos { grid-row: 1; margin-bottom: var(--space-2); }
+  .pc-brand { grid-row: 2; }
+  .pc-name { grid-row: 3; }
+  .pc-line { grid-row: 4; }
+  .pc-dots { grid-row: 5; }
+  .pc-price { grid-row: 6; align-self: end; margin-top: var(--space-2); }
+  .pc-sizes { grid-row: 7; align-self: end; }
+  @media (max-width: 39.99rem) { .pc-card { margin-bottom: var(--space-3); row-gap: 3px; } .pc-tile { row-gap: 3px; } .pc-text > * { margin-inline: 6px; } }
+}
+
+/* Beds on Shop all: the whole bed, layers apart, never a cropped person (2026-12-03) */
+.pc-bed .pc-photos { background: #f2e6df; }
+.pc-bed .pc-photos img { object-fit: contain; }

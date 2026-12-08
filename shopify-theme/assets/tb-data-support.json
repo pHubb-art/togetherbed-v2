@@ -1,0 +1,218 @@
+{
+  "_note": "Words for the help pages, How to build your bed, store associate mode and About (tools/build-support.mjs). Terms marked \"ph\": true are placeholders until together bed confirms them; the page tags them.",
+  "crumbHome": "Home",
+  "helpCrumb": "Help",
+  "placeholderTag": "Placeholder",
+  "pages": [
+    {
+      "id": "help",
+      "path": "help/",
+      "title": "Help | together bed",
+      "description": "Trial, warranty, delivery, building your bed and answers to common questions.",
+      "crumb": "Help",
+      "eyebrow": "Help",
+      "headline": "Everything after *yes.*",
+      "lede": "How your bed arrives, how it goes together, how long you can try it and what we cover. If it isn't here, a store can help.",
+      "icon": "help",
+      "blocks": [
+        { "type": "cards", "headline": "Pick a *topic.*", "items": [
+          { "icon": "trial", "title": "Your trial", "body": "Sleep on it at home. Swap a zone if a side isn't right.", "href": "help/trial/" },
+          { "icon": "warranty", "title": "Warranty", "body": "What's covered, piece by piece.", "href": "help/warranty/" },
+          { "icon": "truck", "title": "Delivery and white glove", "body": "Three boxes to your door, or we build it for you.", "href": "help/delivery/" },
+          { "icon": "setup", "title": "How to build your bed", "body": "The QR code on your box lands here. About 20 minutes.", "href": "how-to-build/" },
+          { "icon": "help", "title": "Questions", "body": "Short answers to what people ask most.", "href": "help/faq/" },
+          { "icon": "store", "title": "Talk to a store", "body": "Lie on it, change a side, or ask anything in person.", "href": "stores/" }
+        ] },
+        { "type": "cta", "headline": "Have your *pattern?*", "body": "Every bed has a nine-character pattern. Enter it to see exactly what's inside yours.", "buttons": [["Enter your pattern", "build/"], ["About together bed", "about/", "quiet"]] }
+      ]
+    },
+    {
+      "id": "trial",
+      "path": "help/trial/",
+      "title": "Your trial | together bed",
+      "description": "Try your together bed at home. If a side isn't right, swap the zone instead of the bed.",
+      "crumb": "Your trial",
+      "parent": "help",
+      "eyebrow": "Your trial",
+      "headline": "Sleep on it. *Then tune it.*",
+      "lede": "A new bed takes a few weeks to feel like yours. If a side still isn't right, we change that side, not the whole bed.",
+      "icon": "trial",
+      "facts": [["Trial", "100 nights", true], ["First swap", "Free", true], ["Settling in", "About 3 weeks", false]],
+      "blocks": [
+        { "type": "steps", "headline": "How the *trial works.*", "items": [
+          { "icon": "trial", "title": "Give it three weeks", "body": "Your body is used to your old bed. Most people feel at home by week three." },
+          { "icon": "tune", "title": "Tell us what you feel", "body": "Too firm at the shoulder? Too soft at the hip? Say which side and where." },
+          { "icon": "swap", "title": "We swap the zone", "body": "We send the new piece. It zips in where the old one was. The old piece comes back in the same box." },
+          { "icon": "check", "title": "Still not right?", "body": "Return the bed within the trial. We pick it up." }
+        ] },
+        { "type": "faq", "headline": "Trial *questions.*", "items": [
+          ["Do I need a protector during the trial?", "We recommend one. It keeps the cover clean, and a clean cover keeps a return simple."],
+          ["Can each of us swap our own side?", "Yes. Each side is its own set of pieces, so one of you can change without the other."],
+          ["What does a return cost?", "The terms are still being set and will be listed here."]
+        ] }
+      ]
+    },
+    {
+      "id": "warranty",
+      "path": "help/warranty/",
+      "title": "Warranty | together bed",
+      "description": "What the together bed warranty covers, piece by piece.",
+      "crumb": "Warranty",
+      "parent": "help",
+      "eyebrow": "Warranty",
+      "headline": "Built to last. *Built to fix.*",
+      "lede": "Because the bed comes apart, a worn piece is replaced on its own. You keep the rest.",
+      "icon": "warranty",
+      "facts": [["Warranty", "10 years", true], ["Covers", "Every piece", false], ["Fix", "One piece at a time", false]],
+      "blocks": [
+        { "type": "cards", "headline": "What's *covered.*", "items": [
+          { "icon": "support", "title": "Coil blocks", "body": "Coils that sag or break, and blocks that dip more than an inch." },
+          { "icon": "comfort", "title": "Comfort blocks", "body": "Natural latex foam, memory foam or hybrid foam that splits or loses its shape before its time." },
+          { "icon": "zipper", "title": "Top and zippers", "body": "Seams that open and zippers that fail with normal use." },
+          { "icon": "base", "title": "Base", "body": "The frame that holds the blocks together." }
+        ] },
+        { "type": "list", "headline": "What *isn't.*", "items": [
+          "Stains, burns and spills (a protector helps).",
+          "Softening you can feel but can't measure. That's comfort settling in, and a swap is the fix.",
+          "Damage from a bed frame that doesn't support the base."
+        ] },
+        { "type": "cta", "headline": "Need a *claim?*", "body": "Have your pattern ready. It tells us every piece in your bed, so you never have to describe it.", "buttons": [["Find a store", "stores/"], ["Enter your pattern", "build/", "quiet"]] }
+      ]
+    },
+    {
+      "id": "delivery",
+      "path": "help/delivery/",
+      "title": "Delivery and white glove | together bed",
+      "description": "How a together bed arrives: three labelled boxes, or white glove delivery and set-up.",
+      "crumb": "Delivery",
+      "parent": "help",
+      "eyebrow": "Delivery",
+      "headline": "Three boxes. *One bed.*",
+      "lede": "Every bed ships in three boxes that fit through any doorway. Every piece is labelled, so it goes together in about 20 minutes.",
+      "icon": "truck",
+      "facts": [["Standard", "Free", false], ["Arrives", "5 to 8 days", false], ["White glove", "$199", false]],
+      "blocks": [
+        { "type": "compare", "headline": "Pick how it *arrives.*", "items": [
+          { "icon": "box", "title": "Standard delivery", "price": "Free", "points": ["Three labelled boxes at your door", "5 to 8 days", "Put it together yourself in about 20 minutes", "QR code on each box opens the guide"] },
+          { "icon": "setup", "title": "White glove", "price": "$199", "points": ["We carry it in", "We build it in the room you choose", "We take the boxes away", "Old bed removal on request"], "featured": true }
+        ] },
+        { "type": "boxes", "headline": "What's in *each box.*", "items": [
+          ["Box 1", "Top and comfort", "The one-piece top and the six comfort blocks, three for each side."],
+          ["Box 2", "Support", "The six butterfly coil blocks: three zones for each side."],
+          ["Box 3", "Base", "The base and its zip-around wall."]
+        ] },
+        { "type": "faq", "headline": "Delivery *questions.*", "items": [
+          ["Will it fit up my stairs?", "Yes. The biggest box is about the size of a carry-on suitcase lying flat, so it goes where you can carry a suitcase."],
+          ["Sheets and pillows?", "They ship on their own, free, in 3 to 5 days."],
+          ["Can I pick it up from a store?", "Ask your store. Stores keep kits in stock and can hand them over."]
+        ] }
+      ]
+    },
+    {
+      "id": "faq",
+      "path": "help/faq/",
+      "title": "Questions | together bed",
+      "description": "Short answers to what people ask most about together bed.",
+      "crumb": "Questions",
+      "parent": "help",
+      "eyebrow": "Questions",
+      "headline": "Good to *know.*",
+      "lede": "Short answers. If yours isn't here, a store can help.",
+      "icon": "help",
+      "blocks": [
+        { "type": "faq", "headline": "The *bed.*", "items": [
+          ["What makes it two beds in one?", "Each side has its own blocks in three zones: shoulders, hips and legs. Each zone gets a coil block and a comfort block chosen for the person sleeping there, so every part of your body gets a bed of its own."],
+          ["Will we feel a gap in the middle?", "No. The top is one solid piece across both sides, with foam inside, so the blocks underneath feel like one bed."],
+          ["What is the difference between the three beds?", "The foam and the top. Hybrid: hybrid foam under a smooth top. Performance: memory foam under a smooth top. Natural: natural latex foam under a top quilted with wool. All three are built the same way underneath, and any comfort block can be swapped for another foam."],
+          ["Can I change it later?", "Yes. The top unzips and every block lifts out, so one zone can change without replacing the bed."],
+          ["Is there glue inside?", "No. The pieces are held by the base and the top, so every one can come out."]
+        ] },
+        { "type": "faq", "headline": "Buying *it.*", "items": [
+          ["Why is there no Add to cart on the bed pages?", "Every bed is built for the two people sleeping on it. Sleep Fit asks a few questions about each of you first, then shows your bed and its price."],
+          ["Do I have to sign in?", "No. Your answers stay in your browser. You can email your results to yourself, or bring your pattern to a store."],
+          ["What is a pattern?", "Nine characters that describe a bed, never a person. Anyone with the code sees the bed, never your answers."],
+          ["Are the pressure and pain questions medical advice?", "No. They are recommendations from the people who build our beds, to set a better starting point. They are not medical advice, and you can change any block afterwards."]
+        ] },
+        { "type": "faq", "headline": "Your *privacy.*", "items": [
+          ["Do you keep my photo?", "No. The photo step runs on your phone and is never uploaded."],
+          ["What does a store see?", "Your name, your email and your pattern, and only if you say yes. Never your answers or your body details."],
+          ["How long do you keep an account?", "An account you don't use for six months is deleted."]
+        ] }
+      ]
+    },
+    {
+      "id": "about",
+      "path": "about/",
+      "title": "About | together bed",
+      "description": "together bed is a modular bed with two sides, each built in zones for the person sleeping there.",
+      "crumb": "About",
+      "eyebrow": "About us",
+      "headline": "A bed built for *both of you.*",
+      "lede": "Most couples sleep on a bed that was made for an average person who isn't either of them. We split the bed in two, then into zones, so each of you gets your own.",
+      "icon": "sides",
+      "blocks": [
+        { "type": "steps", "headline": "What we *believe.*", "items": [
+          { "icon": "sides", "title": "Two people, two sides", "body": "One of you runs hot, the other runs cold. One sleeps on a side, the other on their back. The bed should know." },
+          { "icon": "zones", "title": "Zones, not guesses", "body": "Shoulders, hips and legs press differently. Each zone gets its own support and comfort." },
+          { "icon": "swap", "title": "A bed that changes with you", "body": "Bodies change. Swap a piece, not the whole bed." },
+          { "icon": "in_store", "title": "Lie on it first", "body": "Our stores build your sides with you before you decide." }
+        ] },
+        { "type": "partner", "headline": "Made with *PureCare.*", "body": "Our sheets, pillows and mattress protectors come from PureCare, chosen to keep each side cool, clean and comfortable.", "buttons": [["Shop bedding", "shop/", "quiet"]] },
+        { "type": "cta", "headline": "Find *your build.*", "body": "A few questions about each of you, and you'll see your bed layer by layer.", "buttons": [["Get fitted", "fit/"], ["Visit a store", "stores/", "quiet"]] }
+      ]
+    }
+  ],
+  "howTo": {
+    "path": "how-to-build/",
+    "title": "How to build your bed | together bed",
+    "description": "Build your together bed in about 20 minutes: three boxes, every piece labelled.",
+    "crumb": "How to build your bed",
+    "eyebrow": "How to build your bed",
+    "headline": "Twenty minutes. *No tools.*",
+    "lede": "Every piece is labelled with its layer, zone and side, and an arrow to the head end. Follow the boxes in order.",
+    "codeHint": "Scanned the QR on your box? Your pattern is printed under it. Enter it to see your exact build.",
+    "video": { "title": "Watch it go together", "length": "1 minute", "note": "Video coming soon" },
+    "steps": [
+      { "icon": "base", "box": "Box 3", "title": "Set the base", "body": "Open box 3. Unfold the base where the bed will stand, with the head end against the wall. Stand the zip-around wall up on all four sides." },
+      { "icon": "support", "box": "Box 2", "title": "Lay the support", "body": "Open box 2. Each block's label says its side and zone. Place your side's three blocks from the head end down: shoulders, hips, legs. Then your partner's." },
+      { "icon": "comfort", "box": "Box 1", "title": "Add the comfort blocks", "body": "Open box 1. Lay one comfort block on top of each coil block, matching the labels. Arrows point to the head end." },
+      { "icon": "zipper", "box": "Box 1", "title": "Zip the top on", "body": "Lay the one-piece top across both sides. It covers the middle, so there's no gap. The zippers meet at the head end and run down each long side. Zip both sides toward the foot." }
+    ],
+    "label": {
+      "headline": "How to read a *label.*",
+      "body": "Every piece carries one. Read it in your language.",
+      "rows": [["Layer", "Comfort"], ["Zone", "Hips"], ["Side", "Left"], ["Head end", "→"]],
+      "languages": [["EN", "Comfort · Hips · Left side"], ["ES", "Confort · Caderas · Lado izquierdo"], ["FR", "Confort · Hanches · Côté gauche"]],
+      "code": "Pattern Q2A-8G1-2TD"
+    },
+    "help": { "headline": "Rather we *build it?*", "body": "White glove delivery brings it in, builds it and takes the boxes away.", "buttons": [["Delivery options", "help/delivery/"], ["Ask a store", "stores/", "quiet"]] }
+  },
+  "associate": {
+    "path": "associate/",
+    "title": "Store associate mode | together bed",
+    "description": "For together bed stores: run Sleep Fit full screen with a customer, send results by email, clear the screen for the next customer.",
+    "crumb": "Store associate mode",
+    "eyebrow": "For our stores",
+    "headline": "Fit them *together.*",
+    "lede": "Run Sleep Fit full screen on the store tablet with your customers. They answer, you guide, and the results go to their inbox, not to us.",
+    "signedOut": "Sign in with your store email to start.",
+    "signIn": "Store staff sign in",
+    "start": "Start a fitting, full screen",
+    "next": "Clear for the next customer",
+    "exit": "Leave full screen",
+    "cleared": "Cleared. Nothing from the last fitting is left on this screen.",
+    "steps": [
+      { "icon": "account", "title": "Sign in once", "body": "With your store email. The tablet stays in associate mode for your shift." },
+      { "icon": "full", "title": "Go full screen", "body": "Sleep Fit fills the screen, with no menu or browser to distract." },
+      { "icon": "sides", "title": "Fit both sides", "body": "Each of them answers for themselves. Let them lie on the floor bed as the layers change." },
+      { "icon": "email", "title": "Send their results", "body": "They type their own email. Results and the pattern go to them." }
+    ],
+    "privacy": {
+      "headline": "What the store *keeps.*",
+      "keeps": ["Their name and email, only if they tick yes", "Their phone number, only on a separate yes", "The pattern and which bed it points to"],
+      "never": ["Their answers to the questions", "Height, weight or any body detail", "Any photo"],
+      "keepsLabel": "The store sees",
+      "neverLabel": "The store never sees"
+    }
+  }
+}

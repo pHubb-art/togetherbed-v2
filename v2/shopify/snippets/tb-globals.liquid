@@ -1,0 +1,27 @@
+{%- comment -%}
+  window.tbTheme for the site's scripts (shopify/js/paths.js, cart-store.js):
+  files   Shopify Files base, where the pictures, clips and 3D models are uploaded (flattened names, see README)
+  assets  this theme's assets base (content files tb-data-*.json)
+  catalog the bed and comfort foam variants by SKU, so a pattern becomes cart lines (shopify/js/bed-cart.js)
+{%- endcomment -%}
+{%- liquid
+  assign files_base = 'tb-base' | file_url | split: 'tb-base' | first
+  assign assets_base = 'tb-base.txt' | asset_url | split: 'tb-base.txt' | first
+  assign catalog_handles = 'hybrid-bed,performance-bed,natural-bed,comfort-foam' | split: ','
+-%}
+<script>
+  window.tbTheme = {
+    files: {{ files_base | json }},
+    assets: {{ assets_base | json }},
+    catalog: {
+      {%- assign first = true -%}
+      {%- for handle in catalog_handles -%}
+        {%- for variant in all_products[handle].variants -%}
+          {%- if variant.sku != blank -%}{%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+          {{ variant.sku | json }}: { "id": {{ variant.id }}, "price": {{ variant.price }} }
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    }
+  };
+</script>

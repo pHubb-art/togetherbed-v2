@@ -9,6 +9,7 @@
    A link to another page always lands at the top, and so does coming back to one with the browser's
    back button, rather than wherever it was left. A link to a place on a page (#...) still goes there. */
 import "./squircle.js";   // true squircles in Safari too
+import { siteUrl } from "./paths.js";
 
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 const toTop = () => { if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" }); };
@@ -16,7 +17,6 @@ toTop();
 addEventListener("pageshow", event => { if (event.persisted) toTop(); });
 
 const header = document.querySelector(".site-header");
-const root = header?.dataset.root || "./";
 const wide = matchMedia("(min-width: 60rem)");
 
 /* ---------- Mega menus ---------- */
@@ -117,8 +117,8 @@ function draw() {
     : index.filter(item => /^(fit|compare|inside|beds)/.test(item.u)).slice(0, 6);
   popular.hidden = query.length > 0;
   empty.hidden = found.length > 0;
-  results.innerHTML = found.map(item => `<li><a class="search-hit" href="${root}${item.u}">
-      ${item.i ? `<img class="sq" src="${root}${item.i}" alt="" width="56" height="56" loading="lazy">` : '<span class="search-hit-mark sq" aria-hidden="true"></span>'}
+  results.innerHTML = found.map(item => `<li><a class="search-hit" href="${siteUrl(item.u)}">
+      ${item.i ? `<img class="sq" src="${siteUrl(item.i)}" alt="" width="56" height="56" loading="lazy">` : '<span class="search-hit-mark sq" aria-hidden="true"></span>'}
       <span><strong>${escapeHtml(item.t)}</strong><span>${escapeHtml(item.d)}</span></span></a></li>`).join("");
 }
 
@@ -130,7 +130,7 @@ function openSearch() {
   searchButton.setAttribute("aria-expanded", "true");
   requestAnimationFrame(() => requestAnimationFrame(() => search.classList.add("is-open")));
   input.focus({ preventScroll: true });
-  if (!index) fetch(`${root}js/shared/search-index.json`).then(response => response.json()).then(data => { index = data; draw(); }).catch(() => {});
+  if (!index) fetch(siteUrl("js/shared/search-index.json")).then(response => response.json()).then(data => { index = data; draw(); }).catch(() => {});
   else draw();
 }
 function closeSearch() {

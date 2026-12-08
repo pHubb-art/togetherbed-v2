@@ -1,0 +1,34 @@
+{%- comment -%}
+  A bed's standard price in cents for one size: its variant (Hybrid price for the size + its top) plus
+  every comfort block in the bed's own foam. Same math as js/shared/lineup.js bedPrice().
+  Params: bed (the product), model (1 Hybrid, 2 Performance, 3 Natural), size (Q, K, C or X)
+{%- endcomment -%}
+{%- liquid
+  assign bed_sku = 'TB-' | append: model | append: '-' | append: size
+  assign bed_cents = 0
+  for variant in bed.variants
+    if variant.sku == bed_sku
+      assign bed_cents = variant.price
+    endif
+  endfor
+  assign own_foam = 'hybrid'
+  if model == 2
+    assign own_foam = 'memory'
+  elsif model == 3
+    assign own_foam = 'latex'
+  endif
+  assign foam_cents = 0
+  if own_foam != 'hybrid'
+    assign foam_sku = 'TB-FOAM-' | append: own_foam | append: '-' | append: size
+    for variant in all_products['comfort-foam'].variants
+      if variant.sku == foam_sku
+        assign foam_cents = variant.price
+      endif
+    endfor
+  endif
+  assign blocks = 6
+  if size == 'X'
+    assign blocks = 3
+  endif
+  echo foam_cents | times: blocks | plus: bed_cents
+-%}

@@ -14,8 +14,9 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { siteUrl } from "../shared/paths.js";
 
-const MODEL_FOLDER = new URL("../../models/", import.meta.url);
+
 const MODEL_FILES = ["base.glb", "coils.glb", "comfort.glb", "cover-performance.glb"];
 const COILS = ["c1", "c2", "c3", "c4", "c5", "c6"];
 /** The comfort blocks of each side, head to foot. Side one is on the left (x < 0). */
@@ -128,7 +129,7 @@ export function createRealBed(canvas) {
 
   const lift = part => (open ? OPENED[part.kind] || 0 : 0);
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const loadModel = file => new Promise((resolve, reject) => loader.load(new URL(file, MODEL_FOLDER).href, resolve, undefined, reject));
+  const loadModel = file => new Promise((resolve, reject) => loader.load(siteUrl(`models/${file}`), resolve, undefined, reject));
 
   const ready = Promise.all(MODEL_FILES.map(loadModel)).then(([base, coils, comfort, cover]) => {
     for (const model of [base, coils, comfort, cover]) turntable.add(model.scene);

@@ -1,0 +1,277 @@
+{%- liquid
+  assign tb_files = 'tb-base' | file_url | split: 'tb-base' | first
+-%}
+{{ 'tb-page-purecare.css' | asset_url | stylesheet_tag }}
+<script>document.body.className += " purecare-page shop-all";</script>
+<a class="skip-link" href="#main">Skip to the page</a>
+  
+  <main id="main">
+    <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / <span aria-current="page">Shop all</span></nav>
+    <header class="pc-intro wrap">
+      <div>
+        <p class="eyebrow">Shop all</p>
+        <h1>Everything for <strong>both sides</strong>.</h1>
+        <p class="lede">Three beds, Hybrid, Performance and Natural, each built after a short fitting, and the sheets, pillows and mattress protectors we sell with our partner PureCare.</p>
+      </div>
+    </header>
+    <form class="pc-filters wrap" aria-label="Show" data-filters>
+      <fieldset class="pc-chips">
+        <legend class="visually-hidden">Show</legend>
+        <label class="pill"><input type="radio" name="group" value="" checked> All</label>
+        <label class="pill"><input type="radio" name="group" value="beds"> Beds</label>
+        <label class="pill"><input type="radio" name="group" value="sheets"> Sheets</label>
+        <label class="pill"><input type="radio" name="group" value="pillows"> Pillows</label>
+        <label class="pill"><input type="radio" name="group" value="protectors"> Protectors</label>
+      </fieldset>
+      <div class="pc-selects">
+        <label class="field"><span>Size</span>
+          <select name="size"><option value="">Any size</option><option>Queen</option><option>King</option><option>Twin XL</option><option>Standard</option></select></label>
+        <label class="field"><span>Sort</span>
+          <select name="sort"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label>
+      </div>
+      <p class="pc-count" role="status" data-count-template="Showing {n} of {total}" data-total="15">Showing 15 of 15</p>
+    </form>
+    <ol class="pc-grid wrap" data-grid>
+        <li class="pc-card pc-bed mold" data-group="beds" data-sizes="Queen|King|California King|Twin XL" data-price="2999" data-order="0">
+          <a class="pc-tile" href="/products/hybrid-bed">
+            <span class="pc-photos"><img class="pc-main" src="{{ tb_files }}photos-together_bed_hybrid_layers_exploded_lnhx-800.webp" srcset="{{ tb_files }}photos-together_bed_hybrid_layers_exploded_lnhx-800.webp 800w, {{ tb_files }}photos-together_bed_hybrid_layers_exploded_lnhx-1600.webp 1600w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="2336" height="1744" alt="The Hybrid bed opened up: smooth top, lilac comfort blocks, coil blocks and base" decoding="async" fetchpriority="high"></span>
+            <span class="pc-text">
+              <span class="pc-brand">together bed</span>
+              <strong class="pc-name">Hybrid <span class="model-tag"><svg class="model-icon" viewBox="0 0 24 22" width="24" height="22" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="3" rx="1.5" fill="currentColor"/><rect x="1" y="6" width="6.67" height="6" rx="1.6" fill="#D199CC"/><rect x="8.67" y="6" width="6.67" height="6" rx="1.6" fill="#D199CC"/><rect x="16.34" y="6" width="6.67" height="6" rx="1.6" fill="#D199CC"/><rect x="1" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="8.67" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="16.34" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/></svg><span>Hybrid foam, smooth top</span></span></strong>
+              <span class="pc-line">Hybrid foam under a smooth top.</span>
+              <span class="pc-price"><span>From</span> <b class="num">$2,999</b></span>
+              <span class="pc-sizes">Sleep Fit first, then the cart</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card pc-bed mold" data-group="beds" data-sizes="Queen|King|California King|Twin XL" data-price="3499" data-order="1">
+          <a class="pc-tile" href="/products/performance-bed">
+            <span class="pc-photos"><img class="pc-main" src="{{ tb_files }}photos-together_bed_performance_layers_exploded_lnpx-800.webp" srcset="{{ tb_files }}photos-together_bed_performance_layers_exploded_lnpx-800.webp 800w, {{ tb_files }}photos-together_bed_performance_layers_exploded_lnpx-1600.webp 1600w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="2336" height="1744" alt="The Performance bed opened up: smooth top, mist blue comfort blocks, coil blocks and base" decoding="async" loading="lazy"></span>
+            <span class="pc-text">
+              <span class="pc-brand">together bed</span>
+              <strong class="pc-name">Performance <span class="model-tag"><svg class="model-icon" viewBox="0 0 24 22" width="24" height="22" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="3" rx="1.5" fill="currentColor"/><rect x="1" y="6" width="6.67" height="6" rx="1.6" fill="#78C2E8"/><rect x="8.67" y="6" width="6.67" height="6" rx="1.6" fill="#78C2E8"/><rect x="16.34" y="6" width="6.67" height="6" rx="1.6" fill="#78C2E8"/><rect x="1" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="8.67" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="16.34" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/></svg><span>Memory foam, smooth top</span></span></strong>
+              <span class="pc-line">Memory foam under a smooth top.</span>
+              <span class="pc-price"><span>From</span> <b class="num">$3,499</b></span>
+              <span class="pc-sizes">Sleep Fit first, then the cart</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card pc-bed mold" data-group="beds" data-sizes="Queen|King|California King|Twin XL" data-price="3999" data-order="2">
+          <a class="pc-tile" href="/products/natural-bed">
+            <span class="pc-photos"><img class="pc-main" src="{{ tb_files }}photos-together_bed_natural_layers_exploded_lnnx-800.webp" srcset="{{ tb_files }}photos-together_bed_natural_layers_exploded_lnnx-800.webp 800w, {{ tb_files }}photos-together_bed_natural_layers_exploded_lnnx-1600.webp 1600w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="2336" height="1744" alt="The Natural bed opened up: quilted wool top, natural latex foam comfort blocks, coil blocks and base" decoding="async" loading="lazy"></span>
+            <span class="pc-text">
+              <span class="pc-brand">together bed</span>
+              <strong class="pc-name">Natural <span class="model-tag"><svg class="model-icon" viewBox="0 0 24 22" width="24" height="22" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="3" rx="1.5" fill="currentColor"/><rect x="1" y="6" width="6.67" height="6" rx="1.6" fill="#E8A875"/><rect x="8.67" y="6" width="6.67" height="6" rx="1.6" fill="#E8A875"/><rect x="16.34" y="6" width="6.67" height="6" rx="1.6" fill="#E8A875"/><rect x="1" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="8.67" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="16.34" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/></svg><span>Natural latex foam, quilted wool top</span></span></strong>
+              <span class="pc-line">Natural latex foam under a quilted wool top.</span>
+              <span class="pc-price"><span>From</span> <b class="num">$3,999</b></span>
+              <span class="pc-sizes">Sleep Fit first, then the cart</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="sheets" data-sizes="Queen|King|Twin XL" data-price="219" data-order="3">
+          <a class="pc-tile" href="/products/refreshing-tencel-lyocell-sheet-set">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-01-800.webp" srcset="{{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-01-400.webp 400w, {{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-01-800.webp 800w, {{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Refreshing TENCEL™ Lyocell Sheet Set" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-02-800.webp" srcset="{{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-02-400.webp 400w, {{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-02-800.webp 800w, {{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Refreshing TENCEL™ Lyocell Sheet Set</strong>
+              <span class="pc-line">Silky sateen that stays cool and dry. Made for the one who runs warm.</span>
+              <span class="pc-dots" aria-label="Colors: Light Blue, Dove Grey, Celestial Blue, White"><i style="--dot:#C9D6E6" title="Light Blue"></i><i style="--dot:#BDBBBE" title="Dove Grey"></i><i style="--dot:#9DB3CF" title="Celestial Blue"></i><i style="--dot:#FBFAF8" title="White"></i></span>
+              <span class="pc-price"><span>From</span> <b class="num">$219</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="sheets" data-sizes="Queen|King" data-price="149.97" data-order="4">
+          <a class="pc-tile" href="/products/recovery-sheet-set">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-recovery-sheet-set-01-800.webp" srcset="{{ tb_files }}purecare-recovery-sheet-set-01-400.webp 400w, {{ tb_files }}purecare-recovery-sheet-set-01-800.webp 800w, {{ tb_files }}purecare-recovery-sheet-set-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Recovery Sheet Set" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-recovery-sheet-set-02-800.webp" srcset="{{ tb_files }}purecare-recovery-sheet-set-02-400.webp 400w, {{ tb_files }}purecare-recovery-sheet-set-02-800.webp 800w, {{ tb_files }}purecare-recovery-sheet-set-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Recovery Sheet Set</strong>
+              <span class="pc-line">Celliant fibers in a smooth weave, for nights that help you bounce back.</span>
+              <span class="pc-dots" aria-label="Colors: Sand, Ivory, Dove Gray, Sage"><i style="--dot:#D9CBB6" title="Sand"></i><i style="--dot:#F3EBDC" title="Ivory"></i><i style="--dot:#BDBBBE" title="Dove Gray"></i><i style="--dot:#B5BFA4" title="Sage"></i></span>
+              <span class="pc-price"><span>From</span> <b class="num">$149.97</b></span>
+              <span class="pc-sizes">Queen, King</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="sheets" data-sizes="Queen|King|Twin XL" data-price="199.99" data-order="5">
+          <a class="pc-tile" href="/products/bamboo-rayon-sheet-set">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-bamboo-rayon-sheet-set-01-800.webp" srcset="{{ tb_files }}purecare-bamboo-rayon-sheet-set-01-400.webp 400w, {{ tb_files }}purecare-bamboo-rayon-sheet-set-01-800.webp 800w, {{ tb_files }}purecare-bamboo-rayon-sheet-set-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Bamboo Rayon Sheet Set" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-bamboo-rayon-sheet-set-02-800.webp" srcset="{{ tb_files }}purecare-bamboo-rayon-sheet-set-02-400.webp 400w, {{ tb_files }}purecare-bamboo-rayon-sheet-set-02-800.webp 800w, {{ tb_files }}purecare-bamboo-rayon-sheet-set-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Bamboo Rayon Sheet Set</strong>
+              <span class="pc-line">Rayon from bamboo woven with long-staple cotton. Soft from the first night.</span>
+              <span class="pc-dots" aria-label="Colors: Dove Gray, Sage, Lilac, Ivory, Sand, Midnight"><i style="--dot:#BDBBBE" title="Dove Gray"></i><i style="--dot:#B5BFA4" title="Sage"></i><i style="--dot:#C9BBD9" title="Lilac"></i><i style="--dot:#F3EBDC" title="Ivory"></i><i style="--dot:#D9CBB6" title="Sand"></i><i style="--dot:#2E3445" title="Midnight"></i></span>
+              <span class="pc-price"><span>From</span> <b class="num">$199.99</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="sheets" data-sizes="Queen|King|Twin XL" data-price="164.99" data-order="6">
+          <a class="pc-tile" href="/products/soft-touch-tencel-modal-sheet-set">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-01-800.webp" srcset="{{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-01-400.webp 400w, {{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-01-800.webp 800w, {{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Soft Touch TENCEL™ Modal Sheet Set" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-02-800.webp" srcset="{{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-02-400.webp 400w, {{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-02-800.webp 800w, {{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Soft Touch TENCEL™ Modal Sheet Set</strong>
+              <span class="pc-line">Modal and long-staple cotton. The cozy one.</span>
+              <span class="pc-dots" aria-label="Colors: Ivory, Clay, Moss, Light Blue, Midnight"><i style="--dot:#F3EBDC" title="Ivory"></i><i style="--dot:#C9A08A" title="Clay"></i><i style="--dot:#8E9677" title="Moss"></i><i style="--dot:#C9D6E6" title="Light Blue"></i><i style="--dot:#2E3445" title="Midnight"></i></span>
+              <span class="pc-price"><span>From</span> <b class="num">$164.99</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="pillows" data-sizes="Queen|King" data-price="79.97" data-order="7">
+          <a class="pc-tile" href="/products/cooling-snowflake-pillow">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-cooling-snowflake-pillow-03-800.webp" srcset="{{ tb_files }}purecare-cooling-snowflake-pillow-03-400.webp 400w, {{ tb_files }}purecare-cooling-snowflake-pillow-03-800.webp 800w, {{ tb_files }}purecare-cooling-snowflake-pillow-03-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Cooling Snowflake Pillow" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-cooling-snowflake-pillow-01-800.webp" srcset="{{ tb_files }}purecare-cooling-snowflake-pillow-01-400.webp 400w, {{ tb_files }}purecare-cooling-snowflake-pillow-01-800.webp 800w, {{ tb_files }}purecare-cooling-snowflake-pillow-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Cooling Snowflake Pillow</strong>
+              <span class="pc-line">Cool to the touch, with an adjustable loft and four fills, so each side can set its own.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$79.97</b></span>
+              <span class="pc-sizes">Fiber, Foam &amp; Fiber, Foam, Latex &amp; Fiber</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="pillows" data-sizes="Standard|Queen|King" data-price="189.99" data-order="8">
+          <a class="pc-tile" href="/products/cooling-softcell-chill-pillow">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-cooling-softcell-chill-pillow-01-800.webp" srcset="{{ tb_files }}purecare-cooling-softcell-chill-pillow-01-400.webp 400w, {{ tb_files }}purecare-cooling-softcell-chill-pillow-01-800.webp 800w, {{ tb_files }}purecare-cooling-softcell-chill-pillow-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Cooling SoftCell Chill Pillow" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-cooling-softcell-chill-pillow-02-800.webp" srcset="{{ tb_files }}purecare-cooling-softcell-chill-pillow-02-400.webp 400w, {{ tb_files }}purecare-cooling-softcell-chill-pillow-02-800.webp 800w, {{ tb_files }}purecare-cooling-softcell-chill-pillow-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Cooling SoftCell Chill Pillow</strong>
+              <span class="pc-line">FRíO® chill fibers and a soft down alternative. PureCare&#39;s best-selling cool pillow.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$189.99</b></span>
+              <span class="pc-sizes">Standard, Queen, King</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="pillows" data-sizes="Standard|Queen|King" data-price="160" data-order="9">
+          <a class="pc-tile" href="/products/cooling-replenish-pillow">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-cooling-replenish-pillow-01-800.webp" srcset="{{ tb_files }}purecare-cooling-replenish-pillow-01-400.webp 400w, {{ tb_files }}purecare-cooling-replenish-pillow-01-800.webp 800w, {{ tb_files }}purecare-cooling-replenish-pillow-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Cooling Replenish Pillow" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-cooling-replenish-pillow-02-800.webp" srcset="{{ tb_files }}purecare-cooling-replenish-pillow-02-400.webp 400w, {{ tb_files }}purecare-cooling-replenish-pillow-02-800.webp 800w, {{ tb_files }}purecare-cooling-replenish-pillow-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Cooling Replenish Pillow</strong>
+              <span class="pc-line">TENCEL™ and FRíO® fibers that cradle your head and neck and stay cool.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$160</b></span>
+              <span class="pc-sizes">Standard, Queen, King</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="pillows" data-sizes="Queen|King" data-price="159.99" data-order="10">
+          <a class="pc-tile" href="/products/dr-weil-perfect-kapok-pillow">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-01-800.webp" srcset="{{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-01-400.webp 400w, {{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-01-800.webp 800w, {{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Dr. Weil Perfect Kapok Pillow" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-02-800.webp" srcset="{{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-02-400.webp 400w, {{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-02-800.webp 800w, {{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Dr. Weil Perfect Kapok Pillow</strong>
+              <span class="pc-line">Kapok fiber from tree seed pods. Light, airy and plant-based.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$159.99</b></span>
+              <span class="pc-sizes">Queen, King</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="protectors" data-sizes="Queen|King|Twin XL" data-price="149.99" data-order="11">
+          <a class="pc-tile" href="/products/cooling-mattress-protector">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-cooling-mattress-protector-01-800.webp" srcset="{{ tb_files }}purecare-cooling-mattress-protector-01-400.webp 400w, {{ tb_files }}purecare-cooling-mattress-protector-01-800.webp 800w, {{ tb_files }}purecare-cooling-mattress-protector-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Cooling Mattress Protector" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-cooling-mattress-protector-02-800.webp" srcset="{{ tb_files }}purecare-cooling-mattress-protector-02-400.webp 400w, {{ tb_files }}purecare-cooling-mattress-protector-02-800.webp 800w, {{ tb_files }}purecare-cooling-mattress-protector-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Cooling Mattress Protector</strong>
+              <span class="pc-line">Cooling fibers pull heat away all night, under a waterproof barrier you cannot hear.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$149.99</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="protectors" data-sizes="Queen|King|Twin XL" data-price="169.99" data-order="12">
+          <a class="pc-tile" href="/products/cooling-warming-mattress-protector">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-cooling-warming-mattress-protector-01-800.webp" srcset="{{ tb_files }}purecare-cooling-warming-mattress-protector-01-400.webp 400w, {{ tb_files }}purecare-cooling-warming-mattress-protector-01-800.webp 800w, {{ tb_files }}purecare-cooling-warming-mattress-protector-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Cooling or Warming Mattress Protector" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-cooling-warming-mattress-protector-02-800.webp" srcset="{{ tb_files }}purecare-cooling-warming-mattress-protector-02-400.webp 400w, {{ tb_files }}purecare-cooling-warming-mattress-protector-02-800.webp 800w, {{ tb_files }}purecare-cooling-warming-mattress-protector-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Cooling or Warming Mattress Protector</strong>
+              <span class="pc-line">Cooling on one face, warming on the other. Flip it with the seasons.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$169.99</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="protectors" data-sizes="Queen|King|Twin XL" data-price="149.99" data-order="13">
+          <a class="pc-tile" href="/products/refreshing-tencel-lyocell-mattress-protector">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-01-800.webp" srcset="{{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-01-400.webp 400w, {{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-01-800.webp 800w, {{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Refreshing TENCEL™ Lyocell Mattress Protector" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-02-800.webp" srcset="{{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-02-400.webp 400w, {{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-02-800.webp 800w, {{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Refreshing TENCEL™ Lyocell Mattress Protector</strong>
+              <span class="pc-line">Soft TENCEL Lyocell that stays cool to the touch, and quiet.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$149.99</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="protectors" data-sizes="Queen|King|Twin XL" data-price="199.99" data-order="14">
+          <a class="pc-tile" href="/products/dr-weil-signature-5-sided-mattress-protector">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-01-800.webp" srcset="{{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-01-400.webp 400w, {{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-01-800.webp 800w, {{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Dr. Weil Signature 5-Sided Mattress Protector" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-02-800.webp" srcset="{{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-02-400.webp 400w, {{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-02-800.webp 800w, {{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Dr. Weil Signature 5-Sided Mattress Protector</strong>
+              <span class="pc-line">Woven cotton and wool, so soft you forget it is there.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$199.99</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+    </ol>
+    <p class="pc-none wrap" data-none hidden>Nothing matches. Try another size or feel.</p>
+    <section class="pc-close wrap">
+      <div class="well">
+        <h2>Not sure where to <strong>start</strong>?</h2>
+        <p>Start with the bed. Sleep Fit asks a few questions about each of you and builds it, and the rest can follow.</p>
+        <div class="pc-actions">
+          <a class="btn" href="/pages/sleep-fit">Start Sleep Fit</a>
+          <a class="btn btn-quiet" href="/pages/presets">Explore our presets</a>
+        </div>
+        <p class="pc-note">Made by our partner PureCare. Prices are PureCare&#39;s on purecare.com and may change.</p>
+      </div>
+    </section>
+  </main>
+<script type="module" src="{{ 'tb-purecare-listing.js' | asset_url }}"></script>

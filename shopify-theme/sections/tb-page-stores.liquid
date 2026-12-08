@@ -1,0 +1,51 @@
+{%- liquid
+  assign tb_files = 'tb-base' | file_url | split: 'tb-base' | first
+-%}
+{{ 'tb-page-stores.css' | asset_url | stylesheet_tag }}
+<script>document.body.className += " stores-page";</script>
+<a class="skip-link" href="#main">Skip to the page</a>
+  
+  <main id="main">
+    <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / <span aria-current="page">Stores</span></nav>
+    <header class="stores-intro wrap">
+      <div class="stores-intro-text">
+        <h1>Lie on it <strong>before you buy it.</strong></h1>
+        <p class="lede">Every store has the blocks on hand. Send them your build and they will set it up, so your side and theirs are waiting when you walk in.</p>
+      </div>
+      <div class="stores-photo frame mold"><img class="sq" style="--focus:100% 50%" src="{{ tb_files }}photos-together_bed_mattress_naturals_cover_lifestyle_photo_couple_trying_bed_in_store_staff_with_tablet_l25-800.webp" srcset="{{ tb_files }}photos-together_bed_mattress_naturals_cover_lifestyle_photo_couple_trying_bed_in_store_staff_with_tablet_l25-800.webp 800w, {{ tb_files }}photos-together_bed_mattress_naturals_cover_lifestyle_photo_couple_trying_bed_in_store_staff_with_tablet_l25-1600.webp 1600w" sizes="(min-width: 60rem) 50vw, 100vw" width="2688" height="1520" alt="Couple trying bed in store staff with tablet, together bed with the quilted wool top" decoding="async" fetchpriority="high"></div>
+    </header>
+    <ol class="store-steps wrap">
+        <li class="store-step mold reveal" style="--i:0">
+          <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="tb260-sto0" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F3C8EF"/><stop offset="1" stop-color="#D199CC"/></linearGradient><linearGradient id="tb261-sto0" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F7DBB7"/><stop offset="1" stop-color="#E8A875"/></linearGradient><linearGradient id="tb262-sto0" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#D6FCFF"/><stop offset="1" stop-color="#78C2E8"/></linearGradient></defs><g class="tb-glass" opacity=".6" style="isolation:isolate"><path d="M7.94 1H16.06C20.4072 1 21 1.5928 21 5.94V9.059999999999999C21 13.4072 20.4072 14 16.06 14H7.94C3.5928 14 3 13.4072 3 9.059999999999999V5.94C3 1.5928 3.5928 1 7.94 1Z" transform="translate(0.88 0.54) rotate(6.3 12 12) translate(12 12) scale(0.999 1.055) translate(-12 -12)" fill="url(#tb260-sto0)" style="mix-blend-mode:multiply"/><path d="M15.56 9H18.439999999999998C22.4528 9 23 9.5472 23 13.56V17.439999999999998C23 21.4528 22.4528 22 18.439999999999998 22H15.56C11.5472 22 11 21.4528 11 17.439999999999998V13.56C11 9.5472 11.5472 9 15.56 9Z" transform="translate(-1.02 0.35) rotate(-6.9 12 12) translate(12 12) scale(1.032 0.954) translate(-12 -12)" fill="url(#tb261-sto0)" style="mix-blend-mode:multiply"/><path d="M5.5600000000000005 10H8.44C12.4528 10 13 10.5472 13 14.56V18.439999999999998C13 22.4528 12.4528 23 8.44 23H5.5600000000000005C1.5472000000000001 23 1 22.4528 1 18.439999999999998V14.56C1 10.5472 1.5472000000000001 10 5.5600000000000005 10Z" transform="translate(-1.17 0.19) rotate(-3.0 12 12) translate(12 12) scale(0.945 0.974) translate(-12 -12)" fill="url(#tb262-sto0)" style="mix-blend-mode:multiply"/></g><path class="tb-line" d="M3.5 6.5H6.5M11.5 6.5H20.5M8.45 4.25H9.55C11.046 4.25 11.25 4.454 11.25 5.95V7.05C11.25 8.546 11.046 8.75 9.55 8.75H8.45C6.954 8.75 6.75 8.546 6.75 7.05V5.95C6.75 4.454 6.954 4.25 8.45 4.25ZM3.5 12H12.5M17.5 12H20.5M14.45 9.75H15.55C17.046 9.75 17.25 9.954 17.25 11.45V12.55C17.25 14.046 17.046 14.25 15.55 14.25H14.45C12.954 14.25 12.75 14.046 12.75 12.55V11.45C12.75 9.954 12.954 9.75 14.45 9.75ZM3.5 17.5H8M13 17.5H20.5M9.95 15.25H11.05C12.546 15.25 12.75 15.454 12.75 16.95V18.05C12.75 19.546 12.546 19.75 11.05 19.75H9.95C8.454 19.75 8.25 19.546 8.25 18.05V16.95C8.25 15.454 8.454 15.25 9.95 15.25Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+          <strong>Find your build</strong>
+          <span>Take Sleep Fit, or start from one of our beds.</span>
+        </li>
+        <li class="store-step mold reveal" style="--i:1">
+          <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="tb290-sto1" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F3C8EF"/><stop offset="1" stop-color="#D199CC"/></linearGradient><linearGradient id="tb291-sto1" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F7DBB7"/><stop offset="1" stop-color="#E8A875"/></linearGradient><linearGradient id="tb292-sto1" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#D6FCFF"/><stop offset="1" stop-color="#78C2E8"/></linearGradient></defs><g class="tb-glass" opacity=".6" style="isolation:isolate"><path d="M5.5600000000000005 1H8.44C12.4528 1 13 1.5472000000000001 13 5.5600000000000005V8.44C13 12.4528 12.4528 13 8.44 13H5.5600000000000005C1.5472000000000001 13 1 12.4528 1 8.44V5.5600000000000005C1 1.5472000000000001 1.5472000000000001 1 5.5600000000000005 1Z" transform="translate(1.22 -0.77) rotate(6.6 12 12) translate(12 12) scale(1.008 1.006) translate(-12 -12)" fill="url(#tb290-sto1)" style="mix-blend-mode:multiply"/><path d="M10.56 6H13.44C17.4528 6 18 6.5472 18 10.56V13.44C18 17.4528 17.4528 18 13.44 18H10.56C6.5472 18 6 17.4528 6 13.44V10.56C6 6.5472 6.5472 6 10.56 6Z" transform="translate(-0.46 -0.94) rotate(-2.7 12 12) translate(12 12) scale(1.041 1.026) translate(-12 -12)" fill="url(#tb291-sto1)" style="mix-blend-mode:multiply"/><path d="M15.56 11H18.439999999999998C22.4528 11 23 11.5472 23 15.56V18.439999999999998C23 22.4528 22.4528 23 18.439999999999998 23H15.56C11.5472 23 11 22.4528 11 18.439999999999998V15.56C11 11.5472 11.5472 11 15.56 11Z" transform="translate(-0.60 0.90) rotate(-3.4 12 12) translate(12 12) scale(0.954 1.046) translate(-12 -12)" fill="url(#tb292-sto1)" style="mix-blend-mode:multiply"/></g><path class="tb-line" d="M6.8 5.5H17.2C20.544 5.5 21 5.9559999999999995 21 9.3V14.7C21 18.044 20.544 18.5 17.2 18.5H6.8C3.456 18.5 3 18.044 3 14.7V9.3C3 5.9559999999999995 3.456 5.5 6.8 5.5ZM4 8.5L12 13.8L20 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+          <strong>Send it to a store</strong>
+          <span>One email from your own mail app. We store nothing.</span>
+        </li>
+        <li class="store-step mold reveal" style="--i:2">
+          <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="tb430-sto2" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F3C8EF"/><stop offset="1" stop-color="#D199CC"/></linearGradient><linearGradient id="tb431-sto2" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#D6FCFF"/><stop offset="1" stop-color="#78C2E8"/></linearGradient><linearGradient id="tb432-sto2" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F7DBB7"/><stop offset="1" stop-color="#E8A875"/></linearGradient></defs><g class="tb-glass" opacity=".6" style="isolation:isolate"><path d="M4.8 4H7.2C10.544 4 11 4.4559999999999995 11 7.8V16.2C11 19.544 10.544 20 7.2 20H4.8C1.456 20 1 19.544 1 16.2V7.8C1 4.4559999999999995 1.456 4 4.8 4Z" transform="translate(0.72 -0.60) rotate(4.6 12 12) translate(12 12) scale(1.042 1.049) translate(-12 -12)" fill="url(#tb430-sto2)" style="mix-blend-mode:multiply"/><path d="M10.8 2H13.2C16.544 2 17 2.456 17 5.8V14.2C17 17.544 16.544 18 13.2 18H10.8C7.4559999999999995 18 7 17.544 7 14.2V5.8C7 2.456 7.4559999999999995 2 10.8 2Z" transform="translate(-0.58 -0.44) rotate(-3.9 12 12) translate(12 12) scale(1.009 1.029) translate(-12 -12)" fill="url(#tb431-sto2)" style="mix-blend-mode:multiply"/><path d="M16.8 6H19.2C22.544 6 23 6.4559999999999995 23 9.8V18.2C23 21.544 22.544 22 19.2 22H16.8C13.456 22 13 21.544 13 18.2V9.8C13 6.4559999999999995 13.456 6 16.8 6Z" transform="translate(-1.01 -0.96) rotate(-5.9 12 12) translate(12 12) scale(0.989 0.968) translate(-12 -12)" fill="url(#tb432-sto2)" style="mix-blend-mode:multiply"/></g><path class="tb-line" d="M3.5 9L5.6 4H18.4L20.5 9M3.5 9a2.83 2.83 0 0 0 5.67 0a2.83 2.83 0 0 0 5.66 0a2.83 2.83 0 0 0 5.67 0M5 13.5V18.5C5 19.9 6.1 21 7.5 21H16.5C17.9 21 19 19.9 19 18.5V13.5M9.4 16.6L11.3 18.5L14.8 14.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+          <strong>Lie on it</strong>
+          <span>Walk in or call ahead. No booking needed.</span>
+        </li>
+    </ol>
+    <section class="stores-finder wrap" aria-labelledby="finder-heading">
+      <h2 id="finder-heading">Find a store near you</h2>
+      <div id="stores-app" tabindex="-1"></div>
+      <noscript><p>The store finder needs JavaScript. You can still visit any together bed store and the team will build your bed with you.</p></noscript>
+    </section>
+  </main>
+<script type="module" src="{{ 'tb-shared-clips.js' | asset_url }}"></script>
+<script type="module" src="{{ 'tb-stores-main.js' | asset_url }}"></script>
+{% schema %}
+{
+  "name": "Find a store",
+  "tag": "div",
+  "class": "tb-section"
+}
+{% endschema %}

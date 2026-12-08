@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main": {
+      "type": "tb-page-about"
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

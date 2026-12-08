@@ -16,6 +16,7 @@ import { cubeSideHtml, dropBlocks } from "../shared/cube-bed.js";
 import { encodeBed } from "../shared/bed-code.js";
 import { modelTagHtml } from "../shared/model-tag.js";
 import { drawCutout } from "../story/cutout.js";
+import { siteUrl } from "../shared/paths.js";
 
 const data = JSON.parse(document.getElementById("presets-data").textContent);
 const { text } = data, tourText = text.tour, toRoot = "../";
@@ -35,7 +36,7 @@ const feet = inches => `${Math.floor(inches / 12)}′${inches % 12}″`;
 const money = dollars => "$" + Number(dollars).toLocaleString("en-US");
 /* The idle loop and its first frame: img/characters/idle/08m.mp4 (+ .webp). A host that serves the
    clips from elsewhere puts their addresses in data.clips ({ "8m": { mp4, webp } }). */
-const clip = (who, kind) => data.clips?.[who.id]?.[kind] || `${toRoot}img/characters/idle/${who.id.padStart(3, "0")}.${kind}`;
+const clip = (who, kind) => data.clips?.[who.id]?.[kind] || `${siteUrl("img/characters/idle/")}${who.id.padStart(3, "0")}.${kind}`;
 
 /* ---------- One side of the bed, as levels ---------- */
 const sideFor = (body, pose) => ({ comfort: body.levels[pose].map(([top]) => top), support: body.levels[pose].map(([, support]) => support) });
@@ -134,9 +135,9 @@ function renderBuild({ fresh = true } = {}) {
         `<label class="seg"><input type="radio" name="line" value="${each.id}"${each.id === line.id ? " checked" : ""}><span>${escape(each.name)}<small>${modelTagHtml(each.code, each.id)}</small></span></label>`).join("")}</div>
     </fieldset>
     <div class="select-line">
-      <p class="select-line-name"><a href="${toRoot}beds/${line.slug}/">${escape(line.name)} ${modelTagHtml(line.code, line.id)}</a> <span class="num">${escape(fill(text.from, { price: money(line.fromPrice) }))}</span></p>
+      <p class="select-line-name"><a href="${siteUrl(`beds/${line.slug}/`)}">${escape(line.name)} ${modelTagHtml(line.code, line.id)}</a> <span class="num">${escape(fill(text.from, { price: money(line.fromPrice) }))}</span></p>
       <p class="select-line-shape">${escape(text.shape[line.id])}</p>
-      <p class="select-line-code">${escape(text.codeLabel)} <a class="num" href="${toRoot}build/?code=${code}">${code}</a></p>
+      <p class="select-line-code">${escape(text.codeLabel)} <a class="num" href="${siteUrl("build/?code=")}${code}">${code}</a></p>
     </div>`;
   dropBlocks(build, { quiet: !fresh || still.matches, gap: 70 });
 }
@@ -320,7 +321,7 @@ function renderTour({ focus = false, still: quiet = false } = {}) {
     </div>
     <div class="tour-body wrap">
       <div class="tour-stage mold">
-        <img class="tour-figure" src="${toRoot}${who.img}" alt="${escape(who.name)}" width="344" height="900">
+        <img class="tour-figure" src="${siteUrl(who.img)}" alt="${escape(who.name)}" width="344" height="900">
         <div class="tour-bed">${bedHtml()}<p class="select-cube-name">${escape(fill(text.sideOf, { name: who.name }))}</p></div>
       </div>
       <div class="tour-panel${quiet ? " is-still" : ""}">
@@ -334,11 +335,11 @@ function renderTour({ focus = false, still: quiet = false } = {}) {
         <h2 class="tour-title" tabindex="-1">${headline(words.h)}</h2>
         <p class="tour-text">${escape(words.p)}</p>
         ${last ? `<p class="tour-price num">${escape(fill(tourText.from, { price: money(words.line.fromPrice) }))}</p>
-        <p class="tour-code">${escape(tourText.codeLabel)} <a class="num" href="${toRoot}build/?code=${words.code}">${words.code}</a></p>
+        <p class="tour-code">${escape(tourText.codeLabel)} <a class="num" href="${siteUrl("build/?code=")}${words.code}">${words.code}</a></p>
         <div class="tour-ctas">
-          <a class="btn" href="${toRoot}fit/">${escape(tourText.ctaFit)}</a>
-          <a class="btn btn-quiet" href="${toRoot}beds/${words.line.slug}/">${escape(fill(tourText.ctaBed, { line: words.line.name }))}</a>
-          <a class="btn btn-quiet" href="${toRoot}compare/">${escape(tourText.ctaCompare)}</a>
+          <a class="btn" href="${siteUrl("fit/")}">${escape(tourText.ctaFit)}</a>
+          <a class="btn btn-quiet" href="${siteUrl(`beds/${words.line.slug}/`)}">${escape(fill(tourText.ctaBed, { line: words.line.name }))}</a>
+          <a class="btn btn-quiet" href="${siteUrl("compare/")}">${escape(tourText.ctaCompare)}</a>
         </div>` : ""}
         <div class="tour-nav">
           <button class="btn btn-quiet" type="button" data-step="-1"${step === 0 ? " disabled" : ""}>${escape(tourText.back)}</button>

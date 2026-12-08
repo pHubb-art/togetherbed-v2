@@ -1,0 +1,51 @@
+{{ 'tb-page-info.css' | asset_url | stylesheet_tag }}
+<script>document.body.className += " info-page";</script>
+<a class="skip-link" href="#main">Skip to the page</a>
+  
+  <main id="main">
+    <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / <a href="/pages/help">Help</a> / <span aria-current="page">Questions</span></nav>
+    <header class="info-hero wrap">
+      <div class="info-hero-text">
+        <p class="eyebrow">Questions</p>
+        <h1>Good to <strong>know.</strong></h1>
+        <p class="lede">Short answers. If yours isn&#39;t here, a store can help.</p>
+      </div>
+      <div class="info-hero-art" aria-hidden="true"><i class="pane sq"></i><i class="pane sq"></i><i class="pane sq"></i><span class="info-hero-icon mold"><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="tb51a-supk" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="18" y2="20"><stop stop-color="#F3C8EF"/><stop offset="1" stop-color="#D199CC"/></linearGradient></defs><g class="tb-glass" opacity=".6"><path d="M9.5 3H14.5C20.22 3 21 3.7800000000000002 21 9.5V14.5C21 20.22 20.22 21 14.5 21H9.5C3.7800000000000002 21 3 20.22 3 14.5V9.5C3 3.7800000000000002 3.7800000000000002 3 9.5 3Z" transform="translate(0.52 -0.25) rotate(4.6 12 12) translate(12 12) scale(0.975 0.982) translate(-12 -12)" fill="url(#tb51a-supk)"/></g><path class="tb-line" d="M9.5 3H14.5C20.22 3 21 3.7800000000000002 21 9.5V14.5C21 20.22 20.22 21 14.5 21H9.5C3.7800000000000002 21 3 20.22 3 14.5V9.5C3 3.7800000000000002 3.7800000000000002 3 9.5 3ZM9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.9M12 16.6h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</span></div>
+    </header>
+    <section class="info-block is-faq wrap">
+      <h2 class="reveal">The <strong>bed.</strong></h2>
+      <div class="faq-list">
+        <details class="reveal"><summary>What makes it two beds in one?</summary><p>Each side has its own blocks in three zones: shoulders, hips and legs. Each zone gets a coil block and a comfort block chosen for the person sleeping there, so every part of your body gets a bed of its own.</p></details>
+        <details class="reveal"><summary>Will we feel a gap in the middle?</summary><p>No. The top is one solid piece across both sides, with foam inside, so the blocks underneath feel like one bed.</p></details>
+        <details class="reveal"><summary>What is the difference between the three beds?</summary><p>The foam and the top. Hybrid: hybrid foam under a smooth top. Performance: memory foam under a smooth top. Natural: natural latex foam under a top quilted with wool. All three are built the same way underneath, and any comfort block can be swapped for another foam.</p></details>
+        <details class="reveal"><summary>Can I change it later?</summary><p>Yes. The top unzips and every block lifts out, so one zone can change without replacing the bed.</p></details>
+        <details class="reveal"><summary>Is there glue inside?</summary><p>No. The pieces are held by the base and the top, so every one can come out.</p></details>
+      </div>
+    </section>
+    <section class="info-block is-faq wrap">
+      <h2 class="reveal">Buying <strong>it.</strong></h2>
+      <div class="faq-list">
+        <details class="reveal"><summary>Why is there no Add to cart on the bed pages?</summary><p>Every bed is built for the two people sleeping on it. Sleep Fit asks a few questions about each of you first, then shows your bed and its price.</p></details>
+        <details class="reveal"><summary>Do I have to sign in?</summary><p>No. Your answers stay in your browser. You can email your results to yourself, or bring your pattern to a store.</p></details>
+        <details class="reveal"><summary>What is a pattern?</summary><p>Nine characters that describe a bed, never a person. Anyone with the code sees the bed, never your answers.</p></details>
+        <details class="reveal"><summary>Are the pressure and pain questions medical advice?</summary><p>No. They are recommendations from the people who build our beds, to set a better starting point. They are not medical advice, and you can change any block afterwards.</p></details>
+      </div>
+    </section>
+    <section class="info-block is-faq wrap">
+      <h2 class="reveal">Your <strong>privacy.</strong></h2>
+      <div class="faq-list">
+        <details class="reveal"><summary>Do you keep my photo?</summary><p>No. The photo step runs on your phone and is never uploaded.</p></details>
+        <details class="reveal"><summary>What does a store see?</summary><p>Your name, your email and your pattern, and only if you say yes. Never your answers or your body details.</p></details>
+        <details class="reveal"><summary>How long do you keep an account?</summary><p>An account you don&#39;t use for six months is deleted.</p></details>
+      </div>
+    </section>
+  </main>
+<script type="module" src="{{ 'tb-shared-clips.js' | asset_url }}"></script>
+{% schema %}
+{
+  "name": "Questions",
+  "tag": "div",
+  "class": "tb-section"
+}
+{% endschema %}

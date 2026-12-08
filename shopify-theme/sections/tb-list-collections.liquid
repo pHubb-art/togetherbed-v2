@@ -1,0 +1,5 @@
+<main id="main" class="wrap info-page">
+  <h1>{{ page_title }}</h1>
+  <ul>{%- for collection in collections -%}<li><a href="{{ collection.url }}">{{ collection.title }}</a></li>{%- endfor -%}</ul>
+</main>
+{% schema %}{ "name": "Collections", "tag": "div" }{% endschema %}

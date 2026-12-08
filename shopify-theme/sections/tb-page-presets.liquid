@@ -1,0 +1,191 @@
+{%- liquid
+  assign tb_files = 'tb-base' | file_url | split: 'tb-base' | first
+-%}
+{{ 'tb-page-presets.css' | asset_url | stylesheet_tag }}
+<script>document.body.className += " presets-page";</script>
+<a class="skip-link" href="#main">Skip to the page</a>
+  
+  <main id="main">
+    <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / <span aria-current="page">Explore our presets</span></nav>
+    <section class="select wrap" id="presets" aria-labelledby="presets-heading">
+      <header class="select-intro">
+        <h1 id="presets-heading">Pick someone <strong>built like you</strong>.</h1>
+        <p class="lede">Twenty-four sleepers, twelve body types. Pick one, or slide the height and weight to yours, and see the bed we&#39;d build for them.</p>
+      </header>
+      <div class="select-stage" data-stage>
+        <div class="select-hero mold">
+          <div class="select-track" data-track aria-hidden="true"></div>
+          <button class="select-step is-prev" type="button" data-move="-1" aria-label="Previous sleeper">‹</button>
+          <button class="select-step is-next" type="button" data-move="1" aria-label="Next sleeper">›</button>
+          <div class="select-plate" aria-live="polite" data-plate></div>
+        </div>
+        <div class="select-build" data-build></div>
+        <form class="select-panel mold" data-panel>
+          <dl class="select-stats" data-stats></dl>
+          <fieldset class="seg-group select-figure">
+            <legend>Show</legend>
+            <div class="seg-row well" style="--seg-count:2"><label class="seg"><input type="radio" name="figure" value="w"><span>Women</span></label><label class="seg"><input type="radio" name="figure" value="m"><span>Men</span></label></div>
+          </fieldset>
+          <div class="select-slider">
+            <label for="slide-height"><span>Height</span> <output class="num" for="slide-height" data-out="height"></output></label>
+            <input type="range" id="slide-height" name="height" min="58" max="78" step="1">
+          </div>
+          <div class="select-slider">
+            <label for="slide-weight"><span>Weight</span> <output class="num" for="slide-weight" data-out="weight"></output></label>
+            <input type="range" id="slide-weight" name="weight" min="90" max="320" step="5">
+          </div>
+          <p class="select-match" data-match></p>
+          <fieldset class="seg-group select-pose">
+            <legend>Sleeping on</legend>
+            <div class="seg-row well" style="--seg-count:3"><label class="seg"><input type="radio" name="pose" value="side"><span>Side</span></label><label class="seg"><input type="radio" name="pose" value="back"><span>Back</span></label><label class="seg"><input type="radio" name="pose" value="stomach"><span>Stomach</span></label></div>
+          </fieldset>
+          <div class="select-actions">
+            <button class="btn" type="button" data-tour>See their build</button>
+            <a class="btn btn-quiet" href="/pages/sleep-fit">Find your own fit</a>
+          </div>
+        </form>
+      </div>
+      <div class="lineup-head">
+        <div>
+          <h2 class="roster-title">Pick a body type</h2>
+          <p class="lineup-hint">Twelve body types. Hover to bring someone forward, click to see their bed.</p>
+        </div>
+        <fieldset class="seg-group lineup-filter">
+          <legend class="visually-hidden">Show</legend>
+          <div class="seg-row well" style="--seg-count:3"><label class="seg"><input type="radio" name="show" value="mix" checked><span>Mix</span></label><label class="seg"><input type="radio" name="show" value="w"><span>Women</span></label><label class="seg"><input type="radio" name="show" value="m"><span>Men</span></label></div>
+        </fieldset>
+      </div>
+      <ul class="roster lineup" data-show="mix" aria-label="Twenty-four sleepers">
+        <li style="--h:61;--s:0.269">
+            <a class="roster-card is-w" href="?who=1w" data-who="1w" data-mix aria-label="Mei, Petite and light">
+              <img src="{{ tb_files }}characters-01w.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Mei</span>
+            </a>
+            <a class="roster-card is-m" href="?who=1m" data-who="1m" aria-label="Paolo, Petite and light">
+              <img src="{{ tb_files }}characters-01m.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Paolo</span>
+            </a>
+          </li>
+        <li style="--h:62;--s:0.387">
+            <a class="roster-card is-w" href="?who=4w" data-who="4w" aria-label="Dana, Short and heavy, weight around the middle">
+              <img src="{{ tb_files }}characters-04w.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Dana</span>
+            </a>
+            <a class="roster-card is-m" href="?who=4m" data-who="4m" data-mix aria-label="Luis, Short and heavy, weight around the middle">
+              <img src="{{ tb_files }}characters-04m.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Luis</span>
+            </a>
+          </li>
+        <li style="--h:64;--s:0.334">
+            <a class="roster-card is-w" href="?who=3w" data-who="3w" data-mix aria-label="Elena, Average height, fuller hips">
+              <img src="{{ tb_files }}characters-03w.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Elena</span>
+            </a>
+            <a class="roster-card is-m" href="?who=3m" data-who="3m" aria-label="Marcus, Average height, fuller hips">
+              <img src="{{ tb_files }}characters-03m.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Marcus</span>
+            </a>
+          </li>
+        <li style="--h:66;--s:0.285">
+            <a class="roster-card is-w" href="?who=2w" data-who="2w" aria-label="Imani, Slim, average height">
+              <img src="{{ tb_files }}characters-02w.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Imani</span>
+            </a>
+            <a class="roster-card is-m" href="?who=2m" data-who="2m" data-mix aria-label="Theo, Slim, average height">
+              <img src="{{ tb_files }}characters-02m.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Theo</span>
+            </a>
+          </li>
+        <li style="--h:66;--s:0.408">
+            <a class="roster-card is-w" href="?who=12w" data-who="12w" data-mix aria-label="Priya, Stocky, broad all over">
+              <img src="{{ tb_files }}characters-12w.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Priya</span>
+            </a>
+            <a class="roster-card is-m" href="?who=12m" data-who="12m" aria-label="Kai, Stocky, broad all over">
+              <img src="{{ tb_files }}characters-12m.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Kai</span>
+            </a>
+          </li>
+        <li style="--h:66;--s:0.376">
+            <a class="roster-card is-w" href="?who=5w" data-who="5w" aria-label="Nia, Fuller figure, weight carried in the hips">
+              <img src="{{ tb_files }}characters-05w.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Nia</span>
+            </a>
+            <a class="roster-card is-m" href="?who=5m" data-who="5m" data-mix aria-label="Remy, Fuller figure, weight carried in the hips">
+              <img src="{{ tb_files }}characters-05m.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Remy</span>
+            </a>
+          </li>
+        <li style="--h:69;--s:0.342">
+            <a class="roster-card is-w" href="?who=11w" data-who="11w" data-mix aria-label="Hana, Tall, medium build">
+              <img src="{{ tb_files }}characters-11w.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Hana</span>
+            </a>
+            <a class="roster-card is-m" href="?who=11m" data-who="11m" aria-label="Arjun, Tall, medium build">
+              <img src="{{ tb_files }}characters-11m.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Arjun</span>
+            </a>
+          </li>
+        <li style="--h:69;--s:0.367">
+            <a class="roster-card is-w" href="?who=8w" data-who="8w" aria-label="Sofia, Average height, weight around the middle">
+              <img src="{{ tb_files }}characters-08w.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Sofia</span>
+            </a>
+            <a class="roster-card is-m" href="?who=8m" data-who="8m" data-mix aria-label="Nico, Average height, weight around the middle">
+              <img src="{{ tb_files }}characters-08m.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Nico</span>
+            </a>
+          </li>
+        <li style="--h:70;--s:0.343">
+            <a class="roster-card is-w" href="?who=7w" data-who="7w" data-mix aria-label="Maya, Athletic, broad shoulders, narrow hips">
+              <img src="{{ tb_files }}characters-07w.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Maya</span>
+            </a>
+            <a class="roster-card is-m" href="?who=7m" data-who="7m" aria-label="Jun, Athletic, broad shoulders, narrow hips">
+              <img src="{{ tb_files }}characters-07m.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Jun</span>
+            </a>
+          </li>
+        <li style="--h:72;--s:0.397">
+            <a class="roster-card is-w" href="?who=9w" data-who="9w" aria-label="Kate, Muscular, very broad shoulders">
+              <img src="{{ tb_files }}characters-09w.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Kate</span>
+            </a>
+            <a class="roster-card is-m" href="?who=9m" data-who="9m" data-mix aria-label="Mateo, Muscular, very broad shoulders">
+              <img src="{{ tb_files }}characters-09m.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Mateo</span>
+            </a>
+          </li>
+        <li style="--h:75;--s:0.291">
+            <a class="roster-card is-w" href="?who=6w" data-who="6w" data-mix aria-label="Zuri, Tall and lean, long legs">
+              <img src="{{ tb_files }}characters-06w.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Zuri</span>
+            </a>
+            <a class="roster-card is-m" href="?who=6m" data-who="6m" aria-label="Sam, Tall and lean, long legs">
+              <img src="{{ tb_files }}characters-06m.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Sam</span>
+            </a>
+          </li>
+        <li style="--h:75;--s:0.475">
+            <a class="roster-card is-w" href="?who=10w" data-who="10w" aria-label="Simone, Big and tall, weight carried all over">
+              <img src="{{ tb_files }}characters-10w.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Simone</span>
+            </a>
+            <a class="roster-card is-m" href="?who=10m" data-who="10m" data-mix aria-label="Andre, Big and tall, weight carried all over">
+              <img src="{{ tb_files }}characters-10m.webp" alt="" width="344" height="900" loading="lazy" decoding="async">
+              <span class="roster-name">Andre</span>
+            </a>
+          </li>
+      </ul>
+    </section>
+    <section class="tour" id="tour" aria-live="polite" hidden></section>
+    <script type="application/json" id="presets-data">{"people":[{"id":"1w","figure":"w","name":"Mei","img":"img/characters/01w.webp","body":1,"clip":{"top":0.099,"foot":0.9062}},{"id":"4w","figure":"w","name":"Dana","img":"img/characters/04w.webp","body":4,"clip":{"top":0.1333,"foot":0.851}},{"id":"3w","figure":"w","name":"Elena","img":"img/characters/03w.webp","body":3,"clip":{"top":0.1729,"foot":0.9396}},{"id":"2w","figure":"w","name":"Imani","img":"img/characters/02w.webp","body":2,"clip":{"top":0.1031,"foot":0.8979}},{"id":"12w","figure":"w","name":"Priya","img":"img/characters/12w.webp","body":12,"clip":{"top":0.0938,"foot":0.8771}},{"id":"5w","figure":"w","name":"Nia","img":"img/characters/05w.webp","body":5,"clip":{"top":0.1146,"foot":0.975}},{"id":"11w","figure":"w","name":"Hana","img":"img/characters/11w.webp","body":11,"clip":{"top":0.125,"foot":0.9354}},{"id":"8w","figure":"w","name":"Sofia","img":"img/characters/08w.webp","body":8,"clip":{"top":0.1031,"foot":0.9542}},{"id":"7w","figure":"w","name":"Maya","img":"img/characters/07w.webp","body":7,"clip":{"top":0.1083,"foot":0.8969}},{"id":"9w","figure":"w","name":"Kate","img":"img/characters/09w.webp","body":9,"clip":{"top":0.0917,"foot":0.9135}},{"id":"6w","figure":"w","name":"Zuri","img":"img/characters/06w.webp","body":6,"clip":{"top":0.0823,"foot":0.9583}},{"id":"10w","figure":"w","name":"Simone","img":"img/characters/10w.webp","body":10,"clip":{"top":0.1094,"foot":0.951}},{"id":"1m","figure":"m","name":"Paolo","img":"img/characters/01m.webp","body":1,"clip":{"top":0.1281,"foot":0.874}},{"id":"4m","figure":"m","name":"Luis","img":"img/characters/04m.webp","body":4,"clip":{"top":0.1062,"foot":0.8938}},{"id":"3m","figure":"m","name":"Marcus","img":"img/characters/03m.webp","body":3,"clip":{"top":0.0979,"foot":0.9094}},{"id":"2m","figure":"m","name":"Theo","img":"img/characters/02m.webp","body":2,"clip":{"top":0.1198,"foot":0.8875}},{"id":"12m","figure":"m","name":"Kai","img":"img/characters/12m.webp","body":12,"clip":{"top":0.0865,"foot":0.9187}},{"id":"5m","figure":"m","name":"Remy","img":"img/characters/05m.webp","body":5,"clip":{"top":0.076,"foot":0.9594}},{"id":"11m","figure":"m","name":"Arjun","img":"img/characters/11m.webp","body":11,"clip":{"top":0.1062,"foot":0.95}},{"id":"8m","figure":"m","name":"Nico","img":"img/characters/08m.webp","body":8,"clip":{"top":0.0917,"foot":0.9135}},{"id":"7m","figure":"m","name":"Jun","img":"img/characters/07m.webp","body":7,"clip":{"top":0.1083,"foot":0.9406}},{"id":"9m","figure":"m","name":"Mateo","img":"img/characters/09m.webp","body":9,"clip":{"top":0.0938,"foot":0.9052}},{"id":"6m","figure":"m","name":"Sam","img":"img/characters/06m.webp","body":6,"clip":{"top":0.1281,"foot":0.9375}},{"id":"10m","figure":"m","name":"Andre","img":"img/characters/10m.webp","body":10,"clip":{"top":0.0896,"foot":0.9281}}],"bodies":[{"id":1,"type":"Petite and light","height":61,"weight":110,"sits":"Even","usual":"side","levels":{"side":[["Plush","Medium"],["Plush","Medium"],["Plush","Medium"]],"back":[["Medium","Medium"],["Plush","Firm"],["Plush","Medium"]],"stomach":[["Plush","Firm"],["Medium","Firm"],["Firm","Medium"]]},"pillow":{"side":"Thick","back":"Medium","stomach":"Medium"}},{"id":2,"type":"Slim, average height","height":66,"weight":130,"sits":"Even","usual":"back","levels":{"side":[["Plush","Medium"],["Plush","Medium"],["Plush","Medium"]],"back":[["Plush","Medium"],["Plush","Firm"],["Plush","Medium"]],"stomach":[["Plush","Firm"],["Firm","Medium"],["Firm","Firm"]]},"pillow":{"side":"Medium","back":"Medium","stomach":"Medium"}},{"id":3,"type":"Average height, fuller hips","height":64,"weight":165,"sits":"Hips","usual":"side","levels":{"side":[["Plush","Medium"],["Medium","Firm"],["Plush","Medium"]],"back":[["Medium","Extra Firm"],["Medium","Firm"],["Medium","Firm"]],"stomach":[["Firm","Firm"],["Medium","Firm"],["Firm","Firm"]]},"pillow":{"side":"Medium","back":"Medium","stomach":"Medium"}},{"id":4,"type":"Short and heavy, weight around the middle","height":62,"weight":200,"sits":"Middle","usual":"side","levels":{"side":[["Medium","Firm"],["Medium","Extra Firm"],["Medium","Firm"]],"back":[["Medium","Firm"],["Firm","Extra Firm"],["Medium","Extra Firm"]],"stomach":[["Firm","Firm"],["Firm","Firm"],["Firm","Firm"]]},"pillow":{"side":"Medium","back":"Medium","stomach":"Thin"}},{"id":5,"type":"Fuller figure, weight carried in the hips","height":66,"weight":250,"sits":"Hips","usual":"side","levels":{"side":[["Plush","Firm"],["Medium","Extra Firm"],["Plush","Firm"]],"back":[["Medium","Extra Firm"],["Firm","Extra Firm"],["Firm","Extra Firm"]],"stomach":[["Plush","Firm"],["Medium","Extra Firm"],["Firm","Firm"]]},"pillow":{"side":"Medium","back":"Medium","stomach":"Thin"}},{"id":6,"type":"Tall and lean, long legs","height":75,"weight":175,"sits":"Even","usual":"side","levels":{"side":[["Plush","Firm"],["Plush","Firm"],["Plush","Firm"]],"back":[["Medium","Firm"],["Firm","Firm"],["Medium","Firm"]],"stomach":[["Firm","Firm"],["Firm","Firm"],["Firm","Firm"]]},"pillow":{"side":"Medium","back":"Medium","stomach":"Thin"}},{"id":7,"type":"Athletic, broad shoulders, narrow hips","height":70,"weight":180,"sits":"Shoulders","usual":"stomach","levels":{"side":[["Plush","Extra Firm"],["Plush","Firm"],["Medium","Firm"]],"back":[["Medium","Firm"],["Medium","Firm"],["Firm","Firm"]],"stomach":[["Plush","Firm"],["Medium","Firm"],["Medium","Firm"]]},"pillow":{"side":"Medium","back":"Medium","stomach":"Medium"}},{"id":8,"type":"Average height, weight around the middle","height":69,"weight":200,"sits":"Middle","usual":"back","levels":{"side":[["Plush","Firm"],["Medium","Extra Firm"],["Medium","Firm"]],"back":[["Firm","Firm"],["Firm","Extra Firm"],["Firm","Firm"]],"stomach":[["Firm","Firm"],["Medium","Extra Firm"],["Firm","Extra Firm"]]},"pillow":{"side":"Medium","back":"Medium","stomach":"Thin"}},{"id":9,"type":"Muscular, very broad shoulders","height":72,"weight":235,"sits":"Shoulders","usual":"side","levels":{"side":[["Plush","Firm"],["Medium","Firm"],["Medium","Firm"]],"back":[["Plush","Firm"],["Firm","Firm"],["Firm","Firm"]],"stomach":[["Medium","Extra Firm"],["Firm","Extra Firm"],["Medium","Extra Firm"]]},"pillow":{"side":"Medium","back":"Medium","stomach":"Thin"}},{"id":10,"type":"Big and tall, weight carried all over","height":75,"weight":300,"sits":"All over","usual":"back","levels":{"side":[["Medium","Extra Firm"],["Medium","Extra Firm"],["Medium","Extra Firm"]],"back":[["Firm","Extra Firm"],["Firm","Extra Firm"],["Firm","Extra Firm"]],"stomach":[["Firm","Extra Firm"],["Firm","Extra Firm"],["Firm","Extra Firm"]]},"pillow":{"side":"Medium","back":"Thin","stomach":"Thin"}},{"id":11,"type":"Tall, medium build","height":69,"weight":160,"sits":"Even","usual":"side","levels":{"side":[["Plush","Firm"],["Medium","Firm"],["Plush","Firm"]],"back":[["Firm","Firm"],["Medium","Extra Firm"],["Firm","Firm"]],"stomach":[["Firm","Firm"],["Firm","Firm"],["Firm","Firm"]]},"pillow":{"side":"Medium","back":"Medium","stomach":"Medium"}},{"id":12,"type":"Stocky, broad all over","height":66,"weight":230,"sits":"All over","usual":"back","levels":{"side":[["Plush","Firm"],["Medium","Extra Firm"],["Medium","Extra Firm"]],"back":[["Medium","Extra Firm"],["Firm","Extra Firm"],["Medium","Extra Firm"]],"stomach":[["Firm","Extra Firm"],["Firm","Extra Firm"],["Firm","Extra Firm"]]},"pillow":{"side":"Medium","back":"Medium","stomach":"Thin"}}],"lines":[{"id":1,"name":"Hybrid","fromPrice":2999,"slug":"hybrid","code":"Hybrid foam, smooth top"},{"id":2,"name":"Performance","fromPrice":3499,"slug":"performance","code":"Memory foam, smooth top"},{"id":3,"name":"Natural","fromPrice":3999,"slug":"natural","code":"Natural latex foam, quilted wool top"}],"range":{"height":[58,78],"weight":[90,320]},"text":{"title":"Explore our presets: twenty-four sleepers and their beds | together bed","description":"Twelve body types, two people each. Pick the one closest to you and watch the bed we would build for them go together, layer by layer.","crumb":"Explore our presets","headline":"Pick someone *built like you*.","lede":"Twenty-four sleepers, twelve body types. Pick one, or slide the height and weight to yours, and see the bed we'd build for them.","gridLabel":"Twenty-four sleepers","stats":{"height":"Height","weight":"Weight","carries":"Carries weight","sleeps":"Sleeps mostly on","pillow":"Pillow"},"carries":{"Even":"Evenly","Hips":"In the hips","Middle":"Around the middle","Shoulders":"In the shoulders","All over":"All over"},"positions":{"side":"Side","back":"Back","stomach":"Stomach"},"zones":["shoulders","hips","feet"],"comfortLabel":"Comfort","supportLabel":"Support","see":"See their build","close":"Close","tour":{"label":"{name}'s build","positionLabel":"Sleeping on","stepOf":"Step {n} of {total}","partner":"The other side","steps":[{"h":"Start with the *base*.","p":"Every together bed sits on the same gray base. Its top zips open, so every block can come out and go back in."},{"h":"Support, *zone by zone*.","p":"Support is what the body needs, so we recommend it from body type. Butterfly coils for {name}: {list}."},{"h":"Comfort, *zone by zone*.","p":"Comfort is what you feel when you lie down, so it is yours to choose. A bed for the shoulders, one for the hips, one for the feet. For {name}: {list}."},{"h":"One *solid top*.","p":"The top is one piece across the whole bed, so the blocks feel like one bed. Its zippers meet at the head end and run down each long side."},{"h":"{name}'s side, on a *{line}*.","p":"{why} The other side is built for whoever sleeps next to them."}],"same":"{level} all the way down","why":{"1":"Hybrid foam under a smooth top: a blend of memory foam with a latex feel, at our entry price. Any block can be swapped for another foam.","2":"Memory foam under a smooth top: a slow, close hug that takes pressure off. Any block can be swapped for another foam.","3":"Natural latex foam under a quilted wool top: springy, lifted and breathable. Any block can be swapped for another foam."},"from":"From {price}, queen","back":"Back","next":"Next","replay":"Watch it again","ctaFit":"Find your own fit","ctaBed":"See the {line}","ctaCompare":"Compare the three beds","other":"Pick someone else","codeLabel":"Their pattern:"},"rosterLabel":"Pick a body type","prev":"Previous sleeper","next":"Next sleeper","figureLabel":"Show","figures":[["w","Women"],["m","Men"]],"match":"Closest of our twelve bodies: {name}, {type}.","matchExact":"{name}'s own height and weight.","bars":{"support":"Support","comfort":"Softness on top"},"lineLabel":"Their bed","from":"From {price}, queen","codeLabel":"Their pattern","bedLabel":"Their side on each bed","shape":{"1":"Hybrid foam comfort blocks, smooth top.","2":"Memory foam comfort blocks, smooth top.","3":"Natural latex foam comfort blocks, quilted wool top."},"lineupHint":"Twelve body types. Hover to bring someone forward, click to see their bed.","lineupShow":[["mix","Mix"],["w","Women"],["m","Men"]],"lineupShowLabel":"Show","sideOf":"{name}'s side, head to foot. Gray coils below, comfort blocks above. Darker is firmer."}}</script>
+  </main>
+<script type="module" src="{{ 'tb-presets-main.js' | asset_url }}"></script>
+{% schema %}
+{
+  "name": "Explore our presets",
+  "tag": "div",
+  "class": "tb-section"
+}
+{% endschema %}

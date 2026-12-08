@@ -1,0 +1,292 @@
+/* Explore our presets (tools/build-presets.mjs, js/presets/main.js): a character select.
+   Phones first: the sleeper's clip and their bed side by side, stats and sliders under them, then the
+   roster as two rows you swipe. Wide screens: clip, bed and stats panel in one row, the roster 12 x 2.
+   The tour puts one sleeper's side of the bed together piece by piece. */
+
+.presets-page { background: var(--linen); }
+.select { padding-bottom: var(--space-8); overflow-x: clip; }
+.select[hidden] { display: none; }
+.select-intro { padding-block: var(--space-3) var(--space-4); }
+.select-intro h1 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.6rem); font-weight: var(--weight-light); line-height: 1; letter-spacing: -0.02em; }
+.select-intro .lede { max-width: 50ch; margin-top: var(--space-3); }
+
+/* ---------- The stage: clip, bed, stats ---------- */
+.select-stage { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-4) var(--space-3); scroll-margin-top: calc(var(--header-h) + var(--space-2)); }
+.select-hero { --sq-r: 30px; position: relative; aspect-ratio: 9 / 16; overflow: hidden; isolation: isolate; background: radial-gradient(120% 80% at 50% 100%, #EAD6C6 0%, #E2CCBA 60%, #DCC5B3 100%); }
+.select-track { position: absolute; inset: 0; container-type: size; }
+.select-hero { touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; }   /* swipe or drag sideways for the next sleeper */
+.select-figure-clip { position: absolute; inset: 0; margin: 0; background: 50% 100% / cover no-repeat; }
+/* Cut out (AI matting): the sleeper stands on the stage itself, no box. To scale (Patrick 2026-11-29 9:30 PM):
+   the tallest body (75 in) fills the frame, shorter ones are drawn shorter from the feet. */
+/* The clip is 9 by 16 and keeps that shape whatever shape the stage is (a tall thin stage on phones crops
+   its empty sides, it never squeezes the person). */
+.select-figure-clip { inset: auto; left: calc(50% - 100cqh * 9 / 32); width: calc(100cqh * 9 / 16); top: calc(96% - var(--foot, 96%)); height: 100%; scale: var(--k, 1); transform-origin: 50% var(--foot, 96%); }
+.select-figure-clip.is-drawn { background-image: none !important; }
+.select-figure-clip video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.select-figure-clip canvas.cutout { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.select-figure-clip::after {   /* the floor shadow they stand on */
+  content: ""; position: absolute; left: 50%; top: calc(var(--foot, 96%) - 1.6%); width: 46%; height: 3.2%; translate: -50% 0; z-index: -1;
+  border-radius: 50%; background: radial-gradient(closest-side, rgb(90 40 50 / 0.24), transparent);
+}
+/* a soft floor under the name plate so the words always read */
+.select-hero::after { content: ""; position: absolute; inset: auto 0 0; height: 22%; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgb(243 232 223 / 0.85), rgb(243 232 223 / 0)); }
+.select-plate { position: absolute; inset: auto 12px 12px; z-index: 2; }
+.select-name { margin: 0; font-size: clamp(1.6rem, 1.2rem + 2vw, 2.6rem); font-weight: var(--weight-bold); line-height: 1; animation: plate-in 0.45s var(--ease) both; }
+.select-type { margin: 4px 0 0; font-size: var(--step--1); line-height: 1.3; animation: plate-in 0.45s 0.06s var(--ease) both; }
+@keyframes plate-in { from { opacity: 0; translate: 0 8px; } }
+/* Next and previous sleeper: two small carets at the sides, no button box. Swiping the stage does the same. */
+.select-step {
+  position: absolute; top: 50%; translate: 0 -50%; z-index: 2; display: grid; place-items: center; width: 34px; height: 64px; padding: 0;
+  border: 0; border-radius: 12px; background: none; color: var(--text); font-size: 0; cursor: pointer; opacity: 0.55; transition: opacity 0.2s var(--ease);
+}
+.select-step::before { content: ""; width: 11px; height: 11px; border: solid currentColor; border-width: 0 0 2.5px 2.5px; border-radius: 1px; rotate: 45deg; translate: 3px 0; }
+.select-step.is-next::before { rotate: -135deg; translate: -3px 0; }
+.select-step:hover, .select-step:focus-visible { opacity: 1; }
+.select-step.is-prev { left: 2px; }
+.select-step.is-next { right: 2px; }
+.select-step:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.select-build { display: grid; align-content: center; justify-items: center; gap: var(--space-4); min-width: 0; }
+.select-build { padding-block: var(--space-2); }
+.select-build .bed3d { width: min(28vw, 12rem); }
+.select-line { display: grid; gap: 2px; justify-items: center; text-align: center; }
+.select-line p { margin: 0; }
+.select-line-label { font-size: var(--step--1); color: var(--text-muted); }
+.select-line-name { font-size: var(--step-1); font-weight: var(--weight-bold); line-height: 1.2; }
+.select-line-name a { color: inherit; }
+.select-line-name .num { display: block; font-size: var(--step--1); font-weight: 500; }
+.select-line-code { font-size: var(--step--1); }
+.select-line-code a { font-weight: var(--weight-bold); letter-spacing: 0.04em; }
+
+.select-panel { --sq-r: 28px; grid-column: 1 / -1; display: grid; gap: var(--space-4); padding: var(--space-5) var(--space-4); }
+.select-stats { display: grid; gap: var(--space-3); margin: 0; }
+.stat { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: var(--space-3); }
+.stat dt { font-size: var(--step--1); font-weight: var(--weight-bold); }
+.stat dd { display: grid; gap: 5px; margin: 0; min-width: 0; font-size: var(--step--1); }
+.stat-bar { --sq-r: 6px; display: block; height: 10px; border-radius: var(--sq-r); background: var(--linen); box-shadow: inset 2px 2px 4px var(--soft-lo), inset -2px -2px 4px var(--soft-hi); overflow: hidden; }
+.stat-bar i { display: block; height: 100%; width: calc(var(--v) * 100%); border-radius: inherit; background: var(--text); transition: width 0.45s var(--ease); }
+.stat.is-words dd { font-weight: var(--weight-bold); }
+.select-panel .seg-group legend { margin-bottom: var(--space-2); }
+
+.select-slider { display: grid; gap: var(--space-2); }
+.select-slider label { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--step--1); font-weight: var(--weight-bold); }
+.select-slider output { font-weight: var(--weight-bold); }
+.select-slider input { --fill: 0.5; width: 100%; height: 32px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.select-slider input::-webkit-slider-runnable-track {
+  height: 12px; border-radius: 7px;
+  background: linear-gradient(to right, var(--text) calc(var(--fill) * 100%), var(--linen) 0);
+  box-shadow: inset 2px 2px 4px var(--soft-lo), inset -2px -2px 4px var(--soft-hi);
+}
+.select-slider input::-moz-range-track { height: 12px; border-radius: 7px; background: var(--linen); box-shadow: inset 2px 2px 4px var(--soft-lo), inset -2px -2px 4px var(--soft-hi); }
+.select-slider input::-moz-range-progress { height: 12px; border-radius: 7px; background: var(--text); }
+.select-slider input::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 28px; height: 28px; margin-top: -8px; border: 0; border-radius: 10px; corner-shape: squircle;
+  background: var(--bg); box-shadow: 3px 3px 7px var(--soft-lo), -2px -2px 6px var(--soft-hi), inset 0 0 0 2px var(--text);
+}
+.select-slider input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 10px; background: var(--bg); box-shadow: 3px 3px 7px var(--soft-lo), inset 0 0 0 2px var(--text); }
+.select-slider input:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-radius: 8px; }
+.select-match { margin: calc(var(--space-2) * -1) 0 0; min-height: 2.9em; font-size: var(--step--1); color: var(--text-muted); line-height: 1.45; }
+.select-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* ---------- The lineup ----------
+   Twelve full figures in a row, standing a little in front of each other (like the tune-up game), each at
+   their real height (--h, inches; the tallest is 75). Hover or focus brings one forward and the row makes
+   room (accordion); a click picks them. Mix / Women / Men swaps who stands in each body type's place. */
+.lineup-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-3); margin: var(--space-7) 0 var(--space-3); }
+.roster-title { margin: 0; font-size: var(--step-1); }
+.lineup-hint { margin: 4px 0 0; font-size: var(--step--1); color: var(--text-muted); }
+.lineup-filter { border: 0; padding: 0; margin: 0; min-width: 17rem; }
+.lineup {
+  --tall: 17rem;
+  display: flex; align-items: flex-end; height: calc(var(--tall) + 2.4rem); margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter);
+  list-style: none; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x proximity;
+}
+.lineup::-webkit-scrollbar { display: none; }
+.lineup li { position: relative; flex: 0 0 calc(var(--tall) * var(--s) * 0.78); height: 100%; scroll-snap-align: center; transition: flex-basis 0.35s var(--ease); }
+.lineup li:nth-child(odd) { z-index: 1; }
+.lineup li:hover, .lineup li:focus-within, .lineup li:has(.is-on) { z-index: 3; }
+.lineup li:hover, .lineup li:focus-within { flex-basis: calc(var(--tall) * var(--s) * 1.2); }
+.lineup .roster-card { position: absolute; inset: 0; display: block; color: var(--text); text-decoration: none; }
+.lineup[data-show="mix"] .roster-card:not([data-mix]), .lineup[data-show="w"] .is-m, .lineup[data-show="m"] .is-w { display: none; }
+.lineup img {
+  position: absolute; left: 50%; bottom: 2.4rem; translate: -50% 0; width: auto; max-width: none;
+  height: calc(var(--tall) * var(--h) / 75); transform-origin: 50% 100%;
+  filter: saturate(0.8) brightness(0.97) drop-shadow(0 8px 6px rgb(90 40 50 / 0.18));
+  transition: scale 0.35s var(--ease), filter 0.35s var(--ease);
+}
+.lineup .roster-card::before {   /* the floor shadow they stand on */
+  content: ""; position: absolute; left: 50%; bottom: 2.1rem; width: 4.2rem; height: 0.7rem; translate: -50% 0;
+  border-radius: 50%; background: radial-gradient(closest-side, rgb(90 40 50 / 0.22), transparent);
+}
+.lineup li:hover img, .lineup li:focus-within img, .lineup .is-on img { scale: 1.1; filter: none; }
+.lineup .roster-name { position: absolute; left: 0; right: 0; bottom: 0.4rem; text-align: center; font-size: var(--step--1); font-weight: 500; white-space: nowrap; }
+.lineup .is-on .roster-name { font-weight: 800; }
+.lineup .is-on .roster-name::before { content: "✓ "; }
+.lineup .roster-card:focus-visible { outline: none; }
+.lineup .roster-card:focus-visible .roster-name { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 4px; }
+@media (min-width: 60rem) {
+  .lineup { --tall: 21rem; overflow: visible; margin: 0; padding: 0; justify-content: center; }
+  .lineup li { flex: var(--s) 1 0; min-width: 0; transition: flex-grow 0.35s var(--ease); }
+  .lineup li:hover, .lineup li:focus-within { flex-grow: calc(var(--s) * 1.9); flex-basis: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .lineup li, .lineup img { transition: none; } }
+
+/* ---------- The tour ---------- */
+.tour { padding-bottom: var(--space-8); }
+.tour-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-3); }
+.tour-label { margin: 0; font-weight: var(--weight-bold); }
+.tour-body { display: grid; gap: var(--space-5); }
+.tour-stage {
+  --sq-r: 34px; position: relative; display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr); align-items: end; gap: var(--space-2);
+  min-height: 21rem; padding: var(--space-4) var(--space-3) var(--space-3); overflow: hidden;
+}
+.tour-figure { display: block; justify-self: center; width: auto; height: min(19rem, 52svh); max-width: 100%; object-fit: contain; object-position: bottom; }
+/* The bed itself: css/components.css (.bed-art) */
+.tour-bed { align-self: center; }
+
+.tour-panel { display: grid; gap: var(--space-3); align-content: start; }
+.tour-pose { border: 0; margin: 0 0 var(--space-2); padding: 0; min-width: 0; }
+.tour-pose legend { padding: 0; margin-bottom: var(--space-2); font-size: var(--step--1); font-weight: var(--weight-bold); }
+.tour-progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tour-progress li { height: 5px; border-radius: 3px; background: rgb(60 30 40 / 0.12); transition: background 0.3s var(--ease); }
+.tour-progress li.is-done { background: var(--text); }
+.tour-count { margin: 0; font-size: var(--step--1); color: var(--text-muted); }
+.tour-title { margin: 0; font-size: clamp(2rem, 1.4rem + 2.4vw, 3.2rem); font-weight: var(--weight-light); line-height: 1.02; letter-spacing: -0.015em; outline: none; animation: words-in 0.5s var(--ease) both; }
+.tour-text { margin: 0; max-width: 42ch; line-height: 1.5; animation: words-in 0.5s 0.08s var(--ease) both; }
+@keyframes words-in { from { opacity: 0; translate: 0 10px; } }
+.tour-panel.is-still .tour-title, .tour-panel.is-still .tour-text { animation: none; }
+.tour-price { margin: 0; font-weight: var(--weight-bold); }
+.tour-code { margin: 0; font-size: var(--step--1); }
+.tour-code a { font-weight: var(--weight-bold); letter-spacing: 0.04em; }
+.tour-ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.tour-nav { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-3); }
+.tour-nav .btn:disabled { opacity: 0.4; }
+@media (prefers-reduced-motion: reduce) {
+  .tour-title, .tour-text, .select-name, .select-type { animation: none; }
+}
+
+/* ---------- Wider phones and tablets ---------- */
+@media (min-width: 40rem) {
+  .select-stage { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
+  .select-build .bed3d { width: min(26vw, 14rem); }
+}
+
+/* ---------- Wide screens: a layout of their own ---------- */
+@media (min-width: 60rem) {
+  .select-stage { grid-template-columns: auto minmax(0, 1fr) minmax(0, 23rem); align-items: stretch; gap: var(--space-6); }
+  .select-hero { height: min(42rem, calc(100svh - var(--header-h) - 9rem)); min-height: 30rem; aspect-ratio: 9 / 16; }
+  .select-build .bed3d { width: min(13vw, 14rem); --lift: 30px; }
+  .select-panel { grid-column: auto; align-content: center; padding: var(--space-6) var(--space-5); }
+  .select-plate { inset: auto 20px 20px; }
+  .tour-body { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-7); align-items: center; min-height: calc(100svh - var(--header-h) - 8rem); }
+  .tour-stage { min-height: 34rem; padding: var(--space-6); grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr); }
+  .tour-figure { height: min(30rem, 62svh); }
+  .tour-bed .bed3d { width: min(17vw, 17rem); --lift: 30px; }
+  .tour-bed { gap: var(--space-6); }
+}
+
+/* Bed picker: Hybrid, Performance, Natural */
+.select-model .seg > span { flex-wrap: wrap; column-gap: 4px; row-gap: 0; padding-block: 6px; line-height: 1.2; }
+.select-model .seg small, .select-model .seg em { flex-basis: 100%; }
+.select-model .seg small { font-size: var(--step--2, 0.72rem); font-weight: 500; color: var(--text-muted); }
+.select-model .seg-best { font-style: normal; font-size: var(--step--2, 0.72rem); font-weight: var(--weight-bold); color: var(--color-mulberry, #8E2F5E); }
+.select-model { width: 100%; max-width: 420px; justify-self: center; border: 0; padding: 0; margin: 0; }
+.select-model legend { font-size: var(--step--1); color: var(--text-muted); text-align: center; width: 100%; margin-bottom: var(--space-2); }
+.select-line-name .is-code { display: inline; font-weight: 500; color: var(--text-muted); }
+.select-line-shape { font-size: var(--step--1); color: var(--text-muted); max-width: 30ch; }
+@media (max-width: 599px) {
+  .select-model .seg input:checked + span::before { display: none; }   /* the pressed mold shows the pick; the tick has no room */
+  .select-model .seg > span { padding-inline: 2px; font-size: 0.72rem; }
+  .select-model .seg small, .select-model .seg-best { font-size: 0.64rem; }
+}
+
+/* The cube bed: their side, true to size, firmer = darker (Patrick, 2026-11-30). It gets room of its own. */
+.select-cube { width: min(100%, 30rem); --in: 0.95cqi; }
+.select-cube .block-rig { bottom: 20cqi; }
+.select-cube-name { margin: 0; font-size: var(--step--1); color: var(--text-muted); text-align: center; }
+.tour-cube { width: min(100%, 34rem); --in: 0.95cqi; }
+.tour-bed { display: grid; justify-items: center; gap: var(--space-2); }
+/* ---------- Phones: the whole character select on one screen (Patrick, 2026-11-30) ----------
+   Like a game's player select: the sleeper on the left, their bed and what it is made of on the right,
+   all twelve bodies in one row under them, then the controls and the button. Nothing to scroll for.
+   The stage and the panel dissolve (display: contents) so every part sits on one grid. */
+@media (max-width: 39.99rem) {
+  .presets-page .crumbs { display: none; }
+  .select {
+    display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr) repeat(5, auto);
+    gap: 8px 10px; min-height: calc(100svh - var(--header-h)); padding-block: 8px 12px; overflow-x: visible;
+  }
+  .select[hidden] { display: none; }
+  .select-stage, .select-panel { display: contents; }
+  .select > *, .select-stage > *, .select-panel > * { grid-column: 1 / -1; min-width: 0; }
+  .select-intro { padding: 0; }
+  .select-intro h1 { font-size: 1.35rem; line-height: 1.1; letter-spacing: -0.01em; }
+  .select-intro .lede, .lineup-head, .select-match, .select-cube-name, .select-line-shape { display: none; }
+
+  .select-hero { --sq-r: 22px; grid-area: 2 / 1 / 4 / 5; aspect-ratio: auto; min-height: 13rem; }
+  .select-step { width: 26px; }
+  .select-step.is-prev { left: 0; }
+  .select-step.is-next { right: 0; }
+  .select-plate { inset: auto 8px 8px; }
+  .select-name { font-size: 1.3rem; }
+  .select-type { margin-top: 2px; font-size: 0.72rem; line-height: 1.2; }
+
+  .select-build { grid-area: 2 / 5 / 3 / -1; align-content: start; gap: 6px; padding: 0; }
+  .select-cube { width: 100%; margin-block: -14px -4px; }
+  .select-model legend, .select-panel .seg-group legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .select-model .seg-row { gap: 2px; padding: 3px; }
+  .select-model .seg > span { min-height: 40px; padding-block: 4px; }
+  .select-model .seg small { display: none; }
+  .select-line-name { font-size: 0.95rem; }
+  .select-line-name .num, .select-line-code { font-size: 0.75rem; }
+
+  .select-stats { grid-area: 3 / 5 / 4 / -1; align-self: end; gap: 6px; }
+  .select-stats .stat { grid-template-columns: 5.2rem minmax(0, 1fr); gap: 4px; }
+  .select-stats .stat:nth-child(-n + 2), .select-stats .stat.is-words { display: none; }   /* the sliders and the name plate already say these */
+  .select-stats .stat dt, .select-stats .stat dd { font-size: 0.66rem; line-height: 1.2; white-space: nowrap; }
+  .select-stats .stat dd { gap: 3px; }
+  .select-stats .stat-bar { height: 7px; }
+
+  /* All twelve bodies in one row, no sideways scroll: tap one to pick them */
+  .select > .lineup {
+    --tall: 4.3rem; grid-row: 4; height: calc(var(--tall) + 0.9rem); margin: 0; padding: 0; overflow: visible; scroll-snap-type: none;
+  }
+  .lineup li, .lineup li:hover, .lineup li:focus-within { flex: 1 1 0; min-width: 0; }
+  .lineup img { bottom: 0.7rem; }
+  .lineup .roster-card::before { bottom: 0.5rem; width: 1.6rem; height: 0.35rem; }
+  .lineup .roster-name { display: none; }
+  .lineup li:hover img, .lineup li:focus-within img { scale: 1; filter: saturate(0.8) brightness(0.97); }
+  .lineup .is-on img { scale: 1.16; filter: none; }
+  .lineup .is-on::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 14px; height: 4px; translate: -50% 0; border-radius: 2px; background: var(--text); }
+
+  .select-panel .seg-group { border: 0; margin: 0; padding: 0; }
+  .select-slider label { font-size: 0.72rem; }
+  .select-panel .seg-row { gap: 2px; padding: 3px; }
+  .select-panel .seg span { min-height: 38px; font-size: 0.8rem; }
+  .select-panel .seg input:checked + span::before { display: none; }
+  .select-stage .select-figure { grid-area: 5 / 1 / 6 / 5; }
+  .select-stage .select-pose { grid-area: 5 / 5 / 6 / -1; }
+  .select-slider { gap: 0; }
+  .select-slider:nth-of-type(1) { grid-area: 6 / 1 / 7 / 6; }
+  .select-slider:nth-of-type(2) { grid-area: 6 / 6 / 7 / -1; }
+  .select-slider input { height: 30px; }
+  .select-actions { grid-row: 7; flex-wrap: nowrap; align-items: center; gap: 8px; }
+  .select-actions .btn { flex: 1 1 0; min-width: 0; padding-inline: 10px; white-space: nowrap; }
+}
+/* Taller phones have room to say a little more beside the sleeper */
+@media (max-width: 39.99rem) and (min-height: 46rem) {
+  .select-line-shape { display: block; font-size: 0.75rem; }
+  .select-stats { align-self: start; }
+  .select-stats .stat.is-words { display: grid; }
+  .select-stats .stat.is-words dd { white-space: normal; }
+}
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  .select-build { grid-column: 1 / -1; }
+}
+@media (min-width: 60rem) {
+  /* wider than the page column, so the bed in the middle gets real room */
+  .select-stage { width: min(calc(100vw - 2 * var(--gutter)), 86rem); position: relative; left: 50%; translate: -50% 0; grid-template-columns: auto minmax(0, 1fr) minmax(0, 21rem); }
+  .select-hero { height: min(38rem, calc(100svh - var(--header-h) - 9rem)); }
+  .select-cube { width: 100%; }
+}
+@media (min-width: 60rem) { .select { overflow-x: visible; } }

@@ -1,0 +1,129 @@
+/* Inside the bed: one screen per part, base to top (tools/build-inside.mjs).
+   Each screen washes the full width in its part's color, its lines rise in one after another,
+   and its stills float as molded cards that sway left, then back, and drift as you scroll (--p from
+   js/inside/main.js). Squares and squircles only. Glass sits behind the cards, never over a face. */
+
+.inside-page main { overflow-x: clip; }
+/* Each screen fills the view under the header and the page snaps from one to the next (Patrick, 2026-11-29).
+   The "all of it" screen is taller than the view, so you scroll freely through it while its layers come apart. */
+html:has(> body.inside-page) { scroll-snap-type: y mandatory; scroll-padding-top: var(--header-h); }
+.inside-page .site-footer { scroll-snap-align: end; }
+
+.feat {
+  --p: 0.5;
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  align-content: center;
+  align-items: center;
+  min-height: calc(100svh - var(--header-h));
+  scroll-snap-align: start;
+  padding: var(--space-4) var(--gutter);
+  background:
+    radial-gradient(70% 55% at 50% 72%, color-mix(in srgb, var(--c) 26%, transparent), transparent 72%),
+    var(--bg);
+}
+.feat-text { display: grid; gap: var(--space-3); justify-items: start; max-width: 30rem; }
+.feat-text .eyebrow { display: inline-flex; align-items: center; margin: 0; }
+.feat h1, .feat h2, .feat-section h2 {
+  font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.6rem); font-weight: var(--weight-light); line-height: 1.02; letter-spacing: -0.02em; max-width: 13ch; margin: 0;
+}
+.feat h1 { font-size: clamp(2.6rem, 1.8rem + 3.4vw, 4.4rem); }
+.feat-body { margin: 0; max-width: 34ch; font-size: var(--step-0); line-height: 1.5; }
+
+/* Lines rise in one after the other */
+.feat .reveal, .feat-section .reveal { transition-delay: calc(var(--i, 0) * 120ms); }
+
+/* ---------- The floating gallery ---------- */
+.float { isolation: isolate; position: relative; width: min(100%, 44svh); max-width: 36rem; justify-self: center; aspect-ratio: 1 / 1; perspective: 1300px; }
+.float-ring { position: absolute; inset: 0; transform-style: preserve-3d; animation: float-sway 14s ease-in-out infinite alternate; }
+@keyframes float-sway { from { transform: rotateY(12deg) rotateX(2deg); } to { transform: rotateY(-16deg) rotateX(-1deg); } }
+.float-card {
+  --sq-r: 26px; position: absolute; margin: 0; padding: 8px; display: block;
+  transform: translate3d(0, calc((var(--p) - 0.5) * var(--drift)), var(--depth));
+  transition: transform 0.25s linear;
+}
+.float-card img, .float-art { --sq-r: 18px; display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+/* The big card, a small one up and behind, a small one down and in front */
+.float-card:nth-child(1) { --depth: 0px; --drift: -40px; left: 14%; top: 14%; width: 62%; z-index: 1; }
+.float-card:nth-child(2) { --depth: -90px; --drift: 70px; right: 0; top: 0; width: 38%; z-index: 0; }
+.float-card:nth-child(3) { --depth: 80px; --drift: -110px; left: 0; bottom: 2%; width: 36%; z-index: 2; }
+/* A wash of glass behind the cards, in the part's color */
+.float-glass { --a: 0.12; --sq-r: 22%; inset: 20% 6% 8% 22%; z-index: -1; filter: blur(1px); animation: float-glass 14s ease-in-out infinite alternate; }
+@keyframes float-glass { from { translate: -3% 2%; } to { translate: 4% -3%; } }
+
+/* Glass drawings inside a gallery card */
+.float-art { position: relative; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 10%, var(--bg)); border-radius: var(--sq-r); corner-shape: squircle; }
+.art-coils { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8%; width: 80%; align-items: end; }
+.coil { display: grid; gap: 14px; justify-items: center; }
+.coil-block { position: relative; display: block; width: 100%; aspect-ratio: 1; margin-top: 28%; }
+.coil-block .pane { --sq-r: 24%; }
+.coil small { font-size: clamp(0.6rem, 0.5rem + 0.4vw, 0.75rem); font-weight: var(--weight-bold); line-height: 1.1; text-align: center; min-height: 2.2em; }
+.art-lift { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; width: 54%; }
+.lift-cell { position: relative; aspect-ratio: 30 / 26.7; }
+.lift-cell .pane { --sq-r: 18%; }
+.lift-cell.is-lifted { translate: 26% -26%; rotate: 8deg; z-index: 1; }
+.lift-cell.is-lifted .pane { box-shadow: 0 22px 26px -12px rgb(90 40 50 / 0.45); }
+
+/* ---------- Two sides, three zones: the glass bed ---------- */
+.feat-art { position: relative; width: 100%; max-width: 30rem; justify-self: center; display: grid; place-items: center; padding-block: var(--space-5); }
+.feat-art .bed3d { width: 52%; }
+.art-zones { --lift: 30px; }
+.art-zones .bed-cell .pane { transition: transform 0.9s var(--ease); }
+.zone-list { display: flex; gap: var(--space-2); list-style: none; margin: var(--space-2) 0 0; padding: 0; flex-wrap: wrap; }
+.zone-list li { padding: 6px 14px; border-radius: 12px; corner-shape: squircle; background: color-mix(in srgb, var(--c) 22%, var(--bg)); font-size: var(--step--1); font-weight: var(--weight-bold); }
+
+/* ---------- All of it: the layers come apart as you scroll ---------- */
+.feat-section {
+  --open: 0;
+  position: relative; height: 240svh; scroll-snap-align: start;
+  background: radial-gradient(60% 40% at 50% 50%, color-mix(in srgb, var(--c) 22%, transparent), transparent 72%), var(--bg);
+}
+.section-stick {
+  position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); display: grid; align-content: center; gap: var(--space-4);
+  padding: var(--space-3) var(--gutter);
+}
+.art-section { --lift: calc(6px + var(--open) * 40px); width: 44%; }
+.feat-section .feat-art { padding-block: var(--space-7) 0; }
+.layer-list { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-2); }
+.layer-list li {
+  display: grid; grid-template-columns: 8rem 1fr; gap: var(--space-3); align-items: baseline; font-size: var(--step--1);
+  opacity: clamp(0.2, calc((var(--open) * 4 - var(--l) * 0.9) * 1), 1);
+}
+.layer-list strong { font-weight: var(--weight-bold); }
+
+/* ---------- Closing ---------- */
+.feat-close .feat-photo { --sq-r: 30px; display: block; padding: 8px; width: min(100%, 58svh); max-width: 40rem; justify-self: center; }
+.feat-close .feat-photo img { --sq-r: 22px; display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.feat-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-2); }
+
+/* ---------- Wide screens: words on one side, the part on the other, alternating ---------- */
+@media (min-width: 60rem) {
+  .feat {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--space-8);
+    padding-inline: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));
+    background:
+      radial-gradient(45% 60% at 72% 50%, color-mix(in srgb, var(--c) 28%, transparent), transparent 72%),
+      var(--bg);
+  }
+  .feat.is-flipped { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); background: radial-gradient(45% 60% at 28% 50%, color-mix(in srgb, var(--c) 28%, transparent), transparent 72%), var(--bg); }
+  .feat.is-flipped > :first-child { order: 2; }
+  .feat-text { gap: var(--space-4); }
+  .float { width: min(100%, 78svh); max-width: 44rem; }
+  .feat-art { max-width: 36rem; }
+  .section-stick {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; column-gap: var(--space-8);
+    padding-inline: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));
+  }
+  .art-section { --lift: calc(8px + var(--open) * 64px); width: 52%; }
+  .feat-section .feat-art { padding-block: var(--space-7) var(--space-4); }
+  .feat-art .bed3d { width: 58%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-ring, .float-glass { animation: none; }
+  .float-card { transform: translate3d(0, 0, var(--depth)); }
+  .feat-section { --open: 1 !important; height: auto; }
+  html:has(> body.inside-page) { scroll-snap-type: y proximity; }
+  .section-stick { position: static; height: auto; }
+}

@@ -1,0 +1,116 @@
+{%- liquid
+  assign tb_files = 'tb-base' | file_url | split: 'tb-base' | first
+-%}
+{{ 'tb-page-purecare.css' | asset_url | stylesheet_tag }}
+<script>document.body.className += " purecare-page";</script>
+<a class="skip-link" href="#main">Skip to the page</a>
+  
+  <main id="main">
+    <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / <span aria-current="page">Sheets by PureCare</span></nav>
+    <header class="pc-intro wrap">
+      <div>
+        <p class="pc-partner"><svg viewBox="0 0 471.62 120.56" width="113" height="29" role="img" aria-label="together bed"><use href="{{ tb_files }}logo.svg#wordmark"></use></svg><span aria-hidden="true">+</span><img class="partner-logo" src="{{ tb_files }}partners-purecare-logo.png" alt="PureCare" width="640" height="162" loading="lazy" decoding="async"></p>
+        <p class="eyebrow">Sheets by PureCare</p>
+        <h1>Sheets that suit <strong>both of you.</strong></h1>
+        <p class="lede">Our partner PureCare makes the sheets we put on every together bed. Run warm? Go cool. Like it cozy? Go soft. Each set is shown in the together bed sizes it comes in.</p>
+      </div>
+      <div class="pc-hero" aria-hidden="true">
+        <span class="pc-hero-card mold"><img src="{{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-03-800.webp" srcset="{{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-03-400.webp 400w, {{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-03-800.webp 800w, {{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-03-1200.webp 1200w" sizes="(min-width: 60rem) 22vw, 45vw" width="1000" height="1000" alt="" decoding="async" fetchpriority="high"></span><span class="pc-hero-card mold"><img src="{{ tb_files }}purecare-recovery-sheet-set-01-800.webp" srcset="{{ tb_files }}purecare-recovery-sheet-set-01-400.webp 400w, {{ tb_files }}purecare-recovery-sheet-set-01-800.webp 800w, {{ tb_files }}purecare-recovery-sheet-set-01-1200.webp 1200w" sizes="(min-width: 60rem) 22vw, 45vw" width="1000" height="1000" alt="" decoding="async" loading="lazy"></span><span class="pc-hero-card mold"><img src="{{ tb_files }}purecare-bamboo-rayon-sheet-set-01-800.webp" srcset="{{ tb_files }}purecare-bamboo-rayon-sheet-set-01-400.webp 400w, {{ tb_files }}purecare-bamboo-rayon-sheet-set-01-800.webp 800w, {{ tb_files }}purecare-bamboo-rayon-sheet-set-01-1200.webp 1200w" sizes="(min-width: 60rem) 22vw, 45vw" width="1000" height="1000" alt="" decoding="async" loading="lazy"></span>
+      </div>
+    </header>
+    
+    <form class="pc-filters wrap" aria-label="Feel" data-filters>
+      <fieldset class="pc-chips">
+        <legend class="visually-hidden">Feel</legend>
+        <label class="pill"><input type="radio" name="group" value="" checked> All</label>
+        <label class="pill"><input type="radio" name="group" value="cool"> Cooling</label>
+        <label class="pill"><input type="radio" name="group" value="soft"> Soft</label>
+      </fieldset>
+      <div class="pc-selects">
+        <label class="field"><span>Size</span>
+          <select name="size"><option value="">Any size</option><option>Queen</option><option>King</option><option>Twin XL</option></select></label>
+        <label class="field"><span>Sort</span>
+          <select name="sort"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label>
+      </div>
+      <p class="pc-count" role="status" data-count-template="Showing {n} of {total}" data-total="4">Showing 4 of 4</p>
+    </form>
+    <ol class="pc-grid wrap" data-grid>
+        <li class="pc-card mold" data-group="cool" data-sizes="Queen|King|Twin XL" data-price="219" data-order="0">
+          <a class="pc-tile" href="/products/refreshing-tencel-lyocell-sheet-set">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-01-800.webp" srcset="{{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-01-400.webp 400w, {{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-01-800.webp 800w, {{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Refreshing TENCEL™ Lyocell Sheet Set" decoding="async" fetchpriority="high">
+              <img class="pc-alt" src="{{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-02-800.webp" srcset="{{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-02-400.webp 400w, {{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-02-800.webp 800w, {{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Refreshing TENCEL™ Lyocell Sheet Set</strong>
+              <span class="pc-line">Silky sateen that stays cool and dry. Made for the one who runs warm.</span>
+              <span class="pc-dots" aria-label="Colors: Light Blue, Dove Grey, Celestial Blue, White"><i style="--dot:#C9D6E6" title="Light Blue"></i><i style="--dot:#BDBBBE" title="Dove Grey"></i><i style="--dot:#9DB3CF" title="Celestial Blue"></i><i style="--dot:#FBFAF8" title="White"></i></span>
+              <span class="pc-price"><span>From</span> <b class="num">$219</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="cool" data-sizes="Queen|King" data-price="149.97" data-order="1">
+          <a class="pc-tile" href="/products/recovery-sheet-set">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-recovery-sheet-set-01-800.webp" srcset="{{ tb_files }}purecare-recovery-sheet-set-01-400.webp 400w, {{ tb_files }}purecare-recovery-sheet-set-01-800.webp 800w, {{ tb_files }}purecare-recovery-sheet-set-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Recovery Sheet Set" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-recovery-sheet-set-02-800.webp" srcset="{{ tb_files }}purecare-recovery-sheet-set-02-400.webp 400w, {{ tb_files }}purecare-recovery-sheet-set-02-800.webp 800w, {{ tb_files }}purecare-recovery-sheet-set-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Recovery Sheet Set</strong>
+              <span class="pc-line">Celliant fibers in a smooth weave, for nights that help you bounce back.</span>
+              <span class="pc-dots" aria-label="Colors: Sand, Ivory, Dove Gray, Sage"><i style="--dot:#D9CBB6" title="Sand"></i><i style="--dot:#F3EBDC" title="Ivory"></i><i style="--dot:#BDBBBE" title="Dove Gray"></i><i style="--dot:#B5BFA4" title="Sage"></i></span>
+              <span class="pc-price"><span>From</span> <b class="num">$149.97</b></span>
+              <span class="pc-sizes">Queen, King</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="soft" data-sizes="Queen|King|Twin XL" data-price="199.99" data-order="2">
+          <a class="pc-tile" href="/products/bamboo-rayon-sheet-set">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-bamboo-rayon-sheet-set-01-800.webp" srcset="{{ tb_files }}purecare-bamboo-rayon-sheet-set-01-400.webp 400w, {{ tb_files }}purecare-bamboo-rayon-sheet-set-01-800.webp 800w, {{ tb_files }}purecare-bamboo-rayon-sheet-set-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Bamboo Rayon Sheet Set" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-bamboo-rayon-sheet-set-02-800.webp" srcset="{{ tb_files }}purecare-bamboo-rayon-sheet-set-02-400.webp 400w, {{ tb_files }}purecare-bamboo-rayon-sheet-set-02-800.webp 800w, {{ tb_files }}purecare-bamboo-rayon-sheet-set-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Bamboo Rayon Sheet Set</strong>
+              <span class="pc-line">Rayon from bamboo woven with long-staple cotton. Soft from the first night.</span>
+              <span class="pc-dots" aria-label="Colors: Dove Gray, Sage, Lilac, Ivory, Sand, Midnight"><i style="--dot:#BDBBBE" title="Dove Gray"></i><i style="--dot:#B5BFA4" title="Sage"></i><i style="--dot:#C9BBD9" title="Lilac"></i><i style="--dot:#F3EBDC" title="Ivory"></i><i style="--dot:#D9CBB6" title="Sand"></i><i style="--dot:#2E3445" title="Midnight"></i></span>
+              <span class="pc-price"><span>From</span> <b class="num">$199.99</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="soft" data-sizes="Queen|King|Twin XL" data-price="164.99" data-order="3">
+          <a class="pc-tile" href="/products/soft-touch-tencel-modal-sheet-set">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-01-800.webp" srcset="{{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-01-400.webp 400w, {{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-01-800.webp 800w, {{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Soft Touch TENCEL™ Modal Sheet Set" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-02-800.webp" srcset="{{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-02-400.webp 400w, {{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-02-800.webp 800w, {{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Soft Touch TENCEL™ Modal Sheet Set</strong>
+              <span class="pc-line">Modal and long-staple cotton. The cozy one.</span>
+              <span class="pc-dots" aria-label="Colors: Ivory, Clay, Moss, Light Blue, Midnight"><i style="--dot:#F3EBDC" title="Ivory"></i><i style="--dot:#C9A08A" title="Clay"></i><i style="--dot:#8E9677" title="Moss"></i><i style="--dot:#C9D6E6" title="Light Blue"></i><i style="--dot:#2E3445" title="Midnight"></i></span>
+              <span class="pc-price"><span>From</span> <b class="num">$164.99</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+    </ol>
+    <p class="pc-none wrap" data-none hidden>Nothing matches. Try another size or feel.</p>
+    <section class="pc-close wrap">
+      <div class="well">
+        <h2>Feel them <strong>before you choose.</strong></h2>
+        <p>Every together bed store has PureCare sheets, pillows and protectors on the beds.</p>
+        <div class="pc-actions">
+          <a class="btn" href="/pages/stores">Feel them in a store</a>
+          <a class="btn btn-quiet" href="{{ routes.collections_url }}/pillows"><strong>Pillows</strong>&nbsp;A pillow for each side.</a>
+        </div>
+        <p class="pc-note">Made by our partner PureCare. Prices are PureCare&#39;s on purecare.com and may change.</p>
+      </div>
+    </section>
+  </main>
+<script type="module" src="{{ 'tb-purecare-listing.js' | asset_url }}"></script>

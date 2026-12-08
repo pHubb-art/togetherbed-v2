@@ -4,6 +4,7 @@
  */
 import { setupGallery } from "../shared/gallery.js";
 import { addLine } from "../shared/cart-store.js";
+import { siteUrl } from "../shared/paths.js";
 
 const form = document.querySelector(".pdp-buy");
 const product = JSON.parse(form.dataset.product);
@@ -27,7 +28,7 @@ form.addEventListener("submit", event => {
   const option = [picked("size"), picked("color"), picked("fill")].filter(Boolean).join(", ");
   addLine({ key: `${product.h}|${option}`, kind: "purecare", name: product.name, option, price: product.prices[priceKey()], url: product.url, image: product.image },
     Number(picked("quantity")) || 1);
-  toast.innerHTML = `Added to your cart. <a href="../../cart/">See cart</a>`;
+  toast.innerHTML = `Added to your cart. <a href="${siteUrl("cart/")}">See cart</a>`;
   toast.hidden = false;
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => { toast.hidden = true; }, 3600);

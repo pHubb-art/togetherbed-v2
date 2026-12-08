@@ -1,0 +1,192 @@
+/* =========================================================
+   Customize your own (configure/): the bed built by hand, one card at a time.
+   Written by tools/build-configure.mjs, drawn by js/configure/main.js.
+
+   Phones    the bed stays pinned under the header with the price under it; the card sits below.
+             With a partner, two tabs choose whose card is showing.
+   Desktop   the bed on the left, the card on its right. With a partner a second card opens beside
+             the first (on narrower screens the tabs choose, as on phones).
+   The card  two faces back to back. Moving to another step turns the card over to its other face.
+   The bed's own styles (.block-bed) are in css/pages/fit.css.
+   ========================================================= */
+.cz-page { background: var(--bg); }
+.cz { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 var(--gutter) var(--space-7); }
+.cz-noscript { padding: var(--space-5) 0; }
+
+/* ---------- Phones: bed and price pinned, cards below ---------- */
+.cz-side { display: contents; }
+.cz-art { order: 1; position: sticky; top: var(--header-h); z-index: 3; display: grid; place-items: center; height: 31svh; margin-inline: calc(var(--gutter) * -1); background: var(--bg); overflow: hidden; }
+.cz-bed { width: 100%; }
+.cz-art .bb-stage { width: min(78%, 37svh); }
+.cz-art .block-bed { gap: 0; }
+.cz-price { order: 2; position: sticky; top: calc(var(--header-h) + 31svh); z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-inline: calc(var(--gutter) * -1); padding: var(--space-2) var(--gutter) var(--space-3); background: var(--bg); box-shadow: 0 10px 18px -12px rgb(90 40 50 / 0.35); }
+.cz-price p { margin: 0; display: grid; }
+.cz-price-what b { font-weight: 800; }
+.cz-price-what span, .cz-price-now span { font-size: var(--step--1); color: var(--text-muted); }
+.cz-price-now { text-align: right; }
+.cz-price-now b { font-size: var(--step-1); font-weight: 800; line-height: 1.1; }
+.cz-price-now b.is-tick { animation: cz-tick 0.5s var(--ease); }
+@keyframes cz-tick { 0% { translate: 0 0.5em; opacity: 0; } }
+.cz-price-now b.is-tick[data-dir="down"] { animation-name: cz-tick-down; }
+@keyframes cz-tick-down { 0% { translate: 0 -0.5em; opacity: 0; } }
+.cz-tabs { order: 3; margin-top: var(--space-4); }
+.cz-tabs[hidden] { display: none; }
+.cz-panels { order: 4; margin-top: var(--space-4); display: grid; gap: var(--space-5); }
+.cz-foot { order: 5; margin-top: var(--space-5); display: grid; gap: var(--space-4); }
+.cz.has-partner .cz-panel:not(.is-showing) { display: none; }
+
+/* ---------- The card: two faces, turned over to change step ---------- */
+.cz-panel { perspective: 1800px; min-width: 0; scroll-margin-top: calc(var(--header-h) + 31svh + 5.5rem); }
+.cz-panel[hidden] { display: none; }
+.cz-flip { display: grid; transform-style: preserve-3d; transform: rotateY(calc(var(--turn, 0) * 180deg)); transition: transform 0.6s cubic-bezier(0.3, 0.1, 0.2, 1); }
+.cz-face { grid-area: 1 / 1; min-width: 0; --sq-r: 28px; padding: var(--space-5) var(--space-4); backface-visibility: hidden; -webkit-backface-visibility: hidden; display: grid; gap: var(--space-4); align-content: start; }
+.cz-face-b { transform: rotateY(180deg); }
+.cz-face.is-away { visibility: hidden; height: 0; padding-block: 0; overflow: hidden; }
+.cz-face > * { margin: 0; }
+
+.cz-eyebrow { font-size: var(--step--1); font-weight: 800; }
+.cz-title { font-size: var(--step-2); line-height: 1.02; font-weight: 400; letter-spacing: -0.01em; outline: none; }
+.cz-title strong { font-weight: 800; }
+.cz-lede { color: var(--text); max-width: 46ch; }
+.cz-choice strong { display: flex; align-items: center; gap: 0.5em; }
+.cz-choice .cz-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.cz-add { font-weight: 800; color: var(--text); }
+.cz-rec, .cz-add { font-size: var(--step--1); }
+.cz-rec { padding: 1px 8px; border-radius: 7px; corner-shape: squircle; background: var(--text); color: var(--on-accent); font-weight: 700; }
+.cz-swatch { flex: none; width: 1.05em; height: 1.05em; border-radius: 28%; corner-shape: squircle; background: var(--c); box-shadow: inset 0 0 0 1px rgb(35 31 32 / 0.22); }
+.cz-start { min-height: 68px; }
+.cz-start strong { font-weight: 700; }
+.cz-unsure { font-size: var(--step--1); }
+.cz-unsure a, .cz-finish-links a { font-weight: 800; }
+.cz-name input { max-width: 16rem; }
+.cz-backlink, .cz-toggle, .cz-change { justify-self: start; padding: 0; min-height: 44px; border: 0; background: none; font: inherit; font-size: var(--step--1); font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cz-backlink { text-decoration: none; }
+
+/* Whose card it is and which step */
+.cz-head { display: grid; gap: var(--space-3); }
+.cz-who { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.5em; font-size: var(--step--1); }
+.cz-who span { color: var(--text-muted); }
+.cz-side-dot { align-self: center; width: 0.8em; height: 0.8em; border-radius: 28%; corner-shape: squircle; background: #F7A980; }
+.cz-side-dot[data-side="1"] { background: #F09BB8; }
+.cz-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; }
+.cz-steps button { width: 100%; min-height: 44px; padding: 6px 2px; border: 0; border-top: 3px solid var(--line); background: none; font: inherit; font-size: var(--step--1); color: var(--text-muted); text-align: left; cursor: pointer; }
+.cz-steps button span { margin-right: 0.4em; font-variant-numeric: tabular-nums; }
+.cz-steps button.is-done { border-color: var(--text); color: var(--text); }
+.cz-steps button[aria-current] { border-color: var(--text); color: var(--text); font-weight: 800; }
+.cz-nav { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); margin-top: var(--space-2); }
+
+/* Zone by zone: one molded row per zone, head to toe */
+.cz-zones { display: grid; gap: var(--space-3); }
+.cz-zone legend, .cz-all legend, .cz-size legend { margin-bottom: 6px; }
+.cz-all { padding-top: var(--space-3); border-top: 1px solid var(--line); }
+.cz-zone-price { font-size: var(--step--1); color: var(--text-muted); }
+.cz-dot { width: 7px; height: 7px; flex: none; border-radius: 28%; corner-shape: squircle; background: var(--text); }
+.cz-zones:has(.cz-dot)::after { content: "■  Recommended"; font-size: var(--step--1); color: var(--text-muted); }
+.cz-note { padding: var(--space-3) var(--space-4); border-left: 3px solid var(--text); font-size: var(--step--1); }
+
+/* The people to start from */
+.cz-people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.cz-person { grid-template-columns: 1fr; justify-items: center; gap: 2px; padding: var(--space-2) 4px var(--space-3); text-align: center; min-height: 0; }
+.cz-person img { width: auto; height: 6.2rem; object-fit: contain; }
+.cz-person strong { grid-column: 1; font-weight: 700; }
+.cz-person span { grid-column: 1; font-size: 0.75rem; line-height: 1.2; }
+
+/* Done: what this side is made of */
+.cz-summary { display: grid; }
+.cz-summary div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; border-top: 1px solid var(--line); }
+.cz-summary dt { font-size: var(--step--1); color: var(--text-muted); }
+.cz-summary dd { margin: 0; font-weight: 700; }
+
+/* Under the bed: a partner, and the finished bed */
+.cz-partner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); font-size: var(--step--1); color: var(--text-muted); }
+.cz-finish { --sq-r: 24px; display: grid; gap: var(--space-3); padding: var(--space-5) var(--space-4); }
+.cz-finish > * { margin: 0; }
+.cz-pattern { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.cz-pattern a { white-space: nowrap; font-size: var(--step-1); font-weight: 800; letter-spacing: 0.04em; text-decoration: none; }
+.cz-pattern-note, .cz-waiting { font-size: var(--step--1); color: var(--text-muted); margin: 0; }
+.cz-finish-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin: 0; font-size: var(--step--1); }
+
+/* ---------- Desktop: bed left, card right ---------- */
+@media (min-width: 60rem) {
+  .cz { grid-template-columns: minmax(0, 1fr) minmax(0, 28rem); column-gap: var(--space-7); max-width: var(--page-max); margin-inline: auto; padding-block: var(--space-5) var(--space-8); align-items: start; }
+  .cz-side { display: grid; align-content: start; gap: var(--space-4); position: sticky; top: calc(var(--header-h) + var(--space-4)); grid-row: 1 / span 2; }
+  .cz-art { position: static; height: auto; margin: 0; padding-top: var(--space-5); overflow: visible; }
+  .cz-panel { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
+  .cz-art .bb-stage { width: min(92%, 40rem, 52svh); }
+  .cz-art .block-bed { margin-top: 0; gap: var(--space-2); }
+  .cz-price { position: static; margin: 0; padding: var(--space-4) 0 0; border-top: 1px solid var(--line); box-shadow: none; align-items: end; }
+  .cz-price-what b { font-size: var(--step-1); }
+  .cz-price-now b { font-size: var(--step-2); }
+  .cz-foot { margin: 0; }
+  .cz-finish { padding: var(--space-4) var(--space-5); }
+  .cz-tabs { grid-column: 2; margin: 0 0 var(--space-4); }
+  .cz-panels { grid-column: 2; margin: 0; }
+  .cz-face { padding: var(--space-6) var(--space-5); }
+  .cz-people { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* Wide screens with a partner: both cards on screen, side by side, and the tabs are not needed */
+@media (min-width: 85rem) {
+  .cz.has-partner { grid-template-columns: minmax(20rem, 1fr) minmax(0, 46rem); column-gap: var(--space-6); max-width: min(100%, 100rem); }
+  .cz.has-partner .cz-panels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+  .cz.has-partner .cz-panel:not(.is-showing) { display: block; }
+  .cz.has-partner .cz-tabs { display: none; }
+  .cz.has-partner .cz-face { padding: var(--space-5) var(--space-4); }
+  .cz.has-partner .cz-title { font-size: var(--step-1); line-height: 1.1; }
+  .cz.has-partner .cz-people { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cz.has-partner .cz-panel.is-showing .cz-face:not(.is-away) { outline: 2px solid var(--text); outline-offset: -2px; border-radius: 28px; corner-shape: squircle; }
+}
+@media (prefers-reduced-motion: reduce) { .cz-flip { transition: none; } .cz-price-now b.is-tick { animation: none; } }
+.cz-size-note { margin: var(--space-2) 0 0; font-size: var(--step--1); color: var(--text-muted); line-height: 1.4; }
+
+/* ---------- Round two (Patrick, 2026-12-02) ---------- */
+/* Before a path is picked there is no bed and no price: only the card, in the middle */
+.cz:not(.is-started) .cz-art, .cz:not(.is-started) .cz-price { display: none; }
+/* Small squircle buttons, where underlined links used to be */
+.cz-chip { --sq-r: 13px; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-4); border: 0; border-radius: 13px; corner-shape: squircle; background: rgb(255 255 255 / 0.6); box-shadow: 3px 3px 8px var(--soft-lo, rgb(120 90 80 / 0.18)), -3px -3px 8px var(--soft-hi, rgb(255 255 255 / 0.9)); font: inherit; font-size: var(--step--1); font-weight: 700; color: inherit; text-decoration: none; cursor: pointer; transition: translate 0.15s, box-shadow 0.15s; }
+.cz-chip:hover { translate: 0 -1px; }
+.cz-chip:active { translate: 0 1px; box-shadow: inset 2px 2px 5px var(--soft-lo, rgb(120 90 80 / 0.18)); }
+.cz-chips { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+/* Zone questions */
+.cz-zone legend { font-size: var(--step-0); font-weight: 700; line-height: 1.25; }
+.cz-all { padding: var(--space-3) var(--space-4) var(--space-4); border: 0; border-top: 0; border-radius: 18px; corner-shape: squircle; background: rgb(255 255 255 / 0.45); }
+.cz-all legend { float: left; width: 100%; padding: 0; font-size: var(--step--1); font-weight: 700; }
+.cz-all .seg-row { clear: both; }
+/* Each zone, with its picks and a foam swap */
+.cz-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.cz-top-row > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+.cz-shared { font-size: var(--step--1); color: var(--text-muted); }
+.cz-each { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.cz-each-zone { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-4); align-items: center; padding: var(--space-3) var(--space-4) var(--space-4); border-radius: 20px; corner-shape: squircle; background: rgb(255 255 255 / 0.45); }
+.cz-each-zone h3 { display: inline-flex; align-items: center; gap: 8px; font-size: var(--step-0); font-weight: 800; }
+.cz-each-zone dl { margin: 0; display: flex; gap: var(--space-4); font-size: var(--step--1); }
+.cz-each-zone dl div { display: grid; text-align: right; }
+.cz-each-zone dt { color: var(--text-muted); font-size: 0.72rem; }
+.cz-each-zone dd { margin: 0; font-weight: 700; }
+.cz-swap { grid-column: 1 / -1; }
+.cz-swap legend { margin-bottom: 4px; font-size: 0.72rem; color: var(--text-muted); }
+.cz-swap .seg span { font-size: var(--step--1); }
+@media (min-width: 62rem) {
+  .cz:not(.is-started) { grid-template-columns: minmax(0, 40rem); justify-content: center; }
+  .cz:not(.is-started) .cz-side { position: static; grid-row: 2; }
+}
+
+/* ---------- The real bed, at the end ----------
+   Once the build is done the glass bed gives way to the real one (js/configure/real-bed.js), in the same place.
+   Under it: which of the two is showing, "Look inside", and the color key while it is open. */
+@media (min-width: 60rem) { .cz-art { position: relative; top: auto; } }   /* on phones it is already pinned (sticky) */
+.cz-real { position: absolute; inset: 0; }
+.cz-real[hidden] { display: none; }
+.cz-real canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; outline-offset: -4px; animation: cz-real-in 0.7s var(--ease) both; }
+.cz-real canvas:active { cursor: grabbing; }
+@keyframes cz-real-in { from { opacity: 0; } }
+.cz-bed { transition: opacity 0.6s var(--ease); }
+.shows-real .cz-bed { opacity: 0; pointer-events: none; }
+.cz-view { order: 2; position: relative; z-index: 4; display: grid; justify-items: center; gap: var(--space-3); padding-block: var(--space-3); }
+.cz-view[hidden] { display: none; }
+.cz-view .seg-row { width: min(100%, 22rem); }
+.cz-view-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2) var(--space-4); margin: 0; }
+.cz-view-note { margin: 0; font-size: var(--step--1); color: var(--text-muted); }
+.cz-key { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: var(--step--1); }
+.cz-key li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-4); }
+.cz-key b { min-width: 4.5rem; }
+.cz-key span { display: inline-flex; align-items: center; gap: 6px; }

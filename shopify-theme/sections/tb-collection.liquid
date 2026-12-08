@@ -1,0 +1,14 @@
+{%- case collection.handle -%}
+  {%- when 'sheets' -%}{%- render 'tb-collection-sheets' -%}
+  {%- when 'pillows' -%}{%- render 'tb-collection-pillows' -%}
+  {%- when 'protectors' -%}{%- render 'tb-collection-protectors' -%}
+  {%- when 'all' -%}{%- render 'tb-collection-all' -%}
+  {%- else -%}{%- render 'tb-collection-plain', collection: collection -%}
+{%- endcase -%}
+{% schema %}
+{
+  "name": "Collection",
+  "tag": "div",
+  "class": "tb-section"
+}
+{% endschema %}

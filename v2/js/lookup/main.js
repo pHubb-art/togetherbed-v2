@@ -11,6 +11,7 @@ import { modelTagHtml } from "../shared/model-tag.js";
 import { patternQrSvg } from "../shared/pattern-qr.js";
 import { bedArtHtml } from "../shared/bed-art.js";
 import { addLine } from "../shared/cart-store.js";
+import { siteUrl } from "../shared/paths.js";
 
 const data = JSON.parse(document.getElementById("lookup-data").textContent);
 const { text } = data, words = text.result, toRoot = "../";
@@ -61,9 +62,9 @@ function render(bed, { animate = true } = {}) {
         </div>
         <div class="btn-row">
           <button class="btn" type="button" data-add>${escape(words.add)}</button>
-          <a class="btn btn-quiet" href="${toRoot}stores/">${escape(words.store)}</a>
+          <a class="btn btn-quiet" href="${siteUrl("stores/")}">${escape(words.store)}</a>
           <button class="btn btn-quiet" type="button" data-save-pdf>${escape(words.save)}</button>
-          <a class="btn btn-quiet" href="${toRoot}beds/${line.slug}/">${escape(fill(words.see, { line: line.name }))}</a>
+          <a class="btn btn-quiet" href="${siteUrl(`beds/${line.slug}/`)}">${escape(fill(words.see, { line: line.name }))}</a>
         </div>
         <figure class="lookup-qr"><span class="lookup-qr-art" data-qr></span><figcaption><strong class="num">${escape(pattern)}</strong><span>${escape(words.qr)}</span></figcaption></figure>
         <p class="field-hint">${escape(words.staff)}</p>
@@ -84,7 +85,7 @@ async function savePdf(button) {
   const foams = index => bed.foams[solo ? 0 : index];
   button.disabled = true;
   try {
-    const [{ printSheet }, copy] = await Promise.all([import("../shared/fit-sheet.js"), fetch(new URL(`${toRoot}data/copy.json`, location.href)).then(reply => reply.json())]);
+    const [{ printSheet }, copy] = await Promise.all([import("../shared/fit-sheet.js"), fetch(siteUrl("data/copy.json")).then(reply => reply.json())]);
     await printSheet({ names: solo ? [words.one] : words.sides, anonymous: true, solo, model: bed.line, top: bed.top, size: bed.size, code: pattern, store: null,
       sides: sides.map((side, index) => ({ support: side.support, comfort: side.comfort, foams: foams(index) })) },
       { toRoot, words: copy.fit.sheet, qr: code => patternQrSvg(code, { toRoot }) });
@@ -126,7 +127,7 @@ result.addEventListener("click", event => {
   });
   let toast = document.querySelector(".toast");
   if (!toast) { toast = document.createElement("div"); toast.className = "toast"; toast.setAttribute("role", "status"); document.body.append(toast); }
-  toast.innerHTML = `${escape(words.added)} <a href="${toRoot}cart/">${escape(words.seeCart)}</a>`;
+  toast.innerHTML = `${escape(words.added)} <a href="${siteUrl("cart/")}">${escape(words.seeCart)}</a>`;
   toast.hidden = false;
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => { toast.hidden = true; }, 4200);

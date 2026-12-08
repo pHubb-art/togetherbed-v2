@@ -1,0 +1,1 @@
+var o="tbv2-";function s(t,e){try{sessionStorage.setItem(o+t,JSON.stringify(e))}catch{}}function n(t,e){try{let r=sessionStorage.getItem(o+t);return r?JSON.parse(r):e}catch{return e}}function a(t){try{sessionStorage.removeItem(o+t)}catch{}}export{s as a,n as b,a as c};

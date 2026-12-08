@@ -1,0 +1,116 @@
+{%- liquid
+  assign tb_files = 'tb-base' | file_url | split: 'tb-base' | first
+-%}
+{{ 'tb-page-purecare.css' | asset_url | stylesheet_tag }}
+<script>document.body.className += " purecare-page";</script>
+<a class="skip-link" href="#main">Skip to the page</a>
+  
+  <main id="main">
+    <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / <span aria-current="page">Mattress protectors by PureCare</span></nav>
+    <header class="pc-intro wrap">
+      <div>
+        <p class="pc-partner"><svg viewBox="0 0 471.62 120.56" width="113" height="29" role="img" aria-label="together bed"><use href="{{ tb_files }}logo.svg#wordmark"></use></svg><span aria-hidden="true">+</span><img class="partner-logo" src="{{ tb_files }}partners-purecare-logo.png" alt="PureCare" width="640" height="162" loading="lazy" decoding="async"></p>
+        <p class="eyebrow">Mattress protectors by PureCare</p>
+        <h1>Protect what you <strong>built together.</strong></h1>
+        <p class="lede">A thin, washable layer between you and the bed you tuned for both of you. It keeps out spills, sweat, dust mites and allergens, and you will hardly know it is there.</p>
+      </div>
+      <div class="pc-hero" aria-hidden="true">
+        <span class="pc-hero-card mold"><img src="{{ tb_files }}purecare-cooling-mattress-protector-03-800.webp" srcset="{{ tb_files }}purecare-cooling-mattress-protector-03-400.webp 400w, {{ tb_files }}purecare-cooling-mattress-protector-03-800.webp 800w, {{ tb_files }}purecare-cooling-mattress-protector-03-1200.webp 1200w" sizes="(min-width: 60rem) 22vw, 45vw" width="1000" height="1000" alt="" decoding="async" fetchpriority="high"></span><span class="pc-hero-card mold"><img src="{{ tb_files }}purecare-cooling-warming-mattress-protector-01-800.webp" srcset="{{ tb_files }}purecare-cooling-warming-mattress-protector-01-400.webp 400w, {{ tb_files }}purecare-cooling-warming-mattress-protector-01-800.webp 800w, {{ tb_files }}purecare-cooling-warming-mattress-protector-01-1200.webp 1200w" sizes="(min-width: 60rem) 22vw, 45vw" width="1000" height="1000" alt="" decoding="async" loading="lazy"></span><span class="pc-hero-card mold"><img src="{{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-01-800.webp" srcset="{{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-01-400.webp 400w, {{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-01-800.webp 800w, {{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-01-1200.webp 1200w" sizes="(min-width: 60rem) 22vw, 45vw" width="1000" height="1000" alt="" decoding="async" loading="lazy"></span>
+      </div>
+    </header>
+    
+    <form class="pc-filters wrap" aria-label="Feel" data-filters>
+      <fieldset class="pc-chips">
+        <legend class="visually-hidden">Feel</legend>
+        <label class="pill"><input type="radio" name="group" value="" checked> All</label>
+        <label class="pill"><input type="radio" name="group" value="cool"> Cooling</label>
+        <label class="pill"><input type="radio" name="group" value="natural"> Natural</label>
+      </fieldset>
+      <div class="pc-selects">
+        <label class="field"><span>Size</span>
+          <select name="size"><option value="">Any size</option><option>Queen</option><option>King</option><option>Twin XL</option></select></label>
+        <label class="field"><span>Sort</span>
+          <select name="sort"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label>
+      </div>
+      <p class="pc-count" role="status" data-count-template="Showing {n} of {total}" data-total="4">Showing 4 of 4</p>
+    </form>
+    <ol class="pc-grid wrap" data-grid>
+        <li class="pc-card mold" data-group="cool" data-sizes="Queen|King|Twin XL" data-price="149.99" data-order="0">
+          <a class="pc-tile" href="/products/cooling-mattress-protector">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-cooling-mattress-protector-01-800.webp" srcset="{{ tb_files }}purecare-cooling-mattress-protector-01-400.webp 400w, {{ tb_files }}purecare-cooling-mattress-protector-01-800.webp 800w, {{ tb_files }}purecare-cooling-mattress-protector-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Cooling Mattress Protector" decoding="async" fetchpriority="high">
+              <img class="pc-alt" src="{{ tb_files }}purecare-cooling-mattress-protector-02-800.webp" srcset="{{ tb_files }}purecare-cooling-mattress-protector-02-400.webp 400w, {{ tb_files }}purecare-cooling-mattress-protector-02-800.webp 800w, {{ tb_files }}purecare-cooling-mattress-protector-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Cooling Mattress Protector</strong>
+              <span class="pc-line">Cooling fibers pull heat away all night, under a waterproof barrier you cannot hear.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$149.99</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="cool" data-sizes="Queen|King|Twin XL" data-price="169.99" data-order="1">
+          <a class="pc-tile" href="/products/cooling-warming-mattress-protector">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-cooling-warming-mattress-protector-01-800.webp" srcset="{{ tb_files }}purecare-cooling-warming-mattress-protector-01-400.webp 400w, {{ tb_files }}purecare-cooling-warming-mattress-protector-01-800.webp 800w, {{ tb_files }}purecare-cooling-warming-mattress-protector-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Cooling or Warming Mattress Protector" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-cooling-warming-mattress-protector-02-800.webp" srcset="{{ tb_files }}purecare-cooling-warming-mattress-protector-02-400.webp 400w, {{ tb_files }}purecare-cooling-warming-mattress-protector-02-800.webp 800w, {{ tb_files }}purecare-cooling-warming-mattress-protector-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Cooling or Warming Mattress Protector</strong>
+              <span class="pc-line">Cooling on one face, warming on the other. Flip it with the seasons.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$169.99</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="cool" data-sizes="Queen|King|Twin XL" data-price="149.99" data-order="2">
+          <a class="pc-tile" href="/products/refreshing-tencel-lyocell-mattress-protector">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-01-800.webp" srcset="{{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-01-400.webp 400w, {{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-01-800.webp 800w, {{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Refreshing TENCEL™ Lyocell Mattress Protector" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-02-800.webp" srcset="{{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-02-400.webp 400w, {{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-02-800.webp 800w, {{ tb_files }}purecare-refreshing-tencel-lyocell-mattress-protector-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Refreshing TENCEL™ Lyocell Mattress Protector</strong>
+              <span class="pc-line">Soft TENCEL Lyocell that stays cool to the touch, and quiet.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$149.99</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="natural" data-sizes="Queen|King|Twin XL" data-price="199.99" data-order="3">
+          <a class="pc-tile" href="/products/dr-weil-signature-5-sided-mattress-protector">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-01-800.webp" srcset="{{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-01-400.webp 400w, {{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-01-800.webp 800w, {{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Dr. Weil Signature 5-Sided Mattress Protector" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-02-800.webp" srcset="{{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-02-400.webp 400w, {{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-02-800.webp 800w, {{ tb_files }}purecare-dr-weil-signature-5-sided-mattress-protector-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Dr. Weil Signature 5-Sided Mattress Protector</strong>
+              <span class="pc-line">Woven cotton and wool, so soft you forget it is there.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$199.99</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+    </ol>
+    <p class="pc-none wrap" data-none hidden>Nothing matches. Try another size or feel.</p>
+    <section class="pc-close wrap">
+      <div class="well">
+        <h2>Feel them <strong>before you choose.</strong></h2>
+        <p>Every together bed store has PureCare sheets, pillows and protectors on the beds.</p>
+        <div class="pc-actions">
+          <a class="btn" href="/pages/stores">Feel them in a store</a>
+          <a class="btn btn-quiet" href="{{ routes.collections_url }}/sheets"><strong>Sheets</strong>&nbsp;Sheets that suit both of you.</a>
+        </div>
+        <p class="pc-note">Made by our partner PureCare. Prices are PureCare&#39;s on purecare.com and may change.</p>
+      </div>
+    </section>
+  </main>
+<script type="module" src="{{ 'tb-purecare-listing.js' | asset_url }}"></script>

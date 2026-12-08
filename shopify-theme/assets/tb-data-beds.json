@@ -1,0 +1,233 @@
+{
+  "_cms": "Wix collection: Beds. Editors can rename pre-builds, change copy and prices without code. Names, prices and zone layouts are SAMPLES until the product team confirms them.",
+  "feels": [
+    {
+      "id": "plush",
+      "label": "Plush",
+      "shape": "plush",
+      "digit": 3,
+      "note": "Sink in"
+    },
+    {
+      "id": "medium",
+      "label": "Medium",
+      "shape": "medium",
+      "digit": 2,
+      "note": "Balanced"
+    },
+    {
+      "id": "firm",
+      "label": "Firm",
+      "shape": "firm",
+      "digit": 1,
+      "note": "On top"
+    }
+  ],
+  "supports": [
+    {
+      "id": "M",
+      "label": "Medium support",
+      "digit": 3
+    },
+    {
+      "id": "F",
+      "label": "Firm support",
+      "digit": 2
+    },
+    {
+      "id": "XF",
+      "label": "Extra-firm support",
+      "digit": 1
+    }
+  ],
+  "materials": [
+    {
+      "id": "latex",
+      "label": "Natural latex foam",
+      "line": 3,
+      "feel": "Springy and lifted"
+    },
+    {
+      "id": "memory",
+      "label": "Memory foam",
+      "line": 2,
+      "feel": "A slow, close hug"
+    },
+    {
+      "id": "hybrid",
+      "label": "Hybrid foam",
+      "line": 1,
+      "feel": "A blend of memory foam with a latex feel"
+    }
+  ],
+  "zones": [
+    {
+      "id": "head",
+      "label": "Head & shoulders"
+    },
+    {
+      "id": "hips",
+      "label": "Lumbar & hips"
+    },
+    {
+      "id": "legs",
+      "label": "Legs & feet"
+    }
+  ],
+  "tops": [
+    {
+      "id": "smooth",
+      "label": "Smooth top",
+      "note": "One solid piece with about an inch of foam inside. Hybrid and Performance."
+    },
+    {
+      "id": "quilted",
+      "label": "Quilted top with wool",
+      "note": "One solid piece, quilted with wool, with about an inch of foam inside. Natural."
+    }
+  ],
+  "prebuilds": [
+    {
+      "id": "ex-plush",
+      "name": "Together Ex-Plush",
+      "score": 1,
+      "contour": "plush",
+      "support": "M",
+      "blurb": "Deep, cradling sink for lighter side sleepers."
+    },
+    {
+      "id": "plush",
+      "name": "Together Plush",
+      "score": 2,
+      "contour": "plush",
+      "support": "F",
+      "blurb": "Soft on top, steadier underneath."
+    },
+    {
+      "id": "medium-1",
+      "name": "Together Medium 1",
+      "score": 3,
+      "contour": "medium",
+      "support": "M",
+      "blurb": "Balanced, with a gentle give."
+    },
+    {
+      "id": "medium-2",
+      "name": "Together Medium 2",
+      "score": 4,
+      "contour": "medium",
+      "support": "F",
+      "blurb": "Balanced, with more lift at the hips."
+    },
+    {
+      "id": "firm",
+      "name": "Together Firm",
+      "score": 5,
+      "contour": "firm",
+      "support": "F",
+      "blurb": "Sleep on top of the bed, not in it."
+    },
+    {
+      "id": "ex-firm",
+      "name": "Together Ex-Firm",
+      "score": 6,
+      "contour": "firm",
+      "support": "XF",
+      "blurb": "Flat, solid and quiet for back and stomach sleepers."
+    }
+  ],
+  "_lines": "The three beds (2026-12-02). Same build in all three: six coil blocks, six comfort blocks, one top piece. A bed is named for the foam its comfort blocks start in and its top; any block's foam can be swapped. Names are working names and prices are SAMPLES: change them here and every page follows. 'where' is 'online' for all three until the team says which beds are store only.",
+  "lines": [
+    {
+      "id": 1,
+      "slug": "hybrid",
+      "name": "Hybrid",
+      "foam": "hybrid",
+      "top": "smooth",
+      "where": "online",
+      "rule": "Hybrid foam comfort blocks under a smooth top. Our entry bed, and the feel between the other two.",
+      "fromPrice": 2999
+    },
+    {
+      "id": 2,
+      "slug": "performance",
+      "name": "Performance",
+      "foam": "memory",
+      "top": "smooth",
+      "where": "online",
+      "rule": "Memory foam comfort blocks under a smooth top. A slow, close hug that takes pressure off.",
+      "fromPrice": 3499
+    },
+    {
+      "id": 3,
+      "slug": "natural",
+      "name": "Natural",
+      "foam": "latex",
+      "top": "quilted",
+      "where": "online",
+      "rule": "Natural latex foam comfort blocks under a quilted top with wool. Springy, lifted and breathable.",
+      "fromPrice": 3999
+    }
+  ],
+  "_pricing": "Patrick 2026-12-02: queen prices Hybrid 2999, Performance 3499, Natural 3999. Upgrades in $50 steps: each comfort zone's foam costs per step up (hybrid 0, memory 50, natural latex foam 100), the top costs smooth 0 / quilted 200 / quilted wool 400 over the bed's own. The builder applies these.",
+  "pricing": {
+    "foamPerZone": {
+      "hybrid": 0,
+      "memory": 50,
+      "latex": 100
+    },
+    "topAdd": [
+      0,
+      200,
+      400
+    ],
+    "sizeNote": "Queen is the base. King and California King: the Hybrid costs $800 more, and every upgrade (top, foam per block) costs 1.2 times the queen step because each block is wider (38 in, not 30). Twin XL is half a King plus $200: one side, three blocks, half a top. California King's size and price are assumed (72 x 84, same as King) until Patrick confirms."
+  },
+  "sizes": [
+    {
+      "id": "Q",
+      "label": "Queen",
+      "sides": 2,
+      "wide": 60,
+      "long": 80,
+      "priceAdd": 0,
+      "upgrade": 1,
+      "short": "Queen",
+      "note": "60 x 80 in. Two sides, six blocks."
+    },
+    {
+      "id": "K",
+      "label": "King",
+      "sides": 2,
+      "wide": 76,
+      "long": 80,
+      "priceAdd": 800,
+      "upgrade": 1.2,
+      "short": "King",
+      "note": "76 x 80 in. Two sides, six wider blocks."
+    },
+    {
+      "id": "C",
+      "label": "California King",
+      "sides": 2,
+      "wide": 72,
+      "long": 84,
+      "priceAdd": 800,
+      "upgrade": 1.2,
+      "toConfirm": true,
+      "short": "Cal King",
+      "note": "72 x 84 in. Two sides, six blocks, longer and a little narrower than a King."
+    },
+    {
+      "id": "X",
+      "label": "Twin XL",
+      "sides": 1,
+      "wide": 38,
+      "long": 80,
+      "priceAdd": -900,
+      "upgrade": 1.2,
+      "short": "Twin XL",
+      "note": "38 x 80 in. One side, three blocks. Two of them side by side fit an adjustable base."
+    }
+  ]
+}

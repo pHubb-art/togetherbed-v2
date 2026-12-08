@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main": {
+      "type": "tb-page-compare"
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -8,6 +8,7 @@ import { readState } from "../shared/storage.js";
 import { buildBed } from "../fit-page/build-bed.js";
 import { fillTemplate } from "../shared/fill-template.js";
 import { filterStores, emailText, mailtoLink, telLink } from "./handoff.js";
+import { siteUrl } from "../shared/paths.js";
 
 const app = document.getElementById("stores-app");
 let copy, bedData, stores, bed = null;
@@ -27,7 +28,7 @@ function savedBed() {
 function resultNote() {
   const text = copy.storeHandoff;
   if (!bed) {
-    return `<div class="well stores-note"><p>${escapeHtml(text.noResult)}</p><a class="btn" href="../fit/index.html">${escapeHtml(text.fitLink)}</a></div>`;
+    return `<div class="well stores-note"><p>${escapeHtml(text.noResult)}</p><a class="btn" href="${siteUrl("fit/index.html")}">${escapeHtml(text.fitLink)}</a></div>`;
   }
   const summary = fillTemplate(text.resultReady, { left: bed.sides[0].prebuild.name, right: bed.sides[1].prebuild.name, line: bed.line.name });
   return `<div class="well stores-note"><span class="pill pill-honey">${escapeHtml(bed.line.name)}</span><p>${escapeHtml(summary)}</p></div>`;
@@ -73,7 +74,7 @@ function listView() {
 function emailBlock(store) {
   const text = copy.storeHandoff;
   if (!bed) {
-    return `<div class="well stores-note"><p>${escapeHtml(text.noResult)}</p><a class="btn" href="../fit/index.html">${escapeHtml(text.fitLink)}</a></div>`;
+    return `<div class="well stores-note"><p>${escapeHtml(text.noResult)}</p><a class="btn" href="${siteUrl("fit/index.html")}">${escapeHtml(text.fitLink)}</a></div>`;
   }
   const body = emailText(bed, bedData, copy, store);
   const lineNote = store.lines.includes(bed.line.id) || bed.line.where === "online"

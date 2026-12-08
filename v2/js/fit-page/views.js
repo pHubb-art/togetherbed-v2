@@ -14,6 +14,7 @@ import { FOAMS, lineIdOf, topOf, bedFoam, foamsFor, foamColor, hasSwappedFoam, c
 import { isSolo } from "./flow.js";
 import { coilColor, FOAM_FULLNESS, modelOf, bedPrice } from "../shared/lineup.js";
 import { CARE_POINTS } from "../fit/care.js";
+import { siteUrl } from "../shared/paths.js";
 
 const escapeHtml = text => String(text ?? "").replace(/[&<>"']/g, char =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -33,7 +34,7 @@ export function modelChip(copy, flow, bedData) {
   const line = bedData.lines.find(each => slugFor(each) === model.bed);
   if (!line) return "";
   const size = bedData.sizes.find(each => each.id === model.size)?.label || bedData.sizes[0].label;
-  return `<p class="fit-from pill">${escapeHtml(fill(text.from, { name: line.name, code: text.codes[line.id], size }))} <a href="../beds/${escapeHtml(model.bed)}/index.html">${escapeHtml(text.change)}</a></p>`;
+  return `<p class="fit-from pill">${escapeHtml(fill(text.from, { name: line.name, code: text.codes[line.id], size }))} <a href="${siteUrl(`beds/${escapeHtml(model.bed)}/index.html`)}">${escapeHtml(text.change)}</a></p>`;
 }
 
 export function introView(copy, flow, bedData) {
@@ -48,12 +49,12 @@ export function introView(copy, flow, bedData) {
       <button class="choice sq" type="button" data-action="${flow.resume ? "fresh" : "next"}"><strong>${escapeHtml(flow.resume ? resume.again : quick.label)}</strong><span>${escapeHtml(quick.blurb)}</span></button>
       <button class="choice sq" type="button" data-action="engineer"><strong>${escapeHtml(engineer.label)}</strong><span>${escapeHtml(engineer.blurb)}</span></button>
     </div>
-    <p class="fit-manual-link">${escapeHtml(manual.introLine)} <a href="../configure/">${escapeHtml(manual.introLink)}</a></p>
-    <p class="fit-elsewhere">${escapeHtml(copy.fit.elsewhere.presets)} <a href="../presets/">${escapeHtml(copy.fit.elsewhere.presetsLink)}</a> · ${escapeHtml(copy.fit.elsewhere.code)} <a href="../build/">${escapeHtml(copy.fit.elsewhere.codeLink)}</a></p>`;
+    <p class="fit-manual-link">${escapeHtml(manual.introLine)} <a href="${siteUrl("configure/")}">${escapeHtml(manual.introLink)}</a></p>
+    <p class="fit-elsewhere">${escapeHtml(copy.fit.elsewhere.presets)} <a href="${siteUrl("presets/")}">${escapeHtml(copy.fit.elsewhere.presetsLink)}</a> · ${escapeHtml(copy.fit.elsewhere.code)} <a href="${siteUrl("build/")}">${escapeHtml(copy.fit.elsewhere.codeLink)}</a></p>`;
 }
 
 /** Where an icon's picture comes from: packed into icon-data.js (tools/build-fit-icons.mjs), so it never depends on a separate file being there. */
-const iconSrc = name => ICONS[name] || `../img/icons/icon_${name}.svg`;
+const iconSrc = name => ICONS[name] || `${siteUrl("img/icons/icon_")}${name}.svg`;
 const icon = name => `<img class="icon" src="${iconSrc(name)}" alt="" width="28" height="28">`;
 const feetAndInchesShort = inches => `${Math.floor(inches / 12)} ft ${inches % 12} in`;
 
@@ -67,7 +68,7 @@ const QUESTION_BODIES = {
         <div class="seg-row well fit-pick-figure" style="--seg-count:2" role="group" aria-label="${escapeHtml(text.pickFigure)}">${Object.entries(text.figures).map(([id, label]) =>
           `<label class="seg"><input type="radio" name="a-figure" value="${id}"${figure === id ? " checked" : ""}><span>${escapeHtml(label)}</span></label>`).join("")}</div>
         <div class="choices fit-pick-grid">${more.bodies.map(body => { const person = body.people[figure];
-          return `<label class="choice choice-pick sq"><input type="radio" name="a-pick" value="${body.id}"${String(answers.pick) === String(body.id) ? " checked" : ""}><img src="../${escapeHtml(person.img)}" alt="" width="90" height="180" loading="lazy"><strong>${escapeHtml(person.name)}</strong><span>${escapeHtml(body.type)}</span></label>`; }).join("")}</div>
+          return `<label class="choice choice-pick sq"><input type="radio" name="a-pick" value="${body.id}"${String(answers.pick) === String(body.id) ? " checked" : ""}><img src="${escapeHtml(siteUrl(person.img))}" alt="" width="90" height="180" loading="lazy"><strong>${escapeHtml(person.name)}</strong><span>${escapeHtml(body.type)}</span></label>`; }).join("")}</div>
       </fieldset>`;
     return `
       <div class="choices fit-how">
@@ -82,7 +83,7 @@ const QUESTION_BODIES = {
   },
   body(text, answers) {
     const figures = Object.entries(text.figures).map(([id, label]) =>
-      `<label class="choice choice-figure sq"><input type="radio" name="a-figure" value="${id}"${answers.figure === id ? " checked" : ""}><img src="../img/characters/${id === "w" ? "03w" : "08m"}.webp" alt="" width="120" height="240" loading="lazy"><strong>${escapeHtml(label)}</strong></label>`).join("");
+      `<label class="choice choice-figure sq"><input type="radio" name="a-figure" value="${id}"${answers.figure === id ? " checked" : ""}><img src="${siteUrl("img/characters/")}${id === "w" ? "03w" : "08m"}.webp" alt="" width="120" height="240" loading="lazy"><strong>${escapeHtml(label)}</strong></label>`).join("");
     const heights = HEIGHTS.map(inches => `<option value="${inches}"${answers.height === inches ? " selected" : ""}>${feetAndInchesShort(inches)}</option>`).join("");
     return `
       <fieldset class="fit-sub"><legend>${escapeHtml(text.figure)}</legend><div class="choices choices-2">${figures}</div></fieldset>
@@ -108,7 +109,7 @@ const QUESTION_BODIES = {
     const size = fill(text.size, { feet: Math.floor(profile.body.height / 12), inches: profile.body.height % 12, weight: profile.body.weight });
     return `
       <figure class="fit-match mold">
-        <img src="../${escapeHtml(profile.character.img)}" alt="${escapeHtml(profile.character.name)}" width="300" height="600">
+        <img src="${escapeHtml(siteUrl(profile.character.img))}" alt="${escapeHtml(profile.character.name)}" width="300" height="600">
         <figcaption class="glass-caption"><strong>${escapeHtml(profile.character.name)}</strong><span>${escapeHtml(profile.type)}</span></figcaption>
       </figure>
       <p class="lede">${escapeHtml(fill(text.body, { name: profile.character.name, type: profile.type, size }))}</p>
@@ -303,7 +304,7 @@ function sideExplained(copy, flow, bed, side, index, zones) {
   const v2 = copy.fit.v2, profile = side.profile;
   const who = profile ? `
       <div class="fit-side-who">
-        <img src="../${escapeHtml(profile.character.img)}" alt="" width="64" height="128" loading="lazy">
+        <img src="${escapeHtml(siteUrl(profile.character.img))}" alt="" width="64" height="128" loading="lazy">
         <p><strong>${escapeHtml(profile.character.name)}</strong><span class="muted">${escapeHtml(profile.type)}</span>
           ${profile.combination ? `<span class="pill">${escapeHtml(v2.comboChip)}</span>` : ""}
           ${profile.allergies.length ? `<span class="muted">${escapeHtml(fill(v2.allergy.noted, { list: profile.allergies.map(id => v2.allergy.options[id]).join(", ") }))}</span>` : ""}</p>
@@ -337,7 +338,7 @@ function modelCard(copy, flow, bed, bedData, color) {
   const sides = (isSolo(flow) ? [bed.sides[0]] : bed.sides).map((side, index) =>
     `${copy.ui.sleepers[index]}: ${["shoulders", "hips", "legs"].map((zone, z) => `${zone} ${side.comfort[z]} ${foamNames[foamsFor(flow, index)[z]].toLowerCase()} on ${side.support[z]}`).join(", ")}`).join("\n");
   const bedCode = bedCodeFor(flow, bed);
-  const link = new URL(`../build/?code=${bedCode}`, location.href).href;
+  const link = new URL(siteUrl(`build/?code=${bedCode}`), location.href).href;
   const edition = text.tops[topOf(flow)];
   const mail = `mailto:?subject=${encodeURIComponent(text.emailSubject)}&body=${encodeURIComponent(fill(text.emailBody, { name: line.name, code, number: color.number, bedCode, sides, link, edition }))}`;
   return `
@@ -350,7 +351,7 @@ function modelCard(copy, flow, bed, bedData, color) {
         <button class="btn" type="button" data-action="add-bed">${escapeHtml(text.add)}</button>
         <button class="btn btn-quiet" type="button" data-action="${flow.manual ? "tune" : "back"}">${escapeHtml(flow.manual ? text.customize : copy.fit.review.change)}</button>
       </div>
-      <p class="fit-code"><span class="fit-qr" data-qr="${bedCode}" data-qr-label="${escapeHtml(text.codeLabel)}"></span><span>${escapeHtml(text.codeLabel)}</span> <a class="num" href="../build/?code=${bedCode}"><strong>${bedCode}</strong></a></p>
+      <p class="fit-code"><span class="fit-qr" data-qr="${bedCode}" data-qr-label="${escapeHtml(text.codeLabel)}"></span><span>${escapeHtml(text.codeLabel)}</span> <a class="num" href="${siteUrl("build/?code=")}${bedCode}"><strong>${bedCode}</strong></a></p>
       <p class="field-hint">${escapeHtml(text.codeNote)}</p>
       <div class="fit-keep">
         <p class="fit-keep-title"><strong>${escapeHtml(text.keep)}</strong> <span class="muted">${escapeHtml(text.emailNote)}</span></p>
@@ -361,8 +362,8 @@ function modelCard(copy, flow, bed, bedData, color) {
         </div>
       </div>
       <div class="btn-row">
-        <a class="btn btn-quiet" href="../beds/${slugFor(line)}/index.html">${escapeHtml(fill(text.see, { name: line.name }))}</a>
-        <a class="btn btn-quiet" href="../stores/index.html">${escapeHtml(copy.ui.sendToStore)}</a>
+        <a class="btn btn-quiet" href="${siteUrl(`beds/${slugFor(line)}/index.html`)}">${escapeHtml(fill(text.see, { name: line.name }))}</a>
+        <a class="btn btn-quiet" href="${siteUrl("stores/index.html")}">${escapeHtml(copy.ui.sendToStore)}</a>
       </div>
     </section>`;
 }
@@ -395,7 +396,7 @@ function personCard(copy, flow, side, index, code, fit) {
   const stack = [0, 1, 2].map(zone => `<span class="mini-zone"><i class="pane sq is-coil" style="--c:${coilColor(side.support[zone])};--a:0.9"></i><i class="pane sq" style="--c:${foamColor(foamsFor(flow, index)[zone], side.comfort[zone])};--a:${FOAM_FULLNESS[side.comfort[zone]]}"></i></span>`).join("");
   return `
       <button class="fit-person mold${(flow.focus ?? 0) === index ? " is-active" : ""}" type="button" data-action="focus" data-side="${index}" aria-pressed="${(flow.focus ?? 0) === index}">
-        ${profile ? `<img src="../${escapeHtml(profile.character.img)}" alt="" width="80" height="160" loading="lazy">` : `<span class="fit-person-mark" aria-hidden="true"></span>`}
+        ${profile ? `<img src="${escapeHtml(siteUrl(profile.character.img))}" alt="" width="80" height="160" loading="lazy">` : `<span class="fit-person-mark" aria-hidden="true"></span>`}
         <span class="fit-person-text">
           <span class="fit-who" data-sleeper="${index}">${escapeHtml(sleeperLabel(copy, index))}</span>
           <strong>${escapeHtml(profile ? fill(index === 0 ? v2.match.prompt : v2.match.partner, { name: profile.character.name }).replace(/\*/g, "") : sleeperLabel(copy, index))}</strong>
@@ -506,7 +507,7 @@ export function resultView(copy, flow, bed, bedData, color, fits) {
       <div class="fit-sides" data-count="${sides.length}">${sides.map((side, index) => sideExplained(copy, flow, bed, side, index, bedData.zones)).join("")}</div>
     </details>
     <div class="btn-row">
-      ${flow.manual ? `<a class="btn" href="../fit/">${escapeHtml(copy.fit.manual.toFit)}</a>
+      ${flow.manual ? `<a class="btn" href="${siteUrl("fit/")}">${escapeHtml(copy.fit.manual.toFit)}</a>
       <button class="btn btn-quiet" type="button" data-action="restart">${escapeHtml(copy.fit.manual.restart)}</button>`
       : `<button class="btn btn-quiet" type="button" data-action="back">${escapeHtml(copy.ui.back)}</button>
       <button class="btn btn-quiet" type="button" data-action="restart">${escapeHtml(copy.ui.startOver)}</button>`}

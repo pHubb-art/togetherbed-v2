@@ -1,0 +1,329 @@
+{%- liquid
+  assign tb_files = 'tb-base' | file_url | split: 'tb-base' | first
+-%}
+{{ 'tb-page-home.css' | asset_url | stylesheet_tag }}
+<script>document.body.className += " story-page";</script>
+<a class="skip-link" href="#main">Skip to the page</a>
+  
+  <main id="main">
+    <section class="hero">
+    <i class="hero-glass hero-glass-1" aria-hidden="true"></i><i class="hero-glass hero-glass-2" aria-hidden="true"></i><i class="hero-glass hero-glass-3" aria-hidden="true"></i>
+    <picture class="hero-frame">
+      <source media="(min-width: 60rem)" srcset="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_couple_lying_on_own_sides_city_apartment_bedroom_a09-1600.webp">
+      <img class="hero-photo" src="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_couple_pillow_talk_face_to_face_attic_l07-800.webp" srcset="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_couple_pillow_talk_face_to_face_attic_l07-800.webp 800w, {{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_couple_pillow_talk_face_to_face_attic_l07-1600.webp 1600w" sizes="100vw" width="1744" height="2336" alt="Couple pillow talk face to face attic, together bed with the smooth top" decoding="async" fetchpriority="high">
+    </picture>
+    <div class="hero-text">
+      <div class="wrap">
+        <h1>A bed built for <strong>both of you.</strong></h1>
+        <p class="lede">Two sleepers, two feels, one bed. Each side is built for the person on it: a bed for your shoulders, a bed for your hips, a bed for your feet.</p>
+        <div class="btn-row">
+          <a class="btn" href="fit/">Get fitted</a>
+          <a class="btn btn-quiet" href="#beds">See the three beds</a>
+        </div>
+        <ul class="hero-points">
+          <li><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="tb440-hom0" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F3C8EF"/><stop offset="1" stop-color="#D199CC"/></linearGradient><linearGradient id="tb441-hom0" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#D6FCFF"/><stop offset="1" stop-color="#78C2E8"/></linearGradient><linearGradient id="tb442-hom0" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F7DBB7"/><stop offset="1" stop-color="#E8A875"/></linearGradient></defs><g class="tb-glass" opacity=".6" style="isolation:isolate"><path d="M5.42 1H18.58C21.5896 1 22 1.4104 22 4.42V6.58C22 9.5896 21.5896 10 18.58 10H5.42C2.4104 10 2 9.5896 2 6.58V4.42C2 1.4104 2.4104 1 5.42 1Z" transform="translate(0.99 0.54) rotate(6.1 12 12) translate(12 12) scale(0.972 0.975) translate(-12 -12)" fill="url(#tb440-hom0)" style="mix-blend-mode:multiply"/><path d="M4.42 8H13.58C16.5896 8 17 8.4104 17 11.42V13.58C17 16.5896 16.5896 17 13.58 17H4.42C1.4104 17 1 16.5896 1 13.58V11.42C1 8.4104 1.4104 8 4.42 8Z" transform="translate(-0.84 0.73) rotate(-5.5 12 12) translate(12 12) scale(1.060 0.955) translate(-12 -12)" fill="url(#tb441-hom0)" style="mix-blend-mode:multiply"/><path d="M9.42 14H19.58C22.5896 14 23 14.4104 23 17.42V19.58C23 22.5896 22.5896 23 19.58 23H9.42C6.4104 23 6 22.5896 6 19.58V17.42C6 14.4104 6.4104 14 9.42 14Z" transform="translate(-0.69 0.90) rotate(-4.8 12 12) translate(12 12) scale(1.026 1.056) translate(-12 -12)" fill="url(#tb442-hom0)" style="mix-blend-mode:multiply"/></g><path class="tb-line" d="M6.8 4H17.2C20.544 4 21 4.4559999999999995 21 7.8V13.2C21 16.544 20.544 17 17.2 17H6.8C3.456 17 3 16.544 3 13.2V7.8C3 4.4559999999999995 3.456 4 6.8 4ZM12 17V20.5M8.5 20.5H15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>Delivered to your door</span></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="tb430-hom1" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F3C8EF"/><stop offset="1" stop-color="#D199CC"/></linearGradient><linearGradient id="tb431-hom1" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#D6FCFF"/><stop offset="1" stop-color="#78C2E8"/></linearGradient><linearGradient id="tb432-hom1" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F7DBB7"/><stop offset="1" stop-color="#E8A875"/></linearGradient></defs><g class="tb-glass" opacity=".6" style="isolation:isolate"><path d="M4.8 4H7.2C10.544 4 11 4.4559999999999995 11 7.8V16.2C11 19.544 10.544 20 7.2 20H4.8C1.456 20 1 19.544 1 16.2V7.8C1 4.4559999999999995 1.456 4 4.8 4Z" transform="translate(0.72 -0.60) rotate(4.6 12 12) translate(12 12) scale(1.042 1.049) translate(-12 -12)" fill="url(#tb430-hom1)" style="mix-blend-mode:multiply"/><path d="M10.8 2H13.2C16.544 2 17 2.456 17 5.8V14.2C17 17.544 16.544 18 13.2 18H10.8C7.4559999999999995 18 7 17.544 7 14.2V5.8C7 2.456 7.4559999999999995 2 10.8 2Z" transform="translate(-0.58 -0.44) rotate(-3.9 12 12) translate(12 12) scale(1.009 1.029) translate(-12 -12)" fill="url(#tb431-hom1)" style="mix-blend-mode:multiply"/><path d="M16.8 6H19.2C22.544 6 23 6.4559999999999995 23 9.8V18.2C23 21.544 22.544 22 19.2 22H16.8C13.456 22 13 21.544 13 18.2V9.8C13 6.4559999999999995 13.456 6 16.8 6Z" transform="translate(-1.01 -0.96) rotate(-5.9 12 12) translate(12 12) scale(0.989 0.968) translate(-12 -12)" fill="url(#tb432-hom1)" style="mix-blend-mode:multiply"/></g><path class="tb-line" d="M3.5 9L5.6 4H18.4L20.5 9M3.5 9a2.83 2.83 0 0 0 5.67 0a2.83 2.83 0 0 0 5.66 0a2.83 2.83 0 0 0 5.67 0M5 13.5V18.5C5 19.9 6.1 21 7.5 21H16.5C17.9 21 19 19.9 19 18.5V13.5M9.4 16.6L11.3 18.5L14.8 14.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>Try any bed in a store</span></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="tb130-hom2" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#D6FCFF"/><stop offset="1" stop-color="#78C2E8"/></linearGradient><linearGradient id="tb131-hom2" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F7DBB7"/><stop offset="1" stop-color="#E8A875"/></linearGradient><linearGradient id="tb132-hom2" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F3C8EF"/><stop offset="1" stop-color="#D199CC"/></linearGradient></defs><g class="tb-glass" opacity=".6" style="isolation:isolate"><path d="M4.8 4H7.2C10.544 4 11 4.4559999999999995 11 7.8V16.2C11 19.544 10.544 20 7.2 20H4.8C1.456 20 1 19.544 1 16.2V7.8C1 4.4559999999999995 1.456 4 4.8 4Z" transform="translate(0.48 -0.06) rotate(5.6 12 12) translate(12 12) scale(1.032 1.030) translate(-12 -12)" fill="url(#tb130-hom2)" style="mix-blend-mode:multiply"/><path d="M10.8 2H13.2C16.544 2 17 2.456 17 5.8V14.2C17 17.544 16.544 18 13.2 18H10.8C7.4559999999999995 18 7 17.544 7 14.2V5.8C7 2.456 7.4559999999999995 2 10.8 2Z" transform="translate(-1.23 0.13) rotate(-5.0 12 12) translate(12 12) scale(0.999 1.010) translate(-12 -12)" fill="url(#tb131-hom2)" style="mix-blend-mode:multiply"/><path d="M16.8 6H19.2C22.544 6 23 6.4559999999999995 23 9.8V18.2C23 21.544 22.544 22 19.2 22H16.8C13.456 22 13 21.544 13 18.2V9.8C13 6.4559999999999995 13.456 6 16.8 6Z" transform="translate(-1.08 0.29) rotate(-4.3 12 12) translate(12 12) scale(0.965 0.990) translate(-12 -12)" fill="url(#tb132-hom2)" style="mix-blend-mode:multiply"/></g><path class="tb-line" d="M7.3 9.5H10.7C14.044 9.5 14.5 9.956 14.5 13.3V16.7C14.5 20.044 14.044 20.5 10.7 20.5H7.3C3.956 20.5 3.5 20.044 3.5 16.7V13.3C3.5 9.956 3.956 9.5 7.3 9.5ZM14.5 9.5L20 4M15.5 4H20V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span>Swap any piece, any time</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+    <div class="story" id="story" data-acts="{&quot;her&quot;:&quot;Elena&quot;,&quot;him&quot;:&quot;Nico&quot;,&quot;both&quot;:&quot;Together&quot;,&quot;bed&quot;:&quot;The bed&quot;,&quot;real&quot;:&quot;Yours&quot;}">
+    <div class="story-stage">
+      <section class="scene" id="scene-question" data-act="her" data-len="1" data-enter="cut" style="--ground:#fdf1ec">
+        <div class="shapes" aria-hidden="true"><i class="shape big" style="--c:var(--color-sky);--a:0.46"></i><i class="shape low" style="--c:var(--color-apricot);--a:0.4"></i><i class="shape small" style="--c:var(--color-orchid);--a:0.36"></i></div>
+        <div class="clip-box is-cutout" style="--ar:0.5625;background-image:url('{{ tb_files }}story-together_bed_story_clip_elena-walking.webp')" role="img" aria-label="Elena walking, wondering">
+          <canvas class="cutout" aria-hidden="true"></canvas>
+          <video muted playsinline preload="none" data-once data-poster="{{ tb_files }}story-together_bed_story_clip_elena-walking.webp" data-hd="{{ tb_files }}story-together_bed_story_clip_elena-walking-hd.mp4" aria-hidden="true" tabindex="-1"><source src="{{ tb_files }}story-together_bed_story_clip_elena-walking.mp4" type="video/mp4"></video>
+        </div>
+        <div class="thought"><i class="thought-glass"></i><img src="{{ tb_files }}story-together_bed_story_thought_nico-and-bed.webp" width="900" height="900" alt="Her thought: Nico, standing beside a bed" decoding="async"><i class="thought-dot d1"></i><i class="thought-dot d2"></i><i class="thought-dot d3"></i></div>
+        <div class="scene-copy" data-from="0" data-to="1">
+          <h2>How do I get a bed for <strong>both</strong> of us?</h2>
+        </div>
+      </section>
+      <section class="scene" id="scene-her-close" data-act="her" data-len="1" data-enter="cut" style="--ground:#fdf0ec">
+        <div class="shapes" aria-hidden="true"><i class="shape big" style="--c:var(--color-sky);--a:0.44"></i><i class="shape small" style="--c:var(--color-orchid);--a:0.34"></i></div>
+        <div class="clip-box is-cutout" style="--ar:1.3333;background-image:url('{{ tb_files }}story-together_bed_story_clip_elena-worry-to-relief.webp')" role="img" aria-label="Elena rubbing her shoulder, then relaxing">
+          <canvas class="cutout" aria-hidden="true"></canvas>
+          <video muted playsinline preload="none" data-once data-poster="{{ tb_files }}story-together_bed_story_clip_elena-worry-to-relief.webp" data-hd="{{ tb_files }}story-together_bed_story_clip_elena-worry-to-relief-hd.mp4" aria-hidden="true" tabindex="-1"><source src="{{ tb_files }}story-together_bed_story_clip_elena-worry-to-relief.mp4" type="video/mp4"></video>
+        </div>
+        <div class="scene-copy" data-from="0" data-to="1">
+          <h2>Elena sleeps on her <strong>side.</strong></h2>
+          <p>Her shoulder and hip feel it by morning.</p>
+        </div>
+      </section>
+      <section class="scene scene-side scene-orbit is-boxed" id="scene-her-side" data-act="her" data-len="1" data-enter="cut" style="--ground:#fcf1ea">
+        <div class="shapes" aria-hidden="true"><i class="shape big" style="--c:var(--color-sky);--a:0.4"></i><i class="shape small" style="--c:var(--color-orchid);--a:0.3"></i></div>
+        <canvas class="film" aria-hidden="true"></canvas>
+        <div class="clip-box" style="--ar:1.7778;background-image:url('{{ tb_files }}story-together_bed_story_clip_elena-sets-her-side.webp')" role="img" aria-label="Elena sliding the controls on a pane of glass while her side of the bed builds beside her, block by block">
+          <video muted playsinline preload="none" data-once data-rate="1.35" poster="{{ tb_files }}story-together_bed_story_clip_elena-sets-her-side.webp" data-poster="{{ tb_files }}story-together_bed_story_clip_elena-sets-her-side.webp" data-hd="{{ tb_files }}story-together_bed_story_clip_elena-sets-her-side-hd.mp4" aria-hidden="true" tabindex="-1"><source src="{{ tb_files }}story-together_bed_story_clip_elena-sets-her-side.mp4" type="video/mp4"></video>
+        </div>
+        <div class="side3d cube3d side3d-her" aria-hidden="true" data-build="0.80,1.97,3.14,4.31,5.48,6.65,7.82,9.0" data-front="4.6" style="--in:0.85cqi"><i class="side-frame mold"></i><div class="block-rig"><div class="slab slab-base is-whole" style="--y:calc(0.00 * var(--in));--sh:calc(1.50 * var(--in));--z:0"><div class="zone blk" style="--i:0;--c:#ECEBEB;--a:0.80;--fx:30cqi;--fy:-38cqi;--fz:-22cqi;--fr:35deg"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div></div><div class="slab slab-support" style="--y:calc(2.30 * var(--in));--sh:calc(8.00 * var(--in));--z:1"><div class="zone blk" style="--i:-1;--c:#E4E2E2;--a:0.71;--fx:38cqi;--fy:-20cqi;--fz:26cqi;--fr:-30deg"><i class="face face-front is-coil"></i><i class="face face-back is-coil"></i><i class="face face-left is-coil"></i><i class="face face-right is-coil"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone blk" style="--i:0;--c:#9F9E9E;--a:0.80;--fx:-28cqi;--fy:-42cqi;--fz:-28cqi;--fr:45deg"><i class="face face-front is-coil"></i><i class="face face-back is-coil"></i><i class="face face-left is-coil"></i><i class="face face-right is-coil"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone blk" style="--i:1;--c:#E4E2E2;--a:0.71;--fx:12cqi;--fy:-34cqi;--fz:38cqi;--fr:-25deg"><i class="face face-front is-coil"></i><i class="face face-back is-coil"></i><i class="face face-left is-coil"></i><i class="face face-right is-coil"></i><i class="face face-top"></i><i class="face face-bottom"></i></div></div><div class="slab slab-comfort" style="--y:calc(11.10 * var(--in));--sh:calc(4.00 * var(--in));--z:2"><div class="zone blk" style="--i:-1;--c:#78C2E8;--a:0.20;--fx:-40cqi;--fy:-18cqi;--fz:-10cqi;--fr:30deg"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone blk" style="--i:0;--c:#78C2E8;--a:0.45;--fx:24cqi;--fy:-48cqi;--fz:8cqi;--fr:-45deg"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone blk" style="--i:1;--c:#78C2E8;--a:0.20;--fx:-34cqi;--fy:-30cqi;--fz:18cqi;--fr:-40deg"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div></div></div><p class="side-tag"><b>Each part, its own bed.</b><span>Plush for her shoulders, firmer under her hips, plush for her feet.</span></p></div>
+        <p class="look-tag look-tag-her" aria-hidden="true"><b>Each part, its own bed.</b><span>Plush for her shoulders, firmer under her hips, plush for her feet.</span></p>
+        <div class="scene-copy" data-from="0" data-to="1">
+          <h2>A bed for <strong>each part</strong> of her.</h2>
+          <p>We recommend a start. She tunes it from there.</p>
+          <ol class="side-picks" data-first="4"><li style="--i:0"><b>Her shoulders</b><span>Plush</span></li><li style="--i:1"><b>Her hips</b><span>Medium</span></li><li style="--i:2"><b>Her feet</b><span>Plush</span></li></ol>
+        </div>
+      </section>
+      <section class="scene" id="scene-him" data-act="him" data-len="1" data-enter="sheet" style="--ground:#fdf2ea">
+        <div class="shapes" aria-hidden="true"><i class="shape big" style="--c:var(--color-apricot);--a:0.5"></i><i class="shape low" style="--c:var(--color-sky);--a:0.38"></i><i class="shape small" style="--c:var(--color-orchid);--a:0.3"></i></div>
+        <div class="clip-box is-cutout" style="--ar:0.7500;background-image:url('{{ tb_files }}story-together_bed_story_clip_nico-noticing.webp')" role="img" aria-label="Nico, hands in his pockets, noticing">
+          <canvas class="cutout" aria-hidden="true"></canvas>
+          <video muted playsinline preload="none" data-once data-poster="{{ tb_files }}story-together_bed_story_clip_nico-noticing.webp" data-hd="{{ tb_files }}story-together_bed_story_clip_nico-noticing-hd.mp4" aria-hidden="true" tabindex="-1"><source src="{{ tb_files }}story-together_bed_story_clip_nico-noticing.mp4" type="video/mp4"></video>
+        </div>
+        <div class="scene-copy" data-from="0" data-to="1">
+          <h2>Then there is <strong>Nico.</strong></h2>
+        </div>
+      </section>
+      <section class="scene is-flipped" id="scene-him-close" data-act="him" data-len="1" data-enter="cut" style="--ground:#fdf2ea">
+        <div class="shapes" aria-hidden="true"><i class="shape big" style="--c:var(--color-apricot);--a:0.5"></i><i class="shape small" style="--c:var(--color-orchid);--a:0.34"></i></div>
+        <div class="clip-box is-cutout" style="--ar:1.3333;background-image:url('{{ tb_files }}story-together_bed_story_clip_nico-doubt-to-grin.webp')" role="img" aria-label="Nico going from doubt to a grin">
+          <canvas class="cutout" aria-hidden="true"></canvas>
+          <video muted playsinline preload="none" data-once data-poster="{{ tb_files }}story-together_bed_story_clip_nico-doubt-to-grin.webp" data-hd="{{ tb_files }}story-together_bed_story_clip_nico-doubt-to-grin-hd.mp4" aria-hidden="true" tabindex="-1"><source src="{{ tb_files }}story-together_bed_story_clip_nico-doubt-to-grin.mp4" type="video/mp4"></video>
+        </div>
+        <div class="scene-copy" data-from="0" data-to="1">
+          <h2>He sleeps on his <strong>back.</strong></h2>
+          <p>He runs warm and likes it firm.</p>
+        </div>
+      </section>
+      <section class="scene scene-side scene-orbit is-flipped is-boxed" id="scene-his-side" data-act="him" data-len="1" data-enter="cut" style="--ground:#fcf1ea">
+        <div class="shapes" aria-hidden="true"><i class="shape big" style="--c:var(--color-apricot);--a:0.42"></i><i class="shape small" style="--c:var(--color-orchid);--a:0.32"></i></div>
+        <canvas class="film" aria-hidden="true"></canvas>
+        <div class="clip-box" style="--ar:1.7778;background-image:url('{{ tb_files }}story-together_bed_story_clip_nico-sets-his-side.webp')" role="img" aria-label="Nico sliding the controls on a pane of glass while his side of the bed builds beside him, block by block">
+          <video muted playsinline preload="none" data-once data-rate="1.35" poster="{{ tb_files }}story-together_bed_story_clip_nico-sets-his-side.webp" data-poster="{{ tb_files }}story-together_bed_story_clip_nico-sets-his-side.webp" data-hd="{{ tb_files }}story-together_bed_story_clip_nico-sets-his-side-hd.mp4" aria-hidden="true" tabindex="-1"><source src="{{ tb_files }}story-together_bed_story_clip_nico-sets-his-side.mp4" type="video/mp4"></video>
+        </div>
+        <div class="side3d cube3d side3d-him is-mirrored" aria-hidden="true" data-build="0.80,1.97,3.14,4.31,5.48,6.65,7.82,9.0" data-front="4.6" style="--in:0.85cqi"><i class="side-frame mold"></i><div class="block-rig"><div class="slab slab-base is-whole" style="--y:calc(0.00 * var(--in));--sh:calc(1.50 * var(--in));--z:0"><div class="zone blk" style="--i:0;--c:#ECEBEB;--a:0.80;--fx:30cqi;--fy:-38cqi;--fz:-22cqi;--fr:35deg"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div></div><div class="slab slab-support" style="--y:calc(2.30 * var(--in));--sh:calc(8.00 * var(--in));--z:1"><div class="zone blk" style="--i:-1;--c:#9F9E9E;--a:0.80;--fx:38cqi;--fy:-20cqi;--fz:26cqi;--fr:-30deg"><i class="face face-front is-coil"></i><i class="face face-back is-coil"></i><i class="face face-left is-coil"></i><i class="face face-right is-coil"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone blk" style="--i:0;--c:#595959;--a:0.87;--fx:-28cqi;--fy:-42cqi;--fz:-28cqi;--fr:45deg"><i class="face face-front is-coil"></i><i class="face face-back is-coil"></i><i class="face face-left is-coil"></i><i class="face face-right is-coil"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone blk" style="--i:1;--c:#9F9E9E;--a:0.80;--fx:12cqi;--fy:-34cqi;--fz:38cqi;--fr:-25deg"><i class="face face-front is-coil"></i><i class="face face-back is-coil"></i><i class="face face-left is-coil"></i><i class="face face-right is-coil"></i><i class="face face-top"></i><i class="face face-bottom"></i></div></div><div class="slab slab-comfort" style="--y:calc(11.10 * var(--in));--sh:calc(4.00 * var(--in));--z:2"><div class="zone blk" style="--i:-1;--c:#E8A875;--a:0.72;--fx:-40cqi;--fy:-18cqi;--fz:-10cqi;--fr:30deg"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone blk" style="--i:0;--c:#E8A875;--a:0.72;--fx:24cqi;--fy:-48cqi;--fz:8cqi;--fr:-45deg"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone blk" style="--i:1;--c:#E8A875;--a:0.72;--fx:-34cqi;--fy:-30cqi;--fz:18cqi;--fr:-40deg"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div></div></div><p class="side-tag"><b>Each part, its own bed.</b><span>Firm for his shoulders, extra firm under his hips, firm for his feet.</span></p></div>
+        <p class="look-tag look-tag-him" aria-hidden="true"><b>Each part, its own bed.</b><span>Firm for his shoulders, extra firm under his hips, firm for his feet.</span></p>
+        <div class="scene-copy" data-from="0" data-to="1">
+          <h2>A bed for <strong>each part</strong> of him.</h2>
+          <p>The same three zones. His own start.</p>
+          <ol class="side-picks" data-first="4"><li style="--i:0"><b>His shoulders</b><span>Firm</span></li><li style="--i:1"><b>His hips</b><span>Firm, on extra firm coils</span></li><li style="--i:2"><b>His feet</b><span>Firm</span></li></ol>
+        </div>
+      </section>
+      <section class="scene" id="scene-gap" data-act="both" data-len="2" data-enter="sheet" style="--ground:#fcf2ec">
+        <div class="shapes" aria-hidden="true"><i class="shape her" style="--c:var(--color-sky);--a:0.44"></i><i class="shape his" style="--c:var(--color-apricot);--a:0.5"></i></div>
+        <div class="clip-box is-cutout" style="--ar:2.3324;background-image:url('{{ tb_files }}story-together_bed_story_clip_elena-and-nico-across-the-gap.webp')" role="img" aria-label="Elena and Nico facing each other across a gap">
+          <canvas class="cutout" aria-hidden="true"></canvas>
+          <video muted playsinline preload="none" data-once data-poster="{{ tb_files }}story-together_bed_story_clip_elena-and-nico-across-the-gap.webp" data-hd="{{ tb_files }}story-together_bed_story_clip_elena-and-nico-across-the-gap-hd.mp4" aria-hidden="true" tabindex="-1"><source src="{{ tb_files }}story-together_bed_story_clip_elena-and-nico-across-the-gap.mp4" type="video/mp4"></video>
+        </div>
+        <div class="cube3d queen3d" aria-hidden="true"><div class="block-rig"><div class="queen-half queen-her"><div class="slab slab-base is-whole" style="--y:calc(0.00 * var(--in));--sh:calc(1.50 * var(--in));--z:0"><div class="zone" style="--i:0;--c:#ECEBEB;--a:0.80"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div></div><div class="slab slab-support" style="--y:calc(2.30 * var(--in));--sh:calc(8.00 * var(--in));--z:1"><div class="zone" style="--i:-1;--c:#E4E2E2;--a:0.71"><i class="face face-front is-coil"></i><i class="face face-back is-coil"></i><i class="face face-left is-coil"></i><i class="face face-right is-coil"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone" style="--i:0;--c:#9F9E9E;--a:0.80"><i class="face face-front is-coil"></i><i class="face face-back is-coil"></i><i class="face face-left is-coil"></i><i class="face face-right is-coil"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone" style="--i:1;--c:#E4E2E2;--a:0.71"><i class="face face-front is-coil"></i><i class="face face-back is-coil"></i><i class="face face-left is-coil"></i><i class="face face-right is-coil"></i><i class="face face-top"></i><i class="face face-bottom"></i></div></div><div class="slab slab-comfort" style="--y:calc(11.10 * var(--in));--sh:calc(4.00 * var(--in));--z:2"><div class="zone" style="--i:-1;--c:#78C2E8;--a:0.20"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone" style="--i:0;--c:#78C2E8;--a:0.45"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone" style="--i:1;--c:#78C2E8;--a:0.20"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div></div></div><div class="queen-half queen-him"><div class="slab slab-base is-whole" style="--y:calc(0.00 * var(--in));--sh:calc(1.50 * var(--in));--z:0"><div class="zone" style="--i:0;--c:#ECEBEB;--a:0.80"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div></div><div class="slab slab-support" style="--y:calc(2.30 * var(--in));--sh:calc(8.00 * var(--in));--z:1"><div class="zone" style="--i:-1;--c:#9F9E9E;--a:0.80"><i class="face face-front is-coil"></i><i class="face face-back is-coil"></i><i class="face face-left is-coil"></i><i class="face face-right is-coil"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone" style="--i:0;--c:#595959;--a:0.87"><i class="face face-front is-coil"></i><i class="face face-back is-coil"></i><i class="face face-left is-coil"></i><i class="face face-right is-coil"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone" style="--i:1;--c:#9F9E9E;--a:0.80"><i class="face face-front is-coil"></i><i class="face face-back is-coil"></i><i class="face face-left is-coil"></i><i class="face face-right is-coil"></i><i class="face face-top"></i><i class="face face-bottom"></i></div></div><div class="slab slab-comfort" style="--y:calc(11.10 * var(--in));--sh:calc(4.00 * var(--in));--z:2"><div class="zone" style="--i:-1;--c:#E8A875;--a:0.72"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone" style="--i:0;--c:#E8A875;--a:0.72"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div><div class="zone" style="--i:1;--c:#E8A875;--a:0.72"><i class="face face-front"></i><i class="face face-back"></i><i class="face face-left"></i><i class="face face-right"></i><i class="face face-top"></i><i class="face face-bottom"></i></div></div></div></div><p class="queen-names"><span class="queen-name queen-name-her">Elena&#39;s side</span><span class="queen-name queen-name-him">Nico&#39;s side</span></p><p class="queen-people"><span class="gap-part gap-part-her" style="background-image:url('{{ tb_files }}story-together_bed_story_clip_elena-and-nico-across-the-gap.webp')"><canvas></canvas></span><span class="gap-part gap-part-him" style="background-image:url('{{ tb_files }}story-together_bed_story_clip_elena-and-nico-across-the-gap.webp')"><canvas></canvas></span></p></div>
+        <div class="scene-copy" data-from="0" data-to="0.42">
+          <h2>Two people. <strong>Two</strong> kinds of comfort.</h2>
+          <p>Usually, one of them gives in.</p>
+        </div>
+        <div class="scene-copy" data-from="0.56" data-to="1">
+          <h2>One bed, built for <strong>both.</strong></h2>
+          <p>Her side and his, touching in the middle.</p>
+          <ol class="callouts"><li style="--i:0"><i class="dot" style="--c:var(--color-memory)"></i><span><b>Her side</b> Memory foam that gives at her shoulder.</span></li><li style="--i:1"><i class="dot" style="--c:var(--color-latex)"></i><span><b>His side</b> Natural latex foam that stays firm under his back.</span></li></ol>
+        </div>
+      </section>
+      <section class="scene" id="scene-build" data-act="bed" data-len="4.5" data-enter="sheet" style="--ground:var(--bg)">
+        <div class="shapes" aria-hidden="true"><i class="shape big" style="--c:var(--color-apricot);--a:0.38"></i><i class="shape small" style="--c:var(--color-orchid);--a:0.32"></i><i class="shape low" style="--c:var(--color-sky);--a:0.32"></i></div>
+        <div class="build-bed" id="bed-stage">
+          <img src="{{ tb_files }}bed-poster.webp" width="1200" height="900" alt="The together bed" loading="lazy" decoding="async">
+          <canvas id="bed-canvas" aria-hidden="true"></canvas>
+        </div>
+        <div class="scene-copy build-copy">
+          <p class="build-lead">A peek at the real bed: built in pieces.</p>
+          <ol class="build-steps">
+            <li data-step="0"><h3>A base.</h3><p>One gray frame that holds everything in place.</p></li>
+            <li data-step="1"><h3>Support, <strong>in zones.</strong></h3><p>Six butterfly coil blocks. Shoulders, hips and legs, on each side.</p></li>
+            <li data-step="2"><h3>Comfort, <strong>in zones.</strong></h3><p>Six comfort blocks over the coils. A bed for your shoulders, a bed for your hips, a bed for your feet.</p></li>
+            <li data-step="3"><h3>One <strong>solid top.</strong></h3><p>A single piece across the whole bed, so six blocks feel like one bed.</p></li>
+            <li data-step="4"><h3>Zipped <strong>closed.</strong></h3><p>It looks like one bed. It sleeps like two. And any block can be changed later.</p></li>
+          </ol>
+        </div>
+      </section>
+      <section class="scene" id="scene-together" data-act="both" data-len="1" data-enter="sheet" style="--ground:#fbefe8">
+        <div class="shapes" aria-hidden="true"><i class="shape her" style="--c:var(--color-sky);--a:0.44"></i><i class="shape his" style="--c:var(--color-apricot);--a:0.5"></i></div>
+        <div class="clip-box is-cutout" style="--ar:1.3896;background-image:url('{{ tb_files }}story-together_bed_story_clip_elena-and-nico-together.webp')" role="img" aria-label="Elena and Nico sitting close, laughing together">
+          <canvas class="cutout" aria-hidden="true"></canvas>
+          <video muted playsinline preload="none" data-once data-poster="{{ tb_files }}story-together_bed_story_clip_elena-and-nico-together.webp" data-hd="{{ tb_files }}story-together_bed_story_clip_elena-and-nico-together-hd.mp4" aria-hidden="true" tabindex="-1"><source src="{{ tb_files }}story-together_bed_story_clip_elena-and-nico-together.mp4" type="video/mp4"></video>
+        </div>
+        <div class="scene-copy" data-from="0" data-to="1">
+          <h2>Nobody <strong>gives in.</strong></h2>
+          <p>Her side stays soft. His stays firm.</p>
+        </div>
+      </section>
+      <section class="scene" id="scene-real" data-act="real" data-len="2" data-enter="cut" style="--ground:#cfae9a">
+        <canvas class="film" aria-hidden="true"></canvas>
+        <div class="clip-box" style="--ar:0.7500;background-image:url('{{ tb_files }}story-together_bed_story_clip_elena-and-nico-in-bed.webp')" role="img" aria-label="Elena and Nico asleep, each on their own side">
+          <video muted playsinline preload="none" data-once poster="{{ tb_files }}story-together_bed_story_clip_elena-and-nico-in-bed.webp" data-poster="{{ tb_files }}story-together_bed_story_clip_elena-and-nico-in-bed.webp" data-hd="{{ tb_files }}story-together_bed_story_clip_elena-and-nico-in-bed-hd.mp4" aria-hidden="true" tabindex="-1"><source src="{{ tb_files }}story-together_bed_story_clip_elena-and-nico-in-bed.mp4" type="video/mp4"></video><img class="real-stage real-stage-1" src="{{ tb_files }}story-together_bed_story_real_stage1.webp" width="1080" height="1440" alt="Elena and Nico as real people, asleep on their own sides" loading="lazy" decoding="async"><img class="real-stage real-stage-2" src="{{ tb_files }}story-together_bed_story_real_stage2.webp" width="1080" height="1440" alt="Elena and Nico asleep on the real together bed" loading="lazy" decoding="async">
+        </div>
+        <div class="scene-copy" data-from="0" data-to="0.2">
+          <h2>Both get exactly <strong>what they want.</strong></h2>
+        </div>
+        <div class="end-tray tray">
+          <div class="wrap">
+            <h2>A bed built for <strong>both of you.</strong></h2>
+            <div class="end-side">
+              <p>Answer a few questions about each of you and watch your bed come together.</p>
+              <div class="btn-row">
+                <a class="btn" href="fit/">Get fitted</a>
+                <a class="btn btn-quiet" href="#beds">See the three beds</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="story-progress" id="story-progress" aria-hidden="true"><span id="story-act"></span><ol></ol></div>
+      <div class="story-controls sq" role="group" aria-label="Story controls">
+        <button class="menu-button" type="button" data-story="back" aria-label="Previous part">&larr;</button>
+        <button class="menu-button story-play" type="button" data-story="play" aria-pressed="false" data-play="Play" data-pause="Pause">Play</button>
+        <button class="menu-button" type="button" data-story="next" aria-label="Next part">&rarr;</button>
+        <p class="story-hint" data-scroll="Scroll down for the next part" data-swipe="Swipe up for the next part">Scroll down for the next part</p>
+      </div>
+    </div>
+  </div>
+    <section class="beds-row wrap" id="beds">
+      <h2>Three beds, <strong>one build.</strong></h2>
+      <p class="lede">Each one is built for the two of you, zone by zone. What changes is the foam you lie on and the top over it.</p>
+      <ul class="bed-tiles">
+        <li><a class="tile bed-tile" href="beds/hybrid/">
+          <img class="sq" style="--focus:28% 50%" src="{{ tb_files }}photos-together_bed_hybrid_lilac_comfort_blocks_reveal_lnhr-800.webp" srcset="{{ tb_files }}photos-together_bed_hybrid_lilac_comfort_blocks_reveal_lnhr-800.webp 800w, {{ tb_files }}photos-together_bed_hybrid_lilac_comfort_blocks_reveal_lnhr-1600.webp 1600w" sizes="(min-width: 60rem) 30vw, 90vw" width="2688" height="1520" alt="The Hybrid bed with its top folded back over the lilac hybrid foam comfort blocks" decoding="async" loading="lazy">
+          <span class="bed-tile-text">
+            <strong>Hybrid</strong>
+            <span>Hybrid foam under a smooth top.</span>
+            <span class="num">From $2,999</span>
+          </span>
+        </a></li>
+        <li><a class="tile bed-tile" href="beds/performance/">
+          <img class="sq" style="--focus:28% 50%" src="{{ tb_files }}photos-together_bed_performance_mist_comfort_blocks_reveal_lnpr-800.webp" srcset="{{ tb_files }}photos-together_bed_performance_mist_comfort_blocks_reveal_lnpr-800.webp 800w, {{ tb_files }}photos-together_bed_performance_mist_comfort_blocks_reveal_lnpr-1600.webp 1600w" sizes="(min-width: 60rem) 30vw, 90vw" width="2688" height="1520" alt="The Performance bed with its top folded back over the mist blue memory foam comfort blocks" decoding="async" loading="lazy">
+          <span class="bed-tile-text">
+            <strong>Performance</strong>
+            <span>Memory foam under a smooth top.</span>
+            <span class="num">From $3,499</span>
+          </span>
+        </a></li>
+        <li><a class="tile bed-tile" href="beds/natural/">
+          <img class="sq" style="--focus:28% 50%" src="{{ tb_files }}photos-together_bed_natural_oat_latex_blocks_reveal_lnnr-800.webp" srcset="{{ tb_files }}photos-together_bed_natural_oat_latex_blocks_reveal_lnnr-800.webp 800w, {{ tb_files }}photos-together_bed_natural_oat_latex_blocks_reveal_lnnr-1600.webp 1600w" sizes="(min-width: 60rem) 30vw, 90vw" width="2688" height="1520" alt="The Natural bed with its quilted wool top folded back over the oat natural latex foam comfort blocks" decoding="async" loading="lazy">
+          <span class="bed-tile-text">
+            <strong>Natural</strong>
+            <span>Natural latex foam under a quilted wool top.</span>
+            <span class="num">From $3,999</span>
+          </span>
+        </a></li>
+      </ul>
+    </section>
+    <section class="home-presets wrap reveal" aria-labelledby="home-presets-h">
+      <div class="home-presets-head">
+        <h2 id="home-presets-h">Find someone <strong>built like you</strong>.</h2>
+        <p class="lede">Twenty-four sleepers across the twelve most common body types. Pick the one closest to you and watch their bed go together, block by block.</p>
+        <a class="btn" href="/pages/presets">Explore all 24</a>
+      </div>
+      <ul class="home-people">
+        <li><a class="home-person mold" href="/pages/presets?who=3w">
+          <span class="home-person-figure well"><img src="{{ tb_files }}characters-03w.webp" alt="" width="344" height="900" loading="lazy" decoding="async"></span>
+          <strong>Elena</strong><span>Average height, fuller hips</span>
+        </a></li>
+        <li><a class="home-person mold" href="/pages/presets?who=8m">
+          <span class="home-person-figure well"><img src="{{ tb_files }}characters-08m.webp" alt="" width="344" height="900" loading="lazy" decoding="async"></span>
+          <strong>Nico</strong><span>Average height, weight around the middle</span>
+        </a></li>
+        <li><a class="home-person mold" href="/pages/presets?who=1w">
+          <span class="home-person-figure well"><img src="{{ tb_files }}characters-01w.webp" alt="" width="344" height="900" loading="lazy" decoding="async"></span>
+          <strong>Mei</strong><span>Petite and light</span>
+        </a></li>
+        <li><a class="home-person mold" href="/pages/presets?who=10m">
+          <span class="home-person-figure well"><img src="{{ tb_files }}characters-10m.webp" alt="" width="344" height="900" loading="lazy" decoding="async"></span>
+          <strong>Andre</strong><span>Big and tall, weight carried all over</span>
+        </a></li>
+        <li><a class="home-person mold" href="/pages/presets?who=5w">
+          <span class="home-person-figure well"><img src="{{ tb_files }}characters-05w.webp" alt="" width="344" height="900" loading="lazy" decoding="async"></span>
+          <strong>Nia</strong><span>Fuller figure, weight carried in the hips</span>
+        </a></li>
+        <li><a class="home-person mold" href="/pages/presets?who=7m">
+          <span class="home-person-figure well"><img src="{{ tb_files }}characters-07m.webp" alt="" width="344" height="900" loading="lazy" decoding="async"></span>
+          <strong>Jun</strong><span>Athletic, broad shoulders, narrow hips</span>
+        </a></li>
+      </ul>
+      <form class="home-code well" action="/pages/your-bed" method="get" data-code-boxes>
+        <svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="tb280-hom3" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F7DBB7"/><stop offset="1" stop-color="#E8A875"/></linearGradient><linearGradient id="tb281-hom3" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#D6FCFF"/><stop offset="1" stop-color="#78C2E8"/></linearGradient><linearGradient id="tb282-hom3" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F3C8EF"/><stop offset="1" stop-color="#D199CC"/></linearGradient></defs><g class="tb-glass" opacity=".6" style="isolation:isolate"><path d="M15.56 1H18.439999999999998C22.4528 1 23 1.5472000000000001 23 5.5600000000000005V8.44C23 12.4528 22.4528 13 18.439999999999998 13H15.56C11.5472 13 11 12.4528 11 8.44V5.5600000000000005C11 1.5472000000000001 11.5472 1 15.56 1Z" transform="translate(0.76 -0.10) rotate(6.4 12 12) translate(12 12) scale(0.971 0.979) translate(-12 -12)" fill="url(#tb280-hom3)" style="mix-blend-mode:multiply"/><path d="M10.56 6H13.44C17.4528 6 18 6.5472 18 10.56V13.44C18 17.4528 17.4528 18 13.44 18H10.56C6.5472 18 6 17.4528 6 13.44V10.56C6 6.5472 6.5472 6 10.56 6Z" transform="translate(-0.62 0.08) rotate(-5.7 12 12) translate(12 12) scale(1.059 0.959) translate(-12 -12)" fill="url(#tb281-hom3)" style="mix-blend-mode:multiply"/><path d="M5.5600000000000005 11H8.44C12.4528 11 13 11.5472 13 15.56V18.439999999999998C13 22.4528 12.4528 23 8.44 23H5.5600000000000005C1.5472000000000001 23 1 22.4528 1 18.439999999999998V15.56C1 11.5472 1.5472000000000001 11 5.5600000000000005 11Z" transform="translate(-1.06 -0.46) rotate(-3.2 12 12) translate(12 12) scale(1.039 1.019) translate(-12 -12)" fill="url(#tb282-hom3)" style="mix-blend-mode:multiply"/></g><path class="tb-line" d="M6.6 7H17.4C20.568 7 21 7.432 21 10.6V13.4C21 16.568 20.568 17 17.4 17H6.6C3.432 17 3 16.568 3 13.4V10.6C3 7.432 3.432 7 6.6 7ZM7.2 12h.01M10.4 12h.01M13.6 12H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        <span><strong>Already have a <strong>pattern</strong>?</strong><span>Nine characters from Sleep Fit, your email or a store, in three groups of three. Type it in and see the bed again.</span></span>
+        <span class="code-boxes" role="group" aria-label="Pattern, part">
+          <input class="code-box well" type="text" inputmode="text" maxlength="3" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="Q2A" aria-label="Pattern, part 1 / 3"><i class="code-dash" aria-hidden="true">-</i><input class="code-box well" type="text" inputmode="text" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="8G1" aria-label="Pattern, part 2 / 3"><i class="code-dash" aria-hidden="true">-</i><input class="code-box well" type="text" inputmode="text" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="2TD" aria-label="Pattern, part 3 / 3">
+        </span>
+        <input type="hidden" name="code">
+        <button class="btn btn-small" type="submit">See my bed</button>
+      </form>
+    </section>
+    <section class="carousel-section" aria-label="Life on a together bed">
+      <div class="wrap carousel-head">
+        <h2>Made for <strong>real mornings.</strong></h2>
+        <div class="carousel-buttons" hidden>
+          <button class="menu-button" type="button" data-carousel="back" aria-label="Back">&larr;</button>
+          <button class="menu-button" type="button" data-carousel="next" aria-label="Next">&rarr;</button>
+        </div>
+      </div>
+      <ul class="carousel" tabindex="0">
+        <li class="photo-card mold card-photo">
+          <span class="card-picture"><img class="sq" src="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_couple_pillow_talk_face_to_face_attic_l07-800.webp" srcset="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_couple_pillow_talk_face_to_face_attic_l07-800.webp 800w, {{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_couple_pillow_talk_face_to_face_attic_l07-1600.webp 1600w" sizes="(min-width: 60rem) 26rem, 78vw" width="1744" height="2336" alt="Couple pillow talk face to face attic, together bed with the smooth top" decoding="async" loading="lazy"></span>
+          <p><strong>Pillow talk.</strong></p>
+        </li>
+        <li class="photo-card mold card-photo">
+          <span class="card-picture"><img class="sq" src="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_couple_lying_on_own_sides_city_apartment_bedroom_a09-800.webp" srcset="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_couple_lying_on_own_sides_city_apartment_bedroom_a09-800.webp 800w, {{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_couple_lying_on_own_sides_city_apartment_bedroom_a09-1600.webp 1600w" sizes="(min-width: 60rem) 26rem, 78vw" width="2688" height="1520" alt="Couple lying on own sides city apartment bedroom, together bed with the smooth top" decoding="async" loading="lazy"></span>
+          <p><strong>Each on your own side.</strong></p>
+        </li>
+        <li class="photo-card mold card-photo">
+          <span class="card-picture"><img class="sq" style="--focus:38% 50%" src="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_kids_jumping_on_bed_weekend_morning_l16-800.webp" srcset="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_kids_jumping_on_bed_weekend_morning_l16-800.webp 800w, {{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_kids_jumping_on_bed_weekend_morning_l16-1600.webp 1600w" sizes="(min-width: 60rem) 26rem, 78vw" width="2688" height="1520" alt="Kids jumping on bed weekend morning, together bed with the smooth top" decoding="async" loading="lazy"></span>
+          <p><strong>Saturday, 7 AM.</strong></p>
+        </li>
+        <li class="photo-card mold card-photo">
+          <span class="card-picture"><img class="sq" src="{{ tb_files }}photos-together_bed_mattress_naturals_cover_lifestyle_photo_woman_lazy_morning_diagonal_across_bed_l10n-800.webp" srcset="{{ tb_files }}photos-together_bed_mattress_naturals_cover_lifestyle_photo_woman_lazy_morning_diagonal_across_bed_l10n-800.webp 800w, {{ tb_files }}photos-together_bed_mattress_naturals_cover_lifestyle_photo_woman_lazy_morning_diagonal_across_bed_l10n-1600.webp 1600w" sizes="(min-width: 60rem) 26rem, 78vw" width="2688" height="1520" alt="Woman lazy morning diagonal across bed, together bed with the quilted wool top" decoding="async" loading="lazy"></span>
+          <p><strong>A slow morning.</strong></p>
+        </li>
+        <li class="photo-card mold card-photo">
+          <span class="card-picture"><img class="sq" style="--focus:82% 50%" src="{{ tb_files }}photos-together_bed_mattress_naturals_cover_lifestyle_photo_older_couple_getting_into_bed_farmhouse_l08nb-800.webp" srcset="{{ tb_files }}photos-together_bed_mattress_naturals_cover_lifestyle_photo_older_couple_getting_into_bed_farmhouse_l08nb-800.webp 800w, {{ tb_files }}photos-together_bed_mattress_naturals_cover_lifestyle_photo_older_couple_getting_into_bed_farmhouse_l08nb-1600.webp 1600w" sizes="(min-width: 60rem) 26rem, 78vw" width="2688" height="1520" alt="Older couple getting into bed farmhouse, together bed with the quilted wool top" decoding="async" loading="lazy"></span>
+          <p><strong>Forty years in.</strong></p>
+        </li>
+        <li class="photo-card mold card-photo">
+          <span class="card-picture"><img class="sq" style="--focus:18% 50%" src="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_man_folding_laundry_on_bed_lake_cabin_l14-800.webp" srcset="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_man_folding_laundry_on_bed_lake_cabin_l14-800.webp 800w, {{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_man_folding_laundry_on_bed_lake_cabin_l14-1600.webp 1600w" sizes="(min-width: 60rem) 26rem, 78vw" width="2688" height="1520" alt="Man folding laundry on bed lake cabin, together bed with the smooth top" decoding="async" loading="lazy"></span>
+          <p><strong>Laundry day.</strong></p>
+        </li>
+        <li class="photo-card mold card-photo">
+          <span class="card-picture"><img class="sq" src="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_woman_working_on_laptop_sitting_on_bed_l12-800.webp" srcset="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_woman_working_on_laptop_sitting_on_bed_l12-800.webp 800w, {{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_woman_working_on_laptop_sitting_on_bed_l12-1600.webp 1600w" sizes="(min-width: 60rem) 26rem, 78vw" width="1744" height="2336" alt="Woman working on laptop sitting on bed, together bed with the smooth top" decoding="async" loading="lazy"></span>
+          <p><strong>Working from bed.</strong></p>
+        </li>
+        <li class="photo-card mold card-photo">
+          <span class="card-picture"><img class="sq" src="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_coastal_bedroom_rattan_bed_frame_throw_blanket_a03-800.webp" srcset="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_coastal_bedroom_rattan_bed_frame_throw_blanket_a03-800.webp 800w, {{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_coastal_bedroom_rattan_bed_frame_throw_blanket_a03-1600.webp 1600w" sizes="(min-width: 60rem) 26rem, 78vw" width="2688" height="1520" alt="Coastal bedroom rattan bed frame throw blanket, together bed with the smooth top" decoding="async" loading="lazy"></span>
+          <p><strong>By the coast.</strong></p>
+        </li>
+        <li class="photo-card mold card-photo">
+          <span class="card-picture"><img class="sq" style="--focus:100% 50%" src="{{ tb_files }}photos-together_bed_mattress_naturals_cover_lifestyle_photo_couple_sunday_morning_coffee_brownstone_l02n-800.webp" srcset="{{ tb_files }}photos-together_bed_mattress_naturals_cover_lifestyle_photo_couple_sunday_morning_coffee_brownstone_l02n-800.webp 800w, {{ tb_files }}photos-together_bed_mattress_naturals_cover_lifestyle_photo_couple_sunday_morning_coffee_brownstone_l02n-1600.webp 1600w" sizes="(min-width: 60rem) 26rem, 78vw" width="2688" height="1520" alt="Couple sunday morning coffee brownstone, together bed with the quilted wool top" decoding="async" loading="lazy"></span>
+          <p><strong>Sunday coffee.</strong></p>
+        </li>
+      </ul>
+    </section>
+    <section class="feature wrap reveal">
+      <img class="sq" style="--focus:78% 50%" src="{{ tb_files }}photos-together_bed_mattress_performance_cover_craft_photo_woman_flipping_comfort_block_k06-800.webp" srcset="{{ tb_files }}photos-together_bed_mattress_performance_cover_craft_photo_woman_flipping_comfort_block_k06-800.webp 800w, {{ tb_files }}photos-together_bed_mattress_performance_cover_craft_photo_woman_flipping_comfort_block_k06-1600.webp 1600w" sizes="(min-width: 60rem) 50vw, 100vw" width="2688" height="1520" alt="Woman flipping comfort block, together bed with the smooth top" decoding="async" loading="lazy">
+      <div class="feature-text">
+        <h2>A bed that <strong>opens up.</strong></h2>
+        <p>Unzip the top and look inside. Six comfort blocks sit on six coil blocks, with nothing glued in place, so every part can be chosen for you and changed later.</p>
+        <a class="btn btn-quiet" href="inside/">Look inside the bed</a>
+      </div>
+    </section>
+    <section class="feature wrap reveal is-flipped">
+      <img class="sq" style="--focus:0% 50%" src="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_store_staff_showing_sleep_profile_tablet_l26-800.webp" srcset="{{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_store_staff_showing_sleep_profile_tablet_l26-800.webp 800w, {{ tb_files }}photos-together_bed_mattress_performance_cover_lifestyle_photo_store_staff_showing_sleep_profile_tablet_l26-1600.webp 1600w" sizes="(min-width: 60rem) 50vw, 100vw" width="2688" height="1520" alt="Store staff showing sleep profile tablet, together bed with the smooth top" decoding="async" loading="lazy">
+      <div class="feature-text">
+        <h2>Try it <strong>in a store.</strong></h2>
+        <p>Bring your Sleep Fit result. The team builds your sides before you arrive, so you lie down on your own bed.</p>
+        <a class="btn btn-quiet" href="stores/">Find a store</a>
+      </div>
+    </section>
+  </main>
+<script type="module" src="{{ 'tb-story-main.js' | asset_url }}"></script>
+<script type="module" src="{{ 'tb-shared-clips.js' | asset_url }}"></script>
+<script type="module" src="{{ 'tb-shared-carousel.js' | asset_url }}"></script>
+<script type="module" src="{{ 'tb-home-code-boxes.js' | asset_url }}"></script>
+{% schema %}
+{
+  "name": "together bed",
+  "tag": "div",
+  "class": "tb-section"
+}
+{% endschema %}

@@ -1,0 +1,122 @@
+{%- liquid
+  assign tb_files = 'tb-base' | file_url | split: 'tb-base' | first
+-%}
+{{ 'tb-page-purecare.css' | asset_url | stylesheet_tag }}
+<script>document.body.className += " purecare-page pdp-page";</script>
+<a class="skip-link" href="#main">Skip to the page</a>
+  
+  <main id="main">
+    <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / <a href="{{ routes.collections_url }}/sheets">Sheets by PureCare</a> / <span aria-current="page">Recovery Sheet Set</span></nav>
+    <section class="pdp wrap">
+      <div class="gallery pdp-gallery" id="gallery" data-label="Photos" data-photo-of="Photo {n} of {total}" data-back="Previous photo" data-next="Next photo" data-close="Close photos">
+        <div class="gallery-stage">
+          <ul class="gallery-track" tabindex="0" aria-label="Photos">
+            <li><span class="frame mold"><img class="sq" src="{{ tb_files }}purecare-recovery-sheet-set-01-800.webp" srcset="{{ tb_files }}purecare-recovery-sheet-set-01-400.webp 400w, {{ tb_files }}purecare-recovery-sheet-set-01-800.webp 800w, {{ tb_files }}purecare-recovery-sheet-set-01-1200.webp 1200w" sizes="(min-width: 60rem) 50vw, 100vw" width="1000" height="1000" alt="Recovery Sheet Set" decoding="async" fetchpriority="high"></span></li>
+            <li><span class="frame mold"><img class="sq" src="{{ tb_files }}purecare-recovery-sheet-set-02-800.webp" srcset="{{ tb_files }}purecare-recovery-sheet-set-02-400.webp 400w, {{ tb_files }}purecare-recovery-sheet-set-02-800.webp 800w, {{ tb_files }}purecare-recovery-sheet-set-02-1200.webp 1200w" sizes="(min-width: 60rem) 50vw, 100vw" width="1000" height="1000" alt="Recovery Sheet Set, Photo 2 of 5" decoding="async" loading="lazy"></span></li>
+            <li><span class="frame mold"><img class="sq" src="{{ tb_files }}purecare-recovery-sheet-set-03-800.webp" srcset="{{ tb_files }}purecare-recovery-sheet-set-03-400.webp 400w, {{ tb_files }}purecare-recovery-sheet-set-03-800.webp 800w, {{ tb_files }}purecare-recovery-sheet-set-03-1200.webp 1200w" sizes="(min-width: 60rem) 50vw, 100vw" width="1000" height="1000" alt="Recovery Sheet Set, Photo 3 of 5" decoding="async" loading="lazy"></span></li>
+            <li><span class="frame mold"><img class="sq" src="{{ tb_files }}purecare-recovery-sheet-set-04-800.webp" srcset="{{ tb_files }}purecare-recovery-sheet-set-04-400.webp 400w, {{ tb_files }}purecare-recovery-sheet-set-04-800.webp 800w, {{ tb_files }}purecare-recovery-sheet-set-04-1200.webp 1200w" sizes="(min-width: 60rem) 50vw, 100vw" width="1000" height="1000" alt="Recovery Sheet Set, Photo 4 of 5" decoding="async" loading="lazy"></span></li>
+            <li><span class="frame mold"><img class="sq" src="{{ tb_files }}purecare-recovery-sheet-set-05-800.webp" srcset="{{ tb_files }}purecare-recovery-sheet-set-05-400.webp 400w, {{ tb_files }}purecare-recovery-sheet-set-05-800.webp 800w, {{ tb_files }}purecare-recovery-sheet-set-05-1200.webp 1200w" sizes="(min-width: 60rem) 50vw, 100vw" width="1000" height="1000" alt="Recovery Sheet Set, Photo 5 of 5" decoding="async" loading="lazy"></span></li>
+          </ul>
+          <button class="gallery-expand" type="button" data-gallery="expand" aria-label="See the photos full size"><svg class="icon icon-line" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="tb300-pur4" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F7DBB7"/><stop offset="1" stop-color="#E8A875"/></linearGradient><linearGradient id="tb301-pur4" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F3C8EF"/><stop offset="1" stop-color="#D199CC"/></linearGradient><linearGradient id="tb302-pur4" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#D6FCFF"/><stop offset="1" stop-color="#78C2E8"/></linearGradient></defs><g class="tb-glass" opacity=".6" style="isolation:isolate"><path d="M13.7 1H17.3C22.316 1 23 1.684 23 6.7V10.3C23 15.316 22.316 16 17.3 16H13.7C8.684 16 8 15.316 8 10.3V6.7C8 1.684 8.684 1 13.7 1Z" transform="translate(0.47 -0.81) rotate(4.2 12 12) translate(12 12) scale(1.035 1.060) translate(-12 -12)" fill="url(#tb300-pur4)" style="mix-blend-mode:multiply"/><path d="M6.94 4H10.059999999999999C14.4072 4 15 4.5928 15 8.940000000000001V12.059999999999999C15 16.4072 14.4072 17 10.059999999999999 17H6.94C2.5928 17 2 16.4072 2 12.059999999999999V8.940000000000001C2 4.5928 2.5928 4 6.94 4Z" transform="translate(-1.23 -0.65) rotate(-3.6 12 12) translate(12 12) scale(1.001 1.040) translate(-12 -12)" fill="url(#tb301-pur4)" style="mix-blend-mode:multiply"/><path d="M11.8 13H15.2C18.544 13 19 13.456 19 16.8V19.2C19 22.544 18.544 23 15.2 23H11.8C8.456 23 8 22.544 8 19.2V16.8C8 13.456 8.456 13 11.8 13Z" transform="translate(-0.76 0.85) rotate(-5.5 12 12) translate(12 12) scale(0.981 0.979) translate(-12 -12)" fill="url(#tb302-pur4)" style="mix-blend-mode:multiply"/></g><path class="tb-line" d="M4 9V6.5C4 5.1 5.1 4 6.5 4H9M15 4H17.5C18.9 4 20 5.1 20 6.5V9M20 15V17.5C20 18.9 18.9 20 17.5 20H15M9 20H6.5C5.1 20 4 18.9 4 17.5V15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+        </div>
+        <div class="gallery-strip">
+          <button class="gallery-arrow" type="button" data-gallery="back" aria-label="Previous photo">&larr;</button>
+          <ul class="gallery-thumbs" aria-label="Photos">
+            <li><button type="button" class="sq" data-photo aria-current="true"><img src="{{ tb_files }}purecare-recovery-sheet-set-01-400.webp" width="96" height="96" alt="Photo 1 of 5" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" class="sq" data-photo><img src="{{ tb_files }}purecare-recovery-sheet-set-02-400.webp" width="96" height="96" alt="Photo 2 of 5" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" class="sq" data-photo><img src="{{ tb_files }}purecare-recovery-sheet-set-03-400.webp" width="96" height="96" alt="Photo 3 of 5" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" class="sq" data-photo><img src="{{ tb_files }}purecare-recovery-sheet-set-04-400.webp" width="96" height="96" alt="Photo 4 of 5" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" class="sq" data-photo><img src="{{ tb_files }}purecare-recovery-sheet-set-05-400.webp" width="96" height="96" alt="Photo 5 of 5" loading="lazy" decoding="async"></button></li>
+          </ul>
+          <button class="gallery-arrow" type="button" data-gallery="next" aria-label="Next photo">&rarr;</button>
+        </div>
+        <p class="gallery-count num" aria-live="polite"></p>
+      </div>
+      <form class="pdp-buy" data-product='{&quot;h&quot;:&quot;recovery-sheet-set&quot;,&quot;name&quot;:&quot;Recovery Sheet Set&quot;,&quot;kind&quot;:&quot;sheets&quot;,&quot;prices&quot;:{&quot;Queen&quot;:149.97,&quot;King&quot;:174.97},&quot;image&quot;:&quot;img/purecare/recovery-sheet-set-01-400.webp&quot;,&quot;url&quot;:&quot;sheets/recovery-sheet-set/&quot;}'>
+        <p class="pc-brand">PureCare</p>
+        <h1>Recovery Sheet Set</h1>
+        <p class="pdp-price num" data-price>$149.97</p>
+        <p class="pdp-line">Celliant fibers in a smooth weave, for nights that help you bounce back.</p>
+        <fieldset class="pdp-choice">
+          <legend>Color: <span data-picked="color">Sand</span></legend>
+          <div class="pdp-options is-swatches"><label class="pdp-swatch" style="--dot:#D9CBB6" title="Sand"><input type="radio" name="color" value="Sand" checked><span class="visually-hidden">Sand</span></label><label class="pdp-swatch" style="--dot:#F3EBDC" title="Ivory"><input type="radio" name="color" value="Ivory"><span class="visually-hidden">Ivory</span></label><label class="pdp-swatch" style="--dot:#BDBBBE" title="Dove Gray"><input type="radio" name="color" value="Dove Gray"><span class="visually-hidden">Dove Gray</span></label><label class="pdp-swatch" style="--dot:#B5BFA4" title="Sage"><input type="radio" name="color" value="Sage"><span class="visually-hidden">Sage</span></label></div>
+        </fieldset>
+        
+        <fieldset class="pdp-choice">
+          <legend>Size: <span data-picked="size">Queen</span></legend>
+          <div class="pdp-options"><label class="choice"><input type="radio" name="size" value="Queen" checked>Queen</label><label class="choice"><input type="radio" name="size" value="King">King</label></div>
+        </fieldset>
+        <div class="pdp-add">
+          <label class="field pdp-qty"><span class="visually-hidden">Quantity</span>
+            <select name="quantity"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+          <button class="btn" type="submit">Add to cart</button>
+        </div>
+        <p class="pc-note">One bed, two sides: add one for each side if you like different ones.</p>
+        <div class="pdp-details">
+          <h2>What it is</h2>
+          <ul><li><svg class="icon icon-line" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="tb56a-pur5" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="18" y2="20"><stop stop-color="#f9cddb"/><stop offset="1" stop-color="#EB86A6"/></linearGradient></defs><g class="tb-glass" opacity=".6"><path d="M9.4 4H14.6C19.352 4 20 4.648 20 9.4V14.6C20 19.352 19.352 20 14.6 20H9.4C4.648 20 4 19.352 4 14.6V9.4C4 4.648 4.648 4 9.4 4Z" transform="translate(1.01 0.85) rotate(5.5 12 12) translate(12 12) scale(1.015 0.988) translate(-12 -12)" fill="url(#tb56a-pur5)"/></g><path class="tb-line" d="M5 12.5L10 17.5L19 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Celliant fibers woven in</li><li><svg class="icon icon-line" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="tb56a-pur6" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="18" y2="20"><stop stop-color="#f9cddb"/><stop offset="1" stop-color="#EB86A6"/></linearGradient></defs><g class="tb-glass" opacity=".6"><path d="M9.4 4H14.6C19.352 4 20 4.648 20 9.4V14.6C20 19.352 19.352 20 14.6 20H9.4C4.648 20 4 19.352 4 14.6V9.4C4 4.648 4.648 4 9.4 4Z" transform="translate(1.01 0.85) rotate(5.5 12 12) translate(12 12) scale(1.015 0.988) translate(-12 -12)" fill="url(#tb56a-pur6)"/></g><path class="tb-line" d="M5 12.5L10 17.5L19 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+A smooth, cool hand</li><li><svg class="icon icon-line" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="tb56a-pur7" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="18" y2="20"><stop stop-color="#f9cddb"/><stop offset="1" stop-color="#EB86A6"/></linearGradient></defs><g class="tb-glass" opacity=".6"><path d="M9.4 4H14.6C19.352 4 20 4.648 20 9.4V14.6C20 19.352 19.352 20 14.6 20H9.4C4.648 20 4 19.352 4 14.6V9.4C4 4.648 4.648 4 9.4 4Z" transform="translate(1.01 0.85) rotate(5.5 12 12) translate(12 12) scale(1.015 0.988) translate(-12 -12)" fill="url(#tb56a-pur7)"/></g><path class="tb-line" d="M5 12.5L10 17.5L19 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+Made to help your body recover overnight</li></ul>
+          <p class="pc-by">Our sleep partner <img class="partner-logo" src="{{ tb_files }}partners-purecare-logo.png" alt="PureCare" width="640" height="162" loading="lazy" decoding="async"></p>
+          <p class="pc-note">Prices are PureCare&#39;s on purecare.com and may change.</p>
+        </div>
+      </form>
+    </section>
+    <section class="pc-more wrap" aria-labelledby="more-heading">
+      <h2 id="more-heading">You may also like</h2>
+      <ol class="pc-grid">
+        <li class="pc-card mold" data-group="cool" data-sizes="Queen|King|Twin XL" data-price="219" data-order="1">
+          <a class="pc-tile" href="/products/refreshing-tencel-lyocell-sheet-set">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-01-800.webp" srcset="{{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-01-400.webp 400w, {{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-01-800.webp 800w, {{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Refreshing TENCEL™ Lyocell Sheet Set" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-02-800.webp" srcset="{{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-02-400.webp 400w, {{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-02-800.webp 800w, {{ tb_files }}purecare-refreshing-tencel-lyocell-sheet-set-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Refreshing TENCEL™ Lyocell Sheet Set</strong>
+              <span class="pc-line">Silky sateen that stays cool and dry. Made for the one who runs warm.</span>
+              <span class="pc-dots" aria-label="Colors: Light Blue, Dove Grey, Celestial Blue, White"><i style="--dot:#C9D6E6" title="Light Blue"></i><i style="--dot:#BDBBBE" title="Dove Grey"></i><i style="--dot:#9DB3CF" title="Celestial Blue"></i><i style="--dot:#FBFAF8" title="White"></i></span>
+              <span class="pc-price"><span>From</span> <b class="num">$219</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="soft" data-sizes="Queen|King|Twin XL" data-price="199.99" data-order="2">
+          <a class="pc-tile" href="/products/bamboo-rayon-sheet-set">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-bamboo-rayon-sheet-set-01-800.webp" srcset="{{ tb_files }}purecare-bamboo-rayon-sheet-set-01-400.webp 400w, {{ tb_files }}purecare-bamboo-rayon-sheet-set-01-800.webp 800w, {{ tb_files }}purecare-bamboo-rayon-sheet-set-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Bamboo Rayon Sheet Set" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-bamboo-rayon-sheet-set-02-800.webp" srcset="{{ tb_files }}purecare-bamboo-rayon-sheet-set-02-400.webp 400w, {{ tb_files }}purecare-bamboo-rayon-sheet-set-02-800.webp 800w, {{ tb_files }}purecare-bamboo-rayon-sheet-set-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Bamboo Rayon Sheet Set</strong>
+              <span class="pc-line">Rayon from bamboo woven with long-staple cotton. Soft from the first night.</span>
+              <span class="pc-dots" aria-label="Colors: Dove Gray, Sage, Lilac, Ivory, Sand, Midnight"><i style="--dot:#BDBBBE" title="Dove Gray"></i><i style="--dot:#B5BFA4" title="Sage"></i><i style="--dot:#C9BBD9" title="Lilac"></i><i style="--dot:#F3EBDC" title="Ivory"></i><i style="--dot:#D9CBB6" title="Sand"></i><i style="--dot:#2E3445" title="Midnight"></i></span>
+              <span class="pc-price"><span>From</span> <b class="num">$199.99</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="soft" data-sizes="Queen|King|Twin XL" data-price="164.99" data-order="3">
+          <a class="pc-tile" href="/products/soft-touch-tencel-modal-sheet-set">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-01-800.webp" srcset="{{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-01-400.webp 400w, {{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-01-800.webp 800w, {{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Soft Touch TENCEL™ Modal Sheet Set" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-02-800.webp" srcset="{{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-02-400.webp 400w, {{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-02-800.webp 800w, {{ tb_files }}purecare-soft-touch-tencel-modal-sheet-set-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Soft Touch TENCEL™ Modal Sheet Set</strong>
+              <span class="pc-line">Modal and long-staple cotton. The cozy one.</span>
+              <span class="pc-dots" aria-label="Colors: Ivory, Clay, Moss, Light Blue, Midnight"><i style="--dot:#F3EBDC" title="Ivory"></i><i style="--dot:#C9A08A" title="Clay"></i><i style="--dot:#8E9677" title="Moss"></i><i style="--dot:#C9D6E6" title="Light Blue"></i><i style="--dot:#2E3445" title="Midnight"></i></span>
+              <span class="pc-price"><span>From</span> <b class="num">$164.99</b></span>
+              <span class="pc-sizes">Queen, King, Twin XL</span>
+            </span>
+          </a>
+        </li>
+      </ol>
+    </section>
+    <div class="toast" role="status" hidden></div>
+  </main>
+<script type="module" src="{{ 'tb-purecare-pdp.js' | asset_url }}"></script>

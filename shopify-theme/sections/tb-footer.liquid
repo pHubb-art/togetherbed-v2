@@ -1,0 +1,47 @@
+{%- liquid
+  assign tb_files = 'tb-base' | file_url | split: 'tb-base' | first
+-%}
+<footer class="site-footer">
+    <div class="wrap">
+      <section class="footer-band" aria-label="together bed">
+        <span class="footer-glass" aria-hidden="true"><i class="pane sq"></i><i class="pane sq"></i><i class="pane sq"></i></span>
+        <svg class="footer-word" viewBox="0 0 471.62 120.56" width="192" height="49" role="img" aria-label="together bed"><use href="{{ tb_files }}logo.svg#wordmark"></use></svg>
+        <p class="footer-promise">A bed built for <strong>both of you.</strong></p>
+        <div class="footer-actions"><a class="btn" href="/pages/sleep-fit">Get fitted</a><a class="btn btn-quiet" href="/pages/stores">Find a store</a></div>
+      </section>
+      <div class="footer-cols">
+        <nav class="footer-col" aria-labelledby="footer-col-0">
+          <h2 id="footer-col-0">Shop</h2>
+          <ul><li><a href="{{ routes.all_products_collection_url }}">Shop all</a></li><li><a href="/products/hybrid-bed">The Hybrid</a></li><li><a href="/products/performance-bed">The Performance</a></li><li><a href="/products/natural-bed">The Natural</a></li><li><a href="{{ routes.collections_url }}/sheets">Sheets</a></li><li><a href="{{ routes.collections_url }}/pillows">Pillows</a></li><li><a href="{{ routes.collections_url }}/protectors">Mattress protectors</a></li></ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-col-1">
+          <h2 id="footer-col-1">Find your bed</h2>
+          <ul><li><a href="/pages/sleep-fit">Mattress fitting</a></li><li><a href="/pages/customize">Customize your own</a></li><li><a href="/pages/presets">Explore our presets</a></li><li><a href="/pages/your-bed">Enter your pattern</a></li><li><a href="/pages/compare">Compare the beds</a></li><li><a href="/pages/inside">Inside the bed</a></li></ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-col-2">
+          <h2 id="footer-col-2">Our promise</h2>
+          <ul><li><a href="/pages/help-trial">Your trial</a></li><li><a href="/pages/help-warranty">Warranty</a></li><li><a href="/pages/help-delivery">Delivery and white glove</a></li><li><a href="/pages/help-faq">Questions</a></li></ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-col-3">
+          <h2 id="footer-col-3">How to</h2>
+          <ul><li><a href="/pages/how-to-build">How to build your bed</a></li><li><a href="/pages/help">Help</a></li><li><a href="/pages/stores">Find a store</a></li></ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-col-4">
+          <h2 id="footer-col-4">Company</h2>
+          <ul><li><a href="{{ routes.root_url }}">Our story</a></li><li><a href="/pages/about">About us</a></li><li><a href="{{ routes.cart_url }}">Cart</a></li><li><a href="{{ routes.account_url }}">Customer sign in</a></li><li><a href="{{ routes.account_url }}?who=staff">Associate sign in</a></li><li><a href="/pages/associate">Store associate mode</a></li></ul>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <a class="footer-partner" href="{{ routes.collections_url }}/sheets"><span>Sheets, pillows and protectors with</span><img class="partner-logo" src="{{ tb_files }}partners-purecare-logo.png" alt="PureCare" width="640" height="162" loading="lazy" decoding="async"></a>
+        <p>Concept site. Names, prices and copy marked as placeholders are not final.</p>
+        <p class="footer-legal"><svg class="footer-mark" viewBox="0 0 163.52 120.56" width="34" height="25" aria-hidden="true"><use href="{{ tb_files }}logo.svg#bed-mark"></use></svg> © 2026 together bed</p>
+      </div>
+    </div>
+  </footer>
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "div",
+  "class": "tb-section"
+}
+{% endschema %}

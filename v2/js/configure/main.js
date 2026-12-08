@@ -23,6 +23,7 @@ import { addLine } from "../shared/cart-store.js";
 import { COMFORT_LEVELS, SUPPORT_LEVELS } from "../fit/constants.js";
 import { MODELS, foamColor, coilColor, topColor } from "../shared/lineup.js";
 import { newBuild, validBuild, withStart, withTop, withSize, withFoam, withLevel, withPartner, withStep, stepsFor, sideLevel, lineOf, priceOf, topAdd, foamAdd, patternOf, supportNote, layersShown } from "./builder.js";
+import { siteUrl } from "../shared/paths.js";
 
 const STORE = "customize";
 const data = JSON.parse(document.getElementById("customize-data").textContent), text = data.text;
@@ -93,7 +94,7 @@ function startCard(side) {
       ${side === 0 ? row("fresh", words.fresh.title, words.fresh.body) : row("same", first.name ? fill(words.same.title, { name: first.name }) : words.same.titleNoName, words.same.body)}
       ${row("preset", words.preset.title, words.preset.body)}
     </div>
-    ${side === 0 && !fitted ? `<p class="cz-unsure">${escapeHtml(text.start.unsure)} <a href="../fit/">${escapeHtml(text.start.unsureLink)}</a></p>` : ""}`;
+    ${side === 0 && !fitted ? `<p class="cz-unsure">${escapeHtml(text.start.unsure)} <a href="${siteUrl("fit/")}">${escapeHtml(text.start.unsureLink)}</a></p>` : ""}`;
 }
 
 function presetsCard(side) {
@@ -103,7 +104,7 @@ function presetsCard(side) {
     <h2 class="cz-title" tabindex="-1">${headline(side === 0 ? words.headline : words.headlinePartner)}</h2>
     ${segHtml({ name: "figure", label: words.figure, value: figure, options: Object.entries(words.figures).map(([id, label]) => ({ id, label })) })}
     <div class="cz-people">${data.bodies.map(body => { const person = body.people[figure];
-      return `<button class="choice cz-person sq" type="button" data-person="${body.id}"><img src="../${escapeHtml(person.img)}" alt="" width="90" height="180" loading="lazy"><strong>${escapeHtml(person.name)}</strong><span>${escapeHtml(body.type)}</span></button>`; }).join("")}</div>`;
+      return `<button class="choice cz-person sq" type="button" data-person="${body.id}"><img src="${escapeHtml(siteUrl(person.img))}" alt="" width="90" height="180" loading="lazy"><strong>${escapeHtml(person.name)}</strong><span>${escapeHtml(body.type)}</span></button>`; }).join("")}</div>`;
 }
 
 /** The top of a step card: whose side, where it started, which step. */
@@ -273,10 +274,10 @@ function drawFoot() {
       ? `<button class="cz-chip" type="button" data-partner="off">${escapeHtml(text.partner.remove)}</button>`
       : `<button class="cz-chip" type="button" data-partner="on">${escapeHtml(text.partner.add)}</button><span>${escapeHtml(text.partner.addNote)}</span>`}</div>` : ""}
     ${done ? `<div class="cz-finish mold sq">
-      <p class="cz-pattern"><span>${escapeHtml(words.pattern)}</span><a class="num" href="../build/?code=${code}">${code}</a></p>
+      <p class="cz-pattern"><span>${escapeHtml(words.pattern)}</span><a class="num" href="${siteUrl("build/?code=")}${code}">${code}</a></p>
       <p class="cz-pattern-note">${escapeHtml(words.patternNote)}</p>
       <button class="btn" type="button" data-add>${escapeHtml(words.add)} · ${money(priceOf(build, data.pricing, data.sizes).price)}</button>
-      <p class="cz-finish-links"><a class="cz-chip" href="../build/?code=${code}">${escapeHtml(words.see)}</a><button class="cz-chip" type="button" data-restart>${escapeHtml(words.restart)}</button></p>
+      <p class="cz-finish-links"><a class="cz-chip" href="${siteUrl("build/?code=")}${code}">${escapeHtml(words.see)}</a><button class="cz-chip" type="button" data-restart>${escapeHtml(words.restart)}</button></p>
     </div>` : build.partner && build.started[0] && build.step[0] === "done" ? `<p class="cz-waiting">${escapeHtml(build.sides[1].name ? fill(text.done.waiting, { name: build.sides[1].name }) : text.done.waitingNoName)}</p>` : ""}
     ${build.started[0] && !done ? `<p class="cz-finish-links"><button class="cz-chip" type="button" data-restart>${escapeHtml(words.restart)}</button></p>` : ""}`;
 }
@@ -407,7 +408,7 @@ function addToCart() {
     option: fill(data.cart.option, { size: cost.size.label, top: data.tops[line.top] || line.top }),
     price: cost.price, url: `beds/${line.slug}/`
   });
-  toast(`${escapeHtml(text.finish.added)} <a href="../cart/index.html">${escapeHtml(text.finish.seeCart)}</a>`);
+  toast(`${escapeHtml(text.finish.added)} <a href="${siteUrl("cart/index.html")}">${escapeHtml(text.finish.seeCart)}</a>`);
 }
 
 const sideOf = element => { const panel = element.closest("[data-panel]"); return panel ? Number(panel.dataset.panel) : build.showing; };

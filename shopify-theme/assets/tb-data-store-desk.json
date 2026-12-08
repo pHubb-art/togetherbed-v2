@@ -1,0 +1,959 @@
+{
+  "_cms": "Wix collections later: StoreFittings, StoreLeads, KitStock, CustomOrders. Everything here is SAMPLE data for the design: made-up people, example.com emails and fictional 555 numbers. Nothing is sent or stored. Patterns are made from 'builds' when the page is built, so every one opens a real bed.",
+  "store": {
+    "id": "s1",
+    "name": "Sample Sleep Gallery",
+    "place": "Austin, TX"
+  },
+  "associate": "Jordan",
+  "builds": {
+    "a": {
+      "line": 1,
+      "size": "Q",
+      "sides": [
+        {
+          "comfort": [
+            "Plush",
+            "Medium",
+            "Medium"
+          ],
+          "support": [
+            "Firm",
+            "Firm",
+            "Firm"
+          ]
+        },
+        {
+          "comfort": [
+            "Medium",
+            "Firm",
+            "Medium"
+          ],
+          "support": [
+            "Firm",
+            "Firm",
+            "Firm"
+          ]
+        }
+      ]
+    },
+    "b": {
+      "line": 2,
+      "size": "K",
+      "sides": [
+        {
+          "comfort": [
+            "Medium",
+            "Medium",
+            "Medium"
+          ],
+          "support": [
+            "Medium",
+            "Firm",
+            "Medium"
+          ]
+        },
+        {
+          "comfort": [
+            "Medium",
+            "Medium",
+            "Medium"
+          ],
+          "support": [
+            "Firm",
+            "Extra Firm",
+            "Firm"
+          ]
+        }
+      ]
+    },
+    "c": {
+      "line": 3,
+      "size": "K",
+      "sides": [
+        {
+          "comfort": [
+            "Plush",
+            "Medium",
+            "Plush"
+          ],
+          "support": [
+            "Medium",
+            "Firm",
+            "Medium"
+          ]
+        },
+        {
+          "comfort": [
+            "Medium",
+            "Firm",
+            "Medium"
+          ],
+          "support": [
+            "Firm",
+            "Extra Firm",
+            "Firm"
+          ]
+        }
+      ]
+    },
+    "d": {
+      "line": 1,
+      "size": "Q",
+      "sides": [
+        {
+          "comfort": [
+            "Medium",
+            "Medium",
+            "Plush"
+          ],
+          "support": [
+            "Medium",
+            "Medium",
+            "Medium"
+          ]
+        },
+        {
+          "comfort": [
+            "Medium",
+            "Medium",
+            "Plush"
+          ],
+          "support": [
+            "Medium",
+            "Medium",
+            "Medium"
+          ]
+        }
+      ]
+    },
+    "e": {
+      "line": 3,
+      "size": "Q",
+      "sides": [
+        {
+          "comfort": [
+            "Medium",
+            "Firm",
+            "Medium"
+          ],
+          "support": [
+            "Firm",
+            "Extra Firm",
+            "Extra Firm"
+          ]
+        },
+        {
+          "comfort": [
+            "Plush",
+            "Plush",
+            "Medium"
+          ],
+          "support": [
+            "Medium",
+            "Firm",
+            "Medium"
+          ]
+        }
+      ]
+    },
+    "f": {
+      "line": 2,
+      "size": "Q",
+      "sides": [
+        {
+          "comfort": [
+            "Firm",
+            "Firm",
+            "Firm"
+          ],
+          "support": [
+            "Firm",
+            "Extra Firm",
+            "Firm"
+          ]
+        },
+        {
+          "comfort": [
+            "Firm",
+            "Firm",
+            "Firm"
+          ],
+          "support": [
+            "Medium",
+            "Firm",
+            "Firm"
+          ]
+        }
+      ]
+    },
+    "g": {
+      "line": 1,
+      "size": "K",
+      "sides": [
+        {
+          "comfort": [
+            "Medium",
+            "Medium",
+            "Medium"
+          ],
+          "support": [
+            "Extra Firm",
+            "Extra Firm",
+            "Extra Firm"
+          ]
+        },
+        {
+          "comfort": [
+            "Plush",
+            "Medium",
+            "Medium"
+          ],
+          "support": [
+            "Extra Firm",
+            "Extra Firm",
+            "Extra Firm"
+          ]
+        }
+      ]
+    }
+  },
+  "fittings": [
+    {
+      "time": "10:12 AM",
+      "who": "Two sleepers",
+      "build": "a",
+      "emailed": true,
+      "contact": "none",
+      "outcome": "thinking"
+    },
+    {
+      "time": "11:05 AM",
+      "who": "Renee and Marcus A.",
+      "build": "c",
+      "emailed": true,
+      "contact": "phone",
+      "outcome": "custom"
+    },
+    {
+      "time": "11:48 AM",
+      "who": "One sleeper",
+      "build": "d",
+      "emailed": false,
+      "contact": "none",
+      "outcome": "kit"
+    },
+    {
+      "time": "1:30 PM",
+      "who": "Priya S.",
+      "build": "b",
+      "emailed": true,
+      "contact": "email",
+      "outcome": "thinking"
+    },
+    {
+      "time": "2:16 PM",
+      "who": "Two sleepers",
+      "build": "g",
+      "emailed": true,
+      "contact": "none",
+      "outcome": "kit"
+    },
+    {
+      "time": "3:02 PM",
+      "who": "Tom and Luis H.",
+      "build": "e",
+      "emailed": true,
+      "contact": "email",
+      "outcome": "custom"
+    }
+  ],
+  "leads": [
+    {
+      "name": "Renee and Marcus A.",
+      "email": "renee.a@example.com",
+      "phone": "(512) 555-0134",
+      "build": "c",
+      "when": "Today, 11:05 AM",
+      "note": "Ordered a custom build. Call when it ships.",
+      "done": false
+    },
+    {
+      "name": "Priya S.",
+      "email": "priya.s@example.com",
+      "phone": null,
+      "build": "b",
+      "when": "Today, 1:30 PM",
+      "note": "Wants to bring her partner back to try it.",
+      "done": false
+    },
+    {
+      "name": "Tom and Luis H.",
+      "email": "tom.h@example.com",
+      "phone": null,
+      "build": "e",
+      "when": "Today, 3:02 PM",
+      "note": "Ordered a custom build.",
+      "done": false
+    },
+    {
+      "name": "Dana W.",
+      "email": "dana.w@example.com",
+      "phone": "(512) 555-0178",
+      "build": "f",
+      "when": "Yesterday",
+      "note": "Comparing with her current mattress.",
+      "done": true
+    }
+  ],
+  "kits": [
+    {
+      "id": "Kit 01",
+      "feel": "Plush on Medium",
+      "for": "Lighter builds, side sleepers",
+      "sides": 6
+    },
+    {
+      "id": "Kit 02",
+      "feel": "Plush on Firm",
+      "for": "Soft on top, steadier under",
+      "sides": 4
+    },
+    {
+      "id": "Kit 03",
+      "feel": "Medium on Medium",
+      "for": "Balanced, lighter builds",
+      "sides": 8
+    },
+    {
+      "id": "Kit 04",
+      "feel": "Medium on Firm",
+      "for": "Our most fitted kit",
+      "sides": 2
+    },
+    {
+      "id": "Kit 05",
+      "feel": "Medium on Extra Firm",
+      "for": "Heavier builds, back sleepers",
+      "sides": 5
+    },
+    {
+      "id": "Kit 06",
+      "feel": "Firm on Firm",
+      "for": "Stomach and back sleepers",
+      "sides": 3
+    },
+    {
+      "id": "Kit 07",
+      "feel": "Firm on Extra Firm",
+      "for": "Big and tall",
+      "sides": 0
+    },
+    {
+      "id": "Kit 08",
+      "feel": "Plush on Extra Firm",
+      "for": "Heavier builds who like it soft",
+      "sides": 4
+    }
+  ],
+  "kitLow": 2,
+  "orders": [
+    {
+      "number": "TB-20418",
+      "name": "Renee and Marcus A.",
+      "build": "c",
+      "placed": "Today",
+      "step": 0,
+      "glove": true,
+      "arrives": "Dec 12 to 16"
+    },
+    {
+      "number": "TB-20419",
+      "name": "Tom and Luis H.",
+      "build": "e",
+      "placed": "Today",
+      "step": 0,
+      "glove": false,
+      "arrives": "Dec 12 to 16"
+    },
+    {
+      "number": "TB-20377",
+      "name": "Guest order",
+      "build": "f",
+      "placed": "Nov 27",
+      "step": 1,
+      "glove": false,
+      "arrives": "Dec 8 to 10"
+    },
+    {
+      "number": "TB-20341",
+      "name": "Alicia M.",
+      "build": "b",
+      "placed": "Nov 22",
+      "step": 2,
+      "glove": true,
+      "arrives": "Dec 3"
+    },
+    {
+      "number": "TB-20302",
+      "name": "Guest order",
+      "build": "g",
+      "placed": "Nov 18",
+      "step": 3,
+      "glove": false,
+      "arrives": "Delivered Nov 29"
+    }
+  ],
+  "words": {
+    "title": "Store desk | together bed",
+    "description": "For together bed stores: sign in, run a fitting full screen on the store tablet, and see the beds customers chose to share with you, your patterns, kit stock, custom orders and training.",
+    "previewTag": "Preview",
+    "previewNote": "A design with sample data. Nothing here is sent or saved.",
+    "signedInAs": "Signed in as {name}",
+    "signOut": "Sign out",
+    "deskEyebrow": "Store desk",
+    "deskHeadline": "Good to see you, *{name}.*",
+    "start": "Start a fitting, full screen",
+    "startHint": "Opens the fitting full screen, with no menu. The screen clears before every customer.",
+    "stats": {
+      "fittings": "Fittings today",
+      "emailed": "Results emailed",
+      "leads": "Shared with you",
+      "orders": "Custom orders open"
+    },
+    "tabs": {
+      "today": "Today",
+      "leads": "Shared with you",
+      "patterns": "Patterns",
+      "kits": "Kits",
+      "orders": "Orders",
+      "training": "Training"
+    },
+    "tabsLabel": "Store desk sections",
+    "today": {
+      "headline": "Today's *fittings.*",
+      "body": "You see the bed each fitting pointed to and its Pattern. You never see their answers, height, weight or photo. A name shows only when the customer chose to share with you.",
+      "cols": {
+        "time": "Time",
+        "who": "Who",
+        "bed": "Bed",
+        "pattern": "Pattern",
+        "status": "What happened"
+      },
+      "emailed": "Results emailed",
+      "notEmailed": "No email asked for",
+      "contact": {
+        "none": "Not shared with you",
+        "email": "Shared with you",
+        "phone": "Shared, and OK to call or text"
+      },
+      "outcome": {
+        "thinking": "Thinking it over",
+        "kit": "Bought a kit in store",
+        "custom": "Custom build ordered"
+      },
+      "anonymous": {
+        "two": "Two sleepers",
+        "one": "One sleeper"
+      },
+      "justNow": "Just now",
+      "toConfirm": "To confirm",
+      "toConfirmNote": "Showing stores the recommended bed, but no body details, is waiting on a final yes."
+    },
+    "leads": {
+      "headline": "Shared *with you.*",
+      "body": "Only customers who chose \"Share this with my sales associate\" are here. A copy of their bed went to your work email. A phone number is a second, separate yes.",
+      "noPhone": "No phone: not shared",
+      "contacted": "Contacted",
+      "mark": "Mark as contacted",
+      "undo": "Undo"
+    },
+    "patterns": {
+      "headline": "Enter a *Pattern.*",
+      "body": "A customer comes back with their nine characters, from an email, a printout or a QR code. Type them here to see the bed.",
+      "label": "Pattern",
+      "hint": "Nine letters and numbers, like {example}. Dashes and capitals do not matter.",
+      "button": "See this bed",
+      "bad": "That is not a Pattern we know. Check the characters and try again.",
+      "open": "Open the full build",
+      "ring": "Ring up this build",
+      "ringNote": "Ringing up a custom build from the store desk is still being decided.",
+      "sides": [
+        "Left side",
+        "Right side"
+      ],
+      "zones": [
+        "Shoulders",
+        "Hips",
+        "Legs"
+      ],
+      "on": "{comfort} on {support}",
+      "recent": "Made in this store today"
+    },
+    "kits": {
+      "headline": "Kits *on the floor.*",
+      "body": "Kits are sold in sides: a queen or king takes two, and each sleeper can take a different one. A custom build is not on the shelf. It ships from the warehouse.",
+      "cols": {
+        "kit": "Kit",
+        "feel": "Comfort on support",
+        "for": "Good for",
+        "sides": "Sides in stock"
+      },
+      "ok": "In stock",
+      "low": "Low",
+      "out": "Out: order from the warehouse",
+      "boxes": "Every side ships as three labelled boxes: top, comfort and support.",
+      "sample": "Kit names and counts are samples until the kit list is final."
+    },
+    "orders": {
+      "headline": "Custom *orders.*",
+      "body": "Custom builds are made to the Pattern and drop-ship from the central warehouse to the customer.",
+      "steps": [
+        "Ordered",
+        "Being built",
+        "Shipped",
+        "Delivered"
+      ],
+      "glove": "White glove",
+      "boxes": "Three boxes per side",
+      "placed": "Placed {date}",
+      "arrives": "Arrives {date}"
+    },
+    "bar": {
+      "handOff": "Hand over the results",
+      "next": "Clear for the next customer",
+      "exit": "Back to the store desk"
+    },
+    "handOff": {
+      "headline": "Before you go.",
+      "body": "This part is for the customer. Hand them the tablet.",
+      "pattern": "Your Pattern",
+      "noPattern": "Finish the fitting to get your Pattern. You can still leave your details.",
+      "emailMe": "Email me my results",
+      "email": "Your email",
+      "emailHint": "Your bed, your Pattern and a link to it. We do not keep your answers.",
+      "storeEmail": "Share this with my sales associate, {name}",
+      "name": "Your name",
+      "storePhone": "{name} may also call or text me",
+      "phone": "Your phone number",
+      "sees": "Your associate sees your bed and your Pattern, and only if you share them. Never your answers, your height or weight, or any photo.",
+      "done": "Done",
+      "cancel": "Not now",
+      "sent": "Handed over. In the real thing their results would be on the way. In this preview nothing was sent or saved, and the screen is clear.",
+      "storeEmailHint": "{name} gets a copy of your bed and your Pattern at their work email, and may email you about it.",
+      "sentShared": "Handed over, and shared with you. In the real thing a copy would go to {email}. In this preview nothing was sent or saved, and the screen is clear."
+    },
+    "cleared": "Cleared. Nothing from the last fitting is left on this screen.",
+    "signin": {
+      "sent": "Check your inbox for the sign-in link. It works once, for 15 minutes.",
+      "preview": "In this preview no email is sent. Open the store desk to see what staff land on.",
+      "open": "Open the store desk"
+    },
+    "profile": {
+      "title": "Your profile",
+      "name": "Name",
+      "email": "Work email",
+      "store": "Store",
+      "note": "Copies of shared fittings come to this email. Only your store can change it."
+    },
+    "training": {
+      "headline": "Training, *in real detail.*",
+      "body": "How the bed is built and how to sell it, in more depth than the public site. Each lesson is a few minutes: watch, read the key points, try the question.",
+      "draft": "First outline",
+      "draftNote": "Lesson outlines are a first draft for the team to correct. Videos are still to be filmed.",
+      "video": "Video to come",
+      "minutes": "{n} min",
+      "lessons": "{n} lessons",
+      "watched": "{done} of {total} done",
+      "say": "Say it like this",
+      "check": "Check yourself",
+      "answer": "Show the answer",
+      "mark": "Mark as done",
+      "undo": "Done. Undo",
+      "tracks": {
+        "bed": "Know the bed",
+        "sell": "Sell it"
+      },
+      "all": "{modules} modules · about {minutes} minutes",
+      "begin": "Start the first lesson",
+      "resume": "Continue: {lesson}",
+      "allDone": "All lessons done",
+      "trackNotes": {
+        "bed": "What is inside, how it goes together and what moves the price.",
+        "sell": "The fitting, the hand-off, the words to use and your desk."
+      }
+    },
+    "openTraining": "Open training",
+    "welcome": {
+      "eyebrow": "Welcome",
+      "headline": "Let's fit *your bed.*",
+      "body": "A few questions about how you sleep, an optional photo, and your bed comes together on this screen. It takes about three minutes.",
+      "lines": [
+        [
+          "check",
+          "Everything you tell us stays on this screen. Nothing is saved or sent while you answer."
+        ],
+        [
+          "scan",
+          "A photo is optional. It is used here to read your outline, never uploaded and never kept."
+        ],
+        [
+          "email",
+          "At the end you choose: email it to yourself, share it with your associate, or neither."
+        ],
+        [
+          "swap",
+          "When you are done the screen is cleared for the next person."
+        ]
+      ],
+      "go": "Start my fitting",
+      "short": "Private: your answers and photo stay on this screen and are cleared when you finish."
+    }
+  },
+  "associateEmail": "jordan@samplesleepgallery.example",
+  "training": [
+    {
+      "track": "bed",
+      "id": "built",
+      "title": "How the bed is built",
+      "minutes": 12,
+      "summary": "Every piece, from the floor up, and why it comes apart.",
+      "lessons": [
+        {
+          "title": "Bottom up: base, coils, comfort, top",
+          "minutes": 3,
+          "points": [
+            "Every bed is built the same way: a gray base, six butterfly coil blocks, six comfort blocks, and one top that zips over all of it.",
+            "A queen is six blocks per layer: two across and three long. Each sleeper has shoulders, hips and legs.",
+            "Nothing is glued. Any block can be lifted out and swapped."
+          ],
+          "say": "It is one bed on the outside and six pieces on the inside, so each of you gets your own.",
+          "check": [
+            "How many comfort blocks are in a queen?",
+            "Six: two across, three long."
+          ]
+        },
+        {
+          "title": "The coils: support",
+          "minutes": 3,
+          "points": [
+            "Butterfly coil blocks are the only support system. They come in Medium, Firm and Extra Firm.",
+            "Support follows body weight, not preference. Under about 135 lb is usually Medium, 135 to 205 lb Firm, over 205 lb Extra Firm.",
+            "On screen the coils are gray: light for Medium, heavier for Extra Firm."
+          ],
+          "say": "Support is the part your body decides. Comfort is the part you decide.",
+          "check": [
+            "A 240 lb back sleeper asks for Medium support. What do you tell them?",
+            "Their body usually needs Extra Firm so hips stay in line. Softness comes from the comfort layer on top."
+          ]
+        },
+        {
+          "title": "The comfort layer: three foams, three feels",
+          "minutes": 3,
+          "points": [
+            "Hybrid foam: a blend of memory foam with a latex feel. Memory foam: a slow, close hug. Natural latex foam: springy and lifted.",
+            "Each comes in Plush, Medium and Firm.",
+            "Foams cross over. Any block can be any foam under any top, so nobody is stuck in one track."
+          ],
+          "say": "Pick the feel you like for your shoulders, then your hips, then your legs.",
+          "check": [
+            "Can a Natural bed carry memory foam on one side?",
+            "Yes. The top makes it Natural. The foam under it can be swapped block by block."
+          ]
+        },
+        {
+          "title": "The top: one solid piece",
+          "minutes": 3,
+          "points": [
+            "The top is one piece across the whole bed, so six blocks feel like one bed.",
+            "Hybrid and Performance tops are smooth. The Natural top is quilted with wool.",
+            "The zippers meet at the head end and run down each long side."
+          ],
+          "say": "You will never feel a seam between your side and theirs.",
+          "check": [
+            "Where do the zippers meet?",
+            "At the head end. They run down each long side."
+          ]
+        }
+      ]
+    },
+    {
+      "track": "bed",
+      "id": "home",
+      "title": "Building it at home",
+      "minutes": 8,
+      "summary": "What arrives, how it goes together, and what happens when they want a change.",
+      "lessons": [
+        {
+          "title": "What is in the boxes",
+          "minutes": 3,
+          "points": [
+            "Every side ships as three labelled boxes: top, comfort and support.",
+            "Every piece is labelled with its layer, its zone, its side and which end is the head.",
+            "A QR code on each box opens the how-to-build page and its one-minute video."
+          ],
+          "say": "If you can make a bed, you can build this one. About twenty minutes.",
+          "check": [
+            "How many boxes for one side?",
+            "Three: top, comfort and support."
+          ]
+        },
+        {
+          "title": "White glove, and swapping a block later",
+          "minutes": 5,
+          "points": [
+            "White glove delivery builds it for them. Offer it to anyone who hesitates at assembly.",
+            "A body changes, a partner changes, a preference changes: one block can be swapped without replacing the bed.",
+            "Their Pattern describes the bed exactly, so a swap starts from the nine characters."
+          ],
+          "say": "You are not buying a guess. If your hips want something else in a year, we change that one block.",
+          "check": [
+            "What do you ask for when a customer wants a swap?",
+            "Their Pattern. It opens their exact bed on the store desk."
+          ]
+        }
+      ]
+    },
+    {
+      "track": "bed",
+      "id": "lineup",
+      "title": "Three beds and the price steps",
+      "minutes": 10,
+      "summary": "Hybrid, Performance and Natural, and exactly what moves the price.",
+      "lessons": [
+        {
+          "title": "The three beds",
+          "minutes": 4,
+          "points": [
+            "Hybrid: hybrid foam under a smooth top. Queen $2,999.",
+            "Performance: memory foam under a smooth top. Queen $3,499.",
+            "Natural: natural latex foam under a quilted wool top. Queen $3,999."
+          ],
+          "say": "Same build in all three. What changes is the foam you lie on and the top over it.",
+          "check": [
+            "What is the difference between the three beds?",
+            "The foam the comfort blocks start in, and the top. The coils and the build are the same."
+          ]
+        },
+        {
+          "title": "What moves the price",
+          "minutes": 6,
+          "points": [
+            "Each bed is a $500 step. $200 of it is the top, $300 is the foam.",
+            "Foam is priced by the zone: memory foam adds $50 a zone, natural latex foam adds $100 a zone, hybrid foam adds nothing.",
+            "So one sleeper can step up only where they want it, and the builder shows the price as they pick."
+          ],
+          "say": "You only pay for the upgrade where you feel it.",
+          "check": [
+            "A couple on a Hybrid wants memory foam under one sleeper's shoulders only. What does it add?",
+            "$50: one zone on one side."
+          ]
+        }
+      ]
+    },
+    {
+      "track": "sell",
+      "id": "fitting",
+      "title": "Running a fitting on the tablet",
+      "minutes": 15,
+      "summary": "From sign-in to the reveal, with the customer on the bed.",
+      "lessons": [
+        {
+          "title": "Set up: sign in, full screen, clear",
+          "minutes": 3,
+          "points": [
+            "Sign in with your work email. Your profile is already set up.",
+            "\"Start a fitting, full screen\" hides the menu so the customer only sees the fitting.",
+            "The screen clears before and after every customer. Nothing from the last fitting is left."
+          ],
+          "say": "This is yours to answer. I will not see what you type.",
+          "check": [
+            "What is left on the tablet after a fitting?",
+            "Nothing. It clears before and after every customer."
+          ]
+        },
+        {
+          "title": "Hand them the tablet",
+          "minutes": 5,
+          "points": [
+            "Let them answer while they lie on the bed. The questions make more sense there.",
+            "We guide by body type and sleep position, not by complaints. Soreness tells us where to look.",
+            "Two sleepers each answer for themselves. Do not answer for a partner."
+          ],
+          "say": "Tell it about you, then pass it over. It builds each side on its own.",
+          "check": [
+            "One partner answers for both. What do you do?",
+            "Ask the other partner to answer for themselves. Each side is built from its own sleeper."
+          ]
+        },
+        {
+          "title": "The reveal, and adjusting",
+          "minutes": 4,
+          "points": [
+            "The result names the bed, shows both sides zone by zone, and gives their Pattern.",
+            "Support is recommended from the body. Comfort is theirs to change, and the screen says when a change moves away from the recommendation.",
+            "\"Customize your own\" lets them change the top, the foam and each zone, and watch the price."
+          ],
+          "say": "This is where we would start you. Change anything you like and I will tell you what it does.",
+          "check": [
+            "A customer wants softer support than recommended. What does the screen do?",
+            "It lets them, and says plainly that it is softer than recommended for their body."
+          ]
+        },
+        {
+          "title": "Kit or custom",
+          "minutes": 3,
+          "points": [
+            "If their build is close to a kit on the floor, they can take it home in sides today.",
+            "A build that is not a kit is custom. It is made to the Pattern and ships from the warehouse.",
+            "Either way the Pattern is the order."
+          ],
+          "say": "You are close to a kit we have here, or we build yours exactly and ship it.",
+          "check": [
+            "Where does a custom build ship from?",
+            "The central warehouse, straight to the customer."
+          ]
+        }
+      ]
+    },
+    {
+      "track": "sell",
+      "id": "handoff",
+      "title": "The hand-off and their privacy",
+      "minutes": 7,
+      "summary": "What the customer chooses to share, and what you never see.",
+      "lessons": [
+        {
+          "title": "The customer's own card",
+          "minutes": 4,
+          "points": [
+            "\"Hand over the results\" opens a card that belongs to the customer. Step back while they fill it in.",
+            "\"Email me my results\" sends their bed and Pattern to them. We do not keep their answers.",
+            "\"Share this with my sales associate\" is their choice. Only then does a copy come to your work email. A phone number is a second, separate yes."
+          ],
+          "say": "Send it to yourself. If you want me to have a copy too, tick the second box. Up to you.",
+          "check": [
+            "When do you get a copy of a customer's bed?",
+            "Only when they tick \"Share this with my sales associate\"."
+          ]
+        },
+        {
+          "title": "What you never see",
+          "minutes": 3,
+          "points": [
+            "You see the bed and its Pattern. Never their answers, their height or weight, or any photo.",
+            "A fitting that was not shared shows on your desk with no name.",
+            "Follow up with people who shared while it is fresh, and mark them as contacted."
+          ],
+          "say": "The code describes a bed, never a person.",
+          "check": [
+            "A customer did not share. What shows on your desk?",
+            "The bed and its Pattern, with no name and no contact."
+          ]
+        }
+      ]
+    },
+    {
+      "track": "sell",
+      "id": "talk",
+      "title": "How to talk about it",
+      "minutes": 12,
+      "summary": "The words that sell this bed, and the ones we leave to other brands.",
+      "lessons": [
+        {
+          "title": "Lead with what modular gives them",
+          "minutes": 4,
+          "points": [
+            "Modularity is the product. Start with what it does for them, not how it is made.",
+            "\"A bed for your shoulders, a bed for your hips and a bed for your feet.\"",
+            "\"A bed built for both of you\": two sleepers, two feels, one bed."
+          ],
+          "say": "Most beds make two people share one answer. This one gives each of you your own.",
+          "check": [
+            "What do you lead with?",
+            "What modular gives them: each sleeper, each zone, their own."
+          ]
+        },
+        {
+          "title": "Words we use, and words we leave",
+          "minutes": 4,
+          "points": [
+            "Say: built for both of you, your side, your zones, recommended, your Pattern.",
+            "Never tell a couple that one of them gives something up. That is the old way of buying a bed, and other brands' language.",
+            "Never show model numbers or internal codes. Customers hear names and plain words."
+          ],
+          "say": "Nobody here has to give anything up.",
+          "check": [
+            "A couple disagrees on firmness. What is the answer?",
+            "Each side gets its own. Nobody gives anything up."
+          ]
+        },
+        {
+          "title": "Questions you will hear",
+          "minutes": 4,
+          "points": [
+            "\"Will I feel the gap?\" No. The top is one solid piece over all six blocks.",
+            "\"What if we change our minds?\" Any block can be swapped later.",
+            "\"Is this medical advice?\" No. Recommendations come from the people who build the beds. For the trial and warranty, open the Help pages with them rather than quoting from memory."
+          ],
+          "say": "Let me show you rather than tell you. Lie down.",
+          "check": [
+            "A customer asks about the trial length. What do you do?",
+            "Open the trial page with them. Do not quote terms from memory."
+          ]
+        }
+      ]
+    },
+    {
+      "track": "sell",
+      "id": "desk",
+      "title": "Your desk: kits, patterns and orders",
+      "minutes": 9,
+      "summary": "The back end you use every day.",
+      "lessons": [
+        {
+          "title": "Patterns",
+          "minutes": 3,
+          "points": [
+            "A returning customer brings nine characters from an email, a printout or a QR code.",
+            "Type them under Patterns to see the exact bed, both sides, zone by zone.",
+            "Dashes and capitals do not matter."
+          ],
+          "say": "Read me your Pattern and I will pull up your bed.",
+          "check": [
+            "What does a Pattern describe?",
+            "One whole bed. Never a person."
+          ]
+        },
+        {
+          "title": "Kits and stock",
+          "minutes": 3,
+          "points": [
+            "Kits are sold in sides. A queen or king takes two, and each sleeper can take a different one.",
+            "The Kits tab shows sides in stock and flags what is low or out.",
+            "Out on the floor does not end the sale: order from the warehouse."
+          ],
+          "say": "We have your side here today. Theirs ships this week.",
+          "check": [
+            "How many sides does a king take?",
+            "Two."
+          ]
+        },
+        {
+          "title": "Custom orders",
+          "minutes": 3,
+          "points": [
+            "A custom order moves through Ordered, Being built, Shipped and Delivered.",
+            "White glove orders are marked, so you can tell the customer what to expect.",
+            "Customers can follow the same steps from their own account."
+          ],
+          "say": "You will see the same tracker I do.",
+          "check": [
+            "What are the four steps of a custom order?",
+            "Ordered, Being built, Shipped, Delivered."
+          ]
+        }
+      ]
+    }
+  ]
+}

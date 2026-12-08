@@ -1,3 +1,4 @@
+import { siteUrl } from "./paths.js";
 /**
  * A QR code for a pattern, as inline SVG: it opens build/?code=… so a store (or a phone) lands on the
  * same bed. The QR library (js/lib/qrcode.js, ~55 KB) loads only when a QR is first shown.
@@ -8,7 +9,7 @@ let library;
 export async function patternQrSvg(code, { toRoot = "../", label = "" } = {}) {
   library ||= import("../lib/qrcode.js").then(module => module.default);
   const qrcode = await library;
-  const link = new URL(`${toRoot}build/?code=${encodeURIComponent(code)}`, location.href).href;
+  const link = new URL(siteUrl(`build/?code=${encodeURIComponent(code)}`), location.href).href;
   const qr = qrcode(0, "M");
   qr.addData(link);
   qr.make();

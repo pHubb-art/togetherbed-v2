@@ -16,13 +16,14 @@
  */
 import { decodeBed } from "../shared/bed-code.js";
 import { modelTagHtml } from "../shared/model-tag.js";
+import { siteUrl } from "../shared/paths.js";
 
 const SIGNED_IN = "tb-staff-preview";   // not "tbv2-": clearing a fitting must not sign the associate out
 const words = JSON.parse(document.getElementById("associate-words").textContent);
 const views = { out: document.querySelector('[data-view="out"]'), desk: document.querySelector('[data-view="desk"]') };
 const stage = document.querySelector("[data-stage]"), frame = stage.querySelector("[data-frame]");
 const status = document.querySelector("[data-status]");
-const FIT = new URL("../fit/", location.href).href;
+const FIT = siteUrl("fit/");
 const escapeHtml = text => String(text).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (whole, key) => values[key] ?? whole);
 
@@ -62,7 +63,7 @@ document.querySelector(".desk-tabs").addEventListener("change", event => openTab
 
 /* ---------- Beds, as the desk shows them ---------- */
 const bedHtml = bed => `<span class="desk-bed"><strong>${escapeHtml(words.lines[bed.line].name)}</strong>${modelTagHtml(words.lines[bed.line].words, bed.line)}<span class="muted">${escapeHtml(words.sizes[bed.size])} · ${escapeHtml(words.tops[bed.top])}</span></span>`;
-const patternLink = bed => `<a class="desk-pattern num" href="../build/?code=${bed.code}">${bed.code}</a>`;
+const patternLink = bed => `<a class="desk-pattern num" href="${siteUrl("build/?code=")}${bed.code}">${bed.code}</a>`;
 const chip = (text, kind = "") => `<span class="desk-chip${kind ? ` is-${kind}` : ""}">${escapeHtml(text)}</span>`;
 const bump = (name, by = 1) => { const stat = document.querySelector(`[data-stat="${name}"]`); stat.textContent = Number(stat.textContent) + by; };
 
@@ -81,7 +82,7 @@ function showPattern(typed) {
     <div class="found-head"><strong class="num">${bed.code}</strong>${bedHtml(bed)}</div>
     <div class="found-sides">${bed.sides.slice(0, twoSides ? 2 : 1).map(side).join("")}</div>
     <div class="found-buttons">
-      <a class="btn btn-small" href="../build/?code=${bed.code}">${escapeHtml(text.open)}</a>
+      <a class="btn btn-small" href="${siteUrl("build/?code=")}${bed.code}">${escapeHtml(text.open)}</a>
       <button class="btn btn-quiet btn-small" type="button" disabled>${escapeHtml(text.ring)}</button>
       <span class="ph-tag">${escapeHtml(text.tag)}</span>
     </div>

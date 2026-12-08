@@ -1,0 +1,1 @@
+Marks where this theme's assets live (snippets/tb-globals.liquid).

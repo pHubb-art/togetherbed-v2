@@ -1,0 +1,117 @@
+{%- liquid
+  assign tb_files = 'tb-base' | file_url | split: 'tb-base' | first
+-%}
+{{ 'tb-page-product.css' | asset_url | stylesheet_tag }}
+{{ 'tb-page-compare.css' | asset_url | stylesheet_tag }}
+<script>document.body.className += " compare-page";</script>
+<a class="skip-link" href="#main">Skip to the page</a>
+  
+  <main id="main">
+    <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / <span aria-current="page">Compare</span></nav>
+    <header class="cmp-intro wrap">
+      <h1>Three beds. <strong>One build.</strong></h1>
+      <p class="lede">Every together bed is built the same way: two sides, three zones, six coil blocks and six comfort blocks under one solid top. What changes is the foam you lie on and the top over it.</p>
+    </header>
+    <ol class="cmp-cards wrap">
+      <li class="cmp-card mold">
+        <a class="frame mold" href="/products/hybrid-bed"><img class="sq" style="--focus:28% 50%" src="{{ tb_files }}photos-together_bed_hybrid_lilac_comfort_blocks_reveal_lnhr-800.webp" srcset="{{ tb_files }}photos-together_bed_hybrid_lilac_comfort_blocks_reveal_lnhr-800.webp 800w, {{ tb_files }}photos-together_bed_hybrid_lilac_comfort_blocks_reveal_lnhr-1600.webp 1600w" sizes="(min-width: 60rem) 30vw, 100vw" width="2688" height="1520" alt="The Hybrid bed with its top folded back over the lilac hybrid foam comfort blocks" decoding="async" loading="lazy"></a>
+        <div class="cmp-head">
+          <h2><strong>Hybrid</strong> <span class="model-tag"><svg class="model-icon" viewBox="0 0 24 22" width="24" height="22" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="3" rx="1.5" fill="currentColor"/><rect x="1" y="6" width="6.67" height="6" rx="1.6" fill="#D199CC"/><rect x="8.67" y="6" width="6.67" height="6" rx="1.6" fill="#D199CC"/><rect x="16.34" y="6" width="6.67" height="6" rx="1.6" fill="#D199CC"/><rect x="1" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="8.67" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="16.34" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/></svg><span>Hybrid foam, smooth top</span></span></h2>
+          <p class="pill pill-honey">Online or in store</p>
+        </div>
+        <p class="cmp-price num">$2,999 <small>queen</small></p>
+        <p class="cmp-sizes num">King $3,799 · Cal King $3,799 · Twin XL $2,099</p>
+        <p class="cmp-tag">Hybrid foam under a smooth top.</p>
+        <figure class="cmp-layers" aria-label="Inside, bottom to top: Hybrid foam, smooth top">
+          <div class="cmp-layer is-one is-top" style="--c:var(--color-top-smooth)"><i class="sq"></i><small>Top · One piece</small></div>
+          <div class="cmp-layer" style="--c:var(--color-hybrid)"><i class="sq"></i><i class="sq"></i><i class="sq"></i><small>Hybrid foam · 3 zones x 2 sides</small></div>
+          <div class="cmp-layer is-support" style="--c:var(--color-coil-2)"><i class="sq"></i><i class="sq"></i><i class="sq"></i><small>Coils · 3 zones x 2 sides</small></div>
+          <figcaption>Seen from the side. The coil and comfort blocks repeat on the other side: two customizable sides under one top.</figcaption>
+        </figure>
+        <div class="cmp-actions">
+          <a class="btn" href="/pages/sleep-fit?bed=hybrid">Get fitted</a>
+          <a class="btn btn-quiet" href="/products/hybrid-bed">See Hybrid</a>
+        </div>
+      </li>
+      <li class="cmp-card mold">
+        <a class="frame mold" href="/products/performance-bed"><img class="sq" style="--focus:28% 50%" src="{{ tb_files }}photos-together_bed_performance_mist_comfort_blocks_reveal_lnpr-800.webp" srcset="{{ tb_files }}photos-together_bed_performance_mist_comfort_blocks_reveal_lnpr-800.webp 800w, {{ tb_files }}photos-together_bed_performance_mist_comfort_blocks_reveal_lnpr-1600.webp 1600w" sizes="(min-width: 60rem) 30vw, 100vw" width="2688" height="1520" alt="The Performance bed with its top folded back over the mist blue memory foam comfort blocks" decoding="async" loading="lazy"></a>
+        <div class="cmp-head">
+          <h2><strong>Performance</strong> <span class="model-tag"><svg class="model-icon" viewBox="0 0 24 22" width="24" height="22" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="3" rx="1.5" fill="currentColor"/><rect x="1" y="6" width="6.67" height="6" rx="1.6" fill="#78C2E8"/><rect x="8.67" y="6" width="6.67" height="6" rx="1.6" fill="#78C2E8"/><rect x="16.34" y="6" width="6.67" height="6" rx="1.6" fill="#78C2E8"/><rect x="1" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="8.67" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="16.34" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/></svg><span>Memory foam, smooth top</span></span></h2>
+          <p class="pill pill-honey">Online or in store</p>
+        </div>
+        <p class="cmp-price num">$3,499 <small>queen</small></p>
+        <p class="cmp-sizes num">King $4,399 · Cal King $4,399 · Twin XL $2,399</p>
+        <p class="cmp-tag">Memory foam under a smooth top.</p>
+        <figure class="cmp-layers" aria-label="Inside, bottom to top: Memory foam, smooth top">
+          <div class="cmp-layer is-one is-top" style="--c:var(--color-top-smooth)"><i class="sq"></i><small>Top · One piece</small></div>
+          <div class="cmp-layer" style="--c:var(--color-memory)"><i class="sq"></i><i class="sq"></i><i class="sq"></i><small>Memory foam · 3 zones x 2 sides</small></div>
+          <div class="cmp-layer is-support" style="--c:var(--color-coil-2)"><i class="sq"></i><i class="sq"></i><i class="sq"></i><small>Coils · 3 zones x 2 sides</small></div>
+          <figcaption>Seen from the side. The coil and comfort blocks repeat on the other side: two customizable sides under one top.</figcaption>
+        </figure>
+        <div class="cmp-actions">
+          <a class="btn" href="/pages/sleep-fit?bed=performance">Get fitted</a>
+          <a class="btn btn-quiet" href="/products/performance-bed">See Performance</a>
+        </div>
+      </li>
+      <li class="cmp-card mold">
+        <a class="frame mold" href="/products/natural-bed"><img class="sq" style="--focus:28% 50%" src="{{ tb_files }}photos-together_bed_natural_oat_latex_blocks_reveal_lnnr-800.webp" srcset="{{ tb_files }}photos-together_bed_natural_oat_latex_blocks_reveal_lnnr-800.webp 800w, {{ tb_files }}photos-together_bed_natural_oat_latex_blocks_reveal_lnnr-1600.webp 1600w" sizes="(min-width: 60rem) 30vw, 100vw" width="2688" height="1520" alt="The Natural bed with its quilted wool top folded back over the oat natural latex foam comfort blocks" decoding="async" loading="lazy"></a>
+        <div class="cmp-head">
+          <h2><strong>Natural</strong> <span class="model-tag"><svg class="model-icon" viewBox="0 0 24 22" width="24" height="22" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="3" rx="1.5" fill="currentColor"/><rect x="1" y="6" width="6.67" height="6" rx="1.6" fill="#E8A875"/><rect x="8.67" y="6" width="6.67" height="6" rx="1.6" fill="#E8A875"/><rect x="16.34" y="6" width="6.67" height="6" rx="1.6" fill="#E8A875"/><rect x="1" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="8.67" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="16.34" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/></svg><span>Natural latex foam, quilted wool top</span></span></h2>
+          <p class="pill pill-honey">Online or in store</p>
+        </div>
+        <p class="cmp-price num">$3,999 <small>queen</small></p>
+        <p class="cmp-sizes num">King $4,999 · Cal King $4,999 · Twin XL $2,699</p>
+        <p class="cmp-tag">Natural latex foam under a quilted wool top.</p>
+        <figure class="cmp-layers" aria-label="Inside, bottom to top: Natural latex foam, quilted wool top">
+          <div class="cmp-layer is-one is-top" style="--c:var(--color-top-quilted)"><i class="sq"></i><small>Top · One piece</small></div>
+          <div class="cmp-layer" style="--c:var(--color-latex)"><i class="sq"></i><i class="sq"></i><i class="sq"></i><small>Natural latex foam · 3 zones x 2 sides</small></div>
+          <div class="cmp-layer is-support" style="--c:var(--color-coil-2)"><i class="sq"></i><i class="sq"></i><i class="sq"></i><small>Coils · 3 zones x 2 sides</small></div>
+          <figcaption>Seen from the side. The coil and comfort blocks repeat on the other side: two customizable sides under one top.</figcaption>
+        </figure>
+        <div class="cmp-actions">
+          <a class="btn" href="/pages/sleep-fit?bed=natural">Get fitted</a>
+          <a class="btn btn-quiet" href="/products/natural-bed">See Natural</a>
+        </div>
+      </li>
+    </ol>
+    <section class="cmp-table wrap" id="table">
+      <h2>Side by <strong>side.</strong></h2>
+      <div class="compare-scroll">
+        <table class="compare-table">
+          <thead><tr><td></td><th scope="col"><strong>Hybrid</strong> <span class="model-tag"><svg class="model-icon" viewBox="0 0 24 22" width="24" height="22" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="3" rx="1.5" fill="currentColor"/><rect x="1" y="6" width="6.67" height="6" rx="1.6" fill="#D199CC"/><rect x="8.67" y="6" width="6.67" height="6" rx="1.6" fill="#D199CC"/><rect x="16.34" y="6" width="6.67" height="6" rx="1.6" fill="#D199CC"/><rect x="1" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="8.67" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="16.34" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/></svg><span>Hybrid foam, smooth top</span></span></th><th scope="col"><strong>Performance</strong> <span class="model-tag"><svg class="model-icon" viewBox="0 0 24 22" width="24" height="22" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="3" rx="1.5" fill="currentColor"/><rect x="1" y="6" width="6.67" height="6" rx="1.6" fill="#78C2E8"/><rect x="8.67" y="6" width="6.67" height="6" rx="1.6" fill="#78C2E8"/><rect x="16.34" y="6" width="6.67" height="6" rx="1.6" fill="#78C2E8"/><rect x="1" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="8.67" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="16.34" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/></svg><span>Memory foam, smooth top</span></span></th><th scope="col"><strong>Natural</strong> <span class="model-tag"><svg class="model-icon" viewBox="0 0 24 22" width="24" height="22" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="3" rx="1.5" fill="currentColor"/><rect x="1" y="6" width="6.67" height="6" rx="1.6" fill="#E8A875"/><rect x="8.67" y="6" width="6.67" height="6" rx="1.6" fill="#E8A875"/><rect x="16.34" y="6" width="6.67" height="6" rx="1.6" fill="#E8A875"/><rect x="1" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="8.67" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/><rect x="16.34" y="14" width="6.67" height="6" rx="1.6" fill="#9F9E9E"/></svg><span>Natural latex foam, quilted wool top</span></span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Comfort foam</th><td>Hybrid foam</td><td>Memory foam</td><td>Natural latex foam</td></tr>
+            <tr><th scope="row">Feels like</th><td>A blend of memory foam with a latex feel</td><td>A slow, close hug</td><td>Springy and lifted</td></tr>
+            <tr><th scope="row">Top</th><td>One smooth top with about an inch of foam inside</td><td>One smooth top with about an inch of foam inside</td><td>One top quilted with wool, with about an inch of foam inside</td></tr>
+            <tr><th scope="row">Support</th><td>Six butterfly coil blocks, three levels</td><td>Six butterfly coil blocks, three levels</td><td>Six butterfly coil blocks, three levels</td></tr>
+            <tr><th scope="row">Yours to choose</th><td>Every comfort and coil block: 3 zones x 2 sides</td><td>Every comfort and coil block: 3 zones x 2 sides</td><td>Every comfort and coil block: 3 zones x 2 sides</td></tr>
+            <tr><th scope="row">Swap foams</th><td>Yes, any block, any foam</td><td>Yes, any block, any foam</td><td>Yes, any block, any foam</td></tr>
+            <tr><th scope="row">Where to buy</th><td>Online or in store</td><td>Online or in store</td><td>Online or in store</td></tr>
+            <tr><th scope="row">Queen price</th><td class="num">$2,999</td><td class="num">$3,499</td><td class="num">$3,999</td></tr>
+            <tr><th scope="row">King price</th><td class="num">$3,799</td><td class="num">$4,399</td><td class="num">$4,999</td></tr>
+            <tr><th scope="row">California King price</th><td class="num">$3,799</td><td class="num">$4,399</td><td class="num">$4,999</td></tr>
+            <tr><th scope="row">Twin XL price</th><td class="num">$2,099</td><td class="num">$2,399</td><td class="num">$2,699</td></tr>
+            <tr><th scope="row">Sizes</th><td>Queen, King, California King, Twin XL</td><td>Queen, King, California King, Twin XL</td><td>Queen, King, California King, Twin XL</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="spec-note"><small>Prices are samples until launch.</small></p>
+    </section>
+    <section class="cmp-guide wrap">
+      <div class="well">
+        <h2>Not sure which <strong>one?</strong></h2>
+        <p>Answer a few questions about each of you. We recommend your support, you choose your comfort, and Sleep Fit builds the bed in front of you.</p>
+        <div class="cmp-actions">
+          <a class="btn" href="/pages/sleep-fit">Start Sleep Fit</a>
+          <a class="btn btn-quiet" href="/pages/stores">Lie on all three in a store</a>
+        </div>
+      </div>
+    </section>
+  </main>
+{% schema %}
+{
+  "name": "Compare the three beds",
+  "tag": "div",
+  "class": "tb-section"
+}
+{% endschema %}

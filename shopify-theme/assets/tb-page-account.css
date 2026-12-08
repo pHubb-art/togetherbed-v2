@@ -1,0 +1,65 @@
+/* The sign-in screen and the customer's account (tools/build-account.mjs, js/account/main.js).
+   Signed out: words on the left; on the right two big choices (customer, associate) and the card for the one picked.
+   Signed in as a customer: a greeting and a grid of molded cards. Stacked on phones. Squircles only. */
+.account { display: grid; gap: var(--space-6); padding-block: var(--space-4) var(--space-7); align-items: start; }
+.account-intro h1, .portal-head h1 { font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem); font-weight: var(--weight-light); line-height: 1; letter-spacing: -0.02em; outline: none; }
+.account-intro .lede { max-width: 38ch; margin-top: var(--space-4); }
+.account-form { display: grid; gap: var(--space-4); }
+.account-whos { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.account-who { --sq-r: 24px; position: relative; display: grid; gap: 4px; align-content: start; padding: var(--space-4); cursor: pointer; }
+.account-who input { position: absolute; opacity: 0; pointer-events: none; }
+.account-who .icon { width: 36px; height: 36px; margin-bottom: var(--space-2); }
+.account-who strong { font-size: var(--step-0); font-weight: 500; line-height: 1.2; }
+.account-who span { font-size: var(--step--1); color: var(--text-muted); line-height: 1.35; }
+.account-who:has(input:checked) { --mold: var(--mold-pressed); }
+.account-who:has(input:checked) strong { font-weight: 800; }
+.account-who:has(input:checked)::after { content: ""; position: absolute; top: var(--space-4); right: var(--space-4); width: 22px; height: 22px; border-radius: 7px; corner-shape: squircle; background: var(--text) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.4 3.4L16.2 8' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.account-who:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 4px; }
+.account-card { --sq-r: 30px; display: grid; gap: var(--space-4); padding: var(--space-5); }
+.account-panel { display: grid; gap: var(--space-4); }
+.account-panel[hidden], .account-sent[hidden] { display: none; }
+.account-panel .btn, .account-sent .btn { justify-self: start; display: inline-flex; align-items: center; gap: 10px; }
+.account-panel .btn .icon { width: 22px; height: 22px; }
+.account-keeps { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; font-size: var(--step--1); }
+.account-keeps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: center; }
+.account-keeps .icon { width: 32px; height: 32px; }
+.account-status { margin: 0; font-size: var(--step--1); font-weight: var(--weight-bold); color: #9b2c3d; }
+.account-status:empty { display: none; }
+.account-sent { display: grid; gap: var(--space-3); justify-items: start; padding: var(--space-4) 0; border-block: 1px solid var(--line); }
+.account-sent p { margin: 0; line-height: 1.45; }
+.account-privacy { padding-bottom: var(--space-8); }
+.account-privacy h2 { font-size: var(--step-2); font-weight: var(--weight-light); }
+.account-privacy ul { display: grid; gap: var(--space-3); margin: var(--space-4) 0 0; padding: 0; list-style: none; max-width: 60ch; }
+.account-privacy li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; line-height: 1.45; }
+
+/* ---------- The customer's account ---------- */
+.link-button { border: 0; padding: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.portal-head { display: grid; gap: var(--space-4); padding-block: var(--space-4) var(--space-5); align-items: end; }
+.portal-head .eyebrow { margin: 0 0 var(--space-3); font-size: var(--step--1); }
+.portal-preview, .portal-signed { margin: var(--space-3) 0 0; font-size: var(--step--1); line-height: 1.5; }
+.portal-preview .ph-tag { margin: 0 6px 0 0; }
+.portal-grid { display: grid; gap: var(--space-4); padding-bottom: var(--space-8); align-items: start; }
+.portal-card { --sq-r: 28px; display: grid; gap: var(--space-4); align-content: start; padding: var(--space-5); }
+.portal-card h2 { font-size: var(--step-1); font-weight: 800; line-height: 1.1; }
+.portal-card p { margin: 0; line-height: 1.5; }
+.portal-card > .btn, .portal-card div > .btn { justify-self: start; }
+.portal-card > div { display: grid; gap: var(--space-4); }
+.portal-buttons { display: flex !important; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.portal-beds { list-style: none; margin: 0; padding: 0; display: grid; }
+.portal-beds li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-4); align-items: center; padding-block: var(--space-3); border-top: 1px solid var(--line); }
+.portal-beds li > span { display: grid; }
+.portal-beds .muted { font-size: var(--step--1); color: var(--text-muted); }
+.portal-pattern { font-weight: 800; letter-spacing: 0.04em; white-space: nowrap; text-decoration: none; }
+.portal-beds .link-button { grid-column: 1 / -1; justify-self: start; font-size: var(--step--1); font-weight: 700; }
+.portal-details { display: grid; gap: var(--space-4); }
+.portal-save { display: flex; align-items: center; gap: var(--space-4); font-size: var(--step--1); font-weight: var(--weight-bold); }
+
+@media (min-width: 60rem) {
+  .account { grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); gap: var(--space-8); padding-block: var(--space-6) var(--space-8); }
+  .account-card { padding: var(--space-6); }
+  .portal-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .portal-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .portal-card { grid-column: span 2; }
+  .portal-card[data-card="fitting"], .portal-card[data-card="beds"] { grid-column: span 3; }
+}
+.ph-tag { display: inline-block; vertical-align: middle; padding: 2px 8px; border-radius: 8px; corner-shape: squircle; background: var(--color-honey); font-size: 0.7rem; font-weight: var(--weight-bold); letter-spacing: 0.02em; }

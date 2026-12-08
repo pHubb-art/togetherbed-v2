@@ -20,6 +20,7 @@ import { addLine } from "../shared/cart-store.js";
 import { openCamera } from "./camera.js";
 import { patternQrSvg } from "../shared/pattern-qr.js";
 import { bedView, introView, whoView, materialsView, comfortView, questionView, partnerView, resultView, tuneView, screenReady, weightOutOfRange, bedCodeFor, sheetBuild } from "./views.js";
+import { siteUrl } from "../shared/paths.js";
 
 const app = document.getElementById("fit-app");
 const bar = document.getElementById("fit-progress");
@@ -183,7 +184,7 @@ function addBedToCart() {
   });
   let toast = document.querySelector(".toast");
   if (!toast) { toast = document.createElement("div"); toast.className = "toast"; toast.setAttribute("role", "status"); document.body.append(toast); }
-  toast.innerHTML = `${text.added} <a href="../cart/index.html">${text.seeCart}</a>`;
+  toast.innerHTML = `${text.added} <a href="${siteUrl("cart/index.html")}">${text.seeCart}</a>`;
   toast.hidden = false;
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => { toast.hidden = true; }, 4200);

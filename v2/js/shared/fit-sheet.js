@@ -31,6 +31,7 @@
  */
 
 import { COLORS as LINEUP } from "./lineup.js";
+import { siteUrl } from "./paths.js";
 
 /* ---------- Words (the same text as data/copy.json fit.sheet) ---------- */
 
@@ -493,11 +494,11 @@ const SHEET_ICONS = ["support", "comfort", "store", "tune", "box", "pin", "check
  * @param options  { toRoot: path from the page to the site root, words: copy.fit.sheet, qr: (code) => Promise<svg markup> }
  */
 export async function printSheet(build, { toRoot = "../", words, qr } = {}) {
-  const text = path => fetch(new URL(toRoot + path, location.href)).then(reply => (reply.ok ? reply.text() : "")).catch(() => "");
+  const text = path => fetch(siteUrl(path)).then(reply => (reply.ok ? reply.text() : "")).catch(() => "");
   // every icon keeps its own gradient ids, so two icons on the sheet never share one
   const [logoSvg, qrSvg, ...icons] = await Promise.all([text("img/logo.svg"), qr ? qr(build.code).catch(() => "") : "",
     ...SHEET_ICONS.map(name => text(`img/icons/icon_${name}.svg`).then(svg => svg.replace(/id="/g, `id="${name}-`).replace(/url\(#/g, `url(#${name}-`).replace(/href="#/g, `href="#${name}-`)))]);
-  const link = new URL(`${toRoot}build/?code=${encodeURIComponent(build.code)}`, location.href).href.replace(/^https?:\/\//, "");
+  const link = new URL(siteUrl(`build/?code=${encodeURIComponent(build.code)}`), location.href).href.replace(/^https?:\/\//, "");
   const full = { ...build, qrSvg, link, assets: { logoSvg: logoSvg.replace(/<\?xml[^>]*>/, "").replace(/<\/svg>\s*$/, '<use href="#wordmark"/></svg>'),   // img/logo.svg holds the lockup as a symbol
      icons: Object.fromEntries(SHEET_ICONS.map((name, index) => [name, icons[index]])) },
     date: build.date || new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) };

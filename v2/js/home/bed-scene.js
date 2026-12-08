@@ -8,8 +8,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { COILS, CUBES, CUBES_BY_SIDE, poseAt } from "./chapter-layout.js";
+import { siteUrl } from "../shared/paths.js";
 
-const MODEL_FOLDER = new URL("../../models/", import.meta.url);
+
 const MODEL_FILES = { base: "base.glb", coils: "coils.glb", comfort: "comfort.glb", relief: "relief.glb", cover: "cover-performance.glb" };
 const FIELD_OF_VIEW = 30;
 
@@ -145,7 +146,7 @@ export function createBedScene(canvas, steps) {
   }
 
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const loadModel = file => new Promise((resolve, reject) => loader.load(new URL(file, MODEL_FOLDER).href, resolve, undefined, reject));
+  const loadModel = file => new Promise((resolve, reject) => loader.load(siteUrl(`models/${file}`), resolve, undefined, reject));
 
   const ready = Promise.all(Object.values(MODEL_FILES).map(loadModel)).then(([base, coils, comfort, relief, cover]) => {
     for (const model of [base, coils, comfort, relief, cover]) turntable.add(model.scene);

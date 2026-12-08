@@ -1,0 +1,5 @@
+{
+  "general": { "skip": "Skip to content", "not_found": "We could not find that page.", "home": "Back to the start" },
+  "search": { "title": "Search", "placeholder": "Search together bed", "none": "Nothing matched." },
+  "products": { "add": "Add to cart", "sold_out": "Sold out" }
+}

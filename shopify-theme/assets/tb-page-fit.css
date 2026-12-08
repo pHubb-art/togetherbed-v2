@@ -1,0 +1,561 @@
+/* Sleep Fit page
+   The glass art fills the top of the frame, edge to edge. The questions sit in a linen tray
+   that rises into the bottom of the frame: glass above for the bed building, soft molded
+   controls below. Phones: zones run head to foot. Wide screens: zones run left to right. */
+
+/* ---------- The glass bed ----------
+   The same perspective bed as the homepage story: two sides by three zones, each zone a stack of
+   glass layers. It builds with every answer. Phones: above the questions. Wide screens: the right half. */
+.fit-art {
+  position: fixed; inset: var(--header-h) 0 auto 0; height: 38svh; z-index: 0; overflow: hidden;
+  display: grid; place-items: center; background: var(--linen);
+}
+.fit-page { background: var(--linen); }
+@keyframes pane-drop { from { opacity: 0; transform: translateZ(calc(var(--z) * var(--lift) + 240px)); } }
+/* A zone nobody has answered for yet: a faint pressed outline where its layers will land */
+.bed-cell.is-empty::before { content: ""; position: absolute; inset: 0; border-radius: 18%; corner-shape: squircle; background: rgb(255 255 255 / 0.28); box-shadow: inset 2px 2px 5px var(--soft-lo), inset -2px -2px 5px var(--soft-hi); }
+
+/* Where the visitor came from: the bed they picked on its page */
+.fit-from { display: inline-flex; flex-wrap: wrap; gap: 0.5em; font-size: var(--step--1); }
+.fit-from a { color: inherit; }
+.fit-model { display: grid; gap: var(--space-4); padding: var(--space-6); }
+.fit-model h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3); font-weight: var(--weight-light); }
+.fit-model .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* ---------- The tray ---------- */
+.fit-shell {
+  position: relative;
+  z-index: 1;
+  max-width: none;
+  min-height: 62svh;
+  margin-top: 36svh;
+  padding-block: var(--space-5) var(--space-8);
+}
+.fit-shell > * + * { margin-top: var(--space-5); }
+#fit-app > * + * { margin-top: var(--space-5); }
+#fit-app h1 { font-family: var(--font-display); font-weight: var(--weight-display); font-size: clamp(1.9rem, 1.5rem + 2vw, 2.75rem); line-height: 1.06; letter-spacing: -0.025em; outline: none; }
+#fit-app h1.is-set-light { font-family: var(--font-sans); font-weight: var(--weight-light); }   /* key word heavy, the rest light */
+#fit-app h2 { font-size: var(--step-2); }
+#fit-app .lede { font-weight: var(--weight-regular); }
+
+#fit-progress { display: block; width: 100%; height: 8px; appearance: none; border: 0; border-radius: 4px; overflow: hidden; background: var(--linen); box-shadow: inset 2px 2px 4px var(--soft-lo), inset -2px -2px 4px var(--soft-hi); }
+#fit-progress::-webkit-progress-bar { background: transparent; }
+#fit-progress::-webkit-progress-value { background: var(--text); transition: width 0.3s var(--ease); }
+#fit-progress::-moz-progress-bar { background: var(--text); }
+
+.fit-question { border: 0; padding: 0; margin: 0; min-width: 0; }
+.fit-question legend { padding: 0; margin-bottom: var(--space-5); }
+.fit-who { font-weight: var(--weight-bold); }
+.fit-who::before { content: ""; display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.5em; border-radius: 28%; background: var(--sleeper-a); }
+.fit-who[data-sleeper="1"]::before { background: var(--sleeper-b); }
+[data-screen="intro"] .choices { margin-top: var(--space-6); }
+
+/* Result: the headline owns the first screen, over the art */
+.fit-hero { display: grid; gap: var(--space-4); padding-bottom: var(--space-6); }
+.fit-hero h1 { font-size: var(--step-3) !important; line-height: 1; }
+.fit-sides { display: grid; gap: var(--space-7); }
+.fit-side { gap: var(--space-5); }
+.zone-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
+.zone-why { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.zone-why h3 { font-size: var(--step-1); font-weight: var(--weight-bold); }
+.zone-why p { max-width: var(--text-max); }
+.zone-why .pair-mark { margin-top: 0.2em; width: 3.2rem; }
+.build-number { font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+
+/* Two ways to buy */
+.fit-choices { display: grid; gap: var(--space-7); }
+.fit-choice h2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.fit-choice .btn { justify-self: start; }
+@media (max-width: 47.99rem) { .fit-choice .btn:not(.btn-quiet) { width: 100%; } }
+
+/* The real bed in 3D, opened on request */
+.real-bed { display: grid; gap: var(--space-2); justify-items: center; text-align: center; }
+.real-bed-view { width: 100%; }
+.real-bed-view canvas { display: block; width: 100%; aspect-ratio: 4 / 3; opacity: 0; transition: opacity 0.6s var(--ease, ease); }
+.real-bed-view.is-ready canvas { opacity: 1; }
+.real-bed p { margin: 0; font-size: var(--step--1); }
+
+
+/* ---------- Fine-tune screen ---------- */
+.tune-sides { display: grid; gap: var(--space-7); }
+.tune-side { gap: var(--space-5); }
+.tune-status { display: grid; gap: var(--space-1); }
+.tune-zone { display: grid; gap: var(--space-2); }
+.tune-zone h3 { font-size: var(--step-1); font-weight: var(--weight-bold); }
+.tune-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+
+.tune-body summary { cursor: pointer; font-size: var(--step--1); font-weight: var(--weight-bold); min-height: 44px; display: flex; align-items: center; }
+.tune-body-fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-2); }
+.tune-body label { display: grid; gap: var(--space-1); font-size: var(--step--1); color: var(--text-muted); }
+.tune-body select, .tune-body input { font: inherit; font-size: 1rem; color: var(--text); min-height: 44px; width: 100%; padding-inline: var(--space-3); --sq-r: 13px; border: 0 solid transparent; border-image: var(--mold-pressed) 100 fill / calc(var(--sq-r) * 2.5) / calc(var(--sq-r) * 1.5) stretch; background: none; }
+
+
+/* ---------- Wide screens: a layout of its own, not a stretched phone ---------- */
+@media (min-width: 60rem) {
+  /* The bed takes the right half and stays put; the questions scroll in the left half */
+  .fit-art { inset: var(--header-h) 0 0 50vw; height: auto; }
+  .fit-shell { margin: 0; width: 50vw; min-height: calc(100svh - var(--header-h)); padding: var(--space-8) var(--space-7) var(--space-8) max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter)));
+    border-radius: 0 48px 48px 0; corner-shape: squircle; }
+  .fit-shell > * { max-width: 34rem; }
+  #fit-app h1 { font-size: clamp(2.25rem, 3vw, 3.25rem); }
+  .fit-hero h1 { font-size: clamp(2.75rem, 4vw, 4rem) !important; }
+}
+.fit-code { margin: 0; font-size: var(--step--1); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.fit-qr { width: 72px; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #fff; flex: none; }
+.fit-qr:empty { display: none; }
+.fit-qr .pattern-qr { display: block; width: 100%; height: auto; } .fit-code span { color: var(--text-muted); } .fit-code strong { font-size: var(--step-0); }
+
+/* ---------- Body-type questions ---------- */
+.fit-question h1 { margin-bottom: var(--space-5); }
+.fit-sub { border: 0; padding: 0; margin: 0 0 var(--space-5); min-width: 0; }
+.fit-sub legend { padding: 0; margin-bottom: var(--space-3); font-weight: var(--weight-bold); }
+.choices-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.choice-figure { display: grid; justify-items: center; gap: var(--space-2); padding-top: var(--space-3); }
+.choice-figure img { width: auto; height: 150px; object-fit: contain; }
+.choices-icons .choice { grid-template-columns: 30px minmax(0, 1fr) auto; }
+.choices-icons .choice .icon { grid-column: 1; grid-row: 1 / span 2; width: 30px; height: 30px; }
+.choices-icons .choice strong, .choices-icons .choice span { grid-column: 2; }
+.choices-icons .choice::after { grid-column: 3; }
+.choice-figure { grid-template-columns: 1fr; }
+.choice-figure::after { position: absolute; top: 12px; right: 12px; }
+.choice-figure strong { grid-column: 1; text-align: center; }
+/* "Pick someone like me": the twelve body types as characters, three across on phones, four on wide screens */
+.fit-pick { margin: var(--space-4) 0 var(--space-3); }
+.fit-pick-figure { max-width: 16rem; margin-bottom: var(--space-3); }
+.fit-pick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.fit-pick-grid .choice-pick { display: grid; grid-template-columns: 1fr; justify-items: center; align-content: start; grid-template-rows: auto auto 1fr; gap: 2px; padding: var(--space-2) 6px var(--space-3); text-align: center; }
+.choice-pick img { width: auto; height: 104px; object-fit: contain; }
+.choice-pick strong { grid-column: 1; }
+.choice-pick > span { grid-column: 1; font-size: 0.72rem; line-height: 1.25; color: var(--text-muted); }
+.choice-pick::after { position: absolute; top: 8px; right: 8px; }
+@media (min-width: 40rem) { .fit-pick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fit-measures { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-bottom: var(--space-3); }
+.fit-measures .field { display: grid; grid-template-columns: 24px 1fr; gap: 4px var(--space-2); align-items: center; }
+.fit-measures .field .icon { width: 22px; height: 22px; }
+.fit-measures select, .fit-measures .unit-input { grid-column: 1 / -1; }
+/* The unit sits inside the field, so height and weight are the same width as well as the same height */
+.unit-input { position: relative; display: block; }
+.unit-input input { width: 100%; min-width: 0; padding-right: 2.8rem; }
+.unit-input > span { position: absolute; right: 0.9rem; top: 50%; translate: 0 -50%; color: var(--text-muted); pointer-events: none; }
+.pill-row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pill-check input { position: absolute; opacity: 0; }
+.pill-check .pill { min-height: 44px; padding-inline: var(--space-4); cursor: pointer; }
+.pill-check { position: relative; }
+.pill-check .pill { color: var(--text); }
+.pill-check .pill.pill { --mold: var(--mold-raised); font-size: var(--step--1); font-weight: 500; }
+.pill-check input:checked + .pill.pill { --mold: var(--mold-pressed); font-weight: 800; }
+.pill-check input:focus-visible + .pill { outline: 2px solid var(--text); outline-offset: 2px; }
+/* The two first cards: who the bed is for, then a photo or typed details */
+.fit-name-field { margin-bottom: var(--space-5); max-width: 24rem; }
+.fit-name-field span { font-weight: var(--weight-bold); }
+.fit-name-field input { font-size: 1.05rem; }   /* 16px or more, so phones do not zoom in on the field */
+.fit-how { gap: var(--space-2); }
+.fit-how .choice { grid-template-columns: 30px minmax(0, 1fr) auto; }
+.fit-how .choice .icon { grid-column: 1; grid-row: 1 / span 2; width: 30px; height: 30px; }
+.fit-how .choice strong, .fit-how .choice > span { grid-column: 2; }
+.fit-how .choice::after { grid-column: 3; }
+.fit-how .fit-how-photo { margin: 0; justify-items: stretch; }
+.choice-photo { cursor: pointer; }
+.choice-photo::after { display: none; }
+.choice-photo em { grid-column: 3; grid-row: 1 / span 2; align-self: center; font-style: normal; font-size: 0.72rem; font-weight: var(--weight-bold); white-space: nowrap; }
+.fit-how-or { margin: 0; text-align: center; font-size: var(--step--1); color: var(--text-muted); }
+.fit-photo-note { margin: 0 0 var(--space-3); }
+.fit-photo { display: grid; gap: var(--space-2); margin-top: var(--space-5); justify-items: start; }
+.fit-photo-pick { display: inline-flex; align-items: center; gap: var(--space-2); cursor: pointer; }
+.fit-photo-pick .icon { width: 24px; height: 24px; }
+.fit-photo-preview { --sq-r: 24px; --pad: 7px; position: relative; margin: 0; padding: var(--pad); width: min(100%, 260px); overflow: hidden; }
+.fit-photo-preview img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 17px; corner-shape: squircle; }
+.fit-photo-preview .scan-line { position: absolute; left: var(--pad); right: var(--pad); top: var(--pad); height: 3px; background: linear-gradient(90deg, transparent, var(--color-rose), transparent); box-shadow: 0 0 18px 6px color-mix(in srgb, var(--color-rose) 45%, transparent); animation: scan 1.6s var(--ease) infinite alternate; }
+.fit-photo-preview.is-read .scan-line { display: none; }
+@keyframes scan { to { top: calc(100% - var(--pad) - 3px); } }
+.fit-match { --sq-r: 30px; --pad: 8px; --cap-r: 22px; position: relative; margin: 0 0 var(--space-5); padding: var(--pad); width: min(100%, 300px); }
+.fit-match img { display: block; width: 100%; height: 340px; object-fit: contain; object-position: 50% 100%; padding-top: var(--space-4); border-radius: 22px; corner-shape: squircle; background: linear-gradient(170deg, color-mix(in srgb, var(--color-apricot) 22%, #fff), color-mix(in srgb, var(--color-rose) 18%, #fff)); }
+.fit-side-who { display: grid; grid-template-columns: 56px 1fr; gap: var(--space-3); align-items: center; margin-bottom: var(--space-3); }
+.fit-side-who img { width: 56px; height: 112px; object-fit: contain; object-position: 50% 100%; }
+.fit-side-who p { display: grid; gap: 2px; margin: 0; font-size: var(--step--1); }
+.fit-side-who strong { font-size: var(--step-1); }
+
+/* ---------- Result: the people, the real bed, the configurator ---------- */
+.real-bed-stage { display: grid; place-items: center; width: 100%; height: 100%; }
+.real-bed-stage .real-bed-view { width: 100%; height: 100%; }
+.real-bed-stage .real-bed-view canvas { width: 100%; height: 100%; aspect-ratio: auto; }
+.fit-people { display: grid; gap: var(--space-3); }
+@media (min-width: 30rem) { .fit-people[data-count="2"] { grid-template-columns: 1fr 1fr; } }
+.fit-person { --sq-r: 24px; position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: var(--space-3); align-items: end; padding: var(--space-4) var(--space-4) var(--space-4) var(--space-3); border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.fit-person.is-active { --mold: var(--mold-pressed); }
+.fit-person > img { width: 52px; height: 116px; object-fit: contain; object-position: 50% 100%; }
+.fit-person-mark { width: 40px; height: 40px; border-radius: 30%; background: var(--color-apricot); }
+.fit-person-text { display: grid; gap: 3px; font-size: var(--step--1); }
+.fit-person-text > strong { font-size: var(--step-0); line-height: 1.2; }
+.fit-person-code strong { font-size: var(--step-0); }
+.mini-stack { position: absolute; top: var(--space-3); right: var(--space-3); display: flex; gap: 3px; }
+.mini-zone { display: grid; gap: 2px; }
+.mini-zone .pane { display: block; width: 14px; height: 10px; border-radius: 4px; corner-shape: squircle; }
+.mini-zone .pane.is-coil { height: 12px; }
+
+.flag-chip { justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 0.75rem; font-weight: var(--weight-bold); }
+.flag-chip::before, .config-flag::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 28%; background: #6BA77A; }
+[data-level="taste"]::before { background: var(--color-honey); }
+[data-level="caution"]::before { background: #E08A3C; }
+[data-level="danger"]::before { background: #C8323C; box-shadow: 0 0 0 3px rgb(200 50 60 / 0.18); }
+
+.fit-config { display: grid; gap: var(--space-4); }
+.config-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; }
+.seg-tab { --sq-r: 12px; min-height: 44px; border: 0; background: none; font: inherit; font-size: var(--step--1); font-weight: 500; color: var(--text); cursor: pointer; border-radius: 12px; corner-shape: squircle; }
+.seg-tab.is-on { background: var(--text); color: var(--bg); font-weight: var(--weight-bold); }
+.config-zones { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.config-zone { --sq-r: 22px; display: grid; gap: var(--space-3); padding: var(--space-4); border: 0 solid transparent; border-image: var(--mold-raised) 100 fill / calc(var(--sq-r) * 2.5) / calc(var(--sq-r) * 1.5) stretch; transition: transform 0.3s var(--ease); }
+.config-zone[data-level="danger"] { border-image-source: var(--mold-pressed); }
+.config-zone-head { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: var(--space-3); align-items: center; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.config-zone-head .icon { grid-row: span 2; width: 28px; height: 28px; }
+.config-zone-head strong { font-size: var(--step-0); }
+.config-zone-head .muted { font-size: var(--step--1); }
+.config-steppers { display: grid; gap: var(--space-2); }
+@media (min-width: 30rem) { .config-steppers { grid-template-columns: 1fr 1fr; gap: var(--space-4); } }
+.stepper { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: var(--space-2); }
+.stepper-label { grid-column: 1 / -1; font-size: 0.75rem; font-weight: var(--weight-bold); color: var(--text-muted); text-transform: none; }
+.step-btn { --sq-r: 12px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; cursor: pointer; }
+.step-btn:active { --mold: var(--mold-pressed); }
+.step-btn[disabled] { opacity: 0.3; cursor: default; }
+.step-btn img { width: 18px; height: 18px; }
+.step-value { text-align: center; font-size: var(--step-0); }
+.config-flag { display: flex; align-items: baseline; gap: var(--space-2); margin: 0; font-size: var(--step--1); line-height: 1.4; }
+.config-flag::before { transform: translateY(-1px); }
+.config-flag[data-level="danger"] { color: #9E1F2A; }
+.fit-why summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: var(--weight-bold); }
+.fit-why[open] > * + * { margin-top: var(--space-5); }
+
+/* The line under the weight field when the number is outside what the body types cover */
+.fit-weight-note { color: #9b2c3d; font-weight: var(--weight-bold); }
+.fit-elsewhere { margin: var(--space-4) 0 0; font-size: var(--step--1); color: var(--text-muted); }
+.fit-elsewhere a { color: var(--text); font-weight: var(--weight-bold); }
+
+/* Build it yourself (configure/): no questions, so no progress bar */
+[data-fit-mode="manual"] #fit-progress { display: none; }
+.fit-manual-link { margin: var(--space-4) 0 0; line-height: 1.45; }
+.fit-manual-link a { font-weight: var(--weight-bold); }
+.fit-paths .is-resume { box-shadow: 0 0 0 2px var(--text), 4px 4px 10px var(--soft-lo), -3px -3px 8px var(--soft-hi); }
+
+/* The bed (Hybrid, Performance, Natural) and the comfort foam per zone */
+.config-edition { display: grid; gap: var(--space-2); }
+.config-edition-note { margin: 0; font-size: var(--step--1); }
+.config-foam { display: grid; gap: var(--space-1); }
+.config-foam .config-tabs { padding: 4px; }
+.config-foam .seg-tab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; }
+.config-foam.is-fixed { margin: 0; display: flex; align-items: baseline; gap: var(--space-2); }
+.config-foam.is-fixed .stepper-label { grid-column: auto; }
+.foam-chip { width: 14px; height: 12px; border-radius: 4px; corner-shape: squircle; flex: none; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6); }
+.foam-chip[data-foam="latex"] { background: var(--color-latex); }
+.foam-chip[data-foam="memory"] { background: var(--color-memory); }
+.foam-chip[data-foam="hybrid"] { background: var(--color-hybrid); }
+
+/* ---------- Phones: one question, one screen (2026-11-30) ----------
+   While questions are being asked the bed art is shorter, and Back / Next ride the bottom edge of the
+   screen, so nobody scrolls to find the button. */
+@media (max-width: 59.99rem) {
+  .fit-page:has(.fit-question) .fit-art { height: 24svh; }
+  .fit-page:has(.fit-question) .fit-shell { margin-top: 22svh; min-height: 0; padding-block: var(--space-3) 0; }
+  .fit-page:has(.fit-question) #fit-app > * + * { margin-top: var(--space-3); }
+  .fit-question h1 { font-size: 1.6rem !important; }
+  .fit-question legend, .fit-question h1 { margin-bottom: var(--space-3); }
+  .fit-question + .btn-row {
+    position: sticky; bottom: 0; z-index: 3; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-3);
+    margin-inline: calc(var(--gutter) * -1); padding: var(--space-3) var(--gutter) max(var(--space-3), env(safe-area-inset-bottom));
+    background: linear-gradient(to bottom, rgb(243 232 223 / 0), var(--linen) 30%);
+  }
+  .fit-question + .btn-row > .btn-quiet { min-width: 5rem; }
+}
+/* The photo on the "how" card: small and whole, so the card, the note and the Next button share one phone screen */
+.fit-how-photo .fit-photo-preview { width: min(100%, 168px); justify-self: center; }
+.fit-how-photo .fit-photo-preview img { object-fit: contain; background: rgb(255 255 255 / 0.35); }
+.fit-how-photo .field-hint { margin: 0; text-align: center; }
+.fit-how-photo .btn-quiet { justify-self: center; }
+
+/* ---------- Hybrid, Performance or Natural: three defined cards, one suggested ---------- */
+.fit-adjust-lede { margin: 0 0 var(--space-4); max-width: 46ch; }
+.choice-edition { grid-template-columns: 40px minmax(0, 1fr) auto; align-items: start; row-gap: 4px; padding-block: var(--space-4); }
+.choice-edition .icon { grid-column: 1; grid-row: 1 / span 2; width: 36px; height: 36px; }
+.choice-edition > strong { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: var(--step-1); }
+.choice-edition > strong em { font-style: normal; font-size: 0.72rem; font-weight: var(--weight-bold); }
+.choice-edition > span { grid-column: 2; }
+.choice-edition::after { grid-column: 3; grid-row: 1; }
+.choice-edition .edition-facts, .choice-edition .adjust-flag { grid-column: 1 / -1; }
+.edition-facts { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: 6px; font-size: var(--step--1); line-height: 1.4; }
+.edition-facts li { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: var(--space-2); }
+.edition-facts b { font-weight: var(--weight-bold); }
+.fit-suggest-why { margin-top: var(--space-3); }
+
+/* ---------- The comfort step: support set, top layers softer or firmer, zone by zone ---------- */
+.fit-q-comfort .config-tabs { margin-bottom: var(--space-3); }
+.adjust-zones { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: grid; gap: var(--space-3); }
+.adjust-zone { --sq-r: 18px; display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+.adjust-head { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-2); }
+.adjust-head .icon { width: 26px; height: 26px; }
+.adjust-head strong { font-size: var(--step-0); }
+.adjust-support { margin-left: auto; font-size: 0.78rem; color: var(--text-muted); }
+.adjust-rec { margin: 0; font-size: var(--step--1); }
+.adjust-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-2); }
+.adjust-btn { --sq-r: 13px; min-height: 46px; border: 0; background: none; font: inherit; font-weight: 600; color: var(--text); cursor: pointer; }
+.adjust-btn:disabled { opacity: 0.35; cursor: default; }
+.adjust-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.adjust-value { min-width: 5.4em; text-align: center; font-size: var(--step-1); }
+.adjust-zone.is-changed .adjust-value { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.adjust-flag { margin: 0; font-size: var(--step--1); color: var(--text-muted); }
+.adjust-flag[data-level="caution"], .adjust-flag[data-level="danger"] { color: var(--color-mulberry); font-weight: 500; }
+/* A care point's foam, offered on its own zone only (Patrick 2026-12-02: zone by zone, never the whole bed) */
+.adjust-try-zone { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin: 0; font-size: var(--step--1); }
+.adjust-try-zone span { flex: 1 1 16rem; }
+.adjust-care { color: var(--text); font-weight: 500; }
+.adjust-zone .config-foam { margin: 0; }
+@media (min-width: 60rem) { .adjust-zones { max-width: 34rem; } .fit-editions { max-width: 36rem; } }
+
+/* ---------- Keep this bed: email it to yourself, save it, copy the link ---------- */
+.fit-keep { display: grid; gap: var(--space-3); }
+.fit-keep-title { margin: 0; display: grid; gap: 2px; }
+.fit-keep-title strong { font-size: var(--step-1); }
+.fit-keep-title span { font-size: var(--step--1); }
+.fit-keep-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.keep-btn { --sq-r: 16px; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 52px; padding: 0 var(--space-4);
+  border: 0; background: none; font: inherit; font-weight: 600; color: var(--text); text-decoration: none; text-align: center; cursor: pointer; }
+.keep-btn.is-main { grid-column: 1 / -1; min-height: 62px; font-size: var(--step-1); font-weight: var(--weight-bold); }
+.keep-btn .icon { width: 26px; height: 26px; }
+.keep-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* Save as PDF = the browser's print: the bed, its pattern and each side, nothing else */
+@media print {
+  .site-header, .site-footer, .fit-progress, #fit-progress, .fit-config, .fit-why, .btn-row, .fit-keep, .toast, .skip-link { display: none !important; }
+  body, .fit-page { background: #fff !important; }
+  .fit-model, .fit-person { box-shadow: none !important; border: 1px solid #ccc; }
+}
+
+
+/* ---------- Which bed are we building? ---------- */
+.fit-models { display: grid; gap: var(--space-3); }
+@media (min-width: 40rem) { .fit-models { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.choice-model { display: grid; gap: var(--space-1); align-content: start; text-align: left; }
+.choice-model .model-tag { display: inline-flex; align-items: center; gap: 0.5em; font-size: var(--step--1); color: var(--text-muted); }
+.choice-model .choice-meta { font-size: var(--step--1); color: var(--text-muted); }
+
+/* The final card is review only: Add to cart sits right under the bed's name */
+.fit-buy-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+/* Plain meanings for every choice on the comfort step */
+.foam-def { margin: 0; }
+.fit-words { margin-top: var(--space-4); }
+.fit-words summary { cursor: pointer; font-weight: var(--weight-bold); min-height: 44px; display: flex; align-items: center; }
+.fit-words dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; font-size: var(--step--1); }
+.fit-words dt { font-weight: var(--weight-bold); }
+.fit-words dd { margin: 0; color: var(--text-muted); }
+
+/* ---------- The block bed (Patrick, 2026-12-01) ----------
+   The whole bed in our cube style, built by js/shared/block-bed.js until the 3D files arrive. True to size:
+   1 inch = var(--in). Two sides of 30 across, three zones of 26.7 head to foot; bottom up a thin gray base,
+   six 8 inch coil blocks and six 4 inch comfort blocks (half the coils). The top is left off: the builder
+   shows only the two layers a person can change (Patrick, 2026-12-02). Gray is the base of every build:
+   the coils are light, medium or heavier gray by support level. A comfort block takes its foam's color
+   (purple hybrid, blue memory, oat latex) and is fuller the firmer it is. */
+.block-bed { display: grid; justify-items: center; gap: var(--space-2); width: 100%; --bw: 60; --bl: 80; --cols: 2; }
+/* Sizes (data/beds.json "sizes"): --bw and --bl are the bed's inches across and long; a Twin XL (.is-single) is one
+   side of three blocks. Bigger beds are drawn a little smaller so they still fit the stage. */
+.block-bed.is-single { --cols: 1; }
+.block-bed.is-single .bb-blk { --sx: 0 !important; }
+.block-bed.is-single .bb-blk[data-side="1"], .block-bed.is-single .bb-name[data-sleeper="1"] { display: none; }
+.bb-stage { position: relative; container-type: inline-size; width: min(88%, 36rem, 62svh); aspect-ratio: 1 / 0.72; perspective: 2000px; --in: calc(0.82cqi * 140 / (max(var(--bw), 60) + max(var(--bl), 80))); }
+.bb-rig { position: absolute; left: 50%; bottom: 31cqi; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-30deg) rotateY(-38deg); }
+.bb-layer { position: absolute; left: 0; bottom: calc(var(--y) * var(--in)); width: 0; height: 0; transform-style: preserve-3d; --bh: calc(var(--h) * var(--in)); --spread: 1; }
+/* A piece waits above the bed, clear, until its layer is laid down (.is-in). */
+.bb-box {
+  position: absolute; left: 0; bottom: 0; width: 0; height: 0; transform-style: preserve-3d; --lift: calc(-22 * var(--in)); --show: 0; --wait: calc(var(--l, 0) * 0.14s + var(--n, 0) * 0.05s);
+  transform: translate3d(var(--px, 0px), var(--lift), var(--pz, 0px));
+  transition: transform 0.85s cubic-bezier(0.22, 1.08, 0.36, 1) var(--wait);
+}
+/* Clear-to-solid is done on the faces, never on the box: opacity on a 3D box would flatten it */
+.bb-box.is-in { --lift: 0px; --show: 1; }
+/* The fitting: a piece not answered yet sits in place as a clear block, so no layer ever looks missing */
+.block-bed.shows-waiting .bb-blk:not(.is-in) { --lift: 0px; --show: 0.28; }
+.bb-sheet { --w: calc(var(--bw) * var(--in)); --d: calc(var(--bl) * var(--in)); --r: 3cqi; }
+.bb-blk { --w: calc((var(--bw) / var(--cols) - 1) * var(--in)); --d: calc((var(--bl) / 3 - 0.97) * var(--in)); --r: 2.4cqi; --px: calc(var(--sx) * var(--bw) / 4 * var(--in) * var(--spread)); --pz: calc(var(--zi) * var(--bl) / 3 * var(--in) * var(--spread)); }
+.bb-face {
+  position: absolute; bottom: 0; left: calc(var(--w) / -2); width: var(--w); height: var(--bh); border-radius: min(0.9cqi, calc(var(--bh) / 2.4));
+  background-color: color-mix(in srgb, color-mix(in srgb, var(--c), var(--deep, #3b3550) calc(var(--a, 0.5) * var(--deepen, 16%))) calc((var(--a, 0.5) * 0.9 + 0.06) * 100%), transparent);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55), inset 0 0 1.6cqi rgb(255 255 255 / 0.16);
+  opacity: var(--show); transition: background-color 0.5s var(--ease, ease), opacity 0.45s linear var(--wait, 0s);
+}
+.bb-f-front { transform: translateZ(calc(var(--d) / 2)); background-image: linear-gradient(160deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0) 45%); }
+.bb-f-back { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.bb-f-left, .bb-f-right { left: calc(var(--d) / -2); width: var(--d); }
+.bb-f-left { transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.bb-f-right { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); background-image: linear-gradient(200deg, rgb(255 255 255 / 0.24), rgb(255 255 255 / 0) 50%); }
+.bb-f-top { height: var(--d); bottom: calc(var(--bh) - var(--d) / 2); transform: rotateX(90deg); border-radius: var(--r); corner-shape: squircle; background-image: radial-gradient(80% 90% at 35% 40%, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 70%); }
+.bb-face.is-coil { background-image: var(--etch-coil), linear-gradient(160deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 45%); background-size: 4.2cqi auto, 100% 100%; background-position: center; }
+.bb-support { --deepen: 0%; }   /* a coil's gray already says how firm it is */
+.bb-base .bb-face { background-color: var(--c); background-image: none; }
+.bb-base .bb-sheet { --w: calc((var(--bw) + 1) * var(--in)); --d: calc((var(--bl) + 1) * var(--in)); }
+/* The one-piece top (only when a build names it). Sitting on the bed it is solid; hovering (.is-top-up) it is
+   see-through and lifted, so the blocks under it stay in view. The quilted wool top carries a diamond stitch. */
+.bb-top .bb-sheet { --w: calc(var(--bw) * var(--in)); --d: calc(var(--bl) * var(--in)); }
+.bb-top .bb-sheet:not(.is-in) { --lift: calc(-30 * var(--in)); }
+.bb-top .bb-face { background-color: color-mix(in srgb, var(--c) calc(var(--show) * 96%), transparent); opacity: 1; transition: background-color 0.6s var(--ease, ease) var(--wait, 0s), box-shadow 0.6s var(--ease, ease); }
+.bb-top .bb-sheet:not(.is-in) .bb-face { box-shadow: none; background-image: none; }
+.block-bed.is-top-up .bb-top .bb-sheet.is-in { --lift: calc(-10 * var(--in)); --show: 0.3; }
+.block-bed[data-top="quilted"] .bb-top .is-in .bb-f-top { background-image: repeating-linear-gradient(45deg, rgb(150 120 80 / 0.2) 0 1px, transparent 1px 3.4cqi), repeating-linear-gradient(-45deg, rgb(150 120 80 / 0.2) 0 1px, transparent 1px 3.4cqi); }
+/* Pieces that fly in (Customize your own): each block starts off to one side, turned, and lands in its place. */
+.block-bed.has-flights .bb-blk { --fly: 1; transform: translate3d(calc(var(--px, 0px) + var(--fx) * var(--in) * var(--fly)), calc(var(--lift) * (1 - var(--fly)) + var(--fy) * var(--in) * var(--fly)), calc(var(--pz, 0px) + var(--fz) * var(--in) * var(--fly))) rotateY(calc(var(--fr) * var(--fly))); --wait: calc(var(--l, 0) * 0.5s + var(--n, 0) * 0.09s); transition-duration: 0.9s; }
+.block-bed.has-flights .bb-blk.is-in { --fly: 0; }
+/* The side being changed stays full; the other side's blocks step back. */
+.block-bed[data-focus="0"] .bb-blk[data-side="1"].is-in, .block-bed[data-focus="1"] .bb-blk[data-side="0"].is-in { --show: 0.62; }
+/* A piece that was just changed lifts out and settles back, like a part being swapped */
+.bb-box.is-pop { animation: bb-pop 0.6s var(--ease, ease); }
+@keyframes bb-pop { 35% { translate: 0 calc(-7 * var(--in)); } }
+.bb-names { display: flex; gap: var(--space-5); margin: 0; font-size: var(--step--1); font-weight: var(--weight-bold); }
+.bb-name::before { content: ""; display: inline-block; width: 0.75em; height: 0.75em; margin-right: 0.45em; border-radius: 28%; corner-shape: squircle; background: #F7A980; vertical-align: -0.05em; }
+.bb-name[data-sleeper="1"]::before { background: #F09BB8; }
+.bb-name:empty { display: none; }
+/* What each layer is made of, comfort first: the bars take the colors of the pieces in it */
+.bb-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: var(--step--1); }
+.bb-legend li { display: grid; grid-template-columns: 30px auto 1fr; gap: 10px; align-items: center; }
+.bb-legend li[hidden] { display: none; }
+.bb-legend-name { font-weight: var(--weight-bold); }
+.bb-legend-how { color: var(--text-muted); }
+.bb-key { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 30px; height: 9px; transition: gap 0.4s var(--ease, ease); }
+.bb-key b { background: var(--text); border-radius: 3px; box-shadow: inset 0 0 0 1px rgb(35 31 32 / 0.18); }
+.bb-top-note { margin: 0; max-width: 34ch; text-align: center; font-size: var(--step--1); color: var(--text-muted); }
+.bb-top-note:empty { display: none; }
+@media (min-width: 60rem) { .bb-stage { width: min(84%, 40rem, 78svh); } .block-bed { margin-top: -4vh; } }
+@media (max-width: 59.99rem) {
+  .bb-stage { width: min(92%, 46svh); }
+  .bb-legend, .bb-names, .bb-top-note { display: none; }
+  .fit-page:has(.fit-question) .bb-stage { width: min(80%, 31svh); }
+}
+@media (prefers-reduced-motion: reduce) { .bb-box, .bb-face, .bb-key, .bb-key b { transition: none; } .bb-box.is-pop { animation: none; } }
+
+.config-model { margin-bottom: var(--space-4); }
+.config-model .model-tag { margin-right: 0.4em; }
+.config-model .config-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Phones, while changing the bed (the comfort step and building by hand): the bed stays pinned under the header
+   and the controls scroll beneath it, so every change is seen as it is made. */
+@media (max-width: 59.99rem) {
+  .fit-page:is([data-fit-screen="comfort"], [data-fit-mode="manual"]) .fit-art { z-index: 3; height: 27svh; box-shadow: 0 10px 18px -12px rgb(90 40 50 / 0.35); }
+  .fit-page:is([data-fit-screen="comfort"], [data-fit-mode="manual"]) .bb-stage { width: min(80%, 35svh); }
+  .fit-page:is([data-fit-screen="comfort"], [data-fit-mode="manual"]) .fit-shell { margin-top: 27svh; }
+}
+
+/* ---------- The camera (js/fit-page/camera.js): approval, line-up guides, review ---------- */
+button.choice { width: 100%; font: inherit; color: inherit; text-align: left; }
+.fit-camera { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--text); overflow: auto; }
+.fit-camera::backdrop { background: var(--bg); }
+.cam-shell { position: relative; min-height: 100%; display: grid; place-items: center; padding: var(--space-5) var(--space-4); }
+.cam-close { position: absolute; top: var(--space-3); right: var(--space-3); z-index: 2; width: 48px; height: 48px; border: 0; border-radius: 16px; corner-shape: squircle; background: rgb(255 255 255 / 0.6); font-size: 1.8rem; line-height: 1; color: inherit; cursor: pointer; }
+.cam-step { display: grid; gap: var(--space-4); width: min(100%, 60rem); justify-items: center; }
+.cam-step[hidden] { display: none; }
+.cam-view { position: relative; width: min(100%, 60dvh * 0.75, 26rem); aspect-ratio: 3 / 4; border-radius: 28px; corner-shape: squircle; overflow: hidden; background: #2a2226; }
+.cam-view.is-sample { width: min(100%, 15rem); background: linear-gradient(160deg, color-mix(in srgb, var(--color-lilac) 60%, white), color-mix(in srgb, var(--color-apricot) 55%, white)); }
+.cam-live .cam-view, .cam-review .cam-view { width: min(100%, (100dvh - 15rem) * 0.75); }
+.cam-view video, .cam-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cam-view video.is-mirror { transform: scaleX(-1); }
+.cam-guides { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 2px rgb(0 0 0 / 0.55)); pointer-events: none; }
+.cam-guides * { vector-effect: non-scaling-stroke; }
+.cam-frame { stroke-width: 3; }
+.cam-line { stroke-width: 1.5; stroke-dasharray: 6 6; }
+.cam-center { stroke-width: 1; stroke-dasharray: 2 7; opacity: 0.8; }
+.cam-body { stroke-width: 1.5; opacity: 0.75; fill: rgb(255 255 255 / 0.08); }
+.is-sample .cam-guides { stroke: var(--text); filter: none; }
+.cam-label { position: absolute; left: 50%; translate: -50% 0; padding: 2px 8px; border-radius: 8px; corner-shape: squircle; background: rgb(255 255 255 / 0.85); color: #1f1a1d; font-size: 0.68rem; font-weight: var(--weight-bold); white-space: nowrap; pointer-events: none; }
+.cam-label.is-head { top: 5.5%; }
+.cam-label.is-feet { top: 89.5%; }
+.cam-count { position: absolute; inset: 0; display: grid; place-items: center; font-size: 7rem; font-weight: 800; color: #fff; text-shadow: 0 2px 18px rgb(0 0 0 / 0.5); }
+.cam-count[hidden] { display: none; }
+.cam-ask { align-items: center; }
+.cam-ask-text { display: grid; gap: var(--space-4); max-width: 34rem; }
+.cam-ask-text h2, .cam-blocked h2 { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: var(--weight-light); line-height: 1.02; }
+.cam-ask-text p { margin: 0; line-height: 1.5; }
+.cam-how { margin: 0; padding: 0; list-style: none; counter-reset: how; display: grid; gap: var(--space-3); }
+.cam-how li { counter-increment: how; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-3); font-size: var(--step--1); line-height: 1.45; }
+.cam-how li::before { content: counter(how); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; corner-shape: squircle; background: var(--text); color: var(--bg); font-size: 0.8rem; font-weight: 800; }
+.cam-private { padding: var(--space-3) var(--space-4); border-radius: 16px; corner-shape: squircle; background: color-mix(in srgb, var(--color-honey) 40%, white); font-size: var(--step--1); }
+.cam-buttons, .cam-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3); }
+.cam-ask .cam-buttons { justify-content: flex-start; }
+.cam-buttons label.btn { cursor: pointer; }
+.cam-tip { margin: 0; max-width: 40ch; text-align: center; font-size: var(--step--1); line-height: 1.4; }
+.cam-live .cam-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); width: min(100%, 26rem); }
+.cam-live .cam-controls > :first-child { justify-self: end; }
+.cam-live .cam-controls > :last-child { justify-self: start; }
+.cam-controls [aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.cam-shutter { width: 76px; height: 76px; padding: 6px; border: 3px solid var(--text); border-radius: 26px; corner-shape: squircle; background: none; cursor: pointer; }
+.cam-shutter i { display: block; width: 100%; height: 100%; border-radius: 18px; corner-shape: squircle; background: var(--text); transition: scale 0.15s; }
+.cam-shutter:active i { scale: 0.9; }
+.cam-blocked { max-width: 34rem; justify-items: start; }
+.cam-blocked p { margin: 0; line-height: 1.5; }
+@media (min-width: 48rem) {
+  .cam-ask { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-7); }
+  .cam-view.is-sample { width: 17rem; }
+}
+.fit-size { margin: 0 0 var(--space-4); }
+.fit-size .field-hint { margin: var(--space-2) 0 0; }
+
+/* ---------- In a store ----------
+   associate/ runs this page full screen on a tablet and marks it "in-store". No menu, no footer: the
+   questions fill the left of the screen with large touch targets and the buttons stay at the bottom; the
+   bed builds in its own panel on the right. Upright tablets keep the bed on top, larger. */
+.in-store { --header-h: 0px; }
+.in-store .site-header, .in-store .site-footer, .in-store .skip-link, .in-store .crumbs { display: none !important; }
+.in-store body { padding-top: 0; }
+.in-store .fit-art { background: linear-gradient(150deg, color-mix(in srgb, var(--color-lilac) 26%, var(--linen)), var(--linen) 45%, color-mix(in srgb, var(--color-apricot) 30%, var(--linen))); }
+.in-store #fit-app h1 { font-size: clamp(2.4rem, 1.6rem + 2.6vw, 3.6rem); }
+.in-store #fit-app .lede, .in-store .fit-adjust-lede { font-size: var(--step-1); line-height: 1.4; }
+.in-store .choice { min-height: 76px; padding: var(--space-4) var(--space-5); }
+.in-store .choice strong { font-size: var(--step-1); }
+.in-store .seg span { min-height: 56px; font-size: var(--step-0); }
+.in-store .field input, .in-store .field select { height: 60px; font-size: 1.15rem; }
+.in-store .btn-row { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-6); padding-block: var(--space-4); background: var(--linen); box-shadow: 0 -18px 18px -6px var(--linen); }
+.in-store .btn-row .btn { min-height: 64px; font-size: var(--step-1); }
+.in-store .btn-row .btn:not(.btn-quiet) { flex: 1; max-width: 24rem; }
+.in-store .btn-row .btn-quiet { min-width: 6rem; }
+.in-store #fit-progress { height: 10px; }
+@media (min-width: 60rem) {
+  .in-store .fit-art { inset: 16px 16px 16px 54vw; border-radius: 44px; corner-shape: squircle; box-shadow: inset 3px 3px 10px var(--soft-lo), inset -3px -3px 10px var(--soft-hi); }
+  .in-store .fit-shell { display: flex; flex-direction: column; width: 54vw; height: 100dvh; min-height: 0; overflow-y: auto; padding: var(--space-6) var(--space-7) 0; border-radius: 0; }
+  .in-store .fit-shell > * { max-width: 40rem; width: 100%; }
+  .in-store #fit-app { display: flex; flex-direction: column; flex: 1; margin-top: var(--space-5); }
+  .in-store #fit-app > :first-child { margin-top: auto; }
+  .in-store #fit-app > .btn-row, .in-store #fit-app > :last-child { margin-bottom: 0; }
+  .in-store #fit-app > .btn-row { margin-top: auto; }
+  .in-store #fit-app > :nth-last-child(2) { margin-bottom: var(--space-4); }
+  .in-store .bb-stage { width: min(94%, 46rem, 84svh); }
+  .in-store .block-bed { margin-top: 0; }
+}
+@media (max-width: 59.99rem) {
+  .in-store .fit-art { height: 42svh; }
+  .in-store .fit-shell { margin-top: 40svh; padding-inline: var(--space-6); }
+}
+
+/* Glass cubes (Patrick, 2026-12-02): every block is a closed cube with a top, and every face is glass you can
+   see through. Where pieces overlap, their colors mix like paint swatches laid over each other: the top's color
+   over the foam's, the foam's over the gray of the coils. Firmer pieces are fuller, never solid. */
+.bb-blk .bb-face {
+  --glass: color-mix(in srgb, var(--c), var(--deep, #3b3550) calc(var(--a, 0.5) * var(--deepen, 16%)));
+  background-color: color-mix(in srgb, var(--glass) calc((var(--a, 0.5) * 0.36 + 0.4) * 100%), transparent);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.62), inset 0 0 1.4cqi rgb(255 255 255 / 0.16);
+}
+.bb-blk .bb-f-top { background-image: radial-gradient(90% 100% at 30% 30%, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 70%); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.9), inset 0 0 1.4cqi rgb(255 255 255 / 0.22); }
+.bb-blk .bb-f-left, .bb-blk .bb-f-back { background-color: color-mix(in srgb, color-mix(in srgb, var(--glass), #2a2030 14%) calc((var(--a, 0.5) * 0.36 + 0.4) * 100%), transparent); }
+
+/* Opening the bed up while it is built (Customize your own; data-open on the bed). The layers lift apart so
+   the one being set is in clear view: "top" lifts the top; "comfort" sets the comfort blocks down on the coils
+   with the top held high, so you look in at each zone; "support" lifts the comfort blocks off the coils too.
+   No data-open: everything closes, and the top stays see-through. */
+.bb-layer { translate: 0 calc(var(--raise, 0) * var(--in) * -1); transition: translate 0.95s cubic-bezier(0.22, 1.08, 0.36, 1); }
+.bb-rig { transition: scale 0.95s var(--ease, ease), translate 0.95s var(--ease, ease); }
+.block-bed[data-open="top"] .bb-top { --raise: 7; }
+.block-bed[data-open="comfort"] .bb-top { --raise: 11; }
+.block-bed[data-open="support"] .bb-comfort { --raise: 8; }
+.block-bed[data-open="support"] .bb-top { --raise: 16; }
+.block-bed[data-open="comfort"] .bb-rig { scale: 0.88; translate: 0 2cqi; }
+.block-bed[data-open="support"] .bb-rig { scale: 0.8; translate: 0 4cqi; }
+@media (prefers-reduced-motion: reduce) { .bb-layer, .bb-rig { transition: none; } }
+
+/* The etched top (Customize your own): ONE smooth glass sheet over the whole bed, never zoned, in its bed's color.
+   The lightning lines are etched across it, side to side (Patrick, 2026-12-02: horizontal, not head to foot),
+   the foot half a mirror of the head half. It replaces the quilt stitch on every top. */
+.block-bed.has-etched-top .bb-top .is-in .bb-f-top { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80' preserveAspectRatio='none' fill='none' stroke='white' stroke-opacity='.75' stroke-width='.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg id='a'%3E%3Cpath d='M3.75 9.3l12.75 6.7 2.25 -5.3 13.5 8.0 2.25 -5.3 13.5 8.0 2.25 -4.0 6 4.0'/%3E%3Cpath d='M3 20.0l12 6.7 2.25 -5.3 13.5 8.0 2.25 -5.3 13.5 8.0 2.25 -4.0 6 4.0'/%3E%3Cpath d='M3.75 30.7l11.25 5.3 2.25 -5.3 13.5 6.7 2.25 -5.3 13.5 6.7 2.25 -4.0 6 2.7'/%3E%3C/g%3E%3Cg transform='translate(0 80) scale(1 -1)'%3E%3Cpath d='M3.75 9.3l12.75 6.7 2.25 -5.3 13.5 8.0 2.25 -5.3 13.5 8.0 2.25 -4.0 6 4.0'/%3E%3Cpath d='M3 20.0l12 6.7 2.25 -5.3 13.5 8.0 2.25 -5.3 13.5 8.0 2.25 -4.0 6 4.0'/%3E%3Cpath d='M3.75 30.7l11.25 5.3 2.25 -5.3 13.5 6.7 2.25 -5.3 13.5 6.7 2.25 -4.0 6 2.7'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(90% 100% at 30% 30%, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0) 70%); background-size: 100% 100%; }
+.block-bed.has-etched-top .bb-top .bb-sheet.is-in { --show: 0.36; }   /* thin enough that each zone's own mix of colors reads through it */
+.block-bed.has-etched-top[data-open] .bb-top .bb-sheet.is-in { --show: 0.4; }

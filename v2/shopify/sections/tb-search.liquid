@@ -1,0 +1,13 @@
+<main id="main" class="wrap info-page">
+  <h1>{{ 'search.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="field">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}" aria-label="{{ 'search.placeholder' | t }}">
+  </form>
+  {%- if search.performed -%}
+    {%- if search.results_count == 0 -%}<p>{{ 'search.none' | t }}</p>{%- endif -%}
+    <ul class="search-results">
+      {%- for item in search.results -%}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{%- endfor -%}
+    </ul>
+  {%- endif -%}
+</main>
+{% schema %}{ "name": "Search", "tag": "div" }{% endschema %}

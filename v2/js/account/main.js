@@ -12,6 +12,7 @@
  */
 import { saveState, readState, clearState } from "../shared/storage.js";
 import { validBuild, patternOf, lineOf } from "../configure/builder.js";
+import { siteUrl } from "../shared/paths.js";
 
 const ACCOUNT = "account", STAFF = "tb-staff-preview";
 const { portal: text, lines } = JSON.parse(document.getElementById("account-words").textContent);
@@ -51,7 +52,7 @@ form.addEventListener("click", event => {
   const panel = open.closest(".account-panel"), email = panel.querySelector("input[type='email']").value.trim();
   if (open.dataset.open === "staff") {
     try { sessionStorage.setItem(STAFF, JSON.stringify({ email })); } catch (error) { /* no storage: the desk opens from the address alone */ }
-    location.href = "../associate/?desk=1";
+    location.href = siteUrl("associate/?desk=1");
     return;
   }
   saveState(ACCOUNT, { name: panel.querySelector("input[type='text']").value.trim(), email, partner: "" });
@@ -76,14 +77,14 @@ function showPortal(moveFocus = false) {
   views.portal.hidden = !account;
   if (!account) return;
   const root = views.portal, beds = bedsHere(), fitted = beds.some(bed => bed.from === "fitting");
-  const fitUrl = "../fit/";   // the fitting reads the name from this account, so no name travels in a link
+  const fitUrl = siteUrl("fit/");   // the fitting reads the name from this account, so no name travels in a link
   root.querySelector("[data-hello]").innerHTML = headline(fill(text.headline, { name: account.name }));
   root.querySelector("[data-signed]").textContent = fill(text.signedInAs, { email: account.email });
   root.querySelector("[data-fitting]").innerHTML = fitted
-    ? `<p>${escapeHtml(text.fitting.has)}</p><div class="portal-buttons"><a class="btn" href="${fitUrl}">${escapeHtml(text.fitting.again)}</a><a class="btn btn-quiet" href="../configure/">${escapeHtml(text.fitting.custom)}</a></div>`
-    : `<p>${escapeHtml(text.fitting.none)}</p><div class="portal-buttons"><a class="btn" href="${fitUrl}">${escapeHtml(text.fitting.start)}</a><a class="btn btn-quiet" href="../configure/">${escapeHtml(text.fitting.custom)}</a></div>`;
+    ? `<p>${escapeHtml(text.fitting.has)}</p><div class="portal-buttons"><a class="btn" href="${fitUrl}">${escapeHtml(text.fitting.again)}</a><a class="btn btn-quiet" href="${siteUrl("configure/")}">${escapeHtml(text.fitting.custom)}</a></div>`
+    : `<p>${escapeHtml(text.fitting.none)}</p><div class="portal-buttons"><a class="btn" href="${fitUrl}">${escapeHtml(text.fitting.start)}</a><a class="btn btn-quiet" href="${siteUrl("configure/")}">${escapeHtml(text.fitting.custom)}</a></div>`;
   root.querySelector("[data-beds]").innerHTML = beds.length
-    ? `<ul class="portal-beds">${beds.map(bed => `<li><span><strong>${escapeHtml(bed.name)}</strong><span class="muted">${escapeHtml(text.beds.from[bed.from])}</span></span><a class="portal-pattern num" href="../build/?code=${bed.code}">${bed.code}</a><a class="link-button" href="../build/?code=${bed.code}">${escapeHtml(text.beds.open)}</a></li>`).join("")}</ul>`
+    ? `<ul class="portal-beds">${beds.map(bed => `<li><span><strong>${escapeHtml(bed.name)}</strong><span class="muted">${escapeHtml(text.beds.from[bed.from])}</span></span><a class="portal-pattern num" href="${siteUrl("build/?code=")}${bed.code}">${bed.code}</a><a class="link-button" href="${siteUrl("build/?code=")}${bed.code}">${escapeHtml(text.beds.open)}</a></li>`).join("")}</ul>`
     : `<p>${escapeHtml(text.beds.none)}</p>`;
   const fields = root.querySelector("[data-details]").elements;
   fields["d-name"].value = account.name; fields["d-email"].value = account.email; fields["d-partner"].value = account.partner || "";

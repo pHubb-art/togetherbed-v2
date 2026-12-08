@@ -1,0 +1,1969 @@
+{
+  "_note": "Text and photo picks for the homepage and the three bed pages. DRAFT: bed names, prices, sizes and all copy here are placeholders until the team signs off. Photos are keys from data/photos.json. Run npm run build after a change.",
+  "home": {
+    "story": {
+      "_note": "The homepage scroll story. One entry per scene, in order. Mark the heavy word of a headline *like this*. 'ground' is the background color of that scene. 'cutout' clips are cut out (colors on top, alpha below) and drawn with real transparency.",
+      "acts": {
+        "her": "Elena",
+        "him": "Nico",
+        "both": "Together",
+        "bed": "The bed",
+        "real": "Yours"
+      },
+      "question": {
+        "headline": "How do I get a bed for *both* of us?",
+        "clip": "elena-walking",
+        "cutout": true,
+        "ground": "#fdf1ec",
+        "alt": "Elena walking, wondering",
+        "thought": {
+          "file": "together_bed_story_thought_nico-and-bed.webp",
+          "alt": "Her thought: Nico, standing beside a bed"
+        }
+      },
+      "herClose": {
+        "headline": "Elena sleeps on her *side.*",
+        "body": "Her shoulder and hip feel it by morning.",
+        "clip": "elena-worry-to-relief",
+        "cutout": true,
+        "ground": "#fdf0ec",
+        "alt": "Elena rubbing her shoulder, then relaxing"
+      },
+      "herSide": {
+        "headline": "A bed for *each part* of her.",
+        "body": "We recommend a start. She tunes it from there.",
+        "zones": [
+          "Her shoulders",
+          "Her hips",
+          "Her feet"
+        ],
+        "clip": "elena-sets-her-side",
+        "rate": 1.35,
+        "cutout": false,
+        "ground": "#fcf1ea",
+        "alt": "Elena sliding the controls on a pane of glass while her side of the bed builds beside her, block by block",
+        "picks": [
+          "Plush",
+          "Medium",
+          "Plush"
+        ],
+        "foam": "memory"
+      },
+      "him": {
+        "headline": "Then there is *Nico.*",
+        "clip": "nico-noticing",
+        "cutout": true,
+        "ground": "#fdf2ea",
+        "alt": "Nico, hands in his pockets, noticing"
+      },
+      "himClose": {
+        "headline": "He sleeps on his *back.*",
+        "body": "He runs warm and likes it firm.",
+        "clip": "nico-doubt-to-grin",
+        "cutout": true,
+        "ground": "#fdf2ea",
+        "alt": "Nico going from doubt to a grin"
+      },
+      "hisSide": {
+        "headline": "A bed for *each part* of him.",
+        "body": "The same three zones. His own start.",
+        "clip": "nico-sets-his-side",
+        "rate": 1.35,
+        "cutout": false,
+        "ground": "#fcf1ea",
+        "alt": "Nico sliding the controls on a pane of glass while his side of the bed builds beside him, block by block",
+        "zones": [
+          "His shoulders",
+          "His hips",
+          "His feet"
+        ],
+        "picks": [
+          "Firm",
+          "Firm, on extra firm coils",
+          "Firm"
+        ],
+        "foam": "latex"
+      },
+      "gap": {
+        "headline": "Two people. *Two* kinds of comfort.",
+        "body": "Usually, one of them gives in.",
+        "clip": "elena-and-nico-across-the-gap",
+        "cutout": true,
+        "ground": "#fcf2ec",
+        "alt": "Elena and Nico facing each other across a gap"
+      },
+      "overlap": {
+        "headline": "One bed, built for *both.*",
+        "body": "Her side and his, touching in the middle.",
+        "notes": {
+          "_note": "One short line per zone, shoulders, hips, legs. Shown on the bed once the two sides meet.",
+          "her": [
+            "Soft for her shoulder",
+            "Some give at her hip",
+            "Easy on her feet"
+          ],
+          "him": [
+            "Firm at his shoulders",
+            "Extra firm under his hips",
+            "Steady at his feet"
+          ]
+        },
+        "_calloutsNote": "The joined bed's callouts: one line per side, top layer first.",
+        "callouts": [
+          [
+            "Her side",
+            "Memory foam that gives at her shoulder."
+          ],
+          [
+            "His side",
+            "Natural latex foam that stays firm under his back."
+          ]
+        ]
+      },
+      "build": {
+        "headline": "A peek at the real bed: built *in pieces.*",
+        "steps": [
+          {
+            "title": "A base.",
+            "body": "One gray frame that holds everything in place."
+          },
+          {
+            "title": "Support, *in zones.*",
+            "body": "Six butterfly coil blocks. Shoulders, hips and legs, on each side."
+          },
+          {
+            "title": "Comfort, *in zones.*",
+            "body": "Six comfort blocks over the coils. A bed for your shoulders, a bed for your hips, a bed for your feet."
+          },
+          {
+            "title": "One *solid top.*",
+            "body": "A single piece across the whole bed, so six blocks feel like one bed."
+          },
+          {
+            "title": "Zipped *closed.*",
+            "body": "It looks like one bed. It sleeps like two. And any block can be changed later."
+          }
+        ]
+      },
+      "real": {
+        "headline": "Both get exactly *what they want.*",
+        "_stagesNote": "After the clip ends its last frame becomes real people, then the real bed: same framing, laid exactly over the clip.",
+        "stages": [
+          {
+            "file": "together_bed_story_real_stage1.webp",
+            "alt": "Elena and Nico as real people, asleep on their own sides"
+          },
+          {
+            "file": "together_bed_story_real_stage2.webp",
+            "alt": "Elena and Nico asleep on the real together bed"
+          }
+        ],
+        "endHeadline": "A bed built for *both of you.*",
+        "endBody": "Answer a few questions about each of you and watch your bed come together.",
+        "cta": "Get fitted",
+        "second": "See the three beds",
+        "clip": "elena-and-nico-in-bed",
+        "ground": "#cfae9a",
+        "alt": "Elena and Nico asleep, each on their own side"
+      },
+      "layers": {
+        "_note": "The sides of the bed in the story, built from data/fit-presets.json (Elena body 03 on her side, Nico body 08 on his back). 'tags' is the line that appears beside each finished side.",
+        "tags": {
+          "_note": "Patrick, 2026-12-02: this is where 'a bed for each part of your body' is said, while the side builds block by block.",
+          "her": {
+            "title": "Each part, its own bed.",
+            "body": "Plush for her shoulders, firmer under her hips, plush for her feet.",
+            "name": "Elena's side"
+          },
+          "him": {
+            "title": "Each part, its own bed.",
+            "body": "Firm for his shoulders, extra firm under his hips, firm for his feet.",
+            "name": "Nico's side"
+          }
+        }
+      },
+      "together": {
+        "headline": "Nobody *gives in.*",
+        "body": "Her side stays soft. His stays firm.",
+        "clip": "elena-and-nico-together",
+        "ground": "#fbefe8",
+        "alt": "Elena and Nico sitting close, laughing together",
+        "cutout": true
+      },
+      "controls": {
+        "label": "Story controls",
+        "play": "Play",
+        "pause": "Pause",
+        "back": "Previous part",
+        "next": "Next part",
+        "hintScroll": "Scroll down for the next part",
+        "hintSwipe": "Swipe up for the next part"
+      }
+    },
+    "beds": {
+      "headline": "Three beds, *one build.*",
+      "body": "Each one is built for the two of you, zone by zone. What changes is the foam you lie on and the top over it.",
+      "link": "See the bed"
+    },
+    "life": {
+      "label": "Life on a together bed",
+      "headline": "Made for *real mornings.*",
+      "cards": [
+        {
+          "photo": "l07-p",
+          "title": "Pillow talk."
+        },
+        {
+          "photo": "a09-p",
+          "title": "Each on your own side."
+        },
+        {
+          "photo": "l16-p",
+          "title": "Saturday, 7 AM."
+        },
+        {
+          "photo": "l10n-n",
+          "title": "A slow morning."
+        },
+        {
+          "photo": "l08nb-n",
+          "title": "Forty years in."
+        },
+        {
+          "photo": "l14-p",
+          "title": "Laundry day."
+        },
+        {
+          "photo": "l12-p",
+          "title": "Working from bed."
+        },
+        {
+          "photo": "a03-p",
+          "title": "By the coast."
+        },
+        {
+          "photo": "l02n-n",
+          "title": "Sunday coffee."
+        }
+      ]
+    },
+    "inside": {
+      "photo": "k06-p",
+      "headline": "A bed that *opens up.*",
+      "body": "Unzip the top and look inside. Six comfort blocks sit on six coil blocks, with nothing glued in place, so every part can be chosen for you and changed later.",
+      "cta": "Look inside the bed"
+    },
+    "stores": {
+      "photo": "l26-p",
+      "headline": "Try it *in a store.*",
+      "body": "Bring your Sleep Fit result. The team builds your sides before you arrive, so you lie down on your own bed.",
+      "cta": "Find a store"
+    },
+    "hero": {
+      "headline": "A bed built for *both of you.*",
+      "body": "Two sleepers, two feels, one bed. Each side is built for the person on it: a bed for your shoulders, a bed for your hips, a bed for your feet.",
+      "cta": "Get fitted",
+      "second": "See the three beds",
+      "photoPhone": "l07-p",
+      "photoWide": "a09-p",
+      "points": [
+        [
+          "online",
+          "Delivered to your door"
+        ],
+        [
+          "in_store",
+          "Try any bed in a store"
+        ],
+        [
+          "swap",
+          "Swap any piece, any time"
+        ]
+      ],
+      "storyHint": "Scroll for the story"
+    },
+    "presets": {
+      "headline": "Find someone *built like you*.",
+      "body": "Twenty-four sleepers across the twelve most common body types. Pick the one closest to you and watch their bed go together, block by block.",
+      "cta": "Explore all 24",
+      "who": [
+        "3w",
+        "8m",
+        "1w",
+        "10m",
+        "5w",
+        "7m"
+      ],
+      "codeHeadline": "Already have a *pattern*?",
+      "codeBody": "Nine characters from Sleep Fit, your email or a store, in three groups of three. Type it in and see the bed again.",
+      "codeCta": "See my bed",
+      "codeSample": "Q2A-8G1-2TD",
+      "codeLabel": "Pattern, part"
+    }
+  },
+  "beds": [
+    {
+      "slug": "hybrid",
+      "line": 1,
+      "tile": "hybrid-reveal",
+      "tagline": "Hybrid foam under a smooth top.",
+      "headline": "*Hybrid*",
+      "blurb": "Hybrid foam comfort blocks over butterfly coils, under one smooth top. Hybrid foam is a blend of memory foam with a latex feel. Our entry bed, built for each of you like the other two.",
+      "choose": [
+        [
+          "Your comfort, zone by zone",
+          "Plush, medium or firm at your shoulders, hips and legs. On your side and on theirs."
+        ],
+        [
+          "Your support, zone by zone",
+          "Butterfly coils in three levels. We recommend it from your body, and you can change it."
+        ],
+        [
+          "Your foam",
+          "It starts in hybrid foam. Any block can be memory foam or natural latex foam instead."
+        ]
+      ],
+      "gallery": [
+        "hybrid-reveal",
+        "hybrid-exploded",
+        "top-smooth",
+        "lineup-side",
+        "b01-p",
+        "daw-p",
+        "dam-p"
+      ],
+      "code": "Hybrid foam, smooth top",
+      "promise": "The full together bed build, at our entry price.",
+      "steps": [
+        [
+          "Answer a few questions",
+          "About how each of you sleeps. About three minutes."
+        ],
+        [
+          "See your bed",
+          "Six comfort blocks and six coil blocks, chosen for the two of you."
+        ],
+        [
+          "Delivered to your door",
+          "In boxes that fit through any doorway. Or try it in a store first."
+        ]
+      ],
+      "story": {
+        "label": "How the Hybrid works",
+        "headline": "How the *Hybrid* works.",
+        "cards": [
+          {
+            "kind": "stack",
+            "model": 1,
+            "title": "One build, three layers.",
+            "text": "Six coil blocks, six hybrid foam blocks, one smooth top."
+          },
+          {
+            "kind": "six",
+            "title": "A bed for each part of you.",
+            "text": "A bed for your shoulders, a bed for your hips, a bed for your feet. On each side.",
+            "color": "hybrid",
+            "second": "hybrid"
+          },
+          {
+            "kind": "six",
+            "title": "Support, zone by zone.",
+            "text": "Six butterfly coil blocks. We recommend them from your body.",
+            "color": "coil-1",
+            "second": "coil-3"
+          },
+          {
+            "kind": "one",
+            "title": "One solid top.",
+            "text": "A smooth top with about an inch of foam inside. It covers the blocks, so it feels like one bed.",
+            "color": "top-smooth"
+          },
+          {
+            "kind": "person",
+            "who": "elena",
+            "title": "Her side, softer.",
+            "text": "Elena sleeps on her side, so her shoulder block has more give."
+          },
+          {
+            "kind": "person",
+            "who": "nico",
+            "title": "His side, firmer.",
+            "text": "Nico sleeps on his back and likes it firm under the hips."
+          },
+          {
+            "kind": "swap",
+            "title": "Change one block later.",
+            "text": "If something changes, one block changes. Not the whole bed.",
+            "color": "hybrid",
+            "second": "hybrid"
+          },
+          {
+            "kind": "photo",
+            "photo": "l29-n",
+            "title": "Swap it at home.",
+            "text": "Unzip, lift one block out, drop the new one in."
+          }
+        ]
+      },
+      "designed": [
+        {
+          "photo": "hybrid-reveal",
+          "art": {
+            "kind": "stack",
+            "model": 1
+          },
+          "title": "Hybrid foam.",
+          "text": "Hybrid foam: a blend of memory foam with a latex feel.",
+          "focus": "50% 50%"
+        },
+        {
+          "photo": "k03-p",
+          "title": "Nothing glued.",
+          "text": "Every block lifts out, turns over and can be replaced on its own.",
+          "focus": "50% 80%"
+        },
+        {
+          "photo": "daxc-p",
+          "title": "One solid top.",
+          "text": "A smooth top with about an inch of foam inside. It covers all six blocks, so it feels like one bed.",
+          "focus": "30% 50%"
+        },
+        {
+          "pair": [
+            "03w",
+            "08m"
+          ],
+          "title": "A bed for each part of you.",
+          "text": "Elena: plush for her shoulders and feet, medium for her hips. Nico: firm, head to foot, on extra firm coils under his hips.",
+          "cta": "Try our presets"
+        },
+        {
+          "photo": "l10n-n",
+          "title": "100 nights at home.",
+          "text": "Sleep on it for 100 nights. Your first swap is free.",
+          "focus": "50% 50%"
+        },
+        {
+          "photo": "a15-p",
+          "title": "Free delivery.",
+          "text": "Flat in three boxes, at your door in 5 to 8 days. White glove set-up is $199.",
+          "focus": "50% 50%"
+        },
+        {
+          "badge": {
+            "value": "10",
+            "unit": "years"
+          },
+          "title": "10-year warranty.",
+          "text": "Every piece is covered. If one block fails, we replace that block, not the bed."
+        }
+      ]
+    },
+    {
+      "slug": "performance",
+      "line": 2,
+      "tile": "performance-reveal",
+      "tagline": "Memory foam under a smooth top.",
+      "headline": "*Performance*",
+      "blurb": "Memory foam comfort blocks over butterfly coils, under one smooth top. A slow, close hug that takes pressure off your shoulders and hips, on a side built for you.",
+      "choose": [
+        [
+          "Your comfort, zone by zone",
+          "Plush, medium or firm at your shoulders, hips and legs. On your side and on theirs."
+        ],
+        [
+          "Your support, zone by zone",
+          "Butterfly coils in three levels. We recommend it from your body, and you can change it."
+        ],
+        [
+          "Your foam",
+          "It starts in memory foam. Any block can be natural latex foam or hybrid foam instead."
+        ]
+      ],
+      "gallery": [
+        "performance-reveal",
+        "performance-exploded",
+        "top-smooth",
+        "lineup-side",
+        "k07b-p",
+        "k05b-p",
+        "l26-p"
+      ],
+      "code": "Memory foam, smooth top",
+      "promise": "A slow, close hug, set zone by zone.",
+      "steps": [
+        [
+          "Answer a few questions",
+          "About how each of you sleeps. About three minutes."
+        ],
+        [
+          "See your bed",
+          "Six comfort blocks and six coil blocks, chosen for the two of you."
+        ],
+        [
+          "Delivered to your door",
+          "In boxes that fit through any doorway. Or try it in a store first."
+        ]
+      ],
+      "story": {
+        "label": "How the Performance works",
+        "headline": "How the *Performance* works.",
+        "cards": [
+          {
+            "kind": "stack",
+            "model": 2,
+            "title": "One build, three layers.",
+            "text": "Six coil blocks, six memory foam blocks, one smooth top."
+          },
+          {
+            "kind": "six",
+            "title": "A bed for each part of you.",
+            "text": "A bed for your shoulders, a bed for your hips, a bed for your feet. On each side.",
+            "color": "memory",
+            "second": "memory"
+          },
+          {
+            "kind": "six",
+            "title": "Support, zone by zone.",
+            "text": "Six butterfly coil blocks. We recommend them from your body.",
+            "color": "coil-1",
+            "second": "coil-3"
+          },
+          {
+            "kind": "one",
+            "title": "One solid top.",
+            "text": "A smooth top with about an inch of foam inside. It covers the blocks, so it feels like one bed.",
+            "color": "top-smooth"
+          },
+          {
+            "kind": "person",
+            "who": "elena",
+            "title": "Her side, softer.",
+            "text": "Elena sleeps on her side, so her shoulder block has more give."
+          },
+          {
+            "kind": "person",
+            "who": "nico",
+            "title": "His side, firmer.",
+            "text": "Nico sleeps on his back and likes it firm under the hips."
+          },
+          {
+            "kind": "swap",
+            "title": "Change one block later.",
+            "text": "If something changes, one block changes. Not the whole bed.",
+            "color": "memory",
+            "second": "memory"
+          },
+          {
+            "kind": "photo",
+            "photo": "l29-n",
+            "title": "Swap it at home.",
+            "text": "Unzip, lift one block out, drop the new one in."
+          }
+        ]
+      },
+      "designed": [
+        {
+          "photo": "performance-reveal",
+          "art": {
+            "kind": "stack",
+            "model": 2
+          },
+          "title": "Memory foam.",
+          "text": "High-density memory foam: a slow, close hug that takes pressure off.",
+          "focus": "50% 50%"
+        },
+        {
+          "photo": "k03-p",
+          "title": "Nothing glued.",
+          "text": "Every block lifts out, turns over and can be replaced on its own.",
+          "focus": "50% 80%"
+        },
+        {
+          "photo": "daxc-p",
+          "title": "One solid top.",
+          "text": "A smooth top with about an inch of foam inside. It covers all six blocks, so it feels like one bed.",
+          "focus": "30% 50%"
+        },
+        {
+          "pair": [
+            "03w",
+            "08m"
+          ],
+          "title": "A bed for each part of you.",
+          "text": "Elena: plush for her shoulders and feet, medium for her hips. Nico: firm, head to foot, on extra firm coils under his hips.",
+          "cta": "Try our presets"
+        },
+        {
+          "photo": "k11-p",
+          "title": "Packed by hand.",
+          "text": "Six butterfly coil blocks and six comfort blocks, each wrapped and labelled for its zone and side.",
+          "focus": "60% 40%"
+        },
+        {
+          "photo": "k05b-p",
+          "title": "Swap one block.",
+          "text": "Change the hips without touching the rest.",
+          "focus": "100% 50%"
+        },
+        {
+          "badge": {
+            "value": "10",
+            "unit": "years"
+          },
+          "title": "10-year warranty.",
+          "text": "Every piece is covered. If one block fails, we replace that block, not the bed."
+        }
+      ]
+    },
+    {
+      "slug": "natural",
+      "line": 3,
+      "tile": "natural-reveal",
+      "tagline": "Natural latex foam under a quilted wool top.",
+      "headline": "*Natural*",
+      "blurb": "Natural latex foam comfort blocks over butterfly coils, under one top quilted with wool. Springy and lifted, so you lie on the bed more than in it. Our top of the line.",
+      "choose": [
+        [
+          "Your comfort, zone by zone",
+          "Plush, medium or firm at your shoulders, hips and legs. On your side and on theirs."
+        ],
+        [
+          "Your support, zone by zone",
+          "Butterfly coils in three levels. We recommend it from your body, and you can change it."
+        ],
+        [
+          "Your foam",
+          "It starts in natural latex foam. Any block can be memory foam or hybrid foam instead."
+        ]
+      ],
+      "gallery": [
+        "natural-reveal",
+        "natural-exploded",
+        "top-wool",
+        "lineup-side",
+        "dbw-n",
+        "l23-n",
+        "dbc-n"
+      ],
+      "code": "Natural latex foam, quilted wool top",
+      "promise": "Natural latex foam, wool and a quilted top. Our top of the line.",
+      "steps": [
+        [
+          "Answer a few questions",
+          "About how each of you sleeps. About three minutes."
+        ],
+        [
+          "See your bed",
+          "Six comfort blocks and six coil blocks, chosen for the two of you."
+        ],
+        [
+          "Delivered to your door",
+          "In boxes that fit through any doorway. Or try it in a store first."
+        ]
+      ],
+      "story": {
+        "label": "How the Natural works",
+        "headline": "How the *Natural* works.",
+        "cards": [
+          {
+            "kind": "stack",
+            "model": 3,
+            "title": "One build, three layers.",
+            "text": "Six coil blocks, six natural latex foam blocks, one quilted wool top."
+          },
+          {
+            "kind": "six",
+            "title": "A bed for each part of you.",
+            "text": "A bed for your shoulders, a bed for your hips, a bed for your feet. On each side.",
+            "color": "latex",
+            "second": "latex"
+          },
+          {
+            "kind": "six",
+            "title": "Support, zone by zone.",
+            "text": "Six butterfly coil blocks. We recommend them from your body.",
+            "color": "coil-1",
+            "second": "coil-3"
+          },
+          {
+            "kind": "one",
+            "title": "One solid top.",
+            "text": "A top quilted with wool, with about an inch of foam inside. It covers the blocks, so it feels like one bed.",
+            "color": "top-quilted"
+          },
+          {
+            "kind": "person",
+            "who": "elena",
+            "title": "Her side, softer.",
+            "text": "Elena sleeps on her side, so her shoulder block has more give."
+          },
+          {
+            "kind": "person",
+            "who": "nico",
+            "title": "His side, firmer.",
+            "text": "Nico sleeps on his back and likes it firm under the hips."
+          },
+          {
+            "kind": "swap",
+            "title": "Change one block later.",
+            "text": "If something changes, one block changes. Not the whole bed.",
+            "color": "latex",
+            "second": "latex"
+          },
+          {
+            "kind": "photo",
+            "photo": "l29-n",
+            "title": "Swap it at home.",
+            "text": "Unzip, lift one block out, drop the new one in."
+          }
+        ]
+      },
+      "designed": [
+        {
+          "photo": "natural-reveal",
+          "art": {
+            "kind": "stack",
+            "model": 3
+          },
+          "title": "Natural latex foam.",
+          "text": "Springy and lifted. You lie on it more than in it.",
+          "focus": "50% 50%"
+        },
+        {
+          "photo": "k03-p",
+          "title": "Nothing glued.",
+          "text": "Every block lifts out, turns over and can be replaced on its own.",
+          "focus": "50% 80%"
+        },
+        {
+          "photo": "dbxc-n",
+          "title": "One solid top.",
+          "text": "A top quilted with wool, with about an inch of foam inside. It covers all six blocks, so it feels like one bed.",
+          "focus": "40% 50%"
+        },
+        {
+          "pair": [
+            "03w",
+            "08m"
+          ],
+          "title": "A bed for each part of you.",
+          "text": "Elena: plush for her shoulders and feet, medium for her hips. Nico: firm, head to foot, on extra firm coils under his hips.",
+          "cta": "Try our presets"
+        },
+        {
+          "photo": "k09-p",
+          "title": "Pressed and measured.",
+          "text": "Each natural latex foam block is pressed and measured before it leaves the workshop.",
+          "focus": "30% 50%"
+        },
+        {
+          "photo": "k10-p",
+          "title": "Sewn, then piped.",
+          "text": "The top is finished at a sewing machine, then piped in charcoal.",
+          "focus": "30% 50%"
+        },
+        {
+          "badge": {
+            "value": "10",
+            "unit": "years"
+          },
+          "title": "10-year warranty.",
+          "text": "Every piece is covered. If one block fails, we replace that block, not the bed."
+        }
+      ]
+    }
+  ],
+  "bedPage": {
+    "overline": "together bed",
+    "from": "From",
+    "placeholder": "Queen. Other sizes are placeholder prices.",
+    "size": "Size",
+    "cta": "Get fitted",
+    "store": "Try it in a store",
+    "why": "No Add to cart: every together bed is built for the people sleeping on it.",
+    "where": {
+      "online": "Online or in store",
+      "in store": "In store only"
+    },
+    "chooseHeadline": "What you *choose.*",
+    "craft": {
+      "label": "How the bed is made and changed",
+      "headline": "Built to be *opened.*",
+      "cards": [
+        {
+          "photo": "k07b-p",
+          "title": "Layers you can see.",
+          "text": "Coils, comfort blocks, then one top, set down one by one."
+        },
+        {
+          "photo": "k05b-p",
+          "title": "Swap one block.",
+          "text": "Change the hips without touching the rest."
+        },
+        {
+          "photo": "k06-p",
+          "title": "Flip a comfort block.",
+          "text": "Two feels in one block."
+        },
+        {
+          "photo": "k09-p",
+          "title": "Checked by hand.",
+          "text": "Each natural latex foam block is pressed and measured."
+        },
+        {
+          "photo": "k10-p",
+          "title": "Sewn, then piped.",
+          "text": "The top panel is finished at a sewing machine."
+        },
+        {
+          "photo": "k08-p",
+          "title": "Boucle in channels.",
+          "text": "The base is stitched like furniture."
+        },
+        {
+          "photo": "k11-p",
+          "title": "Packed flat.",
+          "text": "Blocks travel in boxes that fit through any door."
+        },
+        {
+          "photo": "k03-p",
+          "title": "One zip.",
+          "text": "It hides under the piping."
+        }
+      ]
+    },
+    "life": {
+      "label": "Life on a together bed",
+      "headline": "Made for *real mornings.*",
+      "cards": [
+        {
+          "photo": "l07-p",
+          "title": "Pillow talk."
+        },
+        {
+          "photo": "a09-p",
+          "title": "Each on your own side."
+        },
+        {
+          "photo": "l16-p",
+          "title": "Saturday, 7 AM."
+        },
+        {
+          "photo": "l10n-n",
+          "title": "A slow morning."
+        },
+        {
+          "photo": "l08nb-n",
+          "title": "Forty years in."
+        },
+        {
+          "photo": "l14-p",
+          "title": "Laundry day."
+        },
+        {
+          "photo": "l12-p",
+          "title": "Working from bed."
+        },
+        {
+          "photo": "a03-p",
+          "title": "By the coast."
+        },
+        {
+          "photo": "l02n-n",
+          "title": "Sunday coffee."
+        }
+      ]
+    },
+    "others": "The other *two.*",
+    "crumbs": {
+      "home": "Home",
+      "beds": "Beds"
+    },
+    "photosLabel": "Photos of the bed",
+    "photoOf": "Photo {n} of {total}",
+    "back": "Previous photo",
+    "next": "Next photo",
+    "howHeadline": "How it works",
+    "height": 12,
+    "dims": {
+      "Q": [
+        60,
+        80
+      ],
+      "K": [
+        76,
+        80
+      ],
+      "C": [
+        72,
+        84
+      ],
+      "X": [
+        38,
+        80
+      ]
+    },
+    "dimsLine": "{w} x {l} x {h} in",
+    "trust": [
+      [
+        "Try it in a store first",
+        "Lie on it before you decide."
+      ],
+      [
+        "Any piece can be swapped",
+        "If one zone stops feeling right, change that piece."
+      ],
+      [
+        "Nothing is glued",
+        "Every part lifts out by hand."
+      ]
+    ],
+    "stickyCta": "Get fitted",
+    "inside": {
+      "headline": "What is *inside.*",
+      "body": "Every together bed is built the same way, seen here from the side. You choose two layers, block by block. The top is one piece, so it feels like one bed.",
+      "layers": [
+        {
+          "name": "Base",
+          "count": 1,
+          "made": "A gray boucle shell",
+          "text": "Holds every block in place, so nothing needs glue."
+        },
+        {
+          "name": "Support",
+          "count": 6,
+          "made": "Butterfly coils: medium, firm or extra firm",
+          "text": "Six blocks: shoulders, hips and legs, on each side. We recommend them from your body."
+        },
+        {
+          "name": "Comfort",
+          "count": 6,
+          "made": "{foam}: plush, medium or firm",
+          "text": "Six blocks in one layer, each chosen for the person lying on it. A bed for your shoulders, one for your hips, one for your feet."
+        },
+        {
+          "name": "Top",
+          "count": 1,
+          "made": "{top}",
+          "text": "One solid piece across the whole bed. It covers the six blocks so you never feel where one ends."
+        }
+      ],
+      "sides": [
+        "Your side",
+        "Their side"
+      ],
+      "zones": [
+        "Shoulders",
+        "Hips",
+        "Legs"
+      ],
+      "madeLabel": "Made of",
+      "one": "One piece",
+      "six": "Six blocks, yours to choose"
+    },
+    "specs": {
+      "headline": "Specs and *dimensions.*",
+      "note": "Draft specs. Heights, foams and fabrics are to be confirmed by the product team before launch.",
+      "sizeHead": [
+        "Size",
+        "Width",
+        "Length",
+        "Height"
+      ],
+      "rows": [
+        [
+          "Profile",
+          "12 in"
+        ],
+        [
+          "Support layer",
+          "Six butterfly coil blocks, each medium, firm or extra firm"
+        ],
+        [
+          "Comfort layer",
+          "Six {foam} blocks, each plush, medium or firm. Any block can be natural latex foam, memory foam or hybrid foam."
+        ],
+        [
+          "Top",
+          "{top}"
+        ],
+        [
+          "Construction",
+          "No glue. Every piece lifts out, turns over and can be replaced."
+        ],
+        [
+          "Zones",
+          "Two sides, three zones each: shoulders, hips and legs"
+        ]
+      ]
+    },
+    "faq": {
+      "headline": "Good to *know.*",
+      "items": [
+        [
+          "Why is there no Add to cart?",
+          "Because every together bed is built for the two people sleeping on it. A few questions about each of you come first, never about coils or foam. We recommend your support, you choose your comfort, then you see your bed and its price."
+        ],
+        [
+          "What is the difference between the three beds?",
+          "The foam and the top. Hybrid has hybrid foam under a smooth top, Performance has memory foam under a smooth top, and Natural has natural latex foam under a top quilted with wool. Underneath, all three are built the same way: six coil blocks and six comfort blocks, chosen for each of you."
+        ],
+        [
+          "Can I mix foams?",
+          "Yes. Each bed starts in its own foam, and any comfort block can be natural latex foam, memory foam or hybrid foam under either top. If you love the quilted top and want memory foam at your shoulders, that is your bed."
+        ],
+        [
+          "What is hybrid foam?",
+          "Hybrid foam: a blend of memory foam with a latex feel. It sits between the other two."
+        ],
+        [
+          "Can I change it later?",
+          "Yes. The bed opens with a zip and every piece lifts out, so one zone can be changed without replacing the bed."
+        ],
+        [
+          "Can I try it first?",
+          "Yes. Stores have the bed set up, and they can build your sides from your answers before you arrive."
+        ],
+        [
+          "How does it arrive?",
+          "In boxes that fit through any doorway. Delivery and return terms are still being set and will be listed here."
+        ]
+      ]
+    },
+    "compare": {
+      "headline": "Compare the *three beds.*",
+      "rows": [
+        "Comfort foam",
+        "Top",
+        "Support",
+        "Where to buy",
+        "Queen price"
+      ],
+      "support": "Butterfly coils",
+      "here": "This bed",
+      "see": "See"
+    },
+    "expand": "See the photos full size",
+    "close": "Close photos",
+    "foamNote": "Want a different foam in this bed? Any comfort block can be swapped in Sleep Fit.",
+    "tops": {
+      "smooth": "One smooth top with about an inch of foam inside",
+      "quilted": "One top quilted with wool, with about an inch of foam inside"
+    },
+    "foams": {
+      "hybrid": "Hybrid foam",
+      "memory": "Memory foam",
+      "latex": "Natural latex foam"
+    }
+  },
+  "comparePage": {
+    "title": "Compare the three beds | together bed",
+    "description": "Hybrid, Performance and Natural side by side: the foam, the top, what you can change and what each one costs.",
+    "crumb": "Compare",
+    "headline": "Three beds. *One build.*",
+    "lede": "Every together bed is built the same way: two sides, three zones, six coil blocks and six comfort blocks under one solid top. What changes is the foam you lie on and the top over it.",
+    "layersLabel": "Inside, bottom to top",
+    "see": "See {name}",
+    "build": "Get fitted",
+    "tableHeadline": "Side by *side.*",
+    "rows": [
+      [
+        "Comfort foam",
+        "foam"
+      ],
+      [
+        "Feels like",
+        "feel"
+      ],
+      [
+        "Top",
+        "top"
+      ],
+      [
+        "Support",
+        "support"
+      ],
+      [
+        "Yours to choose",
+        "choose"
+      ],
+      [
+        "Swap foams",
+        "swap"
+      ],
+      [
+        "Where to buy",
+        "where"
+      ],
+      [
+        "Queen price",
+        "price"
+      ],
+      [
+        "Sizes",
+        "sizes"
+      ]
+    ],
+    "guideHeadline": "Not sure which *one?*",
+    "guideBody": "Answer a few questions about each of you. We recommend your support, you choose your comfort, and Sleep Fit builds the bed in front of you.",
+    "guideCta": "Start Sleep Fit",
+    "storeCta": "Lie on all three in a store",
+    "note": "Prices are samples until launch.",
+    "layerShared": "One piece",
+    "layerZoned": "3 zones x 2 sides",
+    "layersCaption": "Seen from the side. The coil and comfort blocks repeat on the other side: two customizable sides under one top.",
+    "support": "Six butterfly coil blocks, three levels",
+    "choose": "Every comfort and coil block: 3 zones x 2 sides",
+    "swap": "Yes, any block, any foam",
+    "layerNames": [
+      "Coils",
+      "Comfort",
+      "Top"
+    ]
+  },
+  "insidePage": {
+    "_cms": "Inside the bed page (tools/build-inside.mjs). Screens run base to top. Each gallery lists photo keys from photos.json; 'art:<name>' is a glass drawing made in code.",
+    "title": "Inside the bed | together bed",
+    "description": "Two sides, three zones, six coil blocks and six comfort blocks under one solid top, nothing glued. See how a together bed is built, from the gray base up.",
+    "crumb": "Inside the bed",
+    "screens": [
+      {
+        "id": "open",
+        "eyebrow": "Inside the bed",
+        "headline": "Built in blocks. *Nothing glued.*",
+        "body": "Lift the top and you find two layers of six near-square blocks: two sides, three zones. Each one comes out.",
+        "gallery": [
+          "b01-p",
+          "natural-exploded",
+          "a12-p"
+        ],
+        "color": "lilac"
+      },
+      {
+        "id": "zones",
+        "eyebrow": "Two sides, three zones",
+        "headline": "A bed for *each part* of you.",
+        "body": "Shoulders, hips and feet each get their own blocks, so one side can be soft where the other is firm.",
+        "art": "zones",
+        "color": "rose",
+        "points": [
+          "Shoulders",
+          "Hips",
+          "Feet"
+        ]
+      },
+      {
+        "id": "base",
+        "eyebrow": "The base",
+        "headline": "A gray boucle shell.",
+        "body": "A 12 inch shell in light gray boucle with charcoal piping. It holds the blocks in place, so nothing needs glue.",
+        "gallery": [
+          "l34-p",
+          "l33-n",
+          "k08-p"
+        ],
+        "color": "pearl",
+        "icon": "base"
+      },
+      {
+        "id": "coils",
+        "eyebrow": "Butterfly coils",
+        "headline": "One coil block *per zone.*",
+        "body": "Six 8 inch butterfly coil blocks in medium, firm or extra firm. It is the one support system in every together bed. No stiff edge wire, so when one of you moves, the block beside it stays still.",
+        "gallery": [
+          "art:coils",
+          "k07b-p",
+          "performance-exploded"
+        ],
+        "color": "pearl",
+        "icon": "support"
+      },
+      {
+        "id": "comfort",
+        "eyebrow": "Comfort blocks",
+        "headline": "One layer, *picked by feel.*",
+        "body": "Six blocks on the coils, each in plush, medium or firm. Natural latex foam in the Natural, memory foam in the Performance, hybrid foam in the Hybrid, and any block can be swapped for another foam.",
+        "gallery": [
+          "k09-p",
+          "l23-n",
+          "dac-p"
+        ],
+        "color": "memory",
+        "icon": "comfort"
+      },
+      {
+        "id": "top",
+        "eyebrow": "The top",
+        "headline": "One *solid top.*",
+        "body": "A single piece covers both sides, with foam inside, so you never feel where one block ends. Smooth on the Hybrid and Performance. Quilted with wool on the Natural.",
+        "gallery": [
+          "perf-top",
+          "k10-p",
+          "dbxc-n"
+        ],
+        "color": "pearl",
+        "icon": "cover"
+      },
+      {
+        "id": "zipper",
+        "eyebrow": "The zipper",
+        "headline": "Opens from *the head end.*",
+        "body": "Two zippers meet at the head and run down each long side, so you can open just your half.",
+        "gallery": [
+          "l31b-n",
+          "k03-p",
+          "daxc-p"
+        ],
+        "color": "honey",
+        "icon": "zipper"
+      },
+      {
+        "id": "swap",
+        "eyebrow": "Swap",
+        "headline": "Change one zone, *not the bed.*",
+        "body": "Shoulder sore? Swap that block. Rotate or flip the rest to keep them even.",
+        "gallery": [
+          "k05b-p",
+          "l29-n",
+          "k06-p"
+        ],
+        "color": "rose",
+        "icon": "swap"
+      },
+      {
+        "id": "glue",
+        "eyebrow": "No glue",
+        "headline": "Nothing glued. *Nothing wasted.*",
+        "body": "The layers simply sit on each other. It arrives flat in three boxes, and any part can be replaced on its own.",
+        "gallery": [
+          "a15-p",
+          "k11-p",
+          "art:lift"
+        ],
+        "color": "apricot",
+        "icon": "box"
+      },
+      {
+        "id": "section",
+        "eyebrow": "Base to top",
+        "headline": "All of it, *in one picture.*",
+        "body": "Scroll and the layers come apart.",
+        "art": "section",
+        "color": "lilac",
+        "layers": [
+          [
+            "Top",
+            "One solid piece, zips on, covers both sides"
+          ],
+          [
+            "Comfort blocks",
+            "Six, picked by feel"
+          ],
+          [
+            "Coil blocks",
+            "Six, 8 inches, recommended from your body"
+          ],
+          [
+            "Boucle base",
+            "12 inch gray shell, holds it all"
+          ]
+        ]
+      },
+      {
+        "id": "close",
+        "eyebrow": "Try it",
+        "headline": "Lie on it *before you buy it.*",
+        "body": "Take Sleep Fit to find your build, then try it at a store near you.",
+        "photo": "l25-n",
+        "color": "honey"
+      }
+    ],
+    "fitCta": "Get fitted",
+    "storeCta": "Find a store",
+    "artLabels": {
+      "coils": "Three coil blocks: medium, firm, extra firm",
+      "lift": "One block lifted out of its zone",
+      "zones": "Two sides of three zones, two layers each",
+      "section": "The bed's four layers, seen from the side"
+    },
+    "coilLevels": [
+      "Medium",
+      "Firm",
+      "Extra firm"
+    ]
+  },
+  "storesPage": {
+    "_cms": "Stores page intro (tools/build-stores.mjs). The finder below it reads copy.storeHandoff and data/stores.json.",
+    "title": "Find a store | together bed",
+    "description": "Lie on your build before you buy it. Find a together bed store near you and send them your Sleep Fit result. No booking needed.",
+    "crumb": "Stores",
+    "headline": "Lie on it *before you buy it.*",
+    "lede": "Every store has the blocks on hand. Send them your build and they will set it up, so your side and theirs are waiting when you walk in.",
+    "photo": "l25-n",
+    "steps": [
+      {
+        "icon": "tune",
+        "title": "Find your build",
+        "body": "Take Sleep Fit, or start from one of our beds."
+      },
+      {
+        "icon": "email",
+        "title": "Send it to a store",
+        "body": "One email from your own mail app. We store nothing."
+      },
+      {
+        "icon": "in_store",
+        "title": "Lie on it",
+        "body": "Walk in or call ahead. No booking needed."
+      }
+    ],
+    "finderHeadline": "Find a store near you"
+  },
+  "cartPage": {
+    "_cms": "Cart page (tools/build-cart.mjs, js/cart/main.js).",
+    "title": "Your cart | together bed",
+    "description": "Your together bed cart: your bed with its pattern, and PureCare sheets and pillows.",
+    "headline": "Your cart",
+    "ui": {
+      "empty": "Your cart is empty.",
+      "emptyBody": "Get fitted first. Once Sleep Fit gives you a pattern, you can add the bed here. Sheets, pillows and protectors can go in any time.",
+      "build": "Get fitted",
+      "sheets": "Shop sheets",
+      "pillows": "Shop pillows",
+      "code": "Pattern",
+      "remove": "Remove",
+      "qty": "Quantity",
+      "subtotal": "Subtotal",
+      "shipping": "Delivery and tax are worked out at checkout.",
+      "checkout": "Check out",
+      "checkoutNote": "This is a concept site, so checkout is not open yet. Nothing has been charged or saved.",
+      "inStore": "In store only: we send your pattern to the store you choose, and you finish your order there.",
+      "pickStore": "Choose a store",
+      "bedNote": "Your bed is made to your pattern.",
+      "edit": "Change the build",
+      "noscript": "The cart needs JavaScript."
+    }
+  },
+  "accountPage": {
+    "_cms": "Sign in (account/) and the customer's account, as a design. In this preview no email is sent; a name and email typed here stay in this browser tab only and go when you sign out or close it.",
+    "title": "Sign in | together bed",
+    "description": "Sign in as a customer to keep your fitting, your patterns and your orders. Store associates sign in here to open the store desk.",
+    "crumb": "Sign in",
+    "headline": "Sign in. *No password.*",
+    "lede": "We email you a link that signs you in. Pick who is signing in.",
+    "whoLabel": "Who is signing in",
+    "who": {
+      "shopper": {
+        "title": "Sign in as a customer",
+        "body": "Your fitting, your beds and your orders, in one place."
+      },
+      "staff": {
+        "title": "Sign in as an associate",
+        "body": "For store staff. Run fittings on the store tablet and open your training."
+      }
+    },
+    "panels": {
+      "shopper": {
+        "nameLabel": "Your first name",
+        "emailLabel": "Your email",
+        "emailHint": "We send one link. It works once, for 15 minutes.",
+        "button": "Email me a sign-in link",
+        "sent": "Check your inbox for the sign-in link.",
+        "preview": "In this preview no email is sent. Open your account to see what you would land on.",
+        "open": "Open my account",
+        "keeps": [
+          [
+            "tune",
+            "Your fitting, for each side of the bed"
+          ],
+          [
+            "code",
+            "Every pattern you make"
+          ],
+          [
+            "cart",
+            "Your cart and your orders, on any device"
+          ]
+        ]
+      },
+      "staff": {
+        "emailLabel": "Your work email",
+        "emailHint": "Use the email your store gave you. Your profile is already set up with it.",
+        "button": "Email me a sign-in link",
+        "sent": "Check your inbox for the sign-in link. It works once, for 15 minutes.",
+        "preview": "In this preview no email is sent. Open the store desk to see what associates land on.",
+        "open": "Open the store desk",
+        "keeps": [
+          [
+            "full",
+            "Full-screen fitting on the store tablet, for the person in front of you"
+          ],
+          [
+            "email",
+            "A copy of their bed comes to you only if they choose to share it"
+          ],
+          [
+            "play",
+            "Training: how the bed is built and how to sell it"
+          ]
+        ]
+      }
+    },
+    "badEmail": "That email doesn't look right. Check it and try again.",
+    "badName": "Add your first name so we know what to call you.",
+    "privacyHeadline": "What we keep, and for how long",
+    "privacy": [
+      "No photos, ever. A body scan stays on your device.",
+      "Nothing is saved unless you sign in.",
+      "An account you don't use for six months is deleted, with everything in it.",
+      "A sales associate sees your bed and your email only if you choose to share them. Your phone number is a separate yes."
+    ],
+    "portal": {
+      "eyebrow": "Your account",
+      "headline": "Hello, *{name}.*",
+      "previewTag": "Preview",
+      "previewNote": "A design. Your name and email stay in this browser tab and go when you sign out.",
+      "signedInAs": "Signed in as {email}",
+      "signOut": "Sign out",
+      "fitting": {
+        "title": "Your fitting",
+        "none": "You have not been fitted yet. A few questions about each of you, about three minutes, and your bed comes together.",
+        "start": "Get fitted",
+        "custom": "Customize your own",
+        "has": "Your fitting is saved. Pick it up, change it or start again.",
+        "again": "Open my fitting"
+      },
+      "beds": {
+        "title": "Your beds",
+        "none": "Beds you build show up here with their pattern, so you can open them again or show them in a store.",
+        "open": "See this bed",
+        "customize": "Customize it",
+        "from": {
+          "fitting": "From your fitting",
+          "custom": "Built by hand"
+        }
+      },
+      "details": {
+        "title": "Your details",
+        "name": "First name",
+        "email": "Email",
+        "partner": "Partner's first name",
+        "partnerHint": "Optional. It labels their side of the bed.",
+        "save": "Save",
+        "saved": "Saved for this visit."
+      },
+      "orders": {
+        "title": "Your orders",
+        "none": "No orders yet. When you order, you can follow your bed here from built to delivered.",
+        "cart": "See my cart"
+      },
+      "store": {
+        "title": "Try it in a store",
+        "body": "Lie on it before you decide. An associate can run your fitting with you, and only gets a copy if you choose to share it.",
+        "cta": "Find a store"
+      }
+    }
+  },
+  "presetsPage": {
+    "title": "Explore our presets: twenty-four sleepers and their beds | together bed",
+    "description": "Twelve body types, two people each. Pick the one closest to you and watch the bed we would build for them go together, layer by layer.",
+    "crumb": "Explore our presets",
+    "headline": "Pick someone *built like you*.",
+    "lede": "Twenty-four sleepers, twelve body types. Pick one, or slide the height and weight to yours, and see the bed we'd build for them.",
+    "gridLabel": "Twenty-four sleepers",
+    "stats": {
+      "height": "Height",
+      "weight": "Weight",
+      "carries": "Carries weight",
+      "sleeps": "Sleeps mostly on",
+      "pillow": "Pillow"
+    },
+    "carries": {
+      "Even": "Evenly",
+      "Hips": "In the hips",
+      "Middle": "Around the middle",
+      "Shoulders": "In the shoulders",
+      "All over": "All over"
+    },
+    "positions": {
+      "side": "Side",
+      "back": "Back",
+      "stomach": "Stomach"
+    },
+    "zones": [
+      "shoulders",
+      "hips",
+      "feet"
+    ],
+    "comfortLabel": "Comfort",
+    "supportLabel": "Support",
+    "see": "See their build",
+    "close": "Close",
+    "tour": {
+      "label": "{name}'s build",
+      "positionLabel": "Sleeping on",
+      "stepOf": "Step {n} of {total}",
+      "partner": "The other side",
+      "steps": [
+        {
+          "h": "Start with the *base*.",
+          "p": "Every together bed sits on the same gray base. Its top zips open, so every block can come out and go back in."
+        },
+        {
+          "h": "Support, *zone by zone*.",
+          "p": "Support is what the body needs, so we recommend it from body type. Butterfly coils for {name}: {list}."
+        },
+        {
+          "h": "Comfort, *zone by zone*.",
+          "p": "Comfort is what you feel when you lie down, so it is yours to choose. A bed for the shoulders, one for the hips, one for the feet. For {name}: {list}."
+        },
+        {
+          "h": "One *solid top*.",
+          "p": "The top is one piece across the whole bed, so the blocks feel like one bed. Its zippers meet at the head end and run down each long side."
+        },
+        {
+          "h": "{name}'s side, on a *{line}*.",
+          "p": "{why} The other side is built for whoever sleeps next to them."
+        }
+      ],
+      "same": "{level} all the way down",
+      "why": {
+        "1": "Hybrid foam under a smooth top: a blend of memory foam with a latex feel, at our entry price. Any block can be swapped for another foam.",
+        "2": "Memory foam under a smooth top: a slow, close hug that takes pressure off. Any block can be swapped for another foam.",
+        "3": "Natural latex foam under a quilted wool top: springy, lifted and breathable. Any block can be swapped for another foam."
+      },
+      "from": "From {price}, queen",
+      "back": "Back",
+      "next": "Next",
+      "replay": "Watch it again",
+      "ctaFit": "Find your own fit",
+      "ctaBed": "See the {line}",
+      "ctaCompare": "Compare the three beds",
+      "other": "Pick someone else",
+      "codeLabel": "Their pattern:"
+    },
+    "rosterLabel": "Pick a body type",
+    "prev": "Previous sleeper",
+    "next": "Next sleeper",
+    "figureLabel": "Show",
+    "figures": [
+      [
+        "w",
+        "Women"
+      ],
+      [
+        "m",
+        "Men"
+      ]
+    ],
+    "match": "Closest of our twelve bodies: {name}, {type}.",
+    "matchExact": "{name}'s own height and weight.",
+    "bars": {
+      "support": "Support",
+      "comfort": "Softness on top"
+    },
+    "lineLabel": "Their bed",
+    "from": "From {price}, queen",
+    "codeLabel": "Their pattern",
+    "bedLabel": "Their side on each bed",
+    "shape": {
+      "1": "Hybrid foam comfort blocks, smooth top.",
+      "2": "Memory foam comfort blocks, smooth top.",
+      "3": "Natural latex foam comfort blocks, quilted wool top."
+    },
+    "lineupHint": "Twelve body types. Hover to bring someone forward, click to see their bed.",
+    "lineupShow": [
+      [
+        "mix",
+        "Mix"
+      ],
+      [
+        "w",
+        "Women"
+      ],
+      [
+        "m",
+        "Men"
+      ]
+    ],
+    "lineupShowLabel": "Show",
+    "sideOf": "{name}'s side, head to foot. Gray coils below, comfort blocks above. Darker is firmer."
+  },
+  "lookupPage": {
+    "title": "Enter your pattern: see your bed | together bed",
+    "description": "Type the nine-character pattern from Sleep Fit, your email or your receipt and see the bed it describes, side by side and zone by zone. No sign-in.",
+    "crumb": "Enter your pattern",
+    "headline": "Enter your pattern, *see your bed*.",
+    "lede": "Every bed we build has a nine-character pattern. It describes the bed, never you, so you can share it, bring it to a store or come back to it any time. No sign-in.",
+    "label": "Your pattern",
+    "placeholder": "Q2A-8G1-2TD",
+    "hint": "On your Sleep Fit result, in your email or on your receipt. Nine letters and numbers in three groups. Older patterns and six-character codes still work.",
+    "button": "See the bed",
+    "bad": "That pattern doesn't match a bed. Check for a swapped letter or number and try again.",
+    "emptyInput": "Type the nine characters of your pattern first.",
+    "noCode": "No pattern yet?",
+    "noCodeBody": "Sleep Fit asks a few questions about each of you and gives you one at the end.",
+    "noCodeCta": "Start Sleep Fit",
+    "presetsCta": "Or explore our presets",
+    "result": {
+      "eyebrow": "Pattern {code}",
+      "headline": "A *{line}*, {size}.",
+      "sides": [
+        "Left side",
+        "Right side"
+      ],
+      "one": "One sleeper",
+      "same": "Both sides are built the same.",
+      "zones": [
+        "Shoulders",
+        "Hips",
+        "Legs"
+      ],
+      "comfort": "Comfort",
+      "support": "Support",
+      "price": "From {price}",
+      "why": {
+        "1": "Hybrid foam comfort blocks over butterfly coils, under one smooth top.",
+        "2": "Memory foam comfort blocks over butterfly coils, under one smooth top.",
+        "3": "Natural latex foam comfort blocks over butterfly coils, under one top quilted with wool."
+      },
+      "add": "Add this bed to cart",
+      "added": "The bed is in your cart with its code.",
+      "seeCart": "See cart",
+      "store": "Try it in a store",
+      "see": "About the {line}",
+      "staff": "Store staff: scan the QR code or type the pattern to open this bed on the store's screen.",
+      "qr": "Scan to open this bed",
+      "older": "This is an older code. The same bed's pattern is now {code}.",
+      "layers": "How it's built",
+      "another": "Look up another pattern",
+      "save": "Save as PDF",
+      "swapped": "Some blocks were swapped for another foam: the table shows each one."
+    }
+  },
+  "shopAllPage": {
+    "title": "Shop all: beds, sheets, pillows and mattress protectors | together bed",
+    "description": "Everything we sell in one place: the three together bed beds, built after a fitting, and the sheets, pillows and mattress protectors we sell with our partner PureCare.",
+    "eyebrow": "Shop all",
+    "headline": "Everything for *both sides*.",
+    "lede": "Three beds, Hybrid, Performance and Natural, each built after a short fitting, and the sheets, pillows and mattress protectors we sell with our partner PureCare.",
+    "deptLabel": "Show",
+    "depts": [
+      [
+        "beds",
+        "Beds"
+      ],
+      [
+        "sheets",
+        "Sheets"
+      ],
+      [
+        "pillows",
+        "Pillows"
+      ],
+      [
+        "protectors",
+        "Protectors"
+      ]
+    ],
+    "bedBrand": "together bed",
+    "bedNote": "Sleep Fit first, then the cart",
+    "closeHeadline": "Not sure where to *start*?",
+    "closeBody": "Start with the bed. Sleep Fit asks a few questions about each of you and builds it, and the rest can follow.",
+    "fitCta": "Start Sleep Fit",
+    "presetsCta": "Explore our presets"
+  },
+  "checkoutPage": {
+    "title": "Checkout | together bed",
+    "description": "Check out: your contact, delivery, the store that builds your bed, and payment.",
+    "crumbCart": "Cart",
+    "crumb": "Checkout",
+    "headline": "Almost *there*.",
+    "lede": "One page, four short steps. Nothing is saved until you place the order.",
+    "empty": "Your cart is empty, so there's nothing to check out yet.",
+    "emptyCta": "Shop all",
+    "steps": {
+      "contact": {
+        "h": "Your *contact*",
+        "email": "Email",
+        "emailHint": "For your receipt and your pattern. Nothing else unless you say so below.",
+        "news": "Send me sleep tips and offers now and then."
+      },
+      "delivery": {
+        "h": "*Delivery*",
+        "name": "Full name",
+        "street": "Street address",
+        "apt": "Apartment, suite (optional)",
+        "city": "City",
+        "state": "State",
+        "zip": "ZIP code",
+        "phone": "Phone (optional)",
+        "phoneHint": "Only to set up delivery. Never for marketing.",
+        "options": [
+          [
+            "standard",
+            "Standard delivery",
+            "Free. Arrives in three boxes in 5 to 8 days; each piece is labelled, so it zips together in about 20 minutes.",
+            0
+          ],
+          [
+            "white-glove",
+            "White glove",
+            "We bring it in, build it, and take the boxes away.",
+            199
+          ]
+        ],
+        "itemsOnly": "Sheets, pillows and protectors ship free in 3 to 5 days."
+      },
+      "store": {
+        "h": "Your *store*",
+        "body": "Your {line} is built with you in store. Pick the store that will build it. You pay for the bed there, after you lie on it.",
+        "label": "Store",
+        "shares": "The store sees your name, your email and your pattern. Never your answers or your body details.",
+        "phoneOk": "The store may call me to set up a time (shares your phone number)."
+      },
+      "payment": {
+        "h": "*Payment*",
+        "methods": [
+          [
+            "card",
+            "Card"
+          ],
+          [
+            "wallet",
+            "Apple Pay or Google Pay"
+          ],
+          [
+            "finance",
+            "Monthly payments"
+          ]
+        ],
+        "note": "Payment isn't switched on in this preview. No card details are asked for or kept."
+      }
+    },
+    "summary": {
+      "h": "Your order",
+      "subtotal": "Subtotal",
+      "delivery": "Delivery",
+      "free": "Free",
+      "tax": "Tax",
+      "taxLater": "Worked out from your address",
+      "total": "Total today",
+      "inStore": "Paid in store",
+      "bedCode": "Pattern {code}",
+      "edit": "Change the cart"
+    },
+    "place": "Place order",
+    "missing": "Please fill in: {fields}.",
+    "notYet": "Checkout isn't switched on in this preview, so nothing was charged, sent or saved."
+  },
+  "_designedNote": "beds[].designed: the six designed carousel cards per bed (tools/make-carousel.mjs renders them, build-beds.mjs shows them). A card has a photo (full bleed, words on frosted glass, 'art' as a small glass tile), or 'who' (a character), or 'badge' (a big glass number). Trial, delivery and warranty numbers come from data/support.json and are placeholders until confirmed. 'layout' full (photo fills the card, words on frosted glass at the bottom) or top (photo across the top, words below, for wide photos); 'focus' is the photo's object-position, set so no face or action is covered. 'pair' is two characters (ids) with a presets nudge.",
+  "customizePage": {
+    "_cms": "Customize your own (configure/): the builder by hand. Every label a customer reads on that page is here. {name}, {price}, {amount}, {n}, {total} are filled in by the page.",
+    "title": "Customize your own | together bed",
+    "description": "Build your together bed by hand: pick your top, your foam, your support and your firmness, side by side, and watch the price follow your picks.",
+    "crumb": "Customize your own",
+    "sleepers": [
+      "You",
+      "Your partner"
+    ],
+    "start": {
+      "eyebrow": "Customize your own",
+      "headline": "Where do you *want to start?*",
+      "lede": "Pick your path. Then your top, the feel of each zone and the support under it. The price shows as you pick.",
+      "name": "Your first name",
+      "nameHint": "Optional. It only labels your side on this screen.",
+      "fresh": {
+        "title": "Start fresh",
+        "body": "Begin with our most popular build and change anything."
+      },
+      "fitting": {
+        "title": "Start from {name}'s fitting",
+        "titleNoName": "Start from your fitting",
+        "body": "The bed your fitting built. Change anything from there."
+      },
+      "preset": {
+        "title": "Start from someone like you",
+        "body": "Pick a sleeper with a body like yours and begin with their bed."
+      },
+      "unsure": "Not sure where to start?",
+      "unsureLink": "Get fitted"
+    },
+    "partnerStart": {
+      "eyebrow": "Your partner's side",
+      "headline": "Now *their side.*",
+      "lede": "The top is one piece for both of you. Everything under it is theirs to pick.",
+      "name": "Their first name",
+      "same": {
+        "title": "Start from {name}'s side",
+        "titleNoName": "Start from your side",
+        "body": "Copy the first side, then change what they want."
+      },
+      "fitting": {
+        "title": "Start from {name}'s fitting",
+        "titleNoName": "Start from their fitting",
+        "body": "The side their fitting built."
+      },
+      "preset": {
+        "title": "Start from someone like them",
+        "body": "Pick a sleeper with a body like theirs."
+      }
+    },
+    "presets": {
+      "headline": "Pick someone *like you.*",
+      "headlinePartner": "Pick someone *like them.*",
+      "figure": "Show",
+      "figures": {
+        "w": "Women",
+        "m": "Men"
+      },
+      "back": "Back"
+    },
+    "steps": {
+      "top": "Top",
+      "feel": "Feel",
+      "support": "Support",
+      "done": "Each zone"
+    },
+    "stepOf": "Step {n} of {total}",
+    "back": "Back",
+    "next": "Next",
+    "finish": {
+      "pattern": "Your pattern",
+      "patternNote": "Nine characters that describe this bed, never you.",
+      "add": "Add this bed to cart",
+      "added": "Your bed is in the cart with its pattern.",
+      "seeCart": "See cart",
+      "see": "See or save this bed",
+      "restart": "Start over",
+      "notYet": "Finish the cards to add your bed to the cart."
+    },
+    "recommended": "Recommended",
+    "from": {
+      "fitting": "From your fitting",
+      "preset": "Like {name}",
+      "fresh": "Started fresh",
+      "same": "Copied from the first side"
+    },
+    "top": {
+      "headline": "Pick *your top.*",
+      "body": "One piece that zips over the whole bed: about an inch of foam under a cover, so six blocks feel like one bed. Each top has its own color.",
+      "options": {
+        "1": {
+          "title": "Hybrid top",
+          "body": "Light purple. Smooth, with about an inch of foam inside."
+        },
+        "2": {
+          "title": "Performance top",
+          "body": "Blue. Smooth, with about an inch of foam inside. Our step up."
+        },
+        "3": {
+          "title": "Natural top",
+          "body": "Green. Quilted, with wool and foam inside. Our finest top."
+        }
+      },
+      "size": "Size",
+      "shared": "The top is shared. {name} picked the {top}."
+    },
+    "support": {
+      "headline": "Set *your support.*",
+      "body": "The coils underneath hold you up, zone by zone. Heavier parts of you need firmer support.",
+      "softer": "Softer than recommended for this body. Hips and shoulders can sink out of line.",
+      "firmer": "Much firmer than recommended for this body. It can press where you are heaviest.",
+      "questions": [
+        "Do you want firm support around your shoulders?",
+        "Do you want firm support in your hips and lower back?",
+        "Do you want firm support for your legs?"
+      ],
+      "answers": {
+        "Medium": "Medium",
+        "Firm": "Firm",
+        "Extra Firm": "Extra firm"
+      }
+    },
+    "zones": [
+      "Shoulders",
+      "Hips",
+      "Legs"
+    ],
+    "done": {
+      "headline": "{name}'s zones *are set.*",
+      "headlineYou": "Your zones *are set.*",
+      "headlineSolo": "Each zone *is set.*",
+      "waiting": "Waiting on {name}'s side.",
+      "waitingNoName": "Waiting on your partner's side.",
+      "body": "Here is every zone and what you picked. Swap the foam in any zone and the price follows. Any foam works under any top.",
+      "feel": "Feel",
+      "support": "Support",
+      "foam": "Foam",
+      "top": "Top",
+      "changeTop": "Change top",
+      "changeFeel": "Change feel",
+      "changeSupport": "Change support",
+      "foamShort": {
+        "hybrid": "Hybrid",
+        "memory": "Memory",
+        "latex": "Natural latex"
+      },
+      "foamPrice": "{foam} {price}",
+      "aBlock": "per zone"
+    },
+    "partner": {
+      "add": "Add a partner's side",
+      "addNote": "They build their half right here, next to yours.",
+      "remove": "Just me",
+      "tabs": "Whose side"
+    },
+    "price": {
+      "label": "Your price",
+      "queen": "{size}",
+      "included": "Included",
+      "add": "+{amount}",
+      "addSide": "+{amount} for this side",
+      "topLine": "{top}",
+      "with": "{top} over {foams}",
+      "aZone": "a zone"
+    },
+    "bed": {
+      "layers": {
+        "comfort": "Comfort",
+        "support": "Support"
+      },
+      "coils": "butterfly coils"
+    },
+    "noscript": "Customize your own needs JavaScript. You can also get fitted in a store.",
+    "feel": {
+      "headline": "Set *the feel.*",
+      "body": "The comfort layer is what you feel first. Answer for each part of you. This one is all preference.",
+      "all": "Want all three the same? Set it here.",
+      "questions": [
+        "How do you want it to feel on your shoulders?",
+        "How do you want it to feel on your hips?",
+        "How do you want it to feel on your legs?"
+      ],
+      "notes": {
+        "Plush": "Sink in",
+        "Medium": "Balanced",
+        "Firm": "On top"
+      }
+    },
+    "real": {
+      "label": "What you are looking at",
+      "views": {
+        "glass": "Your colors",
+        "real": "The real bed"
+      },
+      "canvas": "The real bed in 3D. Drag, or use the left and right arrow keys, to turn it.",
+      "loading": "Building the real bed.",
+      "open": "Look inside",
+      "close": "Close it up",
+      "hint": "Drag to turn it.",
+      "failed": "The 3D bed could not load on this device. Your colors show the same build.",
+      "queen": "Shown as a queen.",
+      "coils": "Coils",
+      "comfort": "Comfort",
+      "top": "Top"
+    }
+  }
+}

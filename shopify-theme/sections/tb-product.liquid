@@ -1,0 +1,26 @@
+{%- comment -%} Product pages: the concept site's page for this product, or a plain product page for anything new. {%- endcomment -%}
+{%- case product.handle -%}
+  {%- when 'hybrid-bed' -%}{%- render 'tb-product-hybrid-bed', product: product -%}
+  {%- when 'natural-bed' -%}{%- render 'tb-product-natural-bed', product: product -%}
+  {%- when 'performance-bed' -%}{%- render 'tb-product-performance-bed', product: product -%}
+  {%- when 'bamboo-rayon-sheet-set' -%}{%- render 'tb-product-bamboo-rayon-sheet-set', product: product -%}
+  {%- when 'recovery-sheet-set' -%}{%- render 'tb-product-recovery-sheet-set', product: product -%}
+  {%- when 'refreshing-tencel-lyocell-sheet-set' -%}{%- render 'tb-product-refreshing-tencel-lyocell-sheet-set', product: product -%}
+  {%- when 'soft-touch-tencel-modal-sheet-set' -%}{%- render 'tb-product-soft-touch-tencel-modal-sheet-set', product: product -%}
+  {%- when 'cooling-replenish-pillow' -%}{%- render 'tb-product-cooling-replenish-pillow', product: product -%}
+  {%- when 'cooling-snowflake-pillow' -%}{%- render 'tb-product-cooling-snowflake-pillow', product: product -%}
+  {%- when 'cooling-softcell-chill-pillow' -%}{%- render 'tb-product-cooling-softcell-chill-pillow', product: product -%}
+  {%- when 'dr-weil-perfect-kapok-pillow' -%}{%- render 'tb-product-dr-weil-perfect-kapok-pillow', product: product -%}
+  {%- when 'cooling-mattress-protector' -%}{%- render 'tb-product-cooling-mattress-protector', product: product -%}
+  {%- when 'cooling-warming-mattress-protector' -%}{%- render 'tb-product-cooling-warming-mattress-protector', product: product -%}
+  {%- when 'dr-weil-signature-5-sided-mattress-protector' -%}{%- render 'tb-product-dr-weil-signature-5-sided-mattress-protector', product: product -%}
+  {%- when 'refreshing-tencel-lyocell-mattress-protector' -%}{%- render 'tb-product-refreshing-tencel-lyocell-mattress-protector', product: product -%}
+  {%- else -%}{%- render 'tb-product-plain', product: product -%}
+{%- endcase -%}
+{% schema %}
+{
+  "name": "Product",
+  "tag": "div",
+  "class": "tb-section"
+}
+{% endschema %}

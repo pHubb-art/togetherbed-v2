@@ -1,0 +1,129 @@
+{%- liquid
+  assign tb_files = 'tb-base' | file_url | split: 'tb-base' | first
+-%}
+{{ 'tb-page-purecare.css' | asset_url | stylesheet_tag }}
+<script>document.body.className += " purecare-page";</script>
+<a class="skip-link" href="#main">Skip to the page</a>
+  
+  <main id="main">
+    <nav class="crumbs wrap" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / <span aria-current="page">Pillows by PureCare</span></nav>
+    <header class="pc-intro wrap">
+      <div>
+        <p class="pc-partner"><svg viewBox="0 0 471.62 120.56" width="113" height="29" role="img" aria-label="together bed"><use href="{{ tb_files }}logo.svg#wordmark"></use></svg><span aria-hidden="true">+</span><img class="partner-logo" src="{{ tb_files }}partners-purecare-logo.png" alt="PureCare" width="640" height="162" loading="lazy" decoding="async"></p>
+        <p class="eyebrow">Pillows by PureCare</p>
+        <h1>A pillow <strong>for each side.</strong></h1>
+        <p class="lede">Two sides, two pillows. How you sleep decides the loft, so pick one for you and one for them. Sleep Fit suggests a starting point.</p>
+      </div>
+      <div class="pc-hero" aria-hidden="true">
+        <span class="pc-hero-card mold"><img src="{{ tb_files }}purecare-cooling-snowflake-pillow-03-800.webp" srcset="{{ tb_files }}purecare-cooling-snowflake-pillow-03-400.webp 400w, {{ tb_files }}purecare-cooling-snowflake-pillow-03-800.webp 800w, {{ tb_files }}purecare-cooling-snowflake-pillow-03-1200.webp 1200w" sizes="(min-width: 60rem) 22vw, 45vw" width="1000" height="1000" alt="" decoding="async" fetchpriority="high"></span><span class="pc-hero-card mold"><img src="{{ tb_files }}purecare-cooling-softcell-chill-pillow-01-800.webp" srcset="{{ tb_files }}purecare-cooling-softcell-chill-pillow-01-400.webp 400w, {{ tb_files }}purecare-cooling-softcell-chill-pillow-01-800.webp 800w, {{ tb_files }}purecare-cooling-softcell-chill-pillow-01-1200.webp 1200w" sizes="(min-width: 60rem) 22vw, 45vw" width="1000" height="1000" alt="" decoding="async" loading="lazy"></span><span class="pc-hero-card mold"><img src="{{ tb_files }}purecare-cooling-replenish-pillow-01-800.webp" srcset="{{ tb_files }}purecare-cooling-replenish-pillow-01-400.webp 400w, {{ tb_files }}purecare-cooling-replenish-pillow-01-800.webp 800w, {{ tb_files }}purecare-cooling-replenish-pillow-01-1200.webp 1200w" sizes="(min-width: 60rem) 22vw, 45vw" width="1000" height="1000" alt="" decoding="async" loading="lazy"></span>
+      </div>
+    </header>
+    <section class="pc-bysleep wrap" aria-labelledby="bysleep-heading">
+      <div class="well">
+        <h2 id="bysleep-heading">Start with how you sleep.</h2>
+        <ol>
+          <li><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="tb180-purg" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F7DBB7"/><stop offset="1" stop-color="#E8A875"/></linearGradient><linearGradient id="tb181-purg" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F3C8EF"/><stop offset="1" stop-color="#D199CC"/></linearGradient><linearGradient id="tb182-purg" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#D6FCFF"/><stop offset="1" stop-color="#78C2E8"/></linearGradient></defs><g class="tb-glass" opacity=".6" style="isolation:isolate"><path d="M14.32 2H17.68C22.3616 2 23 2.6384 23 7.32V10.68C23 15.3616 22.3616 16 17.68 16H14.32C9.6384 16 9 15.3616 9 10.68V7.32C9 2.6384 9.6384 2 14.32 2Z" transform="translate(0.62 0.96) rotate(6.2 12 12) translate(12 12) scale(0.978 0.968) translate(-12 -12)" fill="url(#tb180-purg)" style="mix-blend-mode:multiply"/><path d="M6.5600000000000005 1H9.44C13.4528 1 14 1.5472000000000001 14 5.5600000000000005V8.44C14 12.4528 13.4528 13 9.44 13H6.5600000000000005C2.5472 13 2 12.4528 2 8.44V5.5600000000000005C2 1.5472000000000001 2.5472 1 6.5600000000000005 1Z" transform="translate(-0.48 -0.88) rotate(-5.5 12 12) translate(12 12) scale(0.944 0.948) translate(-12 -12)" fill="url(#tb181-purg)" style="mix-blend-mode:multiply"/><path d="M7.5600000000000005 11H11.44C15.4528 11 16 11.5472 16 15.56V18.439999999999998C16 22.4528 15.4528 23 11.44 23H7.5600000000000005C3.5472 23 3 22.4528 3 18.439999999999998V15.56C3 11.5472 3.5472 11 7.5600000000000005 11Z" transform="translate(-1.23 -0.71) rotate(-4.8 12 12) translate(12 12) scale(1.031 1.049) translate(-12 -12)" fill="url(#tb182-purg)" style="mix-blend-mode:multiply"/></g><path class="tb-line" d="M4.1 16H19.9C21.748 16 22 16.252 22 18.1V18.5C22 20.348000000000003 21.748 20.6 19.9 20.6H4.1C2.252 20.6 2 20.348000000000003 2 18.5V18.1C2 16.252 2.252 16 4.1 16ZM3.25 14.3H7.950000000000001C8.698 14.3 8.8 14.402000000000001 8.8 15.15V15.15C8.8 15.898 8.698 16 7.950000000000001 16H3.25C2.502 16 2.4 15.898 2.4 15.15V15.15C2.4 14.402000000000001 2.502 14.3 3.25 14.3ZM3.3999999999999995 12.1a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM8.4 16V11.6C8.4 10.6 9.2 9.9 10.3 9.9C11.5 9.9 12.3 10.5 13.3 11.4C14.6 12.5 16.6 12.8 18.5 13.2C19.9 13.5 20.8 14.5 20.8 16ZM11.2 6.4H17.6M15.4 4.2L17.6 6.4L15.4 8.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span><strong>On your side</strong> A fuller pillow fills the gap to your shoulder. Build the loft up to match yours. <a href="/products/cooling-snowflake-pillow">Cooling Snowflake Pillow</a></span></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="tb190-purh" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F7DBB7"/><stop offset="1" stop-color="#E8A875"/></linearGradient><linearGradient id="tb191-purh" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#D6FCFF"/><stop offset="1" stop-color="#78C2E8"/></linearGradient><linearGradient id="tb192-purh" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F3C8EF"/><stop offset="1" stop-color="#D199CC"/></linearGradient></defs><g class="tb-glass" opacity=".6" style="isolation:isolate"><path d="M5.42 1H18.58C21.5896 1 22 1.4104 22 4.42V6.58C22 9.5896 21.5896 10 18.58 10H5.42C2.4104 10 2 9.5896 2 6.58V4.42C2 1.4104 2.4104 1 5.42 1Z" transform="translate(1.17 0.44) rotate(3.9 12 12) translate(12 12) scale(0.999 0.968) translate(-12 -12)" fill="url(#tb190-purh)" style="mix-blend-mode:multiply"/><path d="M4.42 8H13.58C16.5896 8 17 8.4104 17 11.42V13.58C17 16.5896 16.5896 17 13.58 17H4.42C1.4104 17 1 16.5896 1 13.58V11.42C1 8.4104 1.4104 8 4.42 8Z" transform="translate(-1.03 0.60) rotate(-3.3 12 12) translate(12 12) scale(0.965 0.948) translate(-12 -12)" fill="url(#tb191-purh)" style="mix-blend-mode:multiply"/><path d="M9.42 14H19.58C22.5896 14 23 14.4104 23 17.42V19.58C23 22.5896 22.5896 23 19.58 23H9.42C6.4104 23 6 22.5896 6 19.58V17.42C6 14.4104 6.4104 14 9.42 14Z" transform="translate(-0.88 0.79) rotate(-2.6 12 12) translate(12 12) scale(1.052 1.049) translate(-12 -12)" fill="url(#tb192-purh)" style="mix-blend-mode:multiply"/></g><path class="tb-line" d="M4.1 16H19.9C21.748 16 22 16.252 22 18.1V18.5C22 20.348000000000003 21.748 20.6 19.9 20.6H4.1C2.252 20.6 2 20.348000000000003 2 18.5V18.1C2 16.252 2.252 16 4.1 16ZM3.25 14.3H7.950000000000001C8.698 14.3 8.8 14.402000000000001 8.8 15.15V15.15C8.8 15.898 8.698 16 7.950000000000001 16H3.25C2.502 16 2.4 15.898 2.4 15.15V15.15C2.4 14.402000000000001 2.502 14.3 3.25 14.3ZM3.3999999999999995 12.1a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM8.4 16V13.4C10 12.1 12.8 11.7 14.6 12.7C16.4 13.5 18.8 13.4 20.8 13V16ZM14 9.6V3.4M11.6 5.8L14 3.4L16.4 5.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span><strong>On your back</strong> A medium pillow that cradles your neck. <a href="/products/cooling-replenish-pillow">Cooling Replenish Pillow</a></span></li>
+          <li><svg class="icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="tb200-puri" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#D6FCFF"/><stop offset="1" stop-color="#78C2E8"/></linearGradient><linearGradient id="tb201-puri" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F3C8EF"/><stop offset="1" stop-color="#D199CC"/></linearGradient><linearGradient id="tb202-puri" gradientUnits="userSpaceOnUse" x1="2" y1="2" x2="20" y2="22"><stop stop-color="#F7DBB7"/><stop offset="1" stop-color="#E8A875"/></linearGradient></defs><g class="tb-glass" opacity=".6" style="isolation:isolate"><path d="M14.32 2H17.68C22.3616 2 23 2.6384 23 7.32V10.68C23 15.3616 22.3616 16 17.68 16H14.32C9.6384 16 9 15.3616 9 10.68V7.32C9 2.6384 9.6384 2 14.32 2Z" transform="translate(0.84 -0.17) rotate(5.4 12 12) translate(12 12) scale(1.036 1.045) translate(-12 -12)" fill="url(#tb200-puri)" style="mix-blend-mode:multiply"/><path d="M6.5600000000000005 1H9.44C13.4528 1 14 1.5472000000000001 14 5.5600000000000005V8.44C14 12.4528 13.4528 13 9.44 13H6.5600000000000005C2.5472 13 2 12.4528 2 8.44V5.5600000000000005C2 1.5472000000000001 2.5472 1 6.5600000000000005 1Z" transform="translate(-0.69 0.02) rotate(-4.8 12 12) translate(12 12) scale(1.002 1.025) translate(-12 -12)" fill="url(#tb201-puri)" style="mix-blend-mode:multiply"/><path d="M7.5600000000000005 11H11.44C15.4528 11 16 11.5472 16 15.56V18.439999999999998C16 22.4528 15.4528 23 11.44 23H7.5600000000000005C3.5472 23 3 22.4528 3 18.439999999999998V15.56C3 11.5472 3.5472 11 7.5600000000000005 11Z" transform="translate(-0.55 0.21) rotate(-4.1 12 12) translate(12 12) scale(0.969 1.005) translate(-12 -12)" fill="url(#tb202-puri)" style="mix-blend-mode:multiply"/></g><path class="tb-line" d="M4.1 16H19.9C21.748 16 22 16.252 22 18.1V18.5C22 20.348000000000003 21.748 20.6 19.9 20.6H4.1C2.252 20.6 2 20.348000000000003 2 18.5V18.1C2 16.252 2.252 16 4.1 16ZM3.25 14.3H7.950000000000001C8.698 14.3 8.8 14.402000000000001 8.8 15.15V15.15C8.8 15.898 8.698 16 7.950000000000001 16H3.25C2.502 16 2.4 15.898 2.4 15.15V15.15C2.4 14.402000000000001 2.502 14.3 3.25 14.3ZM3.3999999999999995 12.1a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0ZM8.4 16V13.4C10 12.1 12.8 11.7 14.6 12.7C16.4 13.5 18.8 13.4 20.8 13V16ZM14 3.4V9.6M11.6 7.2L14 9.6L16.4 7.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span><strong>On your stomach</strong> A softer, lower pillow keeps your neck in line. <a href="/products/dr-weil-perfect-kapok-pillow">Dr. Weil Perfect Kapok Pillow</a></span></li>
+        </ol>
+        <p class="pc-note">A starting point only. Lie on them in a store, or let Sleep Fit choose for each side.</p>
+      </div>
+    </section>
+    <form class="pc-filters wrap" aria-label="Feel" data-filters>
+      <fieldset class="pc-chips">
+        <legend class="visually-hidden">Feel</legend>
+        <label class="pill"><input type="radio" name="group" value="" checked> All</label>
+        <label class="pill"><input type="radio" name="group" value="cool"> Cooling</label>
+        <label class="pill"><input type="radio" name="group" value="natural"> Natural</label>
+      </fieldset>
+      <div class="pc-selects">
+        <label class="field"><span>Size</span>
+          <select name="size"><option value="">Any size</option><option>Queen</option><option>King</option><option>Standard</option></select></label>
+        <label class="field"><span>Sort</span>
+          <select name="sort"><option value="featured">Featured</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option></select></label>
+      </div>
+      <p class="pc-count" role="status" data-count-template="Showing {n} of {total}" data-total="4">Showing 4 of 4</p>
+    </form>
+    <ol class="pc-grid wrap" data-grid>
+        <li class="pc-card mold" data-group="cool" data-sizes="Queen|King" data-price="79.97" data-order="0">
+          <a class="pc-tile" href="/products/cooling-snowflake-pillow">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-cooling-snowflake-pillow-03-800.webp" srcset="{{ tb_files }}purecare-cooling-snowflake-pillow-03-400.webp 400w, {{ tb_files }}purecare-cooling-snowflake-pillow-03-800.webp 800w, {{ tb_files }}purecare-cooling-snowflake-pillow-03-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Cooling Snowflake Pillow" decoding="async" fetchpriority="high">
+              <img class="pc-alt" src="{{ tb_files }}purecare-cooling-snowflake-pillow-01-800.webp" srcset="{{ tb_files }}purecare-cooling-snowflake-pillow-01-400.webp 400w, {{ tb_files }}purecare-cooling-snowflake-pillow-01-800.webp 800w, {{ tb_files }}purecare-cooling-snowflake-pillow-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Cooling Snowflake Pillow</strong>
+              <span class="pc-line">Cool to the touch, with an adjustable loft and four fills, so each side can set its own.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$79.97</b></span>
+              <span class="pc-sizes">Fiber, Foam &amp; Fiber, Foam, Latex &amp; Fiber</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="cool" data-sizes="Standard|Queen|King" data-price="189.99" data-order="1">
+          <a class="pc-tile" href="/products/cooling-softcell-chill-pillow">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-cooling-softcell-chill-pillow-01-800.webp" srcset="{{ tb_files }}purecare-cooling-softcell-chill-pillow-01-400.webp 400w, {{ tb_files }}purecare-cooling-softcell-chill-pillow-01-800.webp 800w, {{ tb_files }}purecare-cooling-softcell-chill-pillow-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Cooling SoftCell Chill Pillow" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-cooling-softcell-chill-pillow-02-800.webp" srcset="{{ tb_files }}purecare-cooling-softcell-chill-pillow-02-400.webp 400w, {{ tb_files }}purecare-cooling-softcell-chill-pillow-02-800.webp 800w, {{ tb_files }}purecare-cooling-softcell-chill-pillow-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Cooling SoftCell Chill Pillow</strong>
+              <span class="pc-line">FRíO® chill fibers and a soft down alternative. PureCare&#39;s best-selling cool pillow.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$189.99</b></span>
+              <span class="pc-sizes">Standard, Queen, King</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="cool" data-sizes="Standard|Queen|King" data-price="160" data-order="2">
+          <a class="pc-tile" href="/products/cooling-replenish-pillow">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-cooling-replenish-pillow-01-800.webp" srcset="{{ tb_files }}purecare-cooling-replenish-pillow-01-400.webp 400w, {{ tb_files }}purecare-cooling-replenish-pillow-01-800.webp 800w, {{ tb_files }}purecare-cooling-replenish-pillow-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Cooling Replenish Pillow" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-cooling-replenish-pillow-02-800.webp" srcset="{{ tb_files }}purecare-cooling-replenish-pillow-02-400.webp 400w, {{ tb_files }}purecare-cooling-replenish-pillow-02-800.webp 800w, {{ tb_files }}purecare-cooling-replenish-pillow-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Cooling Replenish Pillow</strong>
+              <span class="pc-line">TENCEL™ and FRíO® fibers that cradle your head and neck and stay cool.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$160</b></span>
+              <span class="pc-sizes">Standard, Queen, King</span>
+            </span>
+          </a>
+        </li>
+        <li class="pc-card mold" data-group="natural" data-sizes="Queen|King" data-price="159.99" data-order="3">
+          <a class="pc-tile" href="/products/dr-weil-perfect-kapok-pillow">
+            <span class="pc-photos">
+              <img class="pc-main" src="{{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-01-800.webp" srcset="{{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-01-400.webp 400w, {{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-01-800.webp 800w, {{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-01-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="Dr. Weil Perfect Kapok Pillow" decoding="async" loading="lazy">
+              <img class="pc-alt" src="{{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-02-800.webp" srcset="{{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-02-400.webp 400w, {{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-02-800.webp 800w, {{ tb_files }}purecare-dr-weil-perfect-kapok-pillow-02-1200.webp 1200w" sizes="(min-width: 60rem) 28vw, (min-width: 40rem) 45vw, 90vw" width="1000" height="1000" alt="" decoding="async" loading="lazy">
+            </span>
+            <span class="pc-text">
+              <span class="pc-brand">PureCare</span>
+              <strong class="pc-name">Dr. Weil Perfect Kapok Pillow</strong>
+              <span class="pc-line">Kapok fiber from tree seed pods. Light, airy and plant-based.</span>
+              
+              <span class="pc-price"><span>From</span> <b class="num">$159.99</b></span>
+              <span class="pc-sizes">Queen, King</span>
+            </span>
+          </a>
+        </li>
+    </ol>
+    <p class="pc-none wrap" data-none hidden>Nothing matches. Try another size or feel.</p>
+    <section class="pc-close wrap">
+      <div class="well">
+        <h2>Feel them <strong>before you choose.</strong></h2>
+        <p>Every together bed store has PureCare sheets, pillows and protectors on the beds.</p>
+        <div class="pc-actions">
+          <a class="btn" href="/pages/stores">Feel them in a store</a>
+          <a class="btn btn-quiet" href="{{ routes.collections_url }}/protectors"><strong>Mattress protectors</strong>&nbsp;Protect what you built.</a>
+        </div>
+        <p class="pc-note">Made by our partner PureCare. Prices are PureCare&#39;s on purecare.com and may change.</p>
+      </div>
+    </section>
+  </main>
+<script type="module" src="{{ 'tb-purecare-listing.js' | asset_url }}"></script>
