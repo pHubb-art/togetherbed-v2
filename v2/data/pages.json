@@ -295,9 +295,9 @@
         "7m"
       ],
       "codeHeadline": "Already have a *pattern*?",
-      "codeBody": "Nine characters from Sleep Fit, your email or a store, in three groups of three. Type it in and see the bed again.",
+      "codeBody": "Twelve letters and numbers from Sleep Fit, your email or a store. Type it in and see the bed again.",
       "codeCta": "See my bed",
-      "codeSample": "NQ1-454-787",
+      "codeSample": "NQ1H-232-343-BH",
       "codeLabel": "Pattern, part"
     }
   },
@@ -1592,16 +1592,16 @@
   },
   "lookupPage": {
     "title": "Enter your pattern: see your bed | together bed",
-    "description": "Type the nine-character pattern from Sleep Fit, your email or your receipt and see the bed it describes, side by side and zone by zone. No sign-in.",
+    "description": "Type the pattern from Sleep Fit, your email or your receipt and see the bed it describes, side by side and zone by zone. No sign-in.",
     "crumb": "Enter your pattern",
     "headline": "Enter your pattern, *see your bed*.",
-    "lede": "Every bed we build has a nine-character pattern. It describes the bed, never you, so you can share it, bring it to a store or come back to it any time. No sign-in.",
+    "lede": "Every bed we build has a pattern you can read: the bed and size, then each side's support, then the comfort. It describes the bed, never you, so you can share it, bring it to a store or come back to it any time. No sign-in.",
     "label": "Your pattern",
-    "placeholder": "NQ1-454-787",
-    "hint": "On your Sleep Fit result, in your email or on your receipt. Nine letters and numbers in three groups. Older patterns and six-character codes still work.",
+    "placeholder": "NQ1H-232-343-BH",
+    "hint": "On your Sleep Fit result, in your email or on your receipt. Usually twelve letters and numbers, like NQ1H-232-343-BH. Older nine- and six-character codes still work.",
     "button": "See the bed",
     "bad": "That pattern doesn't match a bed. Check for a swapped letter or number and try again.",
-    "emptyInput": "Type the nine characters of your pattern first.",
+    "emptyInput": "Type your pattern first.",
     "noCode": "No pattern yet?",
     "noCodeBody": "Sleep Fit asks a few questions about each of you and gives you one at the end.",
     "noCodeCta": "Start Sleep Fit",
@@ -1831,7 +1831,7 @@
     "next": "Next",
     "finish": {
       "pattern": "Your pattern",
-      "patternNote": "Nine characters that describe this bed, never you.",
+      "patternNote": "Letters and numbers that describe this bed, never you.",
       "add": "Add this bed to cart",
       "added": "Your bed is in the cart with its pattern.",
       "seeCart": "See cart",

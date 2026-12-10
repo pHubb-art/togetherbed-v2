@@ -451,7 +451,7 @@ function modelCard(copy, flow, bed, bedData, color) {
     </section>`;
 }
 
-/** The pattern (js/shared/bed-code.js): the whole bed in nine characters: which bed, both sides, every block's foam, and the size. */
+/** The pattern (js/shared/bed-code.js): the whole bed, readable: which bed, size, build, check, each side's support, then the comfort. */
 export function bedCodeFor(flow, bed) {
   return encodeBed({ sides: bed.sides, size: flow.model?.size || "Q", line: bed.line?.id, foams: [foamsFor(flow, 0), foamsFor(flow, isSolo(flow) ? 0 : 1)] });   // just me: both sides carry the one build
 }

@@ -35,7 +35,7 @@ function render(bed, { animate = true } = {}) {
   const solo = bed.size === "X";
   const sides = solo ? [bed.sides[0]] : bed.sides;
   const line = data.lines.find(each => each.id === bed.line);
-  const pattern = bed.version < 4 ? encodeBed({ sides, size: bed.size, line: bed.line, foams: bed.foams }) : bed.code;   // an older code: the same bed's pattern today
+  const pattern = bed.version < 5 ? encodeBed({ sides, size: bed.size, line: bed.line, foams: bed.foams }) : bed.code;   // an older code: the same bed's pattern today
   const size = data.sizes.find(each => each.id === bed.size) || data.sizes[0];
   const price = bedPrice(bed.line, bed.foams, data.pricing, data.lines.find(each => each.id === 1).fromPrice, size);   // a mixed build is priced by its own foams
   const twin = !solo && same(bed.sides[0], bed.sides[1]) && same(bed.foams[0], bed.foams[1]);
@@ -53,7 +53,7 @@ function render(bed, { animate = true } = {}) {
         <p class="eyebrow num">${escape(fill(words.eyebrow, { code: pattern }))}</p>
         <h2 tabindex="-1">${headline(fill(words.headline, { line: line.name, size: size.label }))}</h2>
         <p class="lookup-model">${modelTagHtml(data.modelWords[line.id], line.id)}</p>
-        ${bed.version < 4 ? `<p class="field-hint">${escape(fill(words.older, { code: pattern }))}</p>` : ""}
+        ${bed.version < 5 ? `<p class="field-hint">${escape(fill(words.older, { code: pattern }))}</p>` : ""}
         <p>${escape(words.why[line.id])}${swapped ? ` ${escape(words.swapped)}` : ""}</p>
         <p class="lookup-facts"><span class="pill">${escape(data.tops[bed.top] || bed.top)}</span> <span class="pill">${escape(size.label)}</span> <strong class="num">${escape(fill(words.price, { price: money(price) }))}</strong></p>
         <div class="lookup-sides${twin || solo ? " is-one" : ""}">

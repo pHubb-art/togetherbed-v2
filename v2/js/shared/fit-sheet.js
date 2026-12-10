@@ -21,7 +21,7 @@
  *   top:     "smooth" | "quilted"       the bed's one-piece top (it follows the model)
  *   size:    "Q" | "K" | "X"
  *   sides:   [{ support: [3 levels], comfort: [3 levels], foams: [3 foams] }, side two]   any block can carry any of the three foams
- *   code:    "NQ1-454-787"             from js/shared/bed-code.js
+ *   code:    "NQ1H-232-343-BH"          from js/shared/bed-code.js
  *   qrSvg:   SVG markup of the QR for build/?code=…   (js/shared/pattern-qr.js)
  *   link:    the link inside the QR, printed small under it
  *   store:   { name, address, city, region, zip, phone } or null (the visitor picked one on the store finder)
@@ -45,7 +45,7 @@ export const WORDS = {
   sidesLine: { one: "The whole bed is yours, both sides built for you", two: "Two sides, each built for one of you" },
   head: "Head end",
   pattern: "Your pattern",
-  patternNote: "Nine characters that describe the bed, never you. Type it on Enter your pattern, or show it in a store, to see this bed again.",
+  patternNote: "Your pattern describes the bed, never you. Type it on Enter your pattern, or show it in a store, to see this bed again.",
   scan: "Scan to open this bed",
   splitTitle: "We recommend your support. You choose your comfort.",
   support: {

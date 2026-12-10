@@ -183,7 +183,7 @@
         "C": "California King",
         "X": "Twin XL"
       },
-      "codeNote": "Nine characters that describe the bed, never you. Type it on Enter your pattern, or show it in a store, to see this bed again.",
+      "codeNote": "Your pattern describes the bed, never you. Type it on Enter your pattern, or show it in a store, to see this bed again.",
       "keep": "Keep this bed.",
       "save": "Save as PDF",
       "copy": "Copy the link",
@@ -739,7 +739,7 @@
       },
       "head": "Head end",
       "pattern": "Your pattern",
-      "patternNote": "Nine characters that describe the bed, never you. Type it on Enter your pattern, or show it in a store, to see this bed again.",
+      "patternNote": "Your pattern describes the bed, never you. Type it on Enter your pattern, or show it in a store, to see this bed again.",
       "scan": "Scan to open this bed",
       "splitTitle": "We recommend your support. You choose your comfort.",
       "support": {
@@ -949,7 +949,7 @@
       "pillows": "A pillow for each side.",
       "protectors": "A washable layer that keeps your bed fresh.",
       "presets": "Twenty-six sleepers and the beds we'd build them.",
-      "lookup": "See any bed from its nine-character pattern.",
+      "lookup": "See any bed from its pattern.",
       "manual": "Pick your top, foam, support and firmness yourself.",
       "account": "Your Sleep Fit and builds. Store staff sign in here too.",
       "help": "Trial, warranty, delivery and how to build it"

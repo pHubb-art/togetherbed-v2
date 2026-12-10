@@ -130,7 +130,7 @@ export function priceOf(build, pricing, sizes) {
   return { price, top, foam: price - pricing.base - (size.priceAdd || 0) - top, size };
 }
 
-/** The nine-character pattern for this build. */
+/** The pattern for this build. */
 export const patternOf = build => encodeBed({ sides: build.sides, size: build.size, line: lineOf(build), foams: build.sides.map(side => side.foams) });
 
 /**

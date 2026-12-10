@@ -9,16 +9,29 @@ const elena = side(["Plush", "Medium", "Plush"], ["Medium", "Firm", "Medium"]);
 const nico = side(["Medium", "Medium", "Firm"], ["Firm", "Extra Firm", "Firm"]);
 const alphabet = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
 
-test("a pattern is nine characters in three groups and reads back as the same bed", () => {
+test("a pattern reads back as the same bed: 16 characters when each comfort zone is its own piece", () => {
   const code = encodeBed({ sides: [elena, nico], size: "K", line: 3 });
-  assert.match(code, /^[0-9A-Z]{3}-[0-9A-Z]{3}-[0-9A-Z]{3}$/);
+  assert.match(code, /^NK3.-[1-5]{3}-[1-5]{3}-[0-9A-Z]{3}-[0-9A-Z]{3}$/);
   const bed = decodeBed(code);
   assert.deepEqual(bed.sides, [elena, nico]);
   assert.equal(bed.top, "quilted");
   assert.equal(bed.size, "K");
   assert.equal(bed.line, 3);
-  assert.equal(bed.version, 4);
+  assert.equal(bed.version, 5);
+  assert.equal(bed.comfortShape, "zoned");
   assert.deepEqual(bed.foams, [["latex", "latex", "latex"], ["latex", "latex", "latex"]]);
+});
+
+test("one comfort piece per side is 12 characters; one sheet across the bed is 11", () => {
+  const one = side(["Plush", "Plush", "Plush"], ["Medium", "Firm", "Medium"]), two = side(["Medium", "Medium", "Medium"], ["Firm", "Extra Firm", "Firm"]);
+  const split = encodeBed({ sides: [one, two], size: "Q", line: 3, foams: [["latex", "latex", "latex"], ["memory", "memory", "memory"]] });
+  assert.match(split, /^NQ1.-232-343-BH$/, "Natural Queen, split: natural latex foam plush, memory foam medium");
+  assert.equal(decodeBed(split).comfortShape, "split");
+  assert.deepEqual(decodeBed(split).foams[1], ["memory", "memory", "memory"]);
+  const full = encodeBed({ sides: [one, side(one.comfort, two.support)], size: "Q", line: 1, comfortShape: "full" });
+  assert.match(full, /^HQ2.-232-343-N$/, "Hybrid Queen, one hybrid foam plush sheet");
+  assert.deepEqual(decodeBed(full).sides[1].comfort, ["Plush", "Plush", "Plush"]);
+  assert.equal(encodeBed({ sides: [one, two], comfortShape: "full" }), null, "two feels can't be one sheet");
 });
 
 test("the bed is in the code: it sets the top and the foam the blocks start in", () => {
@@ -65,20 +78,18 @@ test("one sleeper's bed is written as both sides", () => {
   assert.deepEqual(decodeBed(encodeBed({ sides: [elena], size: "X" })).sides, [elena, elena]);
 });
 
-test("each character means one thing: bed, size, check, then one block per zone", () => {
-  // Natural queen; sleeper one firm support (plush, medium, plush), sleeper two extra firm (plush, medium, plush)
-  const one = side(["Plush", "Medium", "Plush"], ["Firm", "Firm", "Firm"]), two = side(["Plush", "Medium", "Plush"], ["Extra Firm", "Extra Firm", "Extra Firm"]);
+test("each character means one thing: bed, size, build, check, support per zone, comfort per piece", () => {
+  const one = side(["Plush", "Plush", "Plush"], ["Firm", "Firm", "Firm"]), two = side(["Medium", "Medium", "Medium"], ["Extra Firm", "Extra Firm", "Extra Firm"]);
   const code = encodeBed({ sides: [one, two], size: "Q", line: 3 });
-  assert.match(code, /^NQ.-454-787$/);
+  assert.match(code, /^NQ1.-333-444-BC$/);
   assert.equal(encodeBed({ sides: [one, two], size: "X", line: 1 }).slice(0, 2), "HT", "Hybrid, Twin XL");
   assert.equal(encodeBed({ sides: [one, two], size: "C", line: 2 }).slice(0, 2), "PC", "Performance, California King");
-  // change one block and only that character changes (plus the check)
-  const legs = encodeBed({ sides: [side(["Plush", "Medium", "Medium"], ["Firm", "Firm", "Firm"]), two], size: "Q", line: 3 });
-  assert.equal(legs.slice(4), "455-787");
-  // a block in another foam is a letter in the same grid: Natural's others are memory (A-J) then hybrid (K-V)
-  const crossed = encodeBed({ sides: [one, two], size: "Q", line: 3, foams: [["memory", "latex", "hybrid"], ["latex", "latex", "latex"]] });
-  assert.equal(crossed.slice(4, 7), "D5P");
-  assert.deepEqual(decodeBed(crossed).foams[0], ["memory", "latex", "hybrid"]);
+  // change one support zone and only that digit changes (plus the check)
+  const legs = encodeBed({ sides: [side(one.comfort, ["Firm", "Firm", "Medium"]), two], size: "Q", line: 3 });
+  assert.equal(legs.slice(5), "332-444-BC");
+  // comfort in another foam is another row of the chart
+  const crossed = encodeBed({ sides: [one, two], size: "Q", line: 3, foams: [["hybrid", "hybrid", "hybrid"], ["latex", "latex", "latex"]] });
+  assert.equal(crossed.slice(-2), "NC");
 });
 
 test("packed version 3 patterns (2 to 10 December) still open as the same bed", () => {

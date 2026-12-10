@@ -23,7 +23,7 @@
           { "icon": "help", "title": "Questions", "body": "Short answers to what people ask most.", "href": "help/faq/" },
           { "icon": "store", "title": "Talk to a store", "body": "Lie on it, change a side, or ask anything in person.", "href": "stores/" }
         ] },
-        { "type": "cta", "headline": "Have your *pattern?*", "body": "Every bed has a nine-character pattern. Enter it to see exactly what's inside yours.", "buttons": [["Enter your pattern", "build/"], ["About together bed", "about/", "quiet"]] }
+        { "type": "cta", "headline": "Have your *pattern?*", "body": "Every bed has a pattern you can read. Enter it to see exactly what's inside yours.", "buttons": [["Enter your pattern", "build/"], ["About together bed", "about/", "quiet"]] }
       ]
     },
     {
@@ -130,7 +130,7 @@
         { "type": "faq", "headline": "Buying *it.*", "items": [
           ["Why is there no Add to cart on the bed pages?", "Every bed is built for the two people sleeping on it. Sleep Fit asks a few questions about each of you first, then shows your bed and its price."],
           ["Do I have to sign in?", "No. Your answers stay in your browser. You can email your results to yourself, or bring your pattern to a store."],
-          ["What is a pattern?", "Nine characters that describe a bed, never a person. Anyone with the code sees the bed, never your answers."],
+          ["What is a pattern?", "Twelve letters and numbers that describe a bed, never a person: the bed and size, each side's support head to foot, then the comfort. Anyone with the code sees the bed, never your answers."],
           ["Are the pressure and pain questions medical advice?", "No. They are recommendations from the people who build our beds, to set a better starting point. They are not medical advice, and you can change any block afterwards."]
         ] },
         { "type": "faq", "headline": "Your *privacy.*", "items": [
@@ -183,7 +183,7 @@
       "body": "Every piece carries one. Read it in your language.",
       "rows": [["Layer", "Comfort"], ["Zone", "Hips"], ["Side", "Left"], ["Head end", "→"]],
       "languages": [["EN", "Comfort · Hips · Left side"], ["ES", "Confort · Caderas · Lado izquierdo"], ["FR", "Confort · Hanches · Côté gauche"]],
-      "code": "Pattern NQ1-454-787"
+      "code": "Pattern NQ1H-232-343-BH"
     },
     "help": { "headline": "Rather we *build it?*", "body": "White glove delivery brings it in, builds it and takes the boxes away.", "buttons": [["Delivery options", "help/delivery/"], ["Ask a store", "stores/", "quiet"]] }
   },

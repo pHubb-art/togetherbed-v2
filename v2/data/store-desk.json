@@ -470,7 +470,7 @@
     },
     "patterns": {
       "headline": "Enter a *Pattern.*",
-      "body": "A customer comes back with their nine characters, from an email, a printout or a QR code. Type them here to see the bed.",
+      "body": "A customer comes back with their pattern, from an email, a printout or a QR code. Type them here to see the bed.",
       "label": "Pattern",
       "hint": "Nine letters and numbers, like {example}. Dashes and capitals do not matter.",
       "button": "See this bed",
@@ -704,7 +704,7 @@
           "points": [
             "White glove delivery builds it for them. Offer it to anyone who hesitates at assembly.",
             "A body changes, a partner changes, a preference changes: one block can be swapped without replacing the bed.",
-            "Their Pattern describes the bed exactly, so a swap starts from the nine characters."
+            "Their Pattern describes the bed exactly, so a swap starts from the pattern."
           ],
           "say": "You are not buying a guess. If your hips want something else in a year, we change that one block.",
           "check": [
@@ -915,7 +915,7 @@
           "title": "Patterns",
           "minutes": 3,
           "points": [
-            "A returning customer brings nine characters from an email, a printout or a QR code.",
+            "A returning customer brings their pattern from an email, a printout or a QR code.",
             "Type them under Patterns to see the exact bed, both sides, zone by zone.",
             "Dashes and capitals do not matter."
           ],
