@@ -261,11 +261,12 @@ function layerMap(build, layer) {
 
 /* ---------- Small pieces ---------- */
 
-function modelIcon(model) {
-  const layers = { 1: "SZS", 2: "ZSS", 3: "ZZZ" }[model];
-  const rows = [...layers].reverse().map((form, row) => {
+/* Every bed is built the same way (2026-12-02 lineup): one-piece top over zoned comfort over zoned coils. */
+const BUILD = ["sheet", "zoned", "zoned"];   // top to bottom
+function modelIcon() {
+  const rows = BUILD.map((form, row) => {
     const y = 1 + row * 7;
-    return form === "S" ? `<rect x="1" y="${y}" width="22" height="5" rx="1.6"/>`
+    return form === "sheet" ? `<rect x="1" y="${y}" width="22" height="5" rx="1.6"/>`
       : [0, 1, 2].map(k => `<rect x="${1 + k * 7.67}" y="${y}" width="6.67" height="5" rx="1.6"/>`).join("");
   }).join("");
   return `<svg class="model-icon" viewBox="0 0 24 22" width="22" height="20" fill="currentColor" aria-hidden="true">${rows}</svg>`;

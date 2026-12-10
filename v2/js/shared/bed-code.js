@@ -20,7 +20,7 @@
  *
  * Versions
  *   1  six characters (XXX-XXX), 2026-11-29: levels, cover and size only. Still decodes.
- *   2  nine characters (XXX-XXX-XXX), 2026-11-30: the old lineup (Fit, Tailored, Bespoke), an edition and
+ *   2  nine characters (XXX-XXX-XXX), 2026-11-30: the retired first lineup, an edition and
  *      two foams per edition. Still decodes: a Naturals code opens as Natural, a Performance code as
  *      Performance (or Hybrid when every block was hybrid foam).
  *   3  nine characters, 2026-12-02: the lineup by foam. The bed (Hybrid, Performance, Natural) sets the top,

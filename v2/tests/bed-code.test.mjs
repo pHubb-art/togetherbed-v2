@@ -41,7 +41,7 @@ test("any block can carry any foam under either top, and it survives the trip", 
 });
 
 test("patterns from the old lineup still open, as the bed they are closest to", () => {
-  // Made with the version 2 rules (2026-11-30): Bespoke Naturals king; Tailored Performance with memory and hybrid; Fit, all hybrid
+  // Made with the version 2 rules (2026-11-30, retired lineup): fully zoned king; memory and hybrid mix; all hybrid
   const natural = decodeBed("BXC-MZH-CYF");
   assert.equal(natural.version, 2);
   assert.deepEqual(natural.sides, [elena, nico]);
