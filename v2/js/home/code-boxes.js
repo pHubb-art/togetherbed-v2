@@ -1,5 +1,5 @@
 /* Homepage "Already have a pattern?": three boxes of three characters with dashes between, the way the
-   pattern is printed (K7M-4Q2-X9B). Each box shows its faint sample group until you click in; typing fills a
+   pattern is printed (NQ1-454-787). Each box shows its faint sample group until you click in; typing fills a
    box and moves on after three characters, backspace in an empty box goes back, and pasting a whole pattern
    fills all three. Submitting sends it to the pattern page (build/?code=XXX-XXX-XXX). */
 const CROCKFORD = /[^0-9A-HJKMNP-TV-Z]/g;   // the pattern's own alphabet (js/shared/bed-code.js)

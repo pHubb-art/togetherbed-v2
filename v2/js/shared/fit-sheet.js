@@ -21,7 +21,7 @@
  *   top:     "smooth" | "quilted"       the bed's one-piece top (it follows the model)
  *   size:    "Q" | "K" | "X"
  *   sides:   [{ support: [3 levels], comfort: [3 levels], foams: [3 foams] }, side two]   any block can carry any of the three foams
- *   code:    "K7M-4Q2-X9B"             from js/shared/bed-code.js
+ *   code:    "NQ1-454-787"             from js/shared/bed-code.js
  *   qrSvg:   SVG markup of the QR for build/?code=…   (js/shared/pattern-qr.js)
  *   link:    the link inside the QR, printed small under it
  *   store:   { name, address, city, region, zip, phone } or null (the visitor picked one on the store finder)

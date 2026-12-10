@@ -3,7 +3,7 @@
  * (js/shared/bed-code.js; older six-character codes still work) and the page shows the bed it
  * describes: both sides in glass, zone by zone with each block's foam, which of the three beds it is,
  * its top and size, a QR code that opens the same bed, and a way to put it in the cart.
- * No sign-in and nothing stored: the pattern itself carries the bed. ?code=Q2A-8G1-2TD opens one
+ * No sign-in and nothing stored: the pattern itself carries the bed. ?code=NQ1-454-787 opens one
  * directly, which is the link Sleep Fit, its email and Explore our presets hand out.
  * Copy: data/pages.json "lookupPage".
  *   npm run build
