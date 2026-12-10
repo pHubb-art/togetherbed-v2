@@ -38,9 +38,26 @@ function loadShapes() {
       for (const [kind, name] of Object.entries(NODE)) if (node.isMesh && node.name === name) found[kind] = node.geometry;
     });
     for (const kind of Object.keys(NODE)) if (!found[kind]) throw new Error(`glass-blocks.glb has no ${NODE[kind]}`);
+    wrapSides(found.coil);
     return found;
   });
   return shapes;
+}
+
+/**
+ * Give a block the texture coordinates its etching needs: u runs around the four sides (one tile every 9 inches),
+ * v runs bottom to top. Top and bottom faces land on the texture's clear edge rows, so they stay plain.
+ */
+function wrapSides(geometry) {
+  const at = geometry.attributes.position, normal = geometry.attributes.normal, uv = new Float32Array(at.count * 2);
+  geometry.computeBoundingBox();
+  const low = geometry.boundingBox.min.y, tall = geometry.boundingBox.max.y - low;
+  for (let i = 0; i < at.count; i++) {
+    const along = Math.abs(normal.getX(i)) > Math.abs(normal.getZ(i)) ? at.getZ(i) : at.getX(i);
+    uv[i * 2] = along * METERS / 9;
+    uv[i * 2 + 1] = Math.abs(normal.getY(i)) > 0.6 ? (normal.getY(i) > 0 ? 1 : 0) : (at.getY(i) - low) / tall;
+  }
+  geometry.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
 }
 
 export function webglWorks() {
@@ -67,15 +84,73 @@ function etched() {
   return etchTexture;
 }
 
+/* The butterfly coils etched into a coil block's sides: flat ellipses leaning toward each other, like the CSS etch. */
+let coilTexture = null;
+function coilEtch() {
+  if (coilTexture) return coilTexture;
+  const canvas = document.createElement("canvas");
+  canvas.width = 256; canvas.height = 256;
+  const g = canvas.getContext("2d");
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = "rgba(58,31,44,0.3)"; g.lineWidth = 3;
+  for (let row = 0; row < 2; row++) for (let col = 0; col < 2; col++) {
+    g.beginPath();
+    g.ellipse(64 + col * 128, 84 + row * 88, 46, 19, (col % 2 ? -1 : 1) * 0.42, 0, Math.PI * 2);
+    g.stroke();
+  }
+  coilTexture = new THREE.CanvasTexture(canvas);
+  coilTexture.colorSpace = THREE.SRGBColorSpace;
+  coilTexture.wrapS = THREE.RepeatWrapping;   // around the block; top and bottom rows are clear, so v clamps to plain
+  coilTexture.anisotropy = 4;
+  return coilTexture;
+}
+
+/* The top's own pattern (Patrick's cover art, taken from his Blender file, 2026-12-10): "performance" is the art
+   in its own blue; "tint" is the same art in light gray, which takes whatever color the top has, for the tops
+   whose own art has not arrived yet. Loaded only when a top asks for it. */
+const ART = { performance: "../../img/top-pattern-performance.webp", tint: "../../img/top-pattern-tint.webp" };
+const art = {};
+function topArt(name, done) {
+  if (!art[name]) {
+    art[name] = new THREE.TextureLoader().load(new URL(ART[name], import.meta.url).href, done);
+    art[name].colorSpace = THREE.SRGBColorSpace;
+    art[name].flipY = false;
+    art[name].anisotropy = 4;
+  }
+  return art[name];
+}
+
+/* The diamond stitch of the quilted wool top. */
+let quiltTexture = null;
+function quilt() {
+  if (quiltTexture) return quiltTexture;
+  const canvas = document.createElement("canvas");
+  canvas.width = 128; canvas.height = 128;
+  const g = canvas.getContext("2d");
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, 128, 128);
+  g.strokeStyle = "rgba(150,120,80,0.45)"; g.lineWidth = 2.5;
+  g.beginPath(); g.moveTo(0, 0); g.lineTo(128, 128); g.moveTo(128, 0); g.lineTo(0, 128); g.stroke();
+  quiltTexture = new THREE.CanvasTexture(canvas);
+  quiltTexture.colorSpace = THREE.SRGBColorSpace;
+  quiltTexture.wrapS = quiltTexture.wrapT = THREE.RepeatWrapping;
+  quiltTexture.repeat.set(9, 12);
+  quiltTexture.anisotropy = 4;
+  return quiltTexture;
+}
+
 /**
  * Make a 3D glass scene inside `holder` (a positioned element). Returns null when WebGL is missing.
- * @param options { yaw, pitch: view angles in degrees (yaw turns the bed, pitch looks down), fov, pad: framing room (1 = tight) }
+ * @param options { yaw, pitch: view angles in degrees (yaw turns the bed, pitch looks down), fov, pad: framing room
+ *   (smaller = closer), shift: how far up the camera looks (moves the build down in its frame), onLost: called if
+ *   the browser takes WebGL away, just before the canvas is removed }
  * @returns { ready: Promise, set(pieces, view?), resize(), destroy() }
  *
  * A piece: { key, kind: base|coil|comfort|top, x, z, y (where its bottom rests), w, h, d (its size),
  *   color, alpha, in (there or not), ghost (not there yet but shown as clear glass in its place),
  *   wait (ms before it moves), from: [dx, dy, dz, turn degrees] where it flies in from (default: from above),
- *   lift (inches it hovers above its rest), etch: true for the lightning lines on a top }
+ *   lift (inches it hovers above its rest), etch: true for the lightning lines on a top, quilt: true for the
+ *   diamond stitch of the quilted top, art: "performance" or "tint" for the top's printed pattern.
+ *   A coil block always carries its butterfly etch. }
  */
 export function createGlassScene(holder, options = {}) {
   if (!webglWorks()) return null;
@@ -94,7 +169,7 @@ export function createGlassScene(holder, options = {}) {
   pmrem.dispose();
   scene.add(new THREE.HemisphereLight(0xffffff, 0xf3e8df, 0.6));
   const camera = new THREE.PerspectiveCamera(options.fov || 22, 1, 1, 4000);
-  const view = { yaw: options.yaw ?? 38, pitch: options.pitch ?? 30, pad: options.pad ?? 0.8, shift: options.shift ?? 0, zoom: 1 };
+  const view = { yaw: options.yaw ?? 38, pitch: options.pitch ?? 30, pad: options.pad ?? 0.9, shift: options.shift ?? 0, zoom: 1 };
   const shown = { cx: 0, cy: 0, cz: 0, radius: 60 }, wanted = { ...shown };
   const pieces = new Map();
   let geo = null, frame = 0, dead = false, framed = false, latest = [];
@@ -102,7 +177,7 @@ export function createGlassScene(holder, options = {}) {
   function material(kind) {
     return new THREE.MeshPhysicalMaterial({
       color: 0xffffff, roughness: kind === "top" ? 0.45 : 0.22, metalness: 0, clearcoat: kind === "top" ? 0.2 : 0.6, clearcoatRoughness: 0.2,
-      transparent: true, opacity: 0, depthWrite: false, side: THREE.FrontSide, envMapIntensity: 0.55
+      transparent: true, opacity: 0, depthWrite: false, side: THREE.FrontSide, envMapIntensity: 0.7, emissiveIntensity: 0.22
     });
   }
 
@@ -121,9 +196,13 @@ export function createGlassScene(holder, options = {}) {
     item.mesh.position.x = p.x; item.mesh.position.z = p.z;
     item.color.set(p.color || "#ffffff");
     item.mesh.material.color.copy(item.color);
+    if (p.etch) item.mesh.material.emissive.set(0xffffff); else item.mesh.material.emissive.copy(item.color);   // a little of its own color, so a tint stays the approved tint in shadow
     const mat = item.mesh.material;
-    if (p.etch && !mat.emissiveMap) { mat.emissiveMap = etched(); mat.emissive.set(0xffffff); mat.emissiveIntensity = 0.85; mat.needsUpdate = true; }
-    if (!p.etch && mat.emissiveMap) { mat.emissiveMap = null; mat.emissive.set(0x000000); mat.needsUpdate = true; }
+    if (p.etch && !mat.emissiveMap) { mat.emissiveMap = etched(); mat.emissiveIntensity = 0.85; mat.needsUpdate = true; }
+    if (!p.etch && mat.emissiveMap) { mat.emissiveMap = null; mat.emissiveIntensity = 0.22; mat.needsUpdate = true; }
+    const pattern = p.kind === "coil" ? coilEtch() : p.quilt ? quilt() : ART[p.art] ? topArt(p.art, request) : null;
+    if (p.art === "performance") mat.color.set(0xffffff);   // the art carries its own color
+    if (mat.map !== pattern) { mat.map = pattern; mat.needsUpdate = true; }
     // where it should be
     const there = p.in || p.ghost;
     const from = p.from || [0, 26, 0, 0];
@@ -205,6 +284,8 @@ export function createGlassScene(holder, options = {}) {
     camera.updateProjectionMatrix();
     request();
   }
+  // If the browser takes the WebGL context away (memory pressure on phones), hand the stage back to the HTML cubes.
+  canvas.addEventListener("webglcontextlost", () => { options.onLost?.(); destroy(); });
   const observer = new ResizeObserver(resize);
   observer.observe(holder);
 
@@ -231,6 +312,7 @@ export function createGlassScene(holder, options = {}) {
   }
 
   function destroy() {
+    if (dead) return;
     dead = true; observer.disconnect(); cancelAnimationFrame(frame);
     for (const item of pieces.values()) item.mesh.material.dispose();
     renderer.dispose(); canvas.remove();

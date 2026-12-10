@@ -8,12 +8,14 @@
  * Pages without three.js (no import map) keep the HTML cubes.
  */
 import { createGlassScene } from "./glass-3d.js";
+import { COLORS } from "./lineup.js";
 
 const HEIGHT = { base: 1, support: 8, comfort: 4, top: 2 };
 const KIND = { base: "base", support: "coil", comfort: "comfort", top: "top" };
 const GAP = 0.8, ZONE = 27, ZONE_GAP = 1, WIDE = 30;
 const FLIGHTS = [[-34, -30, 18, -40], [30, -38, -22, 35], [-8, -46, -36, 25], [38, -20, 26, -30], [-28, -42, -28, 45], [12, -34, 38, -25], [-40, -18, -10, 30], [24, -48, 8, -45]];
 const ALPHA = { base: 0.85, support: 0.8, comfort: 0.7, top: 0.5 };
+const quilted = style => style.getPropertyValue("--c").trim().toLowerCase() === COLORS.top.quilted.toLowerCase();
 const done = new WeakSet();
 const live = new Map();   // cube -> its scene, so a cube the page throws away gives its WebGL back
 
@@ -34,7 +36,8 @@ function sidePieces(holder, prefix, x) {
         w: whole ? WIDE + (name === "base" ? 1 : 0) : WIDE - 1, h: HEIGHT[name], d: whole ? 3 * ZONE + 2 * ZONE_GAP : ZONE,
         color: style.getPropertyValue("--c").trim() || "#ffffff",
         alpha: name === "comfort" ? 0.4 + 0.5 * (Number(style.getPropertyValue("--a")) || 0.6) : ALPHA[name],
-        in: !isBlock || zone.classList.contains("is-in"), from: [fx * 0.6, -fy * 0.6, fz * 0.6, turn], etch: name === "top"
+        in: !isBlock || zone.classList.contains("is-in"), from: [fx * 0.6, -fy * 0.6, fz * 0.6, turn],
+        quilt: name === "top" && quilted(style), art: name === "top" && !quilted(style) ? "tint" : null
       });
     });
     y += HEIGHT[name] + GAP;
@@ -62,7 +65,7 @@ function viewOf(cube) {
 function upgrade(cube) {
   if (done.has(cube)) return;
   done.add(cube);
-  const glass = createGlassScene(cube, { ...viewOf(cube), pad: cube.classList.contains("side3d") ? 0.85 : 0.85 });
+  const glass = createGlassScene(cube, { ...viewOf(cube), pad: 0.85, onLost: () => { cube.classList.remove("has-3d"); live.delete(cube); } });
   if (!glass) return;
   live.set(cube, glass);
   const sync = () => glass.set(piecesOf(cube), viewOf(cube));
@@ -74,13 +77,21 @@ function upgrade(cube) {
   if (cube.classList.contains("queen3d") && scene) new MutationObserver(sync).observe(scene, { attributes: true, attributeFilter: ["style"] });
 }
 
+/** A cube inside a story scene waits for its scene to come on: a hidden scene should not hold a WebGL canvas. */
+function whenShown(cube, then) {
+  const scene = cube.closest(".scene");
+  if (!scene || scene.classList.contains("is-on")) { then(); return; }
+  const wait = new MutationObserver(() => { if (scene.classList.contains("is-on")) { wait.disconnect(); then(); } });
+  wait.observe(scene, { attributes: true, attributeFilter: ["class"] });
+}
+
 /** Give every .cube3d under `root` real 3D once it is near the screen. Safe to call again after new cubes appear. */
 export function upgradeCubes(root = document) {
   for (const [cube, glass] of live) if (!cube.isConnected) { glass.destroy(); live.delete(cube); }
   const cubes = [...root.querySelectorAll(".cube3d")].filter(cube => !done.has(cube));
   if (!cubes.length) return;
   const watch = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) { watch.unobserve(entry.target); upgrade(entry.target); }
+    if (entry.isIntersecting) { watch.unobserve(entry.target); whenShown(entry.target, () => upgrade(entry.target)); }
   }), { rootMargin: "300px" });
   cubes.forEach(cube => watch.observe(cube));
 }

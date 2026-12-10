@@ -148,7 +148,7 @@ export function clearBlockBed(holder) {
 /* ---- Real 3D: the same state, as pieces for js/shared/glass-3d.js ---- */
 const GLASS = new WeakMap();
 const OPEN_RAISE = { top: { top: 7 }, comfort: { top: 11 }, support: { comfort: 8, top: 16 } };
-const ALPHA = { base: 0.85, support: 0.8, comfort: 0.7, top: 0.86, etched: 0.36, up: 0.3, ghost: 0.16 };
+const ALPHA = { base: 0.85, support: 0.8, comfort: 0.7, top: 0.86, etched: 0.6, up: 0.5, ghost: 0.16 };
 
 function piecesOf(state) {
   const size = state.size || {}, wide = size.wide || 60, long = size.long || 80, single = size.sides === 1, cols = single ? 1 : 2;
@@ -182,9 +182,12 @@ function piecesOf(state) {
     y += BED[layer] + BED.layerGap;
   });
   if (state.top) {
+    // The printed pattern (Patrick, 2026-12-10): the Performance top wears its own art; the other tops wear the
+    // same art in their own color until their art arrives.
+    const art = state.etched ? ((state.topColor || "").toLowerCase() === COLORS.tops[2].toLowerCase() ? "performance" : "tint") : null;
     const there = Boolean(state.shown) || Math.min(...earned) >= LAYERS.length;
     pieces.push({ key: "top", kind: "top", x: 0, z: 0, y: y + (raise.top || 0), w: wide, h: BED.top, d: long,
-      color: state.topColor || COLORS.top[state.top] || COLORS.top.smooth, etch: Boolean(state.etched),
+      color: state.topColor || COLORS.top[state.top] || COLORS.top.smooth, art, quilt: state.top === "quilted" && !state.etched,
       alpha: state.topUp ? ALPHA.up : state.etched ? ALPHA.etched : ALPHA.top, lift: state.topUp ? 10 : 0, in: there, wait: 2 * 140 });
   }
   return pieces;
@@ -197,7 +200,7 @@ function sync3d(bed, state) {
     GLASS.set(bed, entry);
     import("./glass-3d.js").then(({ createGlassScene }) => {
       if (!bed.isConnected) return;
-      const scene = createGlassScene(bed.querySelector(".bb-stage"), { yaw: 38, pitch: 30 });
+      const scene = createGlassScene(bed.querySelector(".bb-stage"), { yaw: 38, pitch: 30, onLost: () => { bed.classList.remove("has-3d"); entry.scene = null; } });
       if (!scene) return;
       entry.scene = scene;
       scene.set(piecesOf({ ...entry.state, pop: null }));
