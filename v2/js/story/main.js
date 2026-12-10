@@ -593,3 +593,6 @@ new IntersectionObserver(([seen]) => {
 addEventListener("resize", () => { timeline.forEach(sizeCanvas); update(clock); });
 update(0);
 requestAnimationFrame(frame);
+
+/* Real 3D glass blocks for the side builds and the gap scene (js/shared/cube-3d.js); the HTML cubes stay where 3D cannot run. */
+import("../shared/cube-3d.js").then(module => module.upgradeCubes(document)).catch(() => {});
