@@ -166,8 +166,8 @@
       "emailBody": "My together bed: {name} ({code}), pattern {bedCode}.\n{sides}\nSee it again, or show it in a store: {link}",
       "emailNote": "Email opens your own mail, addressed to you. Nothing is saved on our side.",
       "codes": {
-        "1": "hybrid foam, smooth top",
-        "2": "memory foam, smooth top",
+        "1": "hybrid foam, quilted top",
+        "2": "memory foam, quilted top",
         "3": "natural latex foam, quilted wool top"
       },
       "add": "Add this bed to cart",
@@ -191,7 +191,7 @@
       "other": "You are building {name} ({code}). Your answers lean toward {other}, and both work: the support underneath is the same, and any block's foam can be swapped.",
       "swapped": "A mixed build: the {top}, over {foams}.",
       "tops": {
-        "smooth": "smooth top",
+        "smooth": "quilted top",
         "quilted": "quilted wool top"
       }
     },
@@ -217,8 +217,8 @@
         "inSize": "{price} in {size}",
         "body": "All three are built the same way: coil support and one comfort layer, zone by zone, under one solid top. What changes is the foam and the top. Not sure? Let your answers choose.",
         "lines": {
-          "1": "Hybrid foam blocks under a smooth top. The feel between the other two, and where our beds start.",
-          "2": "Memory foam blocks under a smooth top. A slow, close hug that takes pressure off.",
+          "1": "Hybrid foam blocks under a quilted top. The feel between the other two, and where our beds start.",
+          "2": "Memory foam blocks under a quilted top. A slow, close hug that takes pressure off.",
           "3": "Natural latex foam blocks under a quilted top with wool. Springy, lifted and breathable."
         },
         "from": "From {price}",
@@ -495,7 +495,7 @@
           "1": {
             "line": "Where our beds start, with the feel in between.",
             "facts": [
-              "Smooth: one solid piece with about an inch of foam inside",
+              "Quilted: one solid piece with about an inch of foam inside",
               "Hybrid foam, in plush, medium or firm",
               "Contours a little and bounces back, so turning over is easy."
             ]
@@ -503,7 +503,7 @@
           "2": {
             "line": "High-end memory foam, with a close, contouring feel.",
             "facts": [
-              "Smooth: one solid piece with about an inch of foam inside",
+              "Quilted: one solid piece with about an inch of foam inside",
               "Memory foam, in plush, medium or firm",
               "A slow, close hug. It shapes around you and takes pressure off."
             ]
@@ -585,7 +585,7 @@
           ]
         ],
         "topNote": {
-          "smooth": "Over all of it goes the smooth top: one solid piece, so six blocks feel like one bed.",
+          "smooth": "Over all of it goes the quilted top: one solid piece, so six blocks feel like one bed.",
           "quilted": "Over all of it goes the quilted wool top: one solid piece, so six blocks feel like one bed."
         }
       }
@@ -634,7 +634,7 @@
       },
       "model": "Bed",
       "topNote": {
-        "smooth": "The smooth top goes over all of it in one piece. It is the same on every build, so it is not shown.",
+        "smooth": "The quilted top goes over all of it in one piece. It is the same on every build, so it is not shown.",
         "quilted": "The quilted wool top goes over all of it in one piece. It is the same on every build, so it is not shown."
       }
     },
@@ -690,9 +690,9 @@
         "comfort": "Comfort",
         "support": "Support"
       },
-      "coils": "Butterfly coils, firmer is darker",
+      "coils": "Quad pocket coils, firmer is darker",
       "topNote": {
-        "smooth": "The smooth top is off, so you can see your blocks.",
+        "smooth": "The quilted top is off, so you can see your blocks.",
         "quilted": "The quilted wool top is off, so you can see your blocks."
       }
     },
@@ -706,11 +706,11 @@
       "models": {
         "1": [
           "Hybrid",
-          "Hybrid foam, smooth top"
+          "Hybrid foam, quilted top"
         ],
         "2": [
           "Performance",
-          "Memory foam, smooth top"
+          "Memory foam, quilted top"
         ],
         "3": [
           "Natural",
@@ -718,7 +718,7 @@
         ]
       },
       "tops": {
-        "smooth": "Smooth top",
+        "smooth": "Quilted top",
         "quilted": "Quilted wool top"
       },
       "sizes": {
@@ -769,11 +769,11 @@
         "Legs"
       ],
       "materials": {
-        "coil": "Butterfly coils",
+        "coil": "Quad pocket coils",
         "memory": "Memory foam",
         "hybrid": "Hybrid foam",
         "latex": "Natural latex foam",
-        "smooth": "Smooth top",
+        "smooth": "Quilted top",
         "quilted": "Quilted top with wool"
       },
       "means": {

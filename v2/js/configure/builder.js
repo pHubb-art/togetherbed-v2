@@ -2,7 +2,7 @@
  * Customize your own: the build a person makes by hand, as plain values (no page code, so it can be tested).
  *
  *   The bed     one top for the whole bed and a size. There are three tops, one from each bed: the Hybrid top
- *               and the Performance top (both smooth) and the Natural top (quilted with wool). The top is
+ *               and the Performance top (both quilted) and the Natural top (quilted with wool). The top is
  *               kept as the bed's number (1, 2 or 3), which is also what the pattern carries.
  *   Each side   one foam, a support level and a comfort level for shoulders, hips and legs.
  *   One sleeper their side is the whole bed: every change is written to both sides.

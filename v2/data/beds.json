@@ -77,7 +77,7 @@
   "tops": [
     {
       "id": "smooth",
-      "label": "Smooth top",
+      "label": "Quilted top",
       "note": "One solid piece with about an inch of foam inside. Hybrid and Performance."
     },
     {
@@ -145,7 +145,7 @@
       "foam": "hybrid",
       "top": "smooth",
       "where": "online",
-      "rule": "Hybrid foam comfort blocks under a smooth top. Our entry bed, and the feel between the other two.",
+      "rule": "Hybrid foam comfort blocks under a quilted top. Our entry bed, and the feel between the other two.",
       "fromPrice": 2999
     },
     {
@@ -155,7 +155,7 @@
       "foam": "memory",
       "top": "smooth",
       "where": "online",
-      "rule": "Memory foam comfort blocks under a smooth top. A slow, close hug that takes pressure off.",
+      "rule": "Memory foam comfort blocks under a quilted top. A slow, close hug that takes pressure off.",
       "fromPrice": 3499
     },
     {

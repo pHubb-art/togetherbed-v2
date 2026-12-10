@@ -15,7 +15,7 @@ support level). Replacing that table changes all three beds at once.
 
 Bottom up. "Blocks" = six pieces, three per side (shoulders, hips, legs). "One piece" = across the whole bed.
 
-| Bed | Base | Support (butterfly coils) | Comfort (one layer) | Top (one piece) |
+| Bed | Base | Support (quad pocket coils) | Comfort (one layer) | Top (one piece) |
 | --- | --- | --- | --- | --- |
 | Hybrid | gray, fixed | six blocks | six blocks, start in hybrid foam | smooth, 2 in of foam inside |
 | Performance | gray, fixed | six blocks | six blocks, start in memory foam | smooth, 2 in of foam inside |

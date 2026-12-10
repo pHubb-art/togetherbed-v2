@@ -38,8 +38,8 @@ export const WORDS = {
   title: "Your bed build",
   kicker: "Sleep Fit",
   madeFor: { one: "Made for {a}", two: "Made for {a} and {b}" },
-  models: { 1: ["Hybrid", "Hybrid foam, smooth top"], 2: ["Performance", "Memory foam, smooth top"], 3: ["Natural", "Natural latex foam, quilted wool top"] },
-  tops: { smooth: "Smooth top", quilted: "Quilted wool top" },
+  models: { 1: ["Hybrid", "Hybrid foam, quilted top"], 2: ["Performance", "Memory foam, quilted top"], 3: ["Natural", "Natural latex foam, quilted wool top"] },
+  tops: { smooth: "Quilted top", quilted: "Quilted wool top" },
   sizes: { Q: "Queen", K: "King", C: "California King", X: "Twin XL" },
   sleeps: { side: "Side sleeper", back: "Back sleeper", stomach: "Stomach sleeper", combo: "Moves around" },
   sidesLine: { one: "The whole bed is yours, both sides built for you", two: "Two sides, each built for one of you" },
@@ -63,11 +63,11 @@ export const WORDS = {
   layerHow: { sheet: "One solid piece across the bed", shared: "One solid piece across the bed", zones: "Three blocks per side" },
   zones: ["Shoulders", "Hips", "Legs"],
   materials: {
-    coil: "Butterfly coils",
+    coil: "Quad pocket coils",
     memory: "Memory foam",
     hybrid: "Hybrid foam",
     latex: "Natural latex foam",
-    smooth: "Smooth top",
+    smooth: "Quilted top",
     quilted: "Quilted top with wool"
   },
   means: {
@@ -139,7 +139,7 @@ const inkOf = full => 0.22 + full * 0.78;
 /**
  * The block bed in the site's cube style, seen from the foot end and a little above.
  * Built from rounded boxes; each wall that faces us is drawn and shaded, then the top.
- * Support walls carry the butterfly coil etch (ellipses that point inward, in pairs).
+ * Support walls carry the quad pocket coil etch (ellipses that point inward, in pairs).
  */
 export function blockBedSvg(build, { yaw = 32, pitch = 24, width = 620 } = {}) {
   const a = yaw * Math.PI / 180, b = pitch * Math.PI / 180;

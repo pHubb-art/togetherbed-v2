@@ -623,7 +623,7 @@
           "title": "Bottom up: base, coils, comfort, top",
           "minutes": 3,
           "points": [
-            "Every bed is built the same way: a gray base, six butterfly coil blocks, six comfort blocks, and one top that zips over all of it.",
+            "Every bed is built the same way: a gray base, six quad pocket coil blocks, six comfort blocks, and one top that zips over all of it.",
             "A queen is six blocks per layer: two across and three long. Each sleeper has shoulders, hips and legs.",
             "Nothing is glued. Any block can be lifted out and swapped."
           ],
@@ -637,7 +637,7 @@
           "title": "The coils: support",
           "minutes": 3,
           "points": [
-            "Butterfly coil blocks are the only support system. They come in Medium, Firm and Extra Firm.",
+            "Quad pocket coil blocks are the only support system. They come in Medium, Firm and Extra Firm.",
             "Support follows body weight, not preference. Under about 135 lb is usually Medium, 135 to 205 lb Firm, over 205 lb Extra Firm.",
             "On screen the coils are gray: light for Medium, heavier for Extra Firm."
           ],
@@ -666,7 +666,7 @@
           "minutes": 3,
           "points": [
             "The top is one piece across the whole bed, so six blocks feel like one bed.",
-            "Hybrid and Performance tops are smooth. The Natural top is quilted with wool.",
+            "Every top is quilted. The Natural top is quilted with wool.",
             "The zippers meet at the head end and run down each long side."
           ],
           "say": "You will never feel a seam between your side and theirs.",
@@ -725,8 +725,8 @@
           "title": "The three beds",
           "minutes": 4,
           "points": [
-            "Hybrid: hybrid foam under a smooth top. Queen $2,999.",
-            "Performance: memory foam under a smooth top. Queen $3,499.",
+            "Hybrid: hybrid foam under a quilted top. Queen $2,999.",
+            "Performance: memory foam under a quilted top. Queen $3,499.",
             "Natural: natural latex foam under a quilted wool top. Queen $3,999."
           ],
           "say": "Same build in all three. What changes is the foam you lie on and the top over it.",

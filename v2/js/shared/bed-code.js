@@ -1,5 +1,5 @@
 /**
- * The pattern: a short code, like NQ1M-232-343-BG, that describes one whole bed and nothing about a person.
+ * The pattern: a short code, like NQ1H-232-343-BH, that describes one whole bed and nothing about a person.
  * It is self-describing, so any page (or a store's screen) can turn it back into the bed with no database.
  *
  * How it reads (version 5, Patrick 2026-12-10): left to right, every character means one thing.
@@ -172,7 +172,7 @@ const groups = chars => [chars.slice(0, 4), chars.slice(4, 7), chars.slice(7, 10
  *            comfortShape: "split", "full" or "zoned"; left out, the shortest that holds the bed
  *            (split when each side's comfort is one feel and one foam, else zoned).
  *            A one-sleeper bed (Twin XL) can pass one side; it is written as both.
- * @returns "NQ1M-232-343-BG", or null if a level, foam or shape doesn't fit the bed
+ * @returns "NQ1H-232-343-BH", or null if a level, foam or shape doesn't fit the bed
  */
 export function encodeBed({ sides, size = "Q", line = 2, foams, comfortShape }) {
   const both = [sides[0], sides[1] || sides[0]];

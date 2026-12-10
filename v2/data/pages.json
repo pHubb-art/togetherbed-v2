@@ -129,7 +129,7 @@
           },
           {
             "title": "Support, *in zones.*",
-            "body": "Six butterfly coil blocks. Shoulders, hips and legs, on each side."
+            "body": "Six quad pocket coil blocks. Shoulders, hips and legs, on each side."
           },
           {
             "title": "Comfort, *in zones.*",
@@ -306,9 +306,9 @@
       "slug": "hybrid",
       "line": 1,
       "tile": "hybrid-reveal",
-      "tagline": "Hybrid foam under a smooth top.",
+      "tagline": "Hybrid foam under a quilted top.",
       "headline": "*Hybrid*",
-      "blurb": "Hybrid foam comfort blocks over butterfly coils, under one smooth top. Hybrid foam is a blend of memory foam with a latex feel. Our entry bed, built for each of you like the other two.",
+      "blurb": "Hybrid foam comfort blocks over quad pocket coils, under one quilted top. Hybrid foam is a blend of memory foam with a latex feel. Our entry bed, built for each of you like the other two.",
       "choose": [
         [
           "Your comfort, zone by zone",
@@ -316,7 +316,7 @@
         ],
         [
           "Your support, zone by zone",
-          "Butterfly coils in three levels. We recommend it from your body, and you can change it."
+          "Quad pocket coils in three levels. We recommend it from your body, and you can change it."
         ],
         [
           "Your foam",
@@ -332,7 +332,7 @@
         "daw-p",
         "dam-p"
       ],
-      "code": "Hybrid foam, smooth top",
+      "code": "Hybrid foam, quilted top",
       "promise": "The full together bed build, at our entry price.",
       "steps": [
         [
@@ -356,7 +356,7 @@
             "kind": "stack",
             "model": 1,
             "title": "One build, three layers.",
-            "text": "Six coil blocks, six hybrid foam blocks, one smooth top."
+            "text": "Six coil blocks, six hybrid foam blocks, one quilted top."
           },
           {
             "kind": "six",
@@ -368,14 +368,14 @@
           {
             "kind": "six",
             "title": "Support, zone by zone.",
-            "text": "Six butterfly coil blocks. We recommend them from your body.",
+            "text": "Six quad pocket coil blocks. We recommend them from your body.",
             "color": "coil-1",
             "second": "coil-3"
           },
           {
             "kind": "one",
             "title": "One solid top.",
-            "text": "A smooth top with about an inch of foam inside. It covers the blocks, so it feels like one bed.",
+            "text": "A quilted top with about an inch of foam inside. It covers the blocks, so it feels like one bed.",
             "color": "top-smooth"
           },
           {
@@ -425,7 +425,7 @@
         {
           "photo": "daxc-p",
           "title": "One solid top.",
-          "text": "A smooth top with about an inch of foam inside. It covers all six blocks, so it feels like one bed.",
+          "text": "A quilted top with about an inch of foam inside. It covers all six blocks, so it feels like one bed.",
           "focus": "30% 50%"
         },
         {
@@ -463,9 +463,9 @@
       "slug": "performance",
       "line": 2,
       "tile": "performance-reveal",
-      "tagline": "Memory foam under a smooth top.",
+      "tagline": "Memory foam under a quilted top.",
       "headline": "*Performance*",
-      "blurb": "Memory foam comfort blocks over butterfly coils, under one smooth top. A slow, close hug that takes pressure off your shoulders and hips, on a side built for you.",
+      "blurb": "Memory foam comfort blocks over quad pocket coils, under one quilted top. A slow, close hug that takes pressure off your shoulders and hips, on a side built for you.",
       "choose": [
         [
           "Your comfort, zone by zone",
@@ -473,7 +473,7 @@
         ],
         [
           "Your support, zone by zone",
-          "Butterfly coils in three levels. We recommend it from your body, and you can change it."
+          "Quad pocket coils in three levels. We recommend it from your body, and you can change it."
         ],
         [
           "Your foam",
@@ -489,7 +489,7 @@
         "k05b-p",
         "l26-p"
       ],
-      "code": "Memory foam, smooth top",
+      "code": "Memory foam, quilted top",
       "promise": "A slow, close hug, set zone by zone.",
       "steps": [
         [
@@ -513,7 +513,7 @@
             "kind": "stack",
             "model": 2,
             "title": "One build, three layers.",
-            "text": "Six coil blocks, six memory foam blocks, one smooth top."
+            "text": "Six coil blocks, six memory foam blocks, one quilted top."
           },
           {
             "kind": "six",
@@ -525,14 +525,14 @@
           {
             "kind": "six",
             "title": "Support, zone by zone.",
-            "text": "Six butterfly coil blocks. We recommend them from your body.",
+            "text": "Six quad pocket coil blocks. We recommend them from your body.",
             "color": "coil-1",
             "second": "coil-3"
           },
           {
             "kind": "one",
             "title": "One solid top.",
-            "text": "A smooth top with about an inch of foam inside. It covers the blocks, so it feels like one bed.",
+            "text": "A quilted top with about an inch of foam inside. It covers the blocks, so it feels like one bed.",
             "color": "top-smooth"
           },
           {
@@ -582,7 +582,7 @@
         {
           "photo": "daxc-p",
           "title": "One solid top.",
-          "text": "A smooth top with about an inch of foam inside. It covers all six blocks, so it feels like one bed.",
+          "text": "A quilted top with about an inch of foam inside. It covers all six blocks, so it feels like one bed.",
           "focus": "30% 50%"
         },
         {
@@ -597,7 +597,7 @@
         {
           "photo": "k11-p",
           "title": "Packed by hand.",
-          "text": "Six butterfly coil blocks and six comfort blocks, each wrapped and labelled for its zone and side.",
+          "text": "Six quad pocket coil blocks and six comfort blocks, each wrapped and labelled for its zone and side.",
           "focus": "60% 40%"
         },
         {
@@ -622,7 +622,7 @@
       "tile": "natural-reveal",
       "tagline": "Natural latex foam under a quilted wool top.",
       "headline": "*Natural*",
-      "blurb": "Natural latex foam comfort blocks over butterfly coils, under one top quilted with wool. Springy and lifted, so you lie on the bed more than in it. Our top of the line.",
+      "blurb": "Natural latex foam comfort blocks over quad pocket coils, under one top quilted with wool. Springy and lifted, so you lie on the bed more than in it. Our top of the line.",
       "choose": [
         [
           "Your comfort, zone by zone",
@@ -630,7 +630,7 @@
         ],
         [
           "Your support, zone by zone",
-          "Butterfly coils in three levels. We recommend it from your body, and you can change it."
+          "Quad pocket coils in three levels. We recommend it from your body, and you can change it."
         ],
         [
           "Your foam",
@@ -682,7 +682,7 @@
           {
             "kind": "six",
             "title": "Support, zone by zone.",
-            "text": "Six butterfly coil blocks. We recommend them from your body.",
+            "text": "Six quad pocket coil blocks. We recommend them from your body.",
             "color": "coil-1",
             "second": "coil-3"
           },
@@ -933,7 +933,7 @@
         {
           "name": "Support",
           "count": 6,
-          "made": "Butterfly coils: medium, firm or extra firm",
+          "made": "Quad pocket coils: medium, firm or extra firm",
           "text": "Six blocks: shoulders, hips and legs, on each side. We recommend them from your body."
         },
         {
@@ -978,7 +978,7 @@
         ],
         [
           "Support layer",
-          "Six butterfly coil blocks, each medium, firm or extra firm"
+          "Six quad pocket coil blocks, each medium, firm or extra firm"
         ],
         [
           "Comfort layer",
@@ -1007,7 +1007,7 @@
         ],
         [
           "What is the difference between the three beds?",
-          "The foam and the top. Hybrid has hybrid foam under a smooth top, Performance has memory foam under a smooth top, and Natural has natural latex foam under a top quilted with wool. Underneath, all three are built the same way: six coil blocks and six comfort blocks, chosen for each of you."
+          "The foam and the top. Hybrid has hybrid foam under a quilted top, Performance has memory foam under a quilted top, and Natural has natural latex foam under a top quilted with wool. Underneath, all three are built the same way: six coil blocks and six comfort blocks, chosen for each of you."
         ],
         [
           "Can I mix foams?",
@@ -1040,7 +1040,7 @@
         "Where to buy",
         "Queen price"
       ],
-      "support": "Butterfly coils",
+      "support": "Quad pocket coils",
       "here": "This bed",
       "see": "See"
     },
@@ -1048,7 +1048,7 @@
     "close": "Close photos",
     "foamNote": "Want a different foam in this bed? Any comfort block can be swapped in Sleep Fit.",
     "tops": {
-      "smooth": "One smooth top with about an inch of foam inside",
+      "smooth": "One quilted top with about an inch of foam inside",
       "quilted": "One top quilted with wool, with about an inch of foam inside"
     },
     "foams": {
@@ -1113,7 +1113,7 @@
     "layerShared": "One piece",
     "layerZoned": "3 zones x 2 sides",
     "layersCaption": "Seen from the side. The coil and comfort blocks repeat on the other side: two customizable sides under one top.",
-    "support": "Six butterfly coil blocks, three levels",
+    "support": "Six quad pocket coil blocks, three levels",
     "choose": "Every comfort and coil block: 3 zones x 2 sides",
     "swap": "Yes, any block, any foam",
     "layerNames": [
@@ -1168,9 +1168,9 @@
       },
       {
         "id": "coils",
-        "eyebrow": "Butterfly coils",
+        "eyebrow": "Quad pocket coils",
         "headline": "One coil block *per zone.*",
-        "body": "Six 8 inch butterfly coil blocks in medium, firm or extra firm. It is the one support system in every together bed. No stiff edge wire, so when one of you moves, the block beside it stays still.",
+        "body": "Six 8 inch quad pocket coil blocks in medium, firm or extra firm. It is the one support system in every together bed. No stiff edge wire, so when one of you moves, the block beside it stays still.",
         "gallery": [
           "art:coils",
           "k07b-p",
@@ -1196,7 +1196,7 @@
         "id": "top",
         "eyebrow": "The top",
         "headline": "One *solid top.*",
-        "body": "A single piece covers both sides, with foam inside, so you never feel where one block ends. Smooth on the Hybrid and Performance. Quilted with wool on the Natural.",
+        "body": "A single piece covers both sides, with foam inside, so you never feel where one block ends. Quilted on all three, with wool on the Natural.",
         "gallery": [
           "perf-top",
           "k10-p",
@@ -1512,7 +1512,7 @@
         },
         {
           "h": "Support, *zone by zone*.",
-          "p": "Support is what the body needs, so we recommend it from body type. Butterfly coils for {name}: {list}."
+          "p": "Support is what the body needs, so we recommend it from body type. Quad pocket coils for {name}: {list}."
         },
         {
           "h": "Comfort, *zone by zone*.",
@@ -1529,8 +1529,8 @@
       ],
       "same": "{level} all the way down",
       "why": {
-        "1": "Hybrid foam under a smooth top: a blend of memory foam with a latex feel, at our entry price. Any block can be swapped for another foam.",
-        "2": "Memory foam under a smooth top: a slow, close hug that takes pressure off. Any block can be swapped for another foam.",
+        "1": "Hybrid foam under a quilted top: a blend of memory foam with a latex feel, at our entry price. Any block can be swapped for another foam.",
+        "2": "Memory foam under a quilted top: a slow, close hug that takes pressure off. Any block can be swapped for another foam.",
         "3": "Natural latex foam under a quilted wool top: springy, lifted and breathable. Any block can be swapped for another foam."
       },
       "from": "From {price}, queen",
@@ -1568,8 +1568,8 @@
     "codeLabel": "Their pattern",
     "bedLabel": "Their side on each bed",
     "shape": {
-      "1": "Hybrid foam comfort blocks, smooth top.",
-      "2": "Memory foam comfort blocks, smooth top.",
+      "1": "Hybrid foam comfort blocks, quilted top.",
+      "2": "Memory foam comfort blocks, quilted top.",
       "3": "Natural latex foam comfort blocks, quilted wool top."
     },
     "lineupHint": "Thirteen body types. Hover to bring someone forward, click to see their bed.",
@@ -1598,7 +1598,7 @@
     "lede": "Every bed we build has a pattern you can read: the bed and size, then each side's support, then the comfort. It describes the bed, never you, so you can share it, bring it to a store or come back to it any time. No sign-in.",
     "label": "Your pattern",
     "placeholder": "NQ1H-232-343-BH",
-    "hint": "On your Sleep Fit result, in your email or on your receipt. Usually twelve letters and numbers, like NQ1H-232-343-BH. Older nine- and six-character codes still work.",
+    "hint": "On your Sleep Fit result, in your email or on your receipt. Usually twelve letters and numbers, like NQ1H-232-343-BH.",
     "button": "See the bed",
     "bad": "That pattern doesn't match a bed. Check for a swapped letter or number and try again.",
     "emptyInput": "Type your pattern first.",
@@ -1624,9 +1624,9 @@
       "support": "Support",
       "price": "From {price}",
       "why": {
-        "1": "Hybrid foam comfort blocks over butterfly coils, under one smooth top.",
-        "2": "Memory foam comfort blocks over butterfly coils, under one smooth top.",
-        "3": "Natural latex foam comfort blocks over butterfly coils, under one top quilted with wool."
+        "1": "Hybrid foam comfort blocks over quad pocket coils, under one quilted top.",
+        "2": "Memory foam comfort blocks over quad pocket coils, under one quilted top.",
+        "3": "Natural latex foam comfort blocks over quad pocket coils, under one top quilted with wool."
       },
       "add": "Add this bed to cart",
       "added": "The bed is in your cart with its code.",
@@ -1852,11 +1852,11 @@
       "options": {
         "1": {
           "title": "Hybrid top",
-          "body": "Light purple. Smooth, with about an inch of foam inside."
+          "body": "Light purple. Quilted, with about an inch of foam inside."
         },
         "2": {
           "title": "Performance top",
-          "body": "Blue. Smooth, with about an inch of foam inside. Our step up."
+          "body": "Blue. Quilted, with about an inch of foam inside. Our step up."
         },
         "3": {
           "title": "Natural top",
@@ -1930,7 +1930,7 @@
         "comfort": "Comfort",
         "support": "Support"
       },
-      "coils": "butterfly coils"
+      "coils": "quad pocket coils"
     },
     "noscript": "Customize your own needs JavaScript. You can also get fitted in a store.",
     "feel": {

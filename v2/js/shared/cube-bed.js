@@ -1,5 +1,5 @@
 /* The cube bed (Patrick, 2026-11-30; lineup of 2026-12-02): one side of the bed, true to size, in glass.
-   30 inches wide, three zones of 27 head to foot. Bottom up: a 1 inch gray base, three 8 inch butterfly coil
+   30 inches wide, three zones of 27 head to foot. Bottom up: a 1 inch gray base, three 8 inch quad pocket coil
    blocks, three 4 inch comfort blocks and, when asked for, the one-piece top.
    Color says what a block is made of: coils are gray (light, medium, heavier: one gray per support level),
    comfort blocks take their foam's color (latex oat, memory foam blue, hybrid foam purple) and are fuller the

@@ -57,7 +57,7 @@ const searchIndex = [
   { t: "Explore our presets", d: "Twenty-six sleepers and the beds we'd build them, layer by layer.", k: "presets characters body types people examples sleepers builds tour", u: "presets/" },
   { t: "Enter your pattern", d: "See any bed from its pattern. No sign-in.", k: "pattern code build code bed code lookup look up receipt order see my bed", u: "build/" },
   { t: "Compare the three beds", d: "Hybrid, Performance and Natural side by side.", k: "compare models foam latex memory hybrid top quilted smooth", u: "compare/" },
-  { t: "Inside the bed", d: "Every layer, piece by piece: coils, comfort blocks, the solid top, zipper, swap.", k: "inside layers butterfly coil latex foam zipper swap no glue support comfort", u: "inside/" },
+  { t: "Inside the bed", d: "Every layer, piece by piece: coils, comfort blocks, the solid top, zipper, swap.", k: "inside layers quad pocket coil latex foam zipper swap no glue support comfort", u: "inside/" },
   { t: "Stores", d: "Lie on it before you decide.", k: "stores try in store near me showroom", u: "stores/" },
   { t: "Sheets", d: "PureCare sheets for both of you.", k: "sheets purecare bedding", u: "sheets/" },
   { t: "Pillows", d: "A pillow for each side.", k: "pillows purecare", u: "pillows/" },
