@@ -21,7 +21,7 @@
  *   top:     "smooth" | "quilted"       the bed's one-piece top (it follows the model)
  *   size:    "Q" | "K" | "X"
  *   sides:   [{ support: [3 levels], comfort: [3 levels], foams: [3 foams] }, side two]   any block can carry any of the three foams
- *   code:    "K7M-4Q2-X9B"             from js/shared/bed-code.js
+ *   code:    "NQ1H-232-343-BH"          from js/shared/bed-code.js
  *   qrSvg:   SVG markup of the QR for build/?code=…   (js/shared/pattern-qr.js)
  *   link:    the link inside the QR, printed small under it
  *   store:   { name, address, city, region, zip, phone } or null (the visitor picked one on the store finder)
@@ -38,14 +38,14 @@ export const WORDS = {
   title: "Your bed build",
   kicker: "Sleep Fit",
   madeFor: { one: "Made for {a}", two: "Made for {a} and {b}" },
-  models: { 1: ["Hybrid", "Hybrid foam, smooth top"], 2: ["Performance", "Memory foam, smooth top"], 3: ["Natural", "Natural latex foam, quilted wool top"] },
-  tops: { smooth: "Smooth top", quilted: "Quilted wool top" },
+  models: { 1: ["Hybrid", "Hybrid foam, quilted top"], 2: ["Performance", "Memory foam, quilted top"], 3: ["Natural", "Natural latex foam, quilted wool top"] },
+  tops: { smooth: "Quilted top", quilted: "Quilted wool top" },
   sizes: { Q: "Queen", K: "King", C: "California King", X: "Twin XL" },
   sleeps: { side: "Side sleeper", back: "Back sleeper", stomach: "Stomach sleeper", combo: "Moves around" },
   sidesLine: { one: "The whole bed is yours, both sides built for you", two: "Two sides, each built for one of you" },
   head: "Head end",
   pattern: "Your pattern",
-  patternNote: "Nine characters that describe the bed, never you. Type it on Enter your pattern, or show it in a store, to see this bed again.",
+  patternNote: "Your pattern describes the bed, never you. Type it on Enter your pattern, or show it in a store, to see this bed again.",
   scan: "Scan to open this bed",
   splitTitle: "We recommend your support. You choose your comfort.",
   support: {
@@ -63,11 +63,11 @@ export const WORDS = {
   layerHow: { sheet: "One solid piece across the bed", shared: "One solid piece across the bed", zones: "Three blocks per side" },
   zones: ["Shoulders", "Hips", "Legs"],
   materials: {
-    coil: "Butterfly coils",
+    coil: "Quad pocket coils",
     memory: "Memory foam",
     hybrid: "Hybrid foam",
     latex: "Natural latex foam",
-    smooth: "Smooth top",
+    smooth: "Quilted top",
     quilted: "Quilted top with wool"
   },
   means: {
@@ -139,7 +139,7 @@ const inkOf = full => 0.22 + full * 0.78;
 /**
  * The block bed in the site's cube style, seen from the foot end and a little above.
  * Built from rounded boxes; each wall that faces us is drawn and shaded, then the top.
- * Support walls carry the butterfly coil etch (ellipses that point inward, in pairs).
+ * Support walls carry the quad pocket coil etch (ellipses that point inward, in pairs).
  */
 export function blockBedSvg(build, { yaw = 32, pitch = 24, width = 620 } = {}) {
   const a = yaw * Math.PI / 180, b = pitch * Math.PI / 180;
@@ -261,11 +261,12 @@ function layerMap(build, layer) {
 
 /* ---------- Small pieces ---------- */
 
-function modelIcon(model) {
-  const layers = { 1: "SZS", 2: "ZSS", 3: "ZZZ" }[model];
-  const rows = [...layers].reverse().map((form, row) => {
+/* Every bed is built the same way (2026-12-02 lineup): one-piece top over zoned comfort over zoned coils. */
+const BUILD = ["sheet", "zoned", "zoned"];   // top to bottom
+function modelIcon() {
+  const rows = BUILD.map((form, row) => {
     const y = 1 + row * 7;
-    return form === "S" ? `<rect x="1" y="${y}" width="22" height="5" rx="1.6"/>`
+    return form === "sheet" ? `<rect x="1" y="${y}" width="22" height="5" rx="1.6"/>`
       : [0, 1, 2].map(k => `<rect x="${1 + k * 7.67}" y="${y}" width="6.67" height="5" rx="1.6"/>`).join("");
   }).join("");
   return `<svg class="model-icon" viewBox="0 0 24 22" width="22" height="20" fill="currentColor" aria-hidden="true">${rows}</svg>`;
@@ -307,7 +308,7 @@ export function sheetHtml(build, words) {
   <div class="pattern mold sq">
     <div class="pattern-text">
       <p class="label">${esc(W.pattern)}</p>
-      <p class="code num">${esc(build.code)}</p>
+      <p class="code num${build.code.length > 15 ? " long" : ""}">${esc(build.code)}</p>
       <p class="note">${esc(W.patternNote)}</p>
     </div>
     <div class="qr">${build.qrSvg || ""}<span>${esc(W.scan)}</span></div>
@@ -409,7 +410,8 @@ export const SHEET_CSS = `
 .pattern { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 20px; background: var(--linen); border-radius: 22px; corner-shape: squircle;
   box-shadow: 6px 6px 14px rgb(166 138 120 / 0.3), -6px -6px 14px rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(255 255 255 / 0.5); }
 .label { font-size: 8pt; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
-.pattern .code { font-size: 30pt; font-weight: 700; letter-spacing: 0.06em; line-height: 1.1; margin: 2px 0 4px; }
+.pattern .code { font-size: 30pt; font-weight: 700; letter-spacing: 0.06em; line-height: 1.1; margin: 2px 0 4px; white-space: nowrap; }
+.pattern .code.long { font-size: 24pt; letter-spacing: 0.04em; }
 .pattern .note { max-width: 4.1in; color: var(--muted); font-size: 8.6pt; }
 .qr { display: grid; justify-items: center; gap: 4px; font-size: 7.4pt; color: var(--muted); }
 .qr svg { width: 1.05in; height: 1.05in; display: block; border-radius: 10px; }

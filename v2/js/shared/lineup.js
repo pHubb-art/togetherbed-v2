@@ -1,14 +1,14 @@
 /**
  * The lineup (Patrick and the product team, 2026-12-02). Three beds, one build:
  *
- *   base  ->  six butterfly coil blocks (support)  ->  six comfort blocks (one layer)  ->  one top piece
+ *   base  ->  six quad pocket coil blocks (support)  ->  six comfort blocks (one layer)  ->  one top piece
  *
  * Every bed has the same two layers you can change, zone by zone and side by side: the coil support and one
  * comfort layer. What makes a bed Hybrid, Performance or Natural is the foam its comfort blocks start in and
  * the top that zips over them. The top is one solid piece across the whole bed, so six blocks feel like one bed.
  *
- *   1  Hybrid       hybrid foam    smooth top (about an inch of foam inside)                      entry level
- *   2  Performance  memory foam    smooth top (about an inch of foam inside)
+ *   1  Hybrid       hybrid foam    quilted top (about an inch of foam inside)                      entry level
+ *   2  Performance  memory foam    quilted top (about an inch of foam inside)
  *   3  Natural      latex          quilted top with wool (about an inch of foam inside)
  *
  * The foams can be swapped across beds: any comfort block can be latex, memory foam or hybrid foam under any

@@ -38,7 +38,7 @@
   --color-hybrid: var(--color-orchid);   /* hybrid foam (Hybrid) */
   --color-memory: var(--color-sky);      /* memory foam (Performance) */
   --color-latex: var(--color-apricot);   /* natural latex foam (Natural) */
-  --color-top-smooth: #f4f1ee;     /* the smooth top of Hybrid and Performance */
+  --color-top-smooth: #f4f1ee;     /* the quilted top of Hybrid and Performance */
   --color-top-quilted: #f3e9d6;    /* the quilted wool top of Natural */
 
   /* Roles (components use these, never the raw brand colors) */

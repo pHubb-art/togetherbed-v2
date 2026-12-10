@@ -23,7 +23,7 @@
           { "icon": "help", "title": "Questions", "body": "Short answers to what people ask most.", "href": "help/faq/" },
           { "icon": "store", "title": "Talk to a store", "body": "Lie on it, change a side, or ask anything in person.", "href": "stores/" }
         ] },
-        { "type": "cta", "headline": "Have your *pattern?*", "body": "Every bed has a nine-character pattern. Enter it to see exactly what's inside yours.", "buttons": [["Enter your pattern", "build/"], ["About together bed", "about/", "quiet"]] }
+        { "type": "cta", "headline": "Have your *pattern?*", "body": "Every bed has a pattern you can read. Enter it to see exactly what's inside yours.", "buttons": [["Enter your pattern", "build/"], ["About together bed", "about/", "quiet"]] }
       ]
     },
     {
@@ -98,7 +98,7 @@
         ] },
         { "type": "boxes", "headline": "What's in *each box.*", "items": [
           ["Box 1", "Top and comfort", "The one-piece top and the six comfort blocks, three for each side."],
-          ["Box 2", "Support", "The six butterfly coil blocks: three zones for each side."],
+          ["Box 2", "Support", "The six quad pocket coil blocks: three zones for each side."],
           ["Box 3", "Base", "The base and its zip-around wall."]
         ] },
         { "type": "faq", "headline": "Delivery *questions.*", "items": [
@@ -123,14 +123,14 @@
         { "type": "faq", "headline": "The *bed.*", "items": [
           ["What makes it two beds in one?", "Each side has its own blocks in three zones: shoulders, hips and legs. Each zone gets a coil block and a comfort block chosen for the person sleeping there, so every part of your body gets a bed of its own."],
           ["Will we feel a gap in the middle?", "No. The top is one solid piece across both sides, with foam inside, so the blocks underneath feel like one bed."],
-          ["What is the difference between the three beds?", "The foam and the top. Hybrid: hybrid foam under a smooth top. Performance: memory foam under a smooth top. Natural: natural latex foam under a top quilted with wool. All three are built the same way underneath, and any comfort block can be swapped for another foam."],
+          ["What is the difference between the three beds?", "The foam and the top. Hybrid: hybrid foam under a quilted top. Performance: memory foam under a quilted top. Natural: natural latex foam under a top quilted with wool. All three are built the same way underneath, and any comfort block can be swapped for another foam."],
           ["Can I change it later?", "Yes. The top unzips and every block lifts out, so one zone can change without replacing the bed."],
           ["Is there glue inside?", "No. The pieces are held by the base and the top, so every one can come out."]
         ] },
         { "type": "faq", "headline": "Buying *it.*", "items": [
           ["Why is there no Add to cart on the bed pages?", "Every bed is built for the two people sleeping on it. Sleep Fit asks a few questions about each of you first, then shows your bed and its price."],
           ["Do I have to sign in?", "No. Your answers stay in your browser. You can email your results to yourself, or bring your pattern to a store."],
-          ["What is a pattern?", "Nine characters that describe a bed, never a person. Anyone with the code sees the bed, never your answers."],
+          ["What is a pattern?", "Twelve letters and numbers that describe a bed, never a person: the bed and size, each side's support head to foot, then the comfort. Anyone with the code sees the bed, never your answers."],
           ["Are the pressure and pain questions medical advice?", "No. They are recommendations from the people who build our beds, to set a better starting point. They are not medical advice, and you can change any block afterwards."]
         ] },
         { "type": "faq", "headline": "Your *privacy.*", "items": [
@@ -183,7 +183,7 @@
       "body": "Every piece carries one. Read it in your language.",
       "rows": [["Layer", "Comfort"], ["Zone", "Hips"], ["Side", "Left"], ["Head end", "→"]],
       "languages": [["EN", "Comfort · Hips · Left side"], ["ES", "Confort · Caderas · Lado izquierdo"], ["FR", "Confort · Hanches · Côté gauche"]],
-      "code": "Pattern Q2A-8G1-2TD"
+      "code": "Pattern NQ1H-232-343-BH"
     },
     "help": { "headline": "Rather we *build it?*", "body": "White glove delivery brings it in, builds it and takes the boxes away.", "buttons": [["Delivery options", "help/delivery/"], ["Ask a store", "stores/", "quiet"]] }
   },

@@ -1,9 +1,9 @@
 /**
- * Writes build/index.html: "Enter your pattern, see your bed". Type a nine-character pattern
+ * Writes build/index.html: "Enter your pattern, see your bed". Type a pattern
  * (js/shared/bed-code.js; older six-character codes still work) and the page shows the bed it
  * describes: both sides in glass, zone by zone with each block's foam, which of the three beds it is,
  * its top and size, a QR code that opens the same bed, and a way to put it in the cart.
- * No sign-in and nothing stored: the pattern itself carries the bed. ?code=Q2A-8G1-2TD opens one
+ * No sign-in and nothing stored: the pattern itself carries the bed. ?code=NQ1H-232-343-BH opens one
  * directly, which is the link Sleep Fit, its email and Explore our presets hand out.
  * Copy: data/pages.json "lookupPage".
  *   npm run build
@@ -37,7 +37,7 @@ writePage("build/index.html", pageHtml({
       <form class="lookup-card mold" data-lookup novalidate>
         <div class="field">
           <label for="code">${escapeHtml(text.label)}</label>
-          <input class="well num" id="code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="13" placeholder="${escapeHtml(text.placeholder)}" aria-describedby="code-hint code-status">
+          <input class="well num" id="code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="${escapeHtml(text.placeholder)}" aria-describedby="code-hint code-status">
           <span class="field-hint" id="code-hint">${escapeHtml(text.hint)}</span>
         </div>
         <button class="btn" type="submit">${iconHtml("code", { line: true })}${escapeHtml(text.button)}</button>
