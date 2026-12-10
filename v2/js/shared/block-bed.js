@@ -12,6 +12,10 @@
  * for memory foam, apricot for natural latex foam, in a deeper tint the firmer it is.
  *
  * The bed is drawn once and then only updated, so changes animate. Styles: css/pages/fit.css (.block-bed).
+ *
+ * Real 3D (Patrick's glass blocks, 2026-12-10): where the page has three.js and the device has WebGL, the same
+ * state is also handed to js/shared/glass-3d.js, which draws the blocks from models/glass-blocks.glb on a canvas
+ * in the stage, and the HTML cubes step aside (.has-3d). Anywhere 3D cannot run, the HTML cubes stay.
  */
 import { COLORS, coilColor, foamColor, FOAM_FULLNESS } from "./lineup.js";
 
@@ -131,10 +135,83 @@ export function showBlockBed(holder, state) {
   const shown = (state.solo ? [0] : [0, 1]).map(index => `<span class="bb-name" data-sleeper="${index}"></span>`).join("");
   if (names.dataset.count !== String(state.solo ? 1 : 2)) { names.innerHTML = shown; names.dataset.count = state.solo ? 1 : 2; }
   names.querySelectorAll(".bb-name").forEach((label, index) => { label.textContent = state.names?.[index] || ""; });
+  sync3d(bed, state);
   return bed;
 }
 
 /** Forget the bed in `holder`, so the next one drops in piece by piece again (a fresh start). */
 export function clearBlockBed(holder) {
-  holder.querySelector(":scope > .block-bed")?.remove();
+  const bed = holder.querySelector(":scope > .block-bed");
+  if (bed) { GLASS.get(bed)?.scene?.destroy(); GLASS.delete(bed); bed.remove(); }
+}
+
+/* ---- Real 3D: the same state, as pieces for js/shared/glass-3d.js ---- */
+const GLASS = new WeakMap();
+const OPEN_RAISE = { top: { top: 7 }, comfort: { top: 11 }, support: { comfort: 8, top: 16 } };
+const ALPHA = { base: 0.85, support: 0.8, comfort: 0.7, top: 0.86, etched: 0.6, up: 0.5, ghost: 0.16 };
+
+function piecesOf(state) {
+  const size = state.size || {}, wide = size.wide || 60, long = size.long || 80, single = size.sides === 1, cols = single ? 1 : 2;
+  const earned = state.earned || [2, 2], sides = state.sides, raise = OPEN_RAISE[state.open] || {};
+  const pops = new Set();
+  if (state.pop) {
+    const popSides = state.pop.both ? [0, 1] : [state.pop.side];
+    const zones = state.pop.zone === null || state.pop.zone === undefined ? [0, 1, 2] : [state.pop.zone];
+    for (const side of popSides) for (const zone of zones) pops.add(`${state.pop.layer || "comfort"}-${side}-${zone}`);
+  }
+  const pieces = [{ key: "base", kind: "base", x: 0, z: 0, y: 0, w: wide + 1, h: BED.base, d: long + 1, color: COLORS.base, alpha: ALPHA.base, in: true }];
+  let y = BED.base + BED.layerGap;
+  LAYERS.forEach((layer, index) => {
+    for (const side of single ? [0] : [0, 1]) for (const zone of [0, 1, 2]) {
+      const n = zone * 2 + side, there = state.shown ? Boolean(state.shown[layer]?.[side]) : earned[side] > index;
+      const level = sides[side][layer][zone];
+      const [fx, fy, fz, turn] = FLIGHTS[(index * 6 + n) % FLIGHTS.length];
+      const key = `${layer}-${side}-${zone}`;
+      let alpha = layer === "support" ? ALPHA.support : ALPHA.comfort;
+      if ((state.focus === 0 || state.focus === 1) && state.focus !== side) alpha *= 0.62;
+      pieces.push({
+        key, kind: layer === "support" ? "coil" : "comfort",
+        x: single ? 0 : (side ? 1 : -1) * wide / 4, z: (zone - 1) * long / 3, y: y + (raise[layer] || 0),
+        w: wide / cols - 1, h: BED[layer], d: long / 3 - 0.97,
+        color: layer === "support" ? coilColor(level) : foamColor(sides[side].foams?.[zone], level),
+        alpha, in: there, ghost: Boolean(state.waiting) && !there, lift: pops.has(key) ? 4 : 0,
+        from: state.flights ? [fx, -fy, fz, turn] : [0, 22, 0, 0],
+        wait: state.flights ? index * 500 + n * 90 : index * 140 + n * 50
+      });
+    }
+    y += BED[layer] + BED.layerGap;
+  });
+  if (state.top) {
+    // The printed pattern (Patrick, 2026-12-10): the Performance top wears its own art; the other tops wear the
+    // same art in their own color until their art arrives.
+    const art = state.etched ? ((state.topColor || "").toLowerCase() === COLORS.tops[2].toLowerCase() ? "performance" : "tint") : null;
+    const there = Boolean(state.shown) || Math.min(...earned) >= LAYERS.length;
+    pieces.push({ key: "top", kind: "top", x: 0, z: 0, y: y + (raise.top || 0), w: wide, h: BED.top, d: long,
+      color: state.topColor || COLORS.top[state.top] || COLORS.top.smooth, art, quilt: state.top === "quilted" && !state.etched,
+      alpha: state.topUp ? ALPHA.up : state.etched ? ALPHA.etched : ALPHA.top, lift: state.topUp ? 10 : 0, in: there, wait: 2 * 140 });
+  }
+  return pieces;
+}
+
+function sync3d(bed, state) {
+  let entry = GLASS.get(bed);
+  if (!entry) {
+    entry = { state, scene: null, popTimer: 0 };
+    GLASS.set(bed, entry);
+    import("./glass-3d.js").then(({ createGlassScene }) => {
+      if (!bed.isConnected) return;
+      const scene = createGlassScene(bed.querySelector(".bb-stage"), { yaw: 38, pitch: 30, onLost: () => { bed.classList.remove("has-3d"); entry.scene = null; } });
+      if (!scene) return;
+      entry.scene = scene;
+      scene.set(piecesOf({ ...entry.state, pop: null }));
+      scene.ready.then(() => bed.classList.add("has-3d")).catch(() => { scene.destroy(); entry.scene = null; });
+    }).catch(() => { /* no three.js on this page: the HTML cubes stay */ });
+  }
+  entry.state = state;
+  if (!entry.scene) return;
+  entry.scene.set(piecesOf(state));
+  if (state.pop) {   // lift out, then settle back
+    clearTimeout(entry.popTimer);
+    entry.popTimer = setTimeout(() => entry.scene?.set(piecesOf({ ...entry.state, pop: null })), 280);
+  }
 }
