@@ -308,7 +308,7 @@ export function sheetHtml(build, words) {
   <div class="pattern mold sq">
     <div class="pattern-text">
       <p class="label">${esc(W.pattern)}</p>
-      <p class="code num">${esc(build.code)}</p>
+      <p class="code num${build.code.length > 15 ? " long" : ""}">${esc(build.code)}</p>
       <p class="note">${esc(W.patternNote)}</p>
     </div>
     <div class="qr">${build.qrSvg || ""}<span>${esc(W.scan)}</span></div>
@@ -410,7 +410,8 @@ export const SHEET_CSS = `
 .pattern { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 20px; background: var(--linen); border-radius: 22px; corner-shape: squircle;
   box-shadow: 6px 6px 14px rgb(166 138 120 / 0.3), -6px -6px 14px rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(255 255 255 / 0.5); }
 .label { font-size: 8pt; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
-.pattern .code { font-size: 30pt; font-weight: 700; letter-spacing: 0.06em; line-height: 1.1; margin: 2px 0 4px; }
+.pattern .code { font-size: 30pt; font-weight: 700; letter-spacing: 0.06em; line-height: 1.1; margin: 2px 0 4px; white-space: nowrap; }
+.pattern .code.long { font-size: 24pt; letter-spacing: 0.04em; }
 .pattern .note { max-width: 4.1in; color: var(--muted); font-size: 8.6pt; }
 .qr { display: grid; justify-items: center; gap: 4px; font-size: 7.4pt; color: var(--muted); }
 .qr svg { width: 1.05in; height: 1.05in; display: block; border-radius: 10px; }
