@@ -1,7 +1,7 @@
 /**
  * The glass blocks in real 3D (Patrick's Blender blocks, 2026-12-10), drawn with three.js.
  *
- * One small file, models/glass-blocks.glb (about 75 KB), holds one of each piece: a coil block, a comfort block,
+ * One small file, models/glass-blocks.json (35 KB zipped; made from models/glass-blocks.glb), holds one of each piece: a coil block, a comfort block,
  * the one-piece top and the base, each with its origin at its own bottom centre and no color of its own. This
  * module places as many copies as a build needs and colors each one from the approved tints (js/shared/lineup.js),
  * so any build, any size, any foam in any zone comes from the same file. Nothing is baked: changing a zone is
@@ -17,13 +17,11 @@
  * Units are inches. x runs across the bed (side one on the left), y up, z head (back, negative) to foot (front).
  */
 import * as THREE from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const MODEL = new URL("../../models/glass-blocks.glb", import.meta.url);
-const METERS = 1 / 0.0254;
+const MODEL = new URL("../../models/glass-blocks.json", import.meta.url);
+const METERS = 1;   // the shapes arrive in inches already (tools/build-glass-blocks.py)
 const NATIVE = { coil: [30, 7.67, 26.67], comfort: [30, 3.83, 26.67], top: [60, 1, 80], base: [60, 1, 80] };
-const NODE = { coil: "coil_block", comfort: "comfort_block", top: "cover", base: "base" };
 const ORDER = { base: 0, coil: 1, comfort: 2, top: 3 };
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ease = t => 1 - Math.pow(1 - t, 3);
@@ -32,12 +30,16 @@ const back = t => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);   // 
 let shapes = null;
 /** The four shapes, loaded once per page and shared by every bed on it. */
 function loadShapes() {
-  if (!shapes) shapes = new GLTFLoader().loadAsync(MODEL.href).then(gltf => {
+  if (!shapes) shapes = fetch(MODEL).then(answer => { if (!answer.ok) throw new Error("no glass blocks"); return answer.json(); }).then(file => {
     const found = {};
-    gltf.scene.traverse(node => {
-      for (const [kind, name] of Object.entries(NODE)) if (node.isMesh && node.name === name) found[kind] = node.geometry;
-    });
-    for (const kind of Object.keys(NODE)) if (!found[kind]) throw new Error(`glass-blocks.glb has no ${NODE[kind]}`);
+    for (const kind of Object.keys(NATIVE)) {
+      const piece = file[kind], geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.Float32BufferAttribute(piece.position, 3));
+      geometry.setAttribute("normal", new THREE.Float32BufferAttribute(piece.normal, 3));
+      if (piece.uv) geometry.setAttribute("uv", new THREE.Float32BufferAttribute(piece.uv, 2));
+      geometry.setIndex(piece.index);
+      found[kind] = geometry;
+    }
     wrapSides(found.coil);
     return found;
   });
@@ -108,16 +110,32 @@ function coilEtch() {
 /* The top's own pattern (Patrick's cover art, taken from his Blender file, 2026-12-10): "performance" is the art
    in its own blue; "tint" is the same art in light gray, which takes whatever color the top has, for the tops
    whose own art has not arrived yet. Loaded only when a top asks for it. */
-const ART = { performance: "../../img/top-pattern-performance.webp", tint: "../../img/top-pattern-tint.webp" };
+const ART = { performance: true, tint: true };
+const ART_FILE = new URL("../../img/top-pattern-performance.webp", import.meta.url);
 const art = {};
 function topArt(name, done) {
-  if (!art[name]) {
-    art[name] = new THREE.TextureLoader().load(new URL(ART[name], import.meta.url).href, done);
-    art[name].colorSpace = THREE.SRGBColorSpace;
-    art[name].flipY = false;
-    art[name].anisotropy = 4;
-  }
-  return art[name];
+  if (art[name]) return art[name];
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1024;
+  const texture = art[name] = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.flipY = false;
+  texture.anisotropy = 4;
+  const image = new Image();
+  image.onload = () => {
+    const g = canvas.getContext("2d");
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, 1024, 1024);
+    g.drawImage(image, 0, 0, 1024, 1024);
+    if (name === "tint") {   // light gray, by hand (canvas filters are not in every Safari)
+      const pixels = g.getImageData(0, 0, 1024, 1024), d = pixels.data;
+      for (let i = 0; i < d.length; i += 4) { const v = Math.min(255, 110 + (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) * 0.72); d[i] = d[i + 1] = d[i + 2] = v; }
+      g.putImageData(pixels, 0, 0);
+    }
+    texture.needsUpdate = true;
+    done();
+  };
+  image.src = ART_FILE.href;
+  return texture;
 }
 
 /* The diamond stitch of the quilted wool top. */
