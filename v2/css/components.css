@@ -1026,3 +1026,7 @@ html.viewer-open { overflow: hidden; }
 
 /* A photo that is cropped by its frame keeps its subject in view: data/photos.json "focus" (2026-12-03) */
 .card-picture > img, .feature img, .menu-bed img, .mega-photo > img, .bed-tile img { object-position: var(--focus, 50% 50%); }
+
+/* Real 3D glass blocks (js/shared/glass-3d.js, 2026-12-10): once the canvas is drawing, the HTML cubes step aside. */
+.glass3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cube3d.has-3d .block-rig { visibility: hidden; }

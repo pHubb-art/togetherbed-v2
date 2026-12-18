@@ -49,7 +49,7 @@ const data = {
 };
 
 writePage("presets/index.html", pageHtml({
-  madeBy: "build-presets.mjs", toRoot, current: "presets", styles: ["presets"], bodyClass: "presets-page",
+  madeBy: "build-presets.mjs", toRoot, current: "presets", styles: ["presets"], bodyClass: "presets-page", threeD: true,
   title: text.title, description: text.description,
   scripts: ["js/presets/main.js"],
   schema: { "@context": "https://schema.org", "@type": "CollectionPage", name: "Explore our presets", description: text.description },

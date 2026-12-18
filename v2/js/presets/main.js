@@ -16,6 +16,9 @@ import { cubeSideHtml, dropBlocks } from "../shared/cube-bed.js";
 import { encodeBed } from "../shared/bed-code.js";
 import { modelTagHtml } from "../shared/model-tag.js";
 import { drawCutout } from "../story/cutout.js";
+/* Real 3D glass blocks where the device can (js/shared/cube-3d.js); the HTML cubes stay otherwise. */
+const cubes3d = import("../shared/cube-3d.js").catch(() => null);
+const upgrade3d = root => cubes3d.then(module => module?.upgradeCubes(root));
 
 const data = JSON.parse(document.getElementById("presets-data").textContent);
 const { text } = data, tourText = text.tour, toRoot = "../";
@@ -139,6 +142,7 @@ function renderBuild({ fresh = true } = {}) {
       <p class="select-line-code">${escape(text.codeLabel)} <a class="num" href="${toRoot}build/?code=${code}">${code}</a></p>
     </div>`;
   dropBlocks(build, { quiet: !fresh || still.matches, gap: 70 });
+  upgrade3d(build);
 }
 
 function renderPlate() {
@@ -350,6 +354,7 @@ function renderTour({ focus = false, still: quiet = false } = {}) {
   // layers already standing stay put; the new one drops in block by block (going back: nothing drops)
   const from = step === 0 && current.shown === 0 ? 0 : current.shown + 1;
   dropBlocks(tour.querySelector(".tour-bed"), { from, quiet: still.matches, gap: 110 });
+  upgrade3d(tour);
   current.shown = Math.min(step, 3);
   if (focus) tour.querySelector(".tour-title").focus({ preventScroll: true });
 }

@@ -623,3 +623,6 @@ button.choice { width: 100%; font: inherit; color: inherit; text-align: left; }
 .split-row input[type="range"]::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 9px; background: var(--linen); box-shadow: var(--raised-small); }
 .split-row input[type="range"]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
 .fit-one { margin-top: var(--space-4); }
+
+/* Real 3D glass blocks (js/shared/glass-3d.js, 2026-12-10): once the canvas is drawing, the HTML cubes step aside. */
+.block-bed.has-3d .bb-rig { visibility: hidden; }
